@@ -61,6 +61,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: the intercom sidecar plan is in progress, not planned (`a02ce59`)
 - **plans**: register the intercom sidecar plan on its branch (`af37564`)
 - **project**: the command surface after the persona split (`82d0ae7`)
 - **adr**: record the ASCII, binary-safety and local-gate decisions (`f3fd275`)
