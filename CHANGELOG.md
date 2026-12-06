@@ -61,6 +61,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: register the intercom sidecar plan on its branch (`af37564`)
 - **project**: the command surface after the persona split (`82d0ae7`)
 - **adr**: record the ASCII, binary-safety and local-gate decisions (`f3fd275`)
 - **project**: document verify, commit-scopes and the placeholder rule (`2682168`)
