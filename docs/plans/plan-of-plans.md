@@ -48,7 +48,7 @@ Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 17
 | GitHub backlog: a green main, three external PRs and the TokenSave hardening issue | `_github-backlog.md` | `in-progress` | WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1..T3 dependabot closed, WS4-T1..T6 TokenSave, WS5-T1..T2 closeout |
 | Uninstall completeness: no file rule-mcp wrote outlives it | `_uninstall-completeness.md` | `planned` | WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests |
 | Dependency sweep closeout: the tail of the 2026-12-05 bump | `_dependency-sweep-closeout.md` | `in-progress` | WS1-T1..T2 residues, WS2-T1..T3 plan truth, WS3-T1..T2 scanner pin, WS4-T1..T3/T5 local proof, WS5-T1..T2 ADRs; WS4-T4 open (tag observation) |
-| The sidecar: evidence for every channel, then a peer the command can trust | `_intercom-sidecar.md` | `planned` | WS1-T3..T5 evidence sweep, WS3-T1..T3 idle token, WS4-T1..T3 read/write shape, WS5-T2..T3 outbox, WS6-T1..T3 ADR and docs |
+| The sidecar: evidence for every channel, then a peer the command can trust | `_intercom-sidecar.md` | `in-progress` | WS1-T3..T5 evidence sweep, WS3-T1..T3 idle token, WS4-T1..T3 read/write shape, WS5-T2..T3 outbox, WS6-T1..T3 ADR and docs |
 
 ## 2 - What this file is not
 
