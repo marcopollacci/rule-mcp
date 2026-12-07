@@ -101,3 +101,34 @@ test("a project with nothing on disk reports zeros instead of throwing", () => {
 
   rmSync(empty, { recursive: true, force: true });
 });
+
+test("a peer is reported with the state the transcript proves, or that it has none", async () => {
+  const { mkdirSync, mkdtempSync, rmSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { peerScreen } = await import("../../../core/agents/_peer-message.js");
+
+  const home = mkdtempSync(join(tmpdir(), "rule-mcp-state-peer-"));
+  const dir = join(home, ".pi", "agent", "sessions", "--proj--");
+
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, "2026-12-06T10-00-00Z_a.jsonl"),
+    [
+      JSON.stringify({ type: "session_info", name: "worker" }),
+      JSON.stringify({ type: "message", message: { role: "user", content: [{ type: "text", text: "run the gate" }] } }),
+      JSON.stringify({ type: "message", message: { role: "assistant", content: [{ type: "toolCall", id: "c1" }] } }),
+    ].join("\n") + "\n",
+    "utf8",
+  );
+
+  const working = peerScreen("worker", home);
+  const missing = peerScreen("nobody", home);
+
+  rmSync(home, { recursive: true, force: true });
+
+  assert.match(working, /# Peer: worker/u, "the session is named");
+  assert.match(working, /state: `working`/u, "an unanswered call is the one provable state");
+  assert.match(working, /run the gate/u, "the last prompt is quoted");
+  assert.match(missing, /no session carries that name/u, "a name that matches nothing says so");
+});

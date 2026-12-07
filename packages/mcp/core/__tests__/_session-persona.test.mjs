@@ -76,7 +76,7 @@ test("the switch does not run an operation, and the planning command does", () =
   assert.match(planning.body, /\$ARGUMENTS/u, "with its three positional arguments");
   assert.match(planning.body, /operation=plan/u, "including the deepest one");
   assert.match(sidecar.body, /intercom_send/u, "the sidecar hands the peer its next step");
-  assert.match(sidecar.body, /session_info/u, "and finds the peer by the name the person gave it");
+  assert.match(sidecar.body, /peer=<peer-session>/u, "and reads the peer through the state tool");
 });
 
 test("an empty argument and a corrupt record both mean no persona", async () => {

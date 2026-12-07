@@ -17,7 +17,9 @@ import { intercomSection } from "../_intercom.js";
 /** The one line that decides whether the coordination works. */
 const ONE_AT_A_TIME = [
   "One session works at a time. Before you act, check that the peer is idle; while you work, the peer waits.",
-  "A message from the peer is its turn ending, and a message you send hands it the next instruction.",
+  "A message from the peer is its turn ending, and a message you send hands it the next instruction. Where the",
+  "channel offers an idle notice, ask for one instead of polling; where it does not, read the state and never",
+  "assume it.",
 ].join("\n");
 
 /**
@@ -34,10 +36,11 @@ export function sidecarBody({ personas = [], hosts } = {}) {
     "",
     "1. Call `rule_tool_impersonation` with `role=<persona>` and `session=true`, the same call `/rule-persona` makes.",
     "   From then on every prompt of this session carries the role.",
-    "2. Read the peer before you write anything. A pi session is a `.jsonl` under",
-    "   `~/.pi/agent/sessions/<project slug>/`, and its name is the last `session_info` entry:",
-    "   `grep -h session_info <file> | tail -1`. Match `<peer-session>` against that name, not against a folder.",
-    "   Read only: the transcript is evidence, not something to edit.",
+    "2. Read the peer before you write anything: call `rule_tool_state` with `peer=<peer-session>`. It answers",
+    "   with the state the transcript proves, the peer's last prompt and its last turn. `state: working` means a",
+    "   tool call is unanswered, so the peer is inside a tool: wait, and say what you saw. `state: unknown` means",
+    "   the transcript cannot prove it is idle, never that it is. When the name matches no session, say so and",
+    "   stop instead of guessing a folder.",
     "3. Take the peer's last finished batch and verify it against the tree: run the gates it names, re-read the files",
     "   it changed, and look for the decision it got wrong. Criticize, refute and correct; do not restate its report.",
     "4. Write nothing in the repository except `docs/sidecar/`. Everything else this session produces is a message",

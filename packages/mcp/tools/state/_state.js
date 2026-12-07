@@ -14,6 +14,7 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
+import { peerScreen } from "../../core/agents/_peer-message.js";
 import { nextStep } from "../next/index.js";
 import { planFiles } from "../next/_step-locate.js";
 import { openCount } from "../next/_step-scan.js";
@@ -98,15 +99,19 @@ export const lastCi = (run) => {
  * The project state as one screen.
  *
  * @param {string} projectDir
- * @param {{ run?: (file: string, arguments_: string[]) => string }} [options]
+ * @param {{ run?: (file: string, arguments_: string[]) => string, peer?: string, home?: string }} [options]
  * @returns {string} Markdown
  */
-export function projectState(projectDir, { run = quiet } = {}) {
+export function projectState(projectDir, { run = quiet, peer, home } = {}) {
   const version = manifestVersion(projectDir);
   const plans = planState(projectDir);
   const dirty = dirtyTree(run);
   const ci = lastCi(run);
   const handoff = lastHandoff(projectDir);
+
+  if (peer) {
+    return peerScreen(peer, home);
+  }
 
   return [
     "# Project state",

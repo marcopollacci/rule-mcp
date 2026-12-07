@@ -288,11 +288,12 @@ Report dev servers listening on 3000-6000, with process that owns each port and 
 
 ### rule_tool_state
 
-One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only.
+One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only. With `peer`, it reports that session instead: whether the transcript proves it is inside a tool, its last prompt and its last turn.
 
-| Parameter    | Type   | Required | Default | Description            |
-| ------------ | ------ | -------- | ------- | ---------------------- |
-| `projectDir` | string | no       | `"."`   | Project root directory |
+| Parameter    | Type   | Required | Default | Description                                                                    |
+| ------------ | ------ | -------- | ------- | ------------------------------------------------------------------------------ |
+| `projectDir` | string | no       | `"."`   | Project root directory                                                         |
+| `peer`       | string | no       | -       | A peer session name to report on: its state, its last prompt and its last turn |
 
 ### rule_tool_interview
 
