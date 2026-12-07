@@ -62,6 +62,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: register the intercom adapters plan on its branch (`d7131aa`)
 - **analysis**: the intercom orchestration, its roles and the server's capacity (`a72763a`)
 - **plans**: the idle token is done, the outbox and the ADR are next (`8ad35d8`)
 - **plans**: the intercom sidecar plan is in progress, not planned (`a02ce59`)
