@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **sidecar**: the peer's state, and a refusal to send while it works (`8aff3b1`)
 - **sidecar**: read the peer chat by the name the person gave it (`314ca2d`)
 - **sidecar**: cite a page per channel and record what each host said (`330bd80`)
 - **sidecar**: reach the peer on the channel the harness actually has (`ca2ae11`)
