@@ -44,9 +44,11 @@ WS1 evidence --> WS2 peer discovery --> WS3 idle token --> WS4 prompts --> WS5 o
 
 ## WS3 The idle token, or the two chats work at once
 
-- [ ] WS3-T1 Decide idle from the transcript: the last entry is an assistant turn with no pending tool call and no queued message. Document what the reader cannot see.
-- [ ] WS3-T2 The sidecar refuses to send while the peer is working, and says what it saw. This is the failure the first real run paid for: two chats executing at once.
-- [ ] WS3-T3 Where the host has an idle notice (Claude Code v2.1.236+), the body asks for one instead of polling.
+Done 2026-12-06: `rule_tool_state peer=<name>` answers with the state the transcript proves (`working` when a call is unanswered, `unknown` otherwise), the peer's last prompt and its last turn, and the body refuses to send on `working`.
+
+- [x] WS3-T1 Decide idle from the transcript: the last entry is an assistant turn with no pending tool call and no queued message. Document what the reader cannot see.
+- [x] WS3-T2 The sidecar refuses to send while the peer is working, and says what it saw. This is the failure the first real run paid for: two chats executing at once.
+- [x] WS3-T3 Where the host has an idle notice (Claude Code v2.1.236+), the body asks for one instead of polling.
 
 ## WS4 What the sidecar reads and writes
 
