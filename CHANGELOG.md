@@ -44,7 +44,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
-- **docs**: the preview answers the way the published site does (`79c78af`)
+- **docs**: the preview answers the way the published site does (`a507f42`)
 - **sidecar**: drop the Devin row until its API is documented here (`407087c`)
 - **ci**: a hook that stages a generated file is not another group (`260a364`)
 - **commands**: keep the Pi hint separator out of the source as an escape (`4c99fb0`)
