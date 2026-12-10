@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **team**: the record, the ledger, the perimeter and the team tool (`dfc8087`)
 - **guard**: every host payload, the session key and the turn ledger (`49c172d`)
 - **intercom**: the adapter contract and one module per host (`3c0f487`)
 - **sidecar**: the peer's state, and a refusal to send while it works (`8aff3b1`)
