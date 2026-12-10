@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **install**: one hook writer per host and the pi extension (`ce00a81`)
 - **team**: the record, the ledger, the perimeter and the team tool (`dfc8087`)
 - **guard**: every host payload, the session key and the turn ledger (`49c172d`)
 - **intercom**: the adapter contract and one module per host (`3c0f487`)
