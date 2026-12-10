@@ -1,4 +1,4 @@
-# Features and attribution
+# Features and switches
 
 This chapter tells how to change the user-facing switches.
 
@@ -40,22 +40,3 @@ Each feature has a fixed default, except `tokensave`. If you record no choice, `
 | `on-demand` | Only when you call `rule_tool_process_adr`               |
 
 `RULE_MCP_NO_ADR` removes all ADR tools.
-
-## Agent attribution
-
-Attribution is a table with one row for each agent. The file is `packages/mcp/cli/installers/_attribution.data.js`.
-
-Two rows have documented values:
-
-- **Claude Code.** The key is `attribution` in `~/.claude/settings.json`. Set it to `false` to hide the commit trailer and the pull request line.
-- **Gemini.** Its configuration page has no attribution control, so the row has the mechanism `none`.
-
-The other agents are `unverified`. They have no values and no writer. The install prints `<agent>: attribution not documented here`.
-
-Use `rule-mcp setup --attribution keep` or `--attribution hide`. Use `--attribution-agent <id>` to select one agent. The wizard asks once.
-
-The writer obeys three rules:
-
-- A value that you set stays.
-- `keep` removes only the marker that an install wrote.
-- The writer refuses a file that it cannot parse.

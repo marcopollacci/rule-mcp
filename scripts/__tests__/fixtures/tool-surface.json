@@ -1,5 +1,5 @@
 {
-  "count": 109,
+  "count": 110,
   "tools": [
     "rule_tool",
     "rule_tool_ai",
@@ -96,6 +96,7 @@
     "rule_tool_styleguide_naming",
     "rule_tool_styleguide_typescript",
     "rule_tool_sync",
+    "rule_tool_team",
     "rule_tool_toolchain",
     "rule_tool_toolchain_biome",
     "rule_tool_toolchain_eslint",

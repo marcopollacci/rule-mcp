@@ -27,7 +27,7 @@ Two steps run only when the run asks for them. The wizard asks on its own screen
 
 The completions step offers one row per destination it detected: `zsh (oh-my-zsh custom)` writes `$ZSH_CUSTOM/completions/_rule-mcp`, a plain zsh writes `~/.zsh/completions/_rule-mcp`, bash uses `~/.local/share/bash-completion/completions/rule-mcp`, and fish uses `~/.config/fish/completions/rule-mcp.fish`. With oh-my-zsh, the step prefers the custom tree: `oh-my-zsh.sh` puts it on `fpath` before `compinit` runs, and the file survives an update of oh-my-zsh. `--completions detect` resolves the same rows for a script, and `--no-completions` writes none.
 
-Codex has no slash-command file format, so its 16 commands are written as `SKILL.md` directories in `~/.agents/skills`. They belong to the Slash commands step, not to Bundled skills. Declining the catalog leaves those 16 files in place, and the count tells them apart.
+Codex reads custom prompts as flat Markdown files in `~/.codex/prompts`, so its `/prompts:rule-*` commands live there and belong to the Slash commands step. The `SKILL.md` directories an earlier release wrote into `~/.agents/skills` are removed by the same step, so the catalog copy never doubles as a command set.
 
 For a run with no prompts, use `rule-mcp setup --no-wizard --no-interactive`. Add `--agent <name>` for one agent. Claude also gets the guard hooks and the guard daemon. Add `--no-service` to skip the platform service.
 

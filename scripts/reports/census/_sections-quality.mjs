@@ -14,8 +14,12 @@ export function personaSection(data) {
   return [
     "## Review personas",
     "",
-    "One role owns one axis. No lens belongs to two roles. A role is `active` or",
-    "`proposed`.",
+    "One role owns one axis. No lens belongs to two roles. A role is `active`,",
+    "`proposed` or `deprecated`, and the table lists what the folder ships today.",
+    "",
+    "A persona belongs to a session when the host names one: the record is keyed by",
+    "that id. A caller that names no session id shares the project record, and the",
+    "answer says which of the two it wrote.",
     "",
     ...table(
       ["Role", "Title", "Years", "Lenses", "Status", "Evidence skills"],
@@ -64,6 +68,9 @@ export function guardrailSection(data) {
     "An advisory rule reports a finding and does not fail the check.",
     `${baseline.size} rules run on every check. The other rules run when the check names their skill.`,
     "One rule can be in two families, so the family counts add up to more than the total.",
+    "One check lives outside this rule set: the team perimeter, which asks at the write",
+    "tools and at a commit. It reads a path, not a command, so a shell command can write",
+    "anywhere it is allowed to; worktree isolation is the answer to that, not the check.",
     "",
     ...table(
       ["Family", "Rules", "Applies to"],

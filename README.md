@@ -6,10 +6,10 @@ rule-mcp is an MCP server. It sends a free-text request to the correct skill. It
 
 - **Node 24+**
 - **82 skills**
-- **109 tools**
+- **110 tools**
 - **172 resources**
-- **13 prompts**
-- **20 slash commands**
+- **14 prompts**
+- **22 slash commands**
 
 [Documentation site](https://pixu1980.github.io/rule-mcp/) [Get started](docs/01-getting-started.md) [Browse reference](docs/README.md)
 

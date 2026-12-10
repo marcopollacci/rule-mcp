@@ -8,7 +8,7 @@ This handbook tells how RuleMCP works and how to use it. The text comes from the
 2. [Architecture](./02-architecture.md): the path of a request
 3. [Agent instructions](./03-agent-instructions.md): the rules that an agent receives
 4. [Install and uninstall](./04-install.md): what the installer writes and removes
-5. [Features and attribution](./05-features.md): the user-facing switches
+5. [Features and switches](./05-features.md): the user-facing switches
 6. [Integration levels](./06-integration-levels.md): how deep a host can go
 7. [Custom skills](./07-custom-skills.md): add your own rules
 8. [Release](./08-release.md): publish a version and the documentation site
