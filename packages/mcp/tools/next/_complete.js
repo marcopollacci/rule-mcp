@@ -13,6 +13,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import { nextStep } from "./_step.js";
+import { completeItemsFor, teamStepRefusal } from "../../core/team/index.js";
 import { openCount, tickStep } from "./_step-scan.js";
 
 /** The path a piece of evidence names, refused when it escapes the project. */
@@ -62,6 +63,12 @@ export function completeStep(projectDir, { want = "", evidence = "" } = {}) {
     return { status: "refused", plan: resolved.plan, id, message: `${evidence} does not exist, so the step is not done` };
   }
 
+  const held = teamStepRefusal({ repository: projectDir, step: id });
+
+  if (held !== null) {
+    return { status: "refused", plan: resolved.plan, id, message: held };
+  }
+
   const before = readFileSync(resolved.path, "utf8");
   const was = openCount(before);
   const { text, ticked } = tickStep(before, id);
@@ -71,6 +78,8 @@ export function completeStep(projectDir, { want = "", evidence = "" } = {}) {
   }
 
   writeFileSync(resolved.path, text, "utf8");
+
+  completeItemsFor({ repository: projectDir, step: id });
 
   const after = nextStep(projectDir, { want: resolved.plan });
 

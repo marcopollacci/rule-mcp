@@ -1,12 +1,16 @@
 /** Register the rule_tool_state MCP tool. */
 import { z } from "zod/v4";
 
+import { clientInfo } from "../../core/telemetry/recorder/index.js";
+import { hostFromClient } from "../../core/agents/peers/index.js";
 import { registerTool } from "../router/index.js";
 import { projectState } from "./_state.js";
 
 const StateSchema = z.object({
   projectDir: z.string().optional().default(".").describe("Project root directory"),
   peer: z.string().optional().describe("A peer session name to report on: its state, its last prompt and its last turn"),
+  host: z.string().optional().describe("The harness the peer runs in: pi, claude, codex, copilot, opencode. Defaults to the caller's own client."),
+  team: z.string().optional().describe("A team id to report on: one row per member, with the state its record and its adapter prove."),
 });
 
 /** Register the rule_tool_state tool. */
@@ -15,10 +19,19 @@ export function registerStateTool() {
     name: "rule_tool_state",
     entry: "action",
     description:
-      "One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only. With `peer`, it reports that session instead: whether the transcript proves it is inside a tool, its last prompt and its last turn.",
+      "One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only. With `peer`, it reports that session instead, and with `team`, one row per member: the state its record proves, its step and its items.",
     zodSchema: StateSchema,
     handler: async (arguments_) => ({
-      content: [{ type: "text", text: projectState(arguments_.projectDir || ".", { peer: arguments_.peer }) }],
+      content: [
+        {
+          type: "text",
+          text: projectState(arguments_.projectDir || ".", {
+            peer: arguments_.peer,
+            team: arguments_.team,
+            host: arguments_.host ?? hostFromClient(clientInfo()),
+          }),
+        },
+      ],
     }),
   });
 }

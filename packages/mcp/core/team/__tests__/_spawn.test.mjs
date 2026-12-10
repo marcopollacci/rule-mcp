@@ -1,0 +1,94 @@
+/**
+ * @module test/core/team/spawn
+ *
+ * WS5-T2, T3 and T6, plus WS4-T8: an argument list from a roster row, the
+ * bootstrap that names team and role with no slash command, the flags the row
+ * names and no others, and the nudge that carries an id.
+ */
+
+import { strict as assert } from "node:assert";
+import { test } from "node:test";
+
+import { bootstrapFor, deliverNudge, spawnPlan } from "../_spawn.js";
+
+const row = (overrides = {}) => ({ name: "backend-a", role: "backend", host: "claude", isolation: "worktree", sessionId: null, ...overrides });
+
+test("the command is an argument list, and the bootstrap names team, role and the first call", () => {
+  const plan = spawnPlan({ member: row(), teamId: "t1", worktree: "w1" });
+
+  assert.equal(plan.ok, true);
+  assert.equal(plan.command, "claude");
+  assert.ok(Array.isArray(plan.args), "an array, never a shell string");
+  assert.deepEqual(plan.args.slice(0, 2), ["--name", "backend-a"]);
+  assert.match(plan.bootstrap, /backend member of team t1/u);
+  assert.match(plan.bootstrap, /action=join/u);
+  assert.doesNotMatch(plan.bootstrap, /\/(rule|team|planning)\b/u, "no slash command: a command in a prompt runs nothing");
+});
+
+test("only the flags the roster names are passed", () => {
+  const bare = spawnPlan({ member: row(), teamId: "t1" });
+  const named = spawnPlan({ member: row(), teamId: "t1", permission: "acceptEdits", settings: ["/tmp/s.json"] });
+
+  assert.equal(
+    bare.args.some((arg) => arg === "--permission-mode"),
+    false,
+    "the spawner adds no permission of its own",
+  );
+  assert.equal(named.args[named.args.indexOf("--permission-mode") + 1], "acceptEdits");
+  assert.equal(named.args[named.args.indexOf("--settings") + 1], "/tmp/s.json");
+});
+
+test("a worktree flag is passed only to the host that documents it", () => {
+  assert.ok(spawnPlan({ member: row(), teamId: "t1", worktree: "w1" }).args.includes("--worktree"));
+  assert.equal(
+    spawnPlan({ member: row({ host: "pi" }), teamId: "t1", worktree: "w1" }).args.some((arg) => arg === "--worktree"),
+    false,
+    "pi has no worktree flag",
+  );
+});
+
+test("a member already bound to a session is refused, and an unknown host is refused", () => {
+  assert.match(spawnPlan({ member: row({ sessionId: "sess-1" }), teamId: "t1" }).reasons.join(" "), /already bound/u);
+  assert.match(spawnPlan({ member: row({ host: "devin" }), teamId: "t1" }).reasons.join(" "), /no spawn entry/u);
+});
+
+test("a setup command the roster names travels in the bootstrap", () => {
+  assert.match(bootstrapFor({ teamId: "t1", name: "worker", role: "docs", setup: "pnpm install" }), /pnpm install/u);
+  assert.doesNotMatch(bootstrapFor({ teamId: "t1", name: "worker", role: "docs" }), /Setup the roster/u);
+});
+
+test("the nudge carries the item id, and only when the lead shares the host", () => {
+  const same = deliverNudge({ record: { lead: { host: "claude" } }, member: { host: "claude" }, itemId: "itm_1" });
+
+  assert.match(same, /itm_1/u);
+  assert.doesNotMatch(same, /rule_tool|read WS|acknowledge the/u, "no instruction text travels in a nudge");
+  assert.equal(deliverNudge({ record: { lead: { host: "pi" } }, member: { host: "claude" }, itemId: "itm_1" }), "", "another host gets no nudge");
+});
+
+test("a reviewer that holds the step, or is already bound, is refused", async () => {
+  const { reviewRefusal } = await import("../_spawn.js");
+
+  const record = {
+    members: [
+      { name: "backend-a", sessionId: "sess-1", assignment: { step: "WS1-T2", plan: "work.md", state: "submitted" } },
+      { name: "reviewer-a", sessionId: "sess-2", assignment: undefined },
+      { name: "reviewer-b", sessionId: null, assignment: undefined },
+    ],
+  };
+
+  assert.match(reviewRefusal({ record, member: { name: "backend-a" }, step: "WS1-T2" }), /holds WS1-T2/u, "the holder cannot review it");
+  assert.match(reviewRefusal({ record, member: { name: "reviewer-a" }, step: "WS1-T2" }), /already a bound session/u, "a reviewer is a new session");
+  assert.equal(reviewRefusal({ record, member: { name: "reviewer-b" }, step: "WS1-T2" }), null, "an unbound session that never held the step may review");
+});
+
+test("a desktop worker gets an instruction, not a command", async () => {
+  const { spawnPlan: plan } = await import("../_spawn.js");
+  const desktop = plan({ member: row(), teamId: "t1", worktree: "w1", surface: "desktop" });
+
+  assert.equal(desktop.ok, true);
+  assert.equal("command" in desktop, false, "the app has no argv to build");
+  assert.match(desktop.instruction, /Start a new claude session in the desktop app on the worktree at w1/u);
+  assert.match(desktop.instruction, /Name it "backend-a"/u);
+  assert.match(desktop.instruction, /joins with a tool call/u);
+  assert.match(desktop.instruction, /action=join/u, "the bootstrap travels in the instruction");
+});

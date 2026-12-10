@@ -34,6 +34,7 @@ export { shouldBootstrapCoreTools } from "./_pre-action.js";
 import { registerAgentCommandsCommand } from "./_register-agent-commands.js";
 import { registerReinstallCommand } from "./_register-reinstall.js";
 import { registerCommitLintCommand } from "./_register-commit.js";
+import { registerTeamCommand } from "./_register-team.js";
 import { registerSecretsCommand } from "./_register-secrets.js";
 import { registerInitCommand } from "./_register-init.js";
 import { registerHandoffCommand } from "./_register-handoff.js";
@@ -101,6 +102,7 @@ export function buildProgram() {
   registerAgentCommandsCommand(program);
   registerReinstallCommand(program);
   registerCommitLintCommand(program);
+  registerTeamCommand(program);
   registerSecretsCommand(program);
   registerInitCommand(program);
 
