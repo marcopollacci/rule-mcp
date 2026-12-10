@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **persona**: the reduced catalog, the lead and team commands, and the router skill (`bb0ddbb`)
 - **install**: one hook writer per host and the pi extension (`ce00a81`)
 - **team**: the record, the ledger, the perimeter and the team tool (`dfc8087`)
 - **guard**: every host payload, the session key and the turn ledger (`49c172d`)
