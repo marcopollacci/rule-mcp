@@ -8,6 +8,18 @@
 /** The static prompt definitions (name, description, argument schemas). */
 export const PROMPT_DEFS = [
   {
+    name: "rule-lead",
+    description:
+      "Impersonate a persona for the whole session and lead a team over the intercom paradigm: assign one step, wait, hand the submit to a fresh reviewer, integrate, tick",
+    arguments: [
+      {
+        name: "persona",
+        description: "The role id this session impersonates while it leads, or none to lead without one.",
+        required: true,
+      },
+    ],
+  },
+  {
     name: "rule-handoff",
     description:
       "Produce a compressed context handoff (ADR summary + git context) to resume in a new session, commiting pending work as scoped Conventional Commits first. Usage: /rule-handoff [options] or /rule-handoff help - no arguments = quick handoff",

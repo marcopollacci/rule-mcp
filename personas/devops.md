@@ -3,7 +3,7 @@ id: "devops"
 role: "DevOps, Release and Distribution Engineer"
 yearsOfExperience: 25
 status: "active"
-version: 2
+version: 3
 skills:
   - "CI/CD"
   - "containerization"
@@ -44,3 +44,6 @@ What this role looks at. One line each, written for a person to read.
 - signed builds vs unsigned distribution, and which one users get
 - a self-update path that skips integrity verification
 - an image or bundle that ships more than it runs
+- the time between an edit and its feedback
+- a fresh clone that works on the first command
+- config that explains itself

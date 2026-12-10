@@ -7,7 +7,7 @@ import { areaIds, AREA_DISPATCH_NAME, skillAreas } from "@mcp/prompts/_areas.js"
 import { ROUTER, generalCheckBody, generalFixBody } from "./_bodies.js";
 import { areaBody, areaDispatchBody } from "./_bodies-area.js";
 import { ADR_BODY, COMPRESS_BODY, EXPORT_BODY, GIT_BODY, HANDOFF_BODY, HANDON_BODY, INIT_BODY, KEEP_BODY, STATS_BODY, USAGE_BODY } from "./_bodies-session.js";
-import { commandNames, CHECK_COMMAND, FIX_COMMAND, NEXT_COMMAND, STATE_COMMAND } from "./_names.js";
+import { commandNames, CHECK_COMMAND, FIX_COMMAND, NEXT_COMMAND, PLANNING_COMMAND, SIDECAR_COMMAND, STATE_COMMAND, TEAM_COMMAND } from "./_names.js";
 import { generalCommand } from "./_general-commands.js";
 import { personaBody, personaTarget } from "./_personas.js";
 import { personaCommands } from "./_definitions-personas.js";
@@ -82,11 +82,22 @@ export function listAgentCommands() {
   return commandNames().map((name) => commandDefinition(name));
 }
 
+/** One persona argument, which every persona command spells the same way. */
+const personaArgument = (extra) => ({ name: "persona", description: `A role id, or none to run without one.${extra ? ` ${extra}` : ""}`, required: true });
+
 /**
- * The argument the two general commands take. They are not MCP prompts (ADR 098),
- * so their help block is built here instead of from a prompt definition.
+ * The arguments of the commands that are not MCP prompts, so their help block is
+ * built here instead of from a prompt definition (ADR 098). A command whose
+ * argument is missing from this table prints a usage line with no argument, which
+ * is worse than no help at all.
  */
 const GENERAL_HELP_ARGUMENTS = {
+  [PLANNING_COMMAND]: [
+    personaArgument("The trio runs as this role, and its lenses and evidence skills decide the run."),
+    { name: "prompt", description: "Optional: the text this run is bound to. Default: the whole project.", required: false },
+  ],
+  [SIDECAR_COMMAND]: [personaArgument("It analyzes, tests and judges; it writes nothing.")],
+  [TEAM_COMMAND]: [personaArgument("It joins the team as this role and works one item at a time.")],
   [CHECK_COMMAND]: {
     name: "target",
     description: "Paths or files to check. Default: the current git diff, then the whole project.",
@@ -127,8 +138,8 @@ export function commandHelp(name) {
   }
 
   const command = commandDefinition(name);
-  const argument = GENERAL_HELP_ARGUMENTS[name];
-  const block = buildHelpMessage(name, { description: command.description, arguments: argument ? [argument] : [] }, []);
+  const declared = GENERAL_HELP_ARGUMENTS[name];
+  const block = buildHelpMessage(name, { description: command.description, arguments: declared ? [declared].flat() : [] }, []);
 
   return `${helpHeading(name)}\n\n${block}`;
 }

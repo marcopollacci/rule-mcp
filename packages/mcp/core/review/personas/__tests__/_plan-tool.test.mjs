@@ -21,15 +21,15 @@ test("rule_tool_plan is registered and answers for a role", async () => {
 test("rule_tool_plan applies overrides, an operation, and lists roles for an unknown one", async () => {
   // Tool results pass through text compression, which drops articles: the
   // assertion is on the substance ("CLI output"), never on the filler.
-  const overridden = await callTool("rule_tool_plan", { role: "a11y", years: 40, topic: "the CLI output" });
+  const overridden = await callTool("rule_tool_plan", { role: "design", years: 40, topic: "the CLI output" });
   const text = overridden.content.map((part) => part.text).join("\n");
   assert.match(text, /40 years/);
   assert.match(text, /CLI output/);
 
-  const audited = await callTool("rule_tool_plan", { role: "a11y", operation: "audit" });
+  const audited = await callTool("rule_tool_plan", { role: "design", operation: "audit" });
   const auditText = audited.content.map((part) => part.text).join("\n");
   assert.match(auditText, /## The operation: audit/);
-  assert.match(auditText, /docs\/audits\/a11y\.md/);
+  assert.match(auditText, /docs\/audits\/design\.md/);
 
   const unknown = await callTool("rule_tool_plan", { role: "nope" });
   const unknownText = unknown.content.map((part) => part.text).join("\n");
@@ -38,11 +38,11 @@ test("rule_tool_plan applies overrides, an operation, and lists roles for an unk
 });
 
 test("audit and review tools pin their operation", async () => {
-  const audit = await callTool("rule_tool_audit", { role: "a11y" });
+  const audit = await callTool("rule_tool_audit", { role: "design" });
   const auditText = audit.content.map((part) => part.text).join("\n");
   assert.match(auditText, /## The operation: audit/, "rule_tool_audit pins the audit operation");
 
-  const review = await callTool("rule_tool_review", { role: "a11y" });
+  const review = await callTool("rule_tool_review", { role: "design" });
   const reviewText = review.content.map((part) => part.text).join("\n");
   assert.match(reviewText, /## The operation: audit, then review/, "rule_tool_review pins the review operation, audit included (ADR 120)");
 });

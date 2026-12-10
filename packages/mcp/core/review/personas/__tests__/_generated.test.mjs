@@ -52,7 +52,7 @@ test("the request decides how deep the run goes", () => {
 });
 
 test("a role prompt takes an optional topic and makes it the binding scope", () => {
-  const prompt = getPrompt("rule-persona", { persona: "privacy", topic: "the flight recorder exports" });
+  const prompt = getPrompt("rule-persona", { persona: "security", topic: "the flight recorder exports" });
   const text = prompt.messages.map((message) => message.content.text).join("\n");
 
   assert.match(text, /the flight recorder exports/);
@@ -88,7 +88,7 @@ test("persona command bodies route through the tools and carry the depth intent"
     assert.match(command.body, /rule_tool_plan/u, `${command.name}: body must get the contract from rule_tool_plan`);
     assert.match(command.body, /rule_tool_impersonation/u, `${command.name}: body must hand the trio to rule_tool_impersonation`);
     assert.match(command.body, /commit/u, `${command.name}: body must close with a scoped commit`);
-    assert.match(command.body, /Depth intent/u, `${command.name}: body must state the depth rule`);
+    assert.match(command.body, /Three operations, in this order/u, `${command.name}: body must state the trio order`);
     assert.match(command.body, /operation=plan/, `${command.name}: a plan ask runs the deepest operation`);
     assert.match(command.body, /operation=review/, `${command.name}: a review ask runs audit plus review`);
     assert.match(command.body, /operation=audit/, `${command.name}: the fallback is the audit`);
@@ -96,7 +96,7 @@ test("persona command bodies route through the tools and carry the depth intent"
     // forwarded into rule_tool_plan as `topic` (handoff-style pass-through).
     assert.match(command.body, /\$ARGUMENTS/, `${command.name}: body must carry the request placeholder`);
     assert.match(command.body, /unchanged as `topic`/, `${command.name}: body must forward the request as topic`);
-    assert.match(command.body, /binding scope/, `${command.name}: body must call the request the binding scope`);
+    assert.match(command.body, /this run's/u, `${command.name}: body must call the request this run's scope`);
   }
 });
 

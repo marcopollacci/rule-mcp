@@ -23,6 +23,12 @@ export const PLANNING_COMMAND = "rule-planning";
 /** A persona that orchestrates a peer session, one at a time. */
 export const SIDECAR_COMMAND = "rule-sidecar";
 
+/** A persona that leads a team over the intercom paradigm. */
+export const LEAD_COMMAND = "rule-lead";
+
+/** A persona that works as one team member over the intercom paradigm. */
+export const TEAM_COMMAND = "rule-team";
+
 /**
  * Canonical command order: the router first, then all prompt names and
  * `/rule-check`, sorted locale-alphabetically. This is the single ordering used
@@ -39,7 +45,7 @@ export function commandNames() {
     .filter((name) => name !== ROUTER_COMMAND)
     .sort((a, b) => a.localeCompare(b));
 
-  const rest = [...prompts, CHECK_COMMAND, FIX_COMMAND, NEXT_COMMAND, STATE_COMMAND, PLANNING_COMMAND, SIDECAR_COMMAND].sort((a, b) => a.localeCompare(b));
+  const rest = [...prompts, CHECK_COMMAND, FIX_COMMAND, NEXT_COMMAND, STATE_COMMAND, PLANNING_COMMAND, SIDECAR_COMMAND, TEAM_COMMAND].sort((a, b) => a.localeCompare(b));
 
   return [ROUTER_COMMAND, ...rest];
 }

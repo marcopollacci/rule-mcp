@@ -3,7 +3,7 @@ id: "architect"
 role: "Software Architect"
 yearsOfExperience: 30
 status: "active"
-version: 2
+version: 3
 skills:
   - "architecture and modularity"
   - "API and module boundaries"
@@ -12,10 +12,6 @@ skills:
 evidenceSkills:
   - "rule-styleguide-naming"
   - "rule-styleguide-file-tree"
-  - "rule-styleguide-html"
-  - "rule-styleguide-css"
-  - "rule-styleguide-javascript"
-  - "rule-styleguide-a11y"
   - "rule-process-adr"
   - "rule-backend-node"
 aliases:

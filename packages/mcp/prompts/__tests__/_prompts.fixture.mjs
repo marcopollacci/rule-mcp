@@ -24,7 +24,19 @@ export const WORKFLOW_PROMPTS = ["rule-handoff"];
 // ADR 249: one dispatcher per family, not one prompt per area or role.
 export const AREA_PROMPTS = [areaDispatcherPrompt().name, PERSONA_DISPATCH_NAME];
 
-export const ONE_SHOT_PROMPTS = ["rule-adr", "rule-compress", "rule-export", "rule-git", "rule-handon", "rule-init", "rule-keep", "rule-stats", "rule-update", "rule-usage"];
+export const ONE_SHOT_PROMPTS = [
+  "rule-adr",
+  "rule-compress",
+  "rule-export",
+  "rule-git",
+  "rule-handon",
+  "rule-init",
+  "rule-keep",
+  "rule-lead",
+  "rule-stats",
+  "rule-update",
+  "rule-usage",
+];
 
 export const EXPECTED = [...WORKFLOW_PROMPTS, ...AREA_PROMPTS];
 

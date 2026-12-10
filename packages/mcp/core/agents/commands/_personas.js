@@ -28,45 +28,47 @@ export function personaTarget(name) {
 }
 
 /**
- * Body for `/rule-planning`: one persona operation, spelled out.
+ * Body for `/rule-planning`: the persona trio, in one run.
  *
- * Positional: the operation, the persona, then the prompt. No inference, so a
- * run says which of the three operations it is before it starts.
+ * Positional: the persona, then the prompt. The three operations are fixed and run
+ * in order, because the ladder is the point: an audit that nobody reviews is a
+ * report, and a plan without either is a guess.
  *
  * @param {Array<{ id: string, role: string }>} roles
  * @returns {string}
  */
 export function personaPlanningBody(roles = []) {
   return [
-    "Run one persona operation: audit, review or plan: $ARGUMENTS",
+    "Run the persona trio on one persona: audit, then review, then plan: $ARGUMENTS",
     "",
-    "Read three positional arguments from `$ARGUMENTS`. When one is missing, ask for it instead of guessing.",
-    "1. `operation`: exactly `audit`, `review` or `plan`. Anything else is a refused run, never an inference.",
-    `2. \`persona\`: a role id. Known personas: ${roles.map((entry) => entry.id).join(", ")}.`,
-    "3. `prompt`: everything after the second space, passed through unchanged as `topic`. That text is this run's",
-    "   binding scope; with none, the scope is the whole project and you say so.",
+    "Read two positional arguments from `$ARGUMENTS`.",
+    `1. \`persona\`: a role id. Known personas: ${roles.map((entry) => entry.id).join(", ")}.`,
+    "2. `prompt`: everything after the first space, passed through unchanged as `topic`. That text is this run's",
+    "   scope; with none, the scope is the whole project, and you say so.",
     "",
-    "Depth intent: the operation is given, never inferred. A missing or unknown operation is a refused run.",
-    "- `audit` runs `operation=audit`: the audit only.",
-    "- `review` runs `operation=review`: audit, then review.",
-    "- `plan` runs `operation=plan`: audit, then review, then plan.",
+    "The role is more than a name. Its lenses decide what you look at, and its evidence skills are the source of",
+    "truth for what you may claim: never invent APIs, files, dependencies, commands or requirements that the",
+    "evidence does not contain.",
     "",
-    "The persona of this run does not change the session persona: that is `/rule-persona`.",
+    "Three operations, in this order, as three calls. Run all three; never merge them into one answer.",
+    "- `audit`: call `rule_tool_plan` with `role=<persona>`, `operation=audit` and `topic`. Report what the lenses find.",
+    "- `review`: same call with `operation=review`, read against the audit you just wrote. Find the disagreement.",
+    "- `plan`: same call with `operation=plan`, built from the review. Steps, evidence per step, one owner each.",
     "",
-    "1. Call `rule_tool_plan` with `role=<the persona id>`, the `operation` you just decided and `topic`.",
-    "2. Load the evidence skills the contract names and treat them as source of truth; never invent",
-    "   APIs, files, dependencies, commands, or requirements not in the evidence.",
-    "3. Perform the operation the contract describes and gather what it needs - measure rather",
-    "   than assume, and quote commands and their output for every number.",
-    "4. Call `rule_tool_impersonation` with the same `role`, the findings and, when a request was given,",
-    "   the same text as `scope` - it writes/refreshes the trio bookkeeping (headers, tables, statuses)",
-    "   and leaves findings outside the scope untouched. Fill in the evidence, the finding wording and the steps.",
+    "Each call sees the previous answer, and a refusal stops the run: report the refusal instead of guessing past",
+    "it. The persona of this run does not change the session persona: that is `/rule-persona`.",
+    "",
+    "Measure rather than assume, and quote the command and its output for every number you report.",
+    "",
+    "4. Call `rule_tool_impersonation` with the same `role`, the findings and, when a prompt was given, that text as",
+    "   `scope`: it refreshes the trio bookkeeping (headers, tables, statuses) and leaves findings outside the scope",
+    "   untouched. Fill in the evidence, the finding wording and the steps.",
     "5. If a decision belongs to the user, stop and ask instead of guessing.",
     `6. ${STE100_WRITING_LINE}`,
     `7. ${DEVELOPMENT_PLAN_SHAPE_GUIDE}`,
     "8. Responses are compressed automatically by the server: keep it factual and free of filler.",
-    "9. Finish by proposing a conventional commit with a mandatory scope for the documents this run",
-    "   wrote, e.g. `docs(<persona>): audit`.",
+    "9. Finish by proposing a conventional commit with a mandatory scope for the documents this run wrote, e.g.",
+    `   \`docs(${"$"}{persona}): plan\`.`,
   ].join("\n");
 }
 
@@ -111,11 +113,7 @@ export function personaBody(target) {
 }
 
 /**
- * Body for `/rule-persona`: the persona switch, and nothing else.
- *
- * It writes the session record the directives read, so the role survives every
- * prompt, and stops there. `/rule-planning` is the command that runs an
- * operation.
+ * Body for `/rule-persona`: impersonation for the rest of the session.
  *
  * @returns {string}
  */
@@ -127,6 +125,9 @@ export function personaImpersonationBody() {
     "edit. `/rule-planning` is the command that does the work.",
     "",
     "1. Call `rule_tool_impersonation` with `role=<the argument>` and `session=true`. `none` clears it.",
+    "   Add `sessionId` when this host gave you one: on pi, read it from the `PI_SESSION_ID` shell variable; on",
+    "   Claude, Codex and Copilot it is in the hook payload. Without it the record is keyed by project, and two",
+    "   sessions in one folder share one persona.",
     "2. Report the answer in one line: from now on every prompt of this session carries the persona.",
     "3. Then stop. Do not start an audit because a persona was chosen.",
     "",

@@ -88,7 +88,9 @@ test("a custom skill need not be named rule-mcp-anything", () => {
 test("personas resolve through the same layers", () => {
   const resolved = resolvePersonaFiles({ cwd: projectRoot });
 
-  assert.ok(resolved.size >= 18, `the bundled personas resolve: ${resolved.size}`);
+  // The reduced catalog the team plan works with: 16 bundled roles, and every
+  // one of them resolves without an overlay.
+  assert.ok(resolved.size >= 16, `the bundled personas resolve: ${resolved.size}`);
   assert.equal(resolved.get("security").layer, "native");
 
   persona(join(projectRoot, ".rule-mcp"), "Project Security Engineer");

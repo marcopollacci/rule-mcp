@@ -25,7 +25,7 @@ const PERSONA_DIR = fileURLToPath(new URL("../../../../../../personas/", import.
 
 test("./personas is the native layer for the embedded personas", () => {
   const files = readdirSync(PERSONA_DIR).filter((name) => name.endsWith(".md"));
-  assert.ok(files.length >= 18, "the shipped catalog still has the full persona set");
+  assert.ok(files.length >= 16, "the shipped catalog still has the full persona set");
   assert.equal(EMBEDDED_ROLES.length, files.length, "every persona file is loaded, nothing else");
 
   const ids = new Set(EMBEDDED_ROLES.map((role) => role.id));

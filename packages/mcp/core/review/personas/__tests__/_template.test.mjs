@@ -23,12 +23,12 @@ test("the template is filled verbatim from the role", async () => {
 
 test("the filled template is byte-stable", async () => {
   const { fillRoleTemplate } = await import("../../template/index.js");
-  assert.equal(fillRoleTemplate(roleById("a11y")), fillRoleTemplate(roleById("a11y")));
+  assert.equal(fillRoleTemplate(roleById("design")), fillRoleTemplate(roleById("design")));
 });
 
 test("overrides refine a role without editing the registry", async () => {
   const { fillRoleTemplate } = await import("../../template/index.js");
-  const filled = fillRoleTemplate(roleById("privacy"), {
+  const filled = fillRoleTemplate(roleById("security"), {
     years: 33,
     skills: ["ePrivacy"],
     topic: "the flight recorder",

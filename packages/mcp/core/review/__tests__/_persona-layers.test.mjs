@@ -75,13 +75,13 @@ test("a persona only the project ships is added, not just substituted", () => {
 test("a persona that does not validate is reported, and the layer below still answers", () => {
   const dir = join(project, ".rule-mcp", "personas");
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "privacy.md"), '---\nid: "privacy"\nrole: ""\n---\n\nbroken\n');
+  writeFileSync(join(dir, "i18n.md"), '---\nid: "i18n"\nrole: ""\n---\n\nbroken\n');
 
   const { roles, problems } = loadRoleOverlays({ projectDir: project });
 
   assert.ok(
-    problems.some((problem) => problem.file.endsWith("privacy.md")),
+    problems.some((problem) => problem.file.endsWith("i18n.md")),
     `the broken file is named: ${JSON.stringify(problems)}`,
   );
-  assert.equal(roleById("privacy", roles).role, "Privacy and Compliance Engineer", "the embedded persona still answers");
+  assert.equal(roleById("i18n", roles).role, "Localization Engineer", "the embedded persona still answers");
 });
