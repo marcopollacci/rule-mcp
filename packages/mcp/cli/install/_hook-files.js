@@ -7,7 +7,7 @@ import { parseJson, toJson } from "../installers/_writers-json.js";
 import { commandConfig } from "../installers/_env-command.js";
 import { HOOK_MARKER } from "../../core/agents/_hook-commands.js";
 import { withHooks, withoutHooks } from "../../core/agents/_hooks.js";
-import { codexHooks, cursorHooks, geminiHooks, kiroHooks } from "./_hook-writers.js";
+import { codexHooks, copilotHooks, cursorHooks, geminiHooks, kiroHooks } from "./_hook-writers.js";
 
 /** The file a native host reads its hooks from, or null when it loads code. */
 export function hookFile(agent) {
@@ -17,6 +17,7 @@ export function hookFile(agent) {
     cursor: join(HOME, ".cursor", "hooks.json"),
     gemini: join(HOME, ".gemini", "settings.json"),
     kiro: join(HOME, ".kiro", "hooks", "rule-mcp.json"),
+    copilot: join(HOME, ".copilot", "hooks", "rule-mcp.json"),
   };
 
   return files[agent] ?? null;
@@ -40,6 +41,7 @@ const isNested = (entry) => (entry?.hooks ?? []).some((hook) => typeof hook?.com
 const isFlat = (entry) => typeof entry?.command === "string" && entry.command.includes(HOOK_MARKER);
 
 const isNamed = (entry) => typeof entry?.name === "string" && entry.name.startsWith("rule-mcp-");
+const isMarked = (entry) => entry?.marker === "rule-mcp";
 
 /**
  * Merge one event map, replacing only our entries and leaving every other hook
@@ -97,6 +99,7 @@ export function mergeHookDocument(agent, current, launcher) {
     codex: () => ({ ...current, hooks: mergeEvents(current?.hooks, codexHooks(launcher).hooks) }),
     gemini: () => ({ ...current, hooks: mergeEvents(current?.hooks, geminiHooks(launcher)) }),
     cursor: () => ({ ...current, version: 1, hooks: mergeEvents(current?.hooks, cursorHooks(launcher).hooks, isFlat) }),
+    copilot: () => ({ ...current, version: 1, hooks: mergeEvents(current?.hooks, copilotHooks(launcher).hooks, isMarked) }),
     kiro: () => {
       const others = (current?.hooks ?? []).filter((entry) => !isNamed(entry));
 
@@ -126,7 +129,7 @@ export function stripHookDocument(agent, current) {
     return withoutHooks(current);
   }
 
-  const ours = agent === "cursor" ? isFlat : isNested;
+  const ours = agent === "cursor" ? isFlat : agent === "copilot" ? isMarked : isNested;
   const hooks = stripEvents(current?.hooks, ours);
   const next = { ...current, hooks };
 

@@ -50,7 +50,7 @@ test("Codex nests the events under hooks and matches its own tool names", () => 
   const document = codexHooks(launcher);
 
   assert.deepEqual(Object.keys(document), ["hooks"]);
-  assert.deepEqual(Object.keys(document.hooks), ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit"]);
+  assert.deepEqual(Object.keys(document.hooks), ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"]);
   assert.equal(document.hooks.PreToolUse[0].matcher, "Bash");
   assert.equal(document.hooks.PostToolUse[0].hooks[0].type, "command");
   assert.match(
@@ -66,7 +66,15 @@ test("Codex handlers carry statusMessage so /hooks shows a name", () => {
     .flat()
     .flatMap((group) => group.hooks.map((hook) => hook.statusMessage));
 
-  assert.deepEqual(titles, ["rule-mcp: guard bash", "rule-mcp: guard structure", "rule-mcp: guard write", "rule-mcp: session start", "rule-mcp: prompt submit"]);
+  assert.deepEqual(titles, [
+    "rule-mcp: guard bash",
+    "rule-mcp: guard structure",
+    "rule-mcp: guard write",
+    "rule-mcp: session start",
+    "rule-mcp: prompt submit",
+    "rule-mcp: stop",
+    "rule-mcp: session-end",
+  ]);
   assert.equal(
     titles.every((title) => typeof title === "string" && title.trim().length > 0),
     true,
@@ -83,11 +91,34 @@ test("the OpenCode plugin calls the guard subcommands", () => {
   assert.match(source, /"structure"/);
 });
 
-test("the Pi extension calls the guard subcommands", () => {
+test("the Pi extension hands the guard a payload, and covers the four events it documents", () => {
   const source = piExtension(launcher);
 
-  assert.match(source, /pi\.on\("tool_call"/);
-  assert.match(source, /pi\.on\("tool_result"/);
-  assert.match(source, /"guard","--send","bash"/);
-  assert.match(source, /"guard","--send","write"/);
+  assert.match(source, /spawnSync/, "the guard reads a payload on stdin, so the extension pipes one");
+  assert.match(source, /input: JSON\.stringify/, "the event and the session identity reach the guard");
+  assert.match(source, /sessionManager\?\.getSessionId/, "pi has no hook payload, so the extension takes the session id from the runtime");
+
+  for (const [event, kind] of [
+    ["tool_call", "bash"],
+    ["tool_result", "write"],
+    ["session_start", "session-start"],
+    ["input", "prompt-submit"],
+    ["agent_before_settle", "stop"],
+  ]) {
+    assert.ok(source.includes(`pi.on("${event}"`), `${event} is subscribed`);
+    assert.match(source, new RegExp(`"${kind}"`, "u"), `${event} runs the ${kind} guard`);
+  }
+
+  assert.match(source, /action: "transform"/, "the injected items arrive as a transformed input");
+  assert.match(source, /continue: true/, "an undelivered item can continue the turn instead of ending it");
+});
+
+test("the Pi extension acts on the guard's decision instead of discarding it", () => {
+  const source = piExtension(launcher);
+
+  assert.match(source, /WRITES\.has\(name\) \? "structure" : name === "bash" \? "bash"/, "a write is checked structurally, a shell is checked as a command");
+  assert.match(source, /permissionDecision/, "the answer is read");
+  assert.match(source, /block: true/, "a deny blocks the tool call, which pi documents");
+  assert.match(source, /ctx\.ui\.confirm/, "an ask reaches a person, which pi documents");
+  assert.match(source, /typeof ctx\?\.ui\?\.confirm !== "function"/, "a host with no prompt passes through instead of hanging");
 });

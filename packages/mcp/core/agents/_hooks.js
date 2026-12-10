@@ -20,14 +20,15 @@
  * "ask" and not "deny" on purpose. These are judgment calls with a human in the
  * room; a hard block on a false positive costs more than the prompt it saves.
  *
+ * Stop and SessionEnd write the turn ledger and decide nothing.
+ *
  * PostToolUse (`write`) reports language and guardrails without deciding.
- * SessionStart / UserPromptSubmit inject the session directive, and
- * UserPromptSubmit starts the structural task boundary.
+ * SessionStart and UserPromptSubmit inject the directive; the second also starts
+ * the structural task boundary.
  *
  * SessionStart carries one more thing no prompt can know - whether the session
  * was resumed. When it was, and only then, the verified handoff goes in behind
- * the directive, so a user who typed `resume` and nothing else starts where they
- * stopped instead of being asked what they were doing.
+ * the directive, so `resume` starts where the last session stopped.
  *
  * @see module:cli/guard - the command the hooks invoke
  * @see module:core/directive - the text those two inject
@@ -38,7 +39,7 @@ import { HOOK_MARKER } from "./_hook-commands.js";
 export { HOOK_MARKER, isCommitCommand, isMigrationCommand, MIGRATION_PATTERNS } from "./_hook-commands.js";
 
 /** The hook events we install into, in the order they fire. */
-export const HOOK_EVENTS = ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit"];
+export const HOOK_EVENTS = ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"];
 
 /**
  * Our hook entries, keyed by event, ready to merge into a settings file.
@@ -85,6 +86,10 @@ export function hookEntries(launcher) {
     // SessionStart also injects the verified handoff when `source` is "resume".
     SessionStart: [entry("session-start", "rule-mcp: session directive, handoff on resume")],
     UserPromptSubmit: [entry("prompt-submit", "rule-mcp: prompt directive")],
+    // The turn ledger (WS4): these never decide, they record that a turn started
+    // and ended, which is what makes `idle` provable.
+    Stop: [entry("stop", "rule-mcp: turn ended")],
+    SessionEnd: [entry("session-end", "rule-mcp: session ended")],
   };
 }
 

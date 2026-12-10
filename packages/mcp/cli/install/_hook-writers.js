@@ -1,6 +1,9 @@
 /** @module cli/install/hook-writers - one hook document per documented host */
 
-import { guardCommand, normalized } from "./_hook-command.js";
+import { guardCommand } from "./_hook-command.js";
+
+export { copilotHooks, cursorHooks, kiroHooks } from "./_hook-writers-json.js";
+export { opencodePlugin, piExtension } from "./_hook-writers-embed.js";
 
 /**
  * Titles Codex `/hooks` shows for each handler.
@@ -36,58 +39,6 @@ const grouped = (launcher, subcommand, matcher, options = {}) => ({
     },
   ],
 });
-
-/**
- * Cursor reads `hooks.json` at the project (`.cursor/hooks.json`) or user
- * (`~/.cursor/hooks.json`) level. Events are camelCase and each hook is a flat
- * `{ command, matcher }`; the matcher filters by tool type (`Shell`, `Write`).
- *
- * @param {{ command: string, args?: string[] }|string} launcher
- * @returns {object}
- */
-export function cursorHooks(launcher) {
-  const hook = (subcommand, matcher) => ({ ...(matcher && { matcher }), command: guardCommand(launcher, subcommand) });
-
-  return {
-    version: 1,
-    hooks: {
-      preToolUse: [hook("bash", "Shell"), hook("structure", "Write")],
-      postToolUse: [hook("write", "Write")],
-      sessionStart: [hook("session-start")],
-      beforeSubmitPrompt: [hook("prompt-submit")],
-    },
-  };
-}
-
-/**
- * Kiro stores standalone hooks in `.kiro/hooks/<id>.json` (workspace) or
- * `~/.kiro/hooks/*.json` (CLI V3, every workspace). Triggers are PascalCase and
- * a command action runs in the project root.
- *
- * @param {{ command: string, args?: string[] }|string} launcher
- * @returns {object}
- */
-export function kiroHooks(launcher) {
-  const hook = (name, trigger, subcommand, matcher) => ({
-    name,
-    trigger,
-    ...(matcher && { matcher }),
-    action: { type: "command", command: guardCommand(launcher, subcommand) },
-    timeout: 60,
-    enabled: true,
-  });
-
-  return {
-    version: "v1",
-    hooks: [
-      hook("rule-mcp-bash-guard", "PreToolUse", "bash", "shell"),
-      hook("rule-mcp-structure-guard", "PreToolUse", "structure", "write"),
-      hook("rule-mcp-write-report", "PostToolUse", "write", "write"),
-      hook("rule-mcp-session-start", "SessionStart", "session-start"),
-      hook("rule-mcp-prompt-submit", "UserPromptSubmit", "prompt-submit"),
-    ],
-  };
-}
 
 /**
  * The Gemini CLI `hooks` object for settings.json. `BeforeTool` and `AfterTool`
@@ -148,59 +99,11 @@ export function codexHooks(launcher) {
       PostToolUse: [codexGrouped(launcher, "write", "apply_patch|Edit|Write")],
       SessionStart: [codexGrouped(launcher, "session-start")],
       UserPromptSubmit: [codexGrouped(launcher, "prompt-submit")],
+      // The turn ledger: a host event proves idle where the rollout cannot.
+      Stop: [codexGrouped(launcher, "stop")],
+      SessionEnd: [codexGrouped(launcher, "session-end")],
     },
   };
-}
-
-/**
- * An OpenCode plugin that runs the guard before and after a tool call.
- *
- * OpenCode plugins are in-process modules, not hook files, so the guard runs as
- * a child process and its output is captured rather than mapped to a plugin
- * decision: the return contract is host-specific and is not wired yet.
- *
- * @param {{ command: string, args?: string[] }|string} launcher
- * @returns {string}
- */
-export function opencodePlugin(launcher) {
-  const { command, args = [] } = normalized(launcher);
-
-  return [
-    'import { spawnSync } from "node:child_process";',
-    "",
-    `const GUARD = ${JSON.stringify([command, ...args, "guard"])};`,
-    'const WRITE = new Set(["write", "edit", "multiedit", "apply_patch"]);',
-    "",
-    "const run = (kind, payload) =>",
-    '  spawnSync(GUARD[0], [...GUARD.slice(1), "--send", kind], { input: JSON.stringify(payload ?? {}) });',
-    "",
-    "export const RuleMcpHooks = async () => ({",
-    '  "tool.execute.before": async (input) => run(WRITE.has(String(input?.tool ?? "").toLowerCase()) ? "structure" : "bash", input),',
-    '  "tool.execute.after": async (input) => run("write", input),',
-    "});",
-    "",
-  ].join("\n");
-}
-
-/**
- * A Pi extension that registers the two tool events.
- *
- * Like the OpenCode plugin, it invokes the guard as a child process; mapping the
- * guard's answer to a Pi decision is left to the host contract.
- *
- * @param {{ command: string, args?: string[] }|string} launcher
- * @returns {string}
- */
-export function piExtension(launcher) {
-  const { command, args = [] } = normalized(launcher);
-
-  return [
-    "export default function ruleMcpHooks(pi) {",
-    `  pi.on("tool_call", async (event) => { await pi.exec(${JSON.stringify(command)}, ${JSON.stringify([...args, "guard", "--send", "bash"])}); });`,
-    `  pi.on("tool_result", async (event) => { await pi.exec(${JSON.stringify(command)}, ${JSON.stringify([...args, "guard", "--send", "write"])}); });`,
-    "}",
-    "",
-  ].join("\n");
 }
 
 export { guardCommand } from "./_hook-command.js";

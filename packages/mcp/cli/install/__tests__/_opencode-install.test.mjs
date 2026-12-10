@@ -57,16 +57,16 @@ writeFileSync(legacyFile, JSON.stringify({ mcpServers: { "rule-mcp": { command: 
 run(`import { installAgent } from ${JSON.stringify(installModule)}; installAgent({ agent: "opencode", entrypoint: ${JSON.stringify(ENTRY)} });`);
 
 const installed = JSON.parse(readFileSync(configFile, "utf8"));
-const server = installed.mcp["rule-mcp"];
+const server = installed.mcp.servers["rule-mcp"];
 
-assert.ok(server, "the server lands under the `mcp` key opencode reads");
+assert.ok(server, "the server lands under `mcp.servers`, the shape v2 reads");
 assert.equal(server.type, "local", "opencode's local type replaces the mcpServers shape");
-assert.equal(server.enabled, true, "the server starts enabled");
+assert.equal(server.enabled, undefined, "v2 keeps a server enabled by default and disables it with `disabled`");
 assert.ok(Array.isArray(server.command), "opencode takes the command as an array");
 assert.equal(server.command.at(-1), "serve", "the argument rides inside the command array");
 assert.equal(server.args, undefined, "the stale args key is dropped - opencode rejects unknown keys");
 assert.equal(server.environment.RULE_MCP_NO_AUTOUPDATE, "0", "the opt-out env carries into `environment`");
-assert.deepEqual(installed.mcp.tokensave, { type: "local", command: ["tokensave", "serve"] }, "the user's own server survives");
+assert.deepEqual(installed.mcp.servers.tokensave, { type: "local", command: ["tokensave", "serve"] }, "the user's own server is migrated and survives");
 assert.ok(installed.instructions.includes(USER_INSTRUCTION), "the user's instruction survives");
 assert.ok(installed.instructions.includes(instructionsFile), "the instruction file is registered so opencode reads it");
 assert.ok(readFileSync(instructionsFile, "utf8").includes("rule-mcp"), "instructions.md carries the blocks");
@@ -78,8 +78,8 @@ assert.deepEqual(legacy.mcpServers.keep, {}, "other legacy servers survive");
 run(`import { uninstallAgent } from ${JSON.stringify(installModule)}; uninstallAgent({ agent: "opencode" });`);
 
 const removed = JSON.parse(readFileSync(configFile, "utf8"));
-assert.equal(removed.mcp["rule-mcp"], undefined, "the uninstall drops the server");
-assert.deepEqual(removed.mcp.tokensave, { type: "local", command: ["tokensave", "serve"] }, "the user's server survives the uninstall");
+assert.equal(removed.mcp?.servers?.["rule-mcp"], undefined, "the uninstall drops the server");
+assert.deepEqual(removed.mcp.servers.tokensave, { type: "local", command: ["tokensave", "serve"] }, "the user's server is migrated with it and survives the uninstall");
 assert.ok(!removed.instructions.includes(instructionsFile), "the instruction registration is dropped");
 assert.ok(removed.instructions.includes(USER_INSTRUCTION), "the user's instruction survives the uninstall");
 

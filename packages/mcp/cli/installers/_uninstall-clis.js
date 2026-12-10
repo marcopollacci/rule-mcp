@@ -101,14 +101,16 @@ const uninstallPi = ({ dryRun }) => {
   const promptFile = join(piDir, "prompts", "rule.md");
   const extensionFile = join(piDir, "extensions", "rule-mcp-help.js");
   const resumeFile = join(piDir, "extensions", "rule-mcp-resume.js");
+  const guardFile = join(piDir, "extensions", "rule-mcp-guard.js");
 
   if (!dryRun) {
     removeFile(promptFile);
     removeFile(extensionFile);
     removeFile(resumeFile);
+    removeFile(guardFile);
   }
 
-  return [writeText({ file, content: removeJsonServer(readText(file)), dryRun }), promptFile, extensionFile, resumeFile];
+  return [writeText({ file, content: removeJsonServer(readText(file)), dryRun }), promptFile, extensionFile, resumeFile, guardFile];
 };
 
 export { uninstallClaude, uninstallCodex, uninstallCursor, uninstallCopilot, uninstallGemini, uninstallPi };

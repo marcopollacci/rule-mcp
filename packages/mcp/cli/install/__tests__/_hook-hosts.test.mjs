@@ -20,19 +20,19 @@ test("each documented host names its mechanism and events", () => {
 });
 
 test("every native host names the file it writes, and the others do not", () => {
-  for (const agent of ["claude", "cursor", "gemini", "codex", "kiro"]) {
+  for (const agent of ["claude", "cursor", "gemini", "codex", "kiro", "copilot"]) {
     assert.equal(hookSupport(agent).writable, true, agent);
     assert.ok(hookSupport(agent).file, agent);
   }
 
-  for (const agent of ["opencode", "pi", "cline", "kilo", "copilot"]) {
+  for (const agent of ["opencode", "pi", "cline", "kilo", "aider"]) {
     assert.equal(hookSupport(agent).writable, false, agent);
     assert.equal(hookSupport(agent).file, undefined, agent);
   }
 });
 
-test("copilot and an unknown host have no mechanism", () => {
-  for (const agent of ["copilot", "nope"]) {
+test("aider and an unknown host have no mechanism", () => {
+  for (const agent of ["aider", "nope"]) {
     assert.equal(hookSupport(agent).mechanism, "none", agent);
   }
 });

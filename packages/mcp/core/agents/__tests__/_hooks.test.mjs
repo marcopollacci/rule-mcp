@@ -79,5 +79,28 @@ test("the command matchers catch migrations, commits and miss the rest", () => {
   assert.equal(isCommitCommand("git commit -m fix"), true, "git commit matches");
   assert.equal(isCommitCommand("git -C /x commit -m fix"), true, "git -C commit matches");
   assert.equal(isCommitCommand("git status"), false, "git status does not");
-  assert.equal(HOOK_EVENTS.length, 4, "the four hook events install: pre-tool, post-tool, session start and prompt submit");
+  assert.deepEqual(
+    HOOK_EVENTS,
+    ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"],
+    "six events: the two gates, the two directives and the two ledger writes",
+  );
+});
+
+test("a settings file written before the ledger gains the two events once", () => {
+  const launcher = { command: "rule-mcp" };
+  const entries = hookEntries(launcher);
+  const before = { hooks: { PreToolUse: entries.PreToolUse, PostToolUse: entries.PostToolUse, SessionStart: entries.SessionStart, UserPromptSubmit: entries.UserPromptSubmit } };
+  const once = withHooks(before, launcher);
+
+  assert.equal(once.hooks.Stop.length, 1, "an install written before WS4 gains the stop event");
+  assert.equal(once.hooks.SessionEnd.length, 1, "and the session-end event");
+
+  const twice = withHooks(once, launcher);
+
+  assert.equal(twice.hooks.Stop.length, 1, "a second install does not duplicate them");
+
+  const removed = withoutHooks(twice);
+
+  assert.equal(removed.hooks?.Stop, undefined, "uninstall removes the event once its only entry is ours");
+  assert.equal(removed.hooks?.SessionEnd, undefined);
 });

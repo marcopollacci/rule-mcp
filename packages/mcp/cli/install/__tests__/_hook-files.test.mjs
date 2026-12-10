@@ -9,10 +9,28 @@ const { hookFile, mergeHookDocument, stripHookDocument } = await import("../_hoo
 
 const launcher = { command: "/bin/rule-mcp" };
 
-test("Claude gets the four events its settings file reads", () => {
+test("Claude gets the six events its settings file reads", () => {
   const document = mergeHookDocument("claude", {}, launcher);
 
-  assert.deepEqual(Object.keys(document.hooks).sort(), ["PostToolUse", "PreToolUse", "SessionStart", "UserPromptSubmit"]);
+  assert.deepEqual(Object.keys(document.hooks).sort(), ["PostToolUse", "PreToolUse", "SessionEnd", "SessionStart", "Stop", "UserPromptSubmit"]);
+});
+
+test("Copilot gets three events, and every handler is exec plus args", () => {
+  const document = mergeHookDocument("copilot", {}, launcher);
+
+  assert.deepEqual(Object.keys(document.hooks).sort(), ["agentStop", "preToolUse", "sessionStart"]);
+
+  for (const entries of Object.values(document.hooks)) {
+    for (const handler of entries) {
+      assert.equal(handler.exec, "/bin/rule-mcp", "the executable, never a shell string");
+      assert.deepEqual(handler.args.slice(-2), ["guard", handler.args.at(-1)], "the subcommand closes the array");
+    }
+  }
+
+  const merged = mergeHookDocument("copilot", document, launcher);
+
+  assert.equal(merged.hooks.preToolUse.length, document.hooks.preToolUse.length, "a second install does not duplicate");
+  assert.equal(stripHookDocument("copilot", merged).hooks, undefined, "uninstall drops the container it emptied");
 });
 
 test("Cursor keeps a foreign hook and replaces ours", () => {
@@ -60,13 +78,12 @@ test("a Kiro file that held only our hooks is deleted, a shared one is kept", ()
   assert.deepEqual(stripHookDocument("kiro", { hooks: [{ name: "team-lint" }] }).hooks, [{ name: "team-lint" }]);
 });
 
-test("only the five native hosts have a hook file", () => {
-  for (const agent of ["claude", "codex", "cursor", "gemini", "kiro"]) {
+test("only the six native hosts have a hook file", () => {
+  for (const agent of ["claude", "codex", "cursor", "gemini", "kiro", "copilot"]) {
     assert.ok(hookFile(agent), agent);
   }
 
   assert.equal(hookFile("opencode"), null);
-  assert.equal(hookFile("copilot"), null);
 });
 
 test("an install writes hooks only for the agents it was given", () => {

@@ -7,6 +7,7 @@ import { commandConfig } from "./_env-command.js";
 import { upsertJsonServer } from "./_writers-json.js";
 import { commandTemplate } from "./_writers-text.js";
 import { piHelpExtension } from "./_help-emit.js";
+import { piExtension } from "../install/_hook-writers.js";
 import { RESUME_EXTENSION_FILE, piResumeExtension } from "./_resume-surface.js";
 
 /**
@@ -23,6 +24,9 @@ const installPi = ({ entrypoint, dryRun = false, global = false, mode = "stdio" 
   const extensionFile = join(piDir, "extensions", "rule-mcp-help.js");
   // Seeds a resumed session with the verified handoff and the step the plan orders.
   const resumeFile = join(piDir, "extensions", RESUME_EXTENSION_FILE);
+  // The guard: pi has no hook document, so this extension is the hook. Without
+  // it pi has no bash guard, no write guard, no perimeter and no pull.
+  const guardFile = join(piDir, "extensions", "rule-mcp-guard.js");
 
   return [
     writeText({
@@ -33,6 +37,7 @@ const installPi = ({ entrypoint, dryRun = false, global = false, mode = "stdio" 
     writeText({ file: promptFile, content: commandTemplate(), dryRun }),
     writeText({ file: extensionFile, content: piHelpExtension(), dryRun }),
     writeText({ file: resumeFile, content: piResumeExtension(), dryRun }),
+    writeText({ file: guardFile, content: piExtension(entrypoint), dryRun }),
   ];
 };
 
