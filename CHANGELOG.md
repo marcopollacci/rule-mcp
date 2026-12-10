@@ -68,6 +68,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the five decisions this feature took (`cd7d27b`)
 - **census**: regenerate the pages this feature changed (`42729eb`)
 - **intercom**: the plans, the analysis and the four test runbooks (`4acdd30`)
 - **plans**: register the intercom team plan on its branch (`15511e1`)
