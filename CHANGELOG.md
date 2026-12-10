@@ -45,6 +45,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **installer**: drop commit attribution and move Codex back to prompts (`5bfef02`)
 - **ci**: keep the commit-scopes helper under the line cap (`0286e4a`)
 
 ### Fixed
