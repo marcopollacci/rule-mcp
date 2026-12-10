@@ -48,9 +48,9 @@ Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 17
 | GitHub backlog: a green main, three external PRs and the TokenSave hardening issue | `_github-backlog.md` | `in-progress` | WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1..T3 dependabot closed, WS4-T1..T6 TokenSave, WS5-T1..T2 closeout |
 | Uninstall completeness: no file rule-mcp wrote outlives it | `_uninstall-completeness.md` | `planned` | WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests |
 | Dependency sweep closeout: the tail of the 2026-12-05 bump | `_dependency-sweep-closeout.md` | `in-progress` | WS1-T1..T2 residues, WS2-T1..T3 plan truth, WS3-T1..T2 scanner pin, WS4-T1..T3/T5 local proof, WS5-T1..T2 ADRs; WS4-T4 open (tag observation) |
-| The sidecar: evidence for every channel, then a peer the command can trust | `_intercom-sidecar.md` | `in-progress` | WS1-T3..T5 evidence sweep, WS3-T1..T3 idle token, WS4-T1..T3 read/write shape, WS5-T2..T3 outbox, WS6-T1..T3 ADR and docs |
-| Intercom adapters: one contract per host, Claude first, pi moved onto it | `_intercom-adapters.md` | `planned` | WS0-T2 declare, WS1-T1..T7 contract, WS2-T1..T6 pi, WS3-T1..T6 identity, WS4-T1..T11 ledger, WS5-T1..T8 Claude, WS6-T1..T9 body and screen, WS7-T1..T4 socket spike (optional), WS8-T1..T4 record |
-| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull | `_intercom-team.md` | `planned` | WS0-T2 wait and declare, WS1-T1..T8 team record, WS2-T1..T7 assignment, WS3-T1..T9 perimeter guard, WS4-T1..T9 pull delivery, WS5-T1..T12 spawn, WS6-T1..T9 review and integration, WS7-T1..T7 team screen, WS8-T1..T6 lead command, WS9-T1..T4 record |
+| The sidecar: evidence for every channel, then a peer the command can trust | `_intercom-sidecar.md` | `in-progress` | WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs |
+| Intercom adapters: one contract per host, Claude first, pi moved onto it | `_intercom-adapters.md` | `in-progress` | WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance |
+| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull | `_intercom-team.md` | `in-progress` | WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates |
 
 ## 2 - What this file is not
 
@@ -161,9 +161,9 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [ ] [`_github-backlog.md`](_github-backlog.md) - WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1..T3 dependabot closed, WS4-T1..T6 TokenSave, WS5-T1..T2 closeout.
 - [ ] [`_uninstall-completeness.md`](_uninstall-completeness.md) - WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests.
 - [ ] [`_dependency-sweep-closeout.md`](_dependency-sweep-closeout.md) - WS1-T1..T2 residues, WS2-T1..T3 plan truth, WS3-T1..T2 scanner pin, WS4-T1..T3/T5 local proof, WS5-T1..T2 ADRs; WS4-T4 open (tag observation).
-- [ ] [`_intercom-sidecar.md`](_intercom-sidecar.md) - WS1-T3..T5 evidence sweep, WS3-T1..T3 idle token, WS4-T1..T3 read/write shape, WS5-T2..T3 outbox, WS6-T1..T3 ADR and docs.
-- [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - WS0-T2 declare, WS1-T1..T7 contract, WS2-T1..T6 pi, WS3-T1..T6 identity, WS4-T1..T11 ledger, WS5-T1..T8 Claude, WS6-T1..T9 body and screen, WS7-T1..T4 socket spike (optional), WS8-T1..T4 record.
-- [ ] [`_intercom-team.md`](_intercom-team.md) - WS0-T2 wait and declare, WS1-T1..T8 team record, WS2-T1..T7 assignment, WS3-T1..T9 perimeter guard, WS4-T1..T9 pull delivery, WS5-T1..T12 spawn, WS6-T1..T9 review and integration, WS7-T1..T7 team screen, WS8-T1..T6 lead command, WS9-T1..T4 record.
+- [ ] [`_intercom-sidecar.md`](_intercom-sidecar.md) - WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs.
+- [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance.
+- [ ] [`_intercom-team.md`](_intercom-team.md) - WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates.
 
 ### WS-G - ASD-STE100 writing and AI plan shape
 

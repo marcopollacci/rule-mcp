@@ -46,6 +46,12 @@ WS4 honest labels and scope --> WS5 tests
 
 ## WS2 Remove what this project wrote, detected or not
 
+Progress 2026-12-08: the command files are covered. `cli/commands/_targets-remove.js` removes `rule.md` and `rule-<name>.<ext>` from every declared command target (`allCommandDirs()`, detection deliberately not asked), the uninstall command calls it and reports each path, and `_targets-remove.test.mjs` pins the namespace, the dry run and the idempotent second run. Pi's extensions, opencode's plugin and the hook entries are still open.
+
+Also found and fixed on 2026-12-08: `removeTomlBlock` stripped only `[mcp_servers.<name>]`, so a Codex config that carried only sub-tables (`[mcp_servers.<name>.tools.<tool>]`) kept the server named five times while the uninstall reported `ok`. The pattern now takes the parent and every sub-table, and `_writers-toml.test.mjs` pins it, including the `rule-mcp-other` neighbour. Left over after a full uninstall on the reporting machine: five orphaned `guard --daemon` processes with `ppid 1`, older than the uninstall; nothing owns them, so nothing stops them.
+
+Second finding the same day: `rule-mcp uninstall --agent all` never touched the skills at all, so an install after it found 706 `rule-*` skill entries whose server was gone. The full uninstall now calls `removeGlobalSkills()` from the skills uninstall, reports each skill in its own section, and leaves the global skills alone when a single agent is uninstalled.
+
 - [ ] WS2-T1 Run the removal for every host the record declares, not only for the hosts whose config still names the server. The two questions are different: "does this host hold my entry" decides the config edit, "did I ever write files here" decides the sweep.
 - [ ] WS2-T2 Keep the guarantee a sweep can break: delete a file only when it carries the WS1-T2 marker, and leave everything else, so uninstalling never touches a config the user wrote.
 - [ ] WS2-T3 Report each swept file in the uninstall output, so a run that removed seven files and one that removed two are different sentences, not the same "removed".

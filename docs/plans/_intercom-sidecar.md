@@ -52,21 +52,53 @@ Done 2026-12-06: `rule_tool_state peer=<name>` answers with the state the transc
 
 ## WS4 What the sidecar reads and writes
 
-- [ ] WS4-T1 The verdict shape: a batch, the gate command that was run, and one instruction for the peer. Written once as text the body reuses.
-- [ ] WS4-T2 The peer's last batch is the unit of review, never its whole history: the sidecar reads the prompts and the tree, not the conversation.
-- [ ] WS4-T3 Nothing outside `docs/sidecar/` is written by the sidecar session; a test asserts the body says so.
+- [x] WS4-T1 The verdict shape: a batch, the gate command that was run, and one instruction for the peer. Written once as text the body reuses. Done 2026-12-09: `VERDICT_FIELDS` and `VERDICT_SHAPE` in `commands/_bodies-sidecar.js` are that one text, exported so the team record can reuse it; `core/__tests__/_sidecar-verdict.test.mjs` pins the three fields and their order.
+- [x] WS4-T2 The peer's last batch is the unit of review, never its whole history: the sidecar reads the prompts and the tree, not the conversation. Done 2026-12-09: step 3 names the last finished batch, the prompts it received and the tree it left, and says the whole conversation is out of scope; a case asserts the wording.
+- [x] WS4-T3 Nothing outside `docs/sidecar/` is written by the sidecar session; a test asserts the body says so. Done 2026-12-09: step 4 carries the sentence, and a case asserts it alongside the absence of any instruction to write the fix.
 
 ## WS5 The fallback, for the hosts with no channel
 
 - [x] WS5-T1 `docs/sidecar/outbox.md` named as the fallback, append-only, one line per message.
-- [ ] WS5-T2 Append and tail helpers, with a test for two writers appending at once, so the outbox cannot interleave two messages into one line.
-- [ ] WS5-T3 The body says which path it wrote, so a later reader can tell a channel message from a file message.
+- [x] WS5-T2 Append and tail helpers, with a test for two writers appending at once, so the outbox cannot interleave two messages into one line. Done 2026-12-09: `core/agents/_outbox.js` with `appendMessage`, `tailMessages` and `outboxPath`; one `O_APPEND` write per line, and a case runs two child processes appending forty lines each and finds eighty whole lines, none shared.
+- [x] WS5-T3 The body says which path it wrote, so a later reader can tell a channel message from a file message. Done 2026-12-09: step 6 makes the body name the transport and quote the line it appended; a case asserts both halves.
 
 ## WS6 The record
 
 - [ ] WS6-T1 ADR: the channel table is a citation table. A row needs a page that loaded; a host with no page is a fallback row, never a guess.
 - [ ] WS6-T2 `docs/18-personas.md` and the generated command pages: what the sidecar does, and what it deliberately does not do (it does not run the peer's next step).
 - [ ] WS6-T3 Close the plan once WS1-T3..T5 have a finding each, or record the refusals in the ADR.
+
+## Codex CLI integration note (2026-12-07)
+
+The SDK citation in Context is historical channel evidence. It does not prove a live Codex CLI adapter.
+
+[Analysis section 16](../analysis/intercom.md#16-codex-cli-integration-with-the-selected-ledger-design-2026-12-07) documents the native path. [Adapters WS9](_intercom-adapters.md#ws9-codex-cli-extension-after-first-host-acceptance) and [team WS10](_intercom-team.md#ws10-codex-cli-portability-gates) hold its pending tasks.
+
+Existing checked tasks remain pi-scoped. No Codex compatibility box is checked by this documentation change.
+
+## OpenCode CLI integration note (2026-12-07)
+
+The channel row that names an API is a citation, not an adapter. It does not prove a live OpenCode CLI adapter.
+
+[Analysis section 17](../analysis/intercom.md#17-opencode-cli-integration-with-the-selected-ledger-design-2026-12-07) records the API and CLI evidence. [Adapters WS11](_intercom-adapters.md#ws11-opencode-cli-extension-after-first-host-acceptance) and [team WS11](_intercom-team.md#ws11-opencode-cli-portability-gates) hold its pending tasks.
+
+No OpenCode compatibility box is checked by this documentation change.
+
+## Pi runtime integration note (2026-12-07)
+
+The pi row names a channel, and `rule_tool_state peer=` reads a transcript. Neither reads the live registry that `@pixu1980/pi-intercom` writes, so the screen answers `working` or `unknown` and never `idle`.
+
+[Analysis section 18](../analysis/intercom.md#18-picodingagent-and-pi-intercom-under-the-selected-ledger-design-2026-12-07) records the registry and RPC surfaces. [Adapters WS12](_intercom-adapters.md#ws12-pi-runtime-extension-the-registry-and-the-socket) and [team WS12](_intercom-team.md#ws12-pi-runtime-gates) hold its pending tasks.
+
+The checked tasks in this plan still describe the transcript reader. No pi capability box is checked by this documentation change.
+
+## GitHub Copilot CLI integration note (2026-12-07)
+
+The `copilot` row in `LOOKED_AT` describes the cloud coding agent, which issues and pull requests drive. The local CLI has a hook gate and no channel between windows, so a Copilot peer is pull-only.
+
+[Analysis section 19](../analysis/intercom.md#19-github-copilot-cli-integration-with-the-selected-ledger-design-2026-12-07) records the hooks and the ACP server. [Adapters WS13](_intercom-adapters.md#ws13-github-copilot-cli-extension-after-first-host-acceptance) and [team WS13](_intercom-team.md#ws13-github-copilot-cli-portability-gates) hold its pending tasks.
+
+No Copilot compatibility box is checked by this documentation change.
 
 ## Acceptance
 

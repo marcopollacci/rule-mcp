@@ -5,6 +5,8 @@
 
 Status: `in-progress`.
 
+Counts here are measured 2026-11-23 and stay true of the commit they describe. Live counts live in [docs/21-surface-map.md](../21-surface-map.md), which `pnpm census` regenerates from the registries.
+
 Writing: STE100~80. Short sentences, active voice, one idea per sentence, same word for the same thing. Keep about 20% natural tone. Keep findings and summaries short and actionable.
 
 Evidence only: the commands this run executed with their measured values, the files it read,
