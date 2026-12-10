@@ -1,0 +1,5 @@
+{"type":"custom-title","customTitle":"Old name","sessionId":"sess-claude"}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"review the batch"}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_open","name":"Read","input":{}}]}}
+{"type":"agent-name","agentName":"Video Engine Sidecar","sessionId":"sess-claude"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_closed","content":"ok"}]}}

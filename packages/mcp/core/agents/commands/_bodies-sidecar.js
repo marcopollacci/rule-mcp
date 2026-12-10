@@ -12,7 +12,7 @@
  * @see skills/rule-process-bmad/SKILL.md - the review-before-plan sequence
  */
 
-import { intercomSection } from "../_intercom.js";
+import { CHANNELS, OUTBOX } from "../_intercom-hosts.js";
 
 /** The one line that decides whether the coordination works. */
 const ONE_AT_A_TIME = [
@@ -23,37 +23,78 @@ const ONE_AT_A_TIME = [
 ].join("\n");
 
 /**
+ * The verdict, written once so the body and the record cannot describe two
+ * different shapes (WS4-T1 of the sidecar plan, reused by the team record).
+ *
+ * Three fields, in this order, and nothing else: what was verified, what proved
+ * it, and the one step the peer runs next.
+ */
+export const VERDICT_FIELDS = ["batch", "gate", "next"];
+
+/** The three lines a verdict carries, in the order it writes them. */
+export const VERDICT_SHAPE = [
+  "   - `batch: <batch id>` - the batch you verified, never the peer's whole history.",
+  "   - `gate: <the command you ran>` and what it printed - a gate you did not run is a guess, not a verdict.",
+  "   - `next: <one instruction>` - the single step the peer runs after this message, and nothing else.",
+].join("\n");
+
+/**
+ * The hosts this catalog ships with no documented channel, named in the fallback
+ * line so a reader is not told to "find a channel" by guessing.
+ *
+ * @param {string[]} [hosts]
+ * @returns {string}
+ */
+function withoutChannel(hosts = []) {
+  const named = new Set(Object.keys(CHANNELS));
+  const missing = hosts.filter((id) => !named.has(id));
+
+  return missing.length === 0 ? "" : ` (${missing.join(", ")})`;
+}
+
+/**
  * @param {{ personas?: string[], hosts?: string[] }} [options]
  * @returns {string}
  */
 export function sidecarBody({ personas = [], hosts } = {}) {
   return [
-    "Impersonate a persona and orchestrate a peer session: $ARGUMENTS",
+    "Impersonate a persona as a sidecar: analyze, test and judge, and write nothing: $ARGUMENTS",
     "",
-    "`<persona>` is one role id, or `none`. `<peer-session>` is the name the person gave the other chat; when it is",
-    "missing, ask for it once.",
+    "`$ARGUMENTS` is `<persona>`: one role id, or `none`. The persona decides what you examine and how you judge;",
+    "the sidecar decides what you may not do, which is write. A peer session is a fact of the conversation, not an",
+    "argument: when one is in play, the person names it, and you ask once if the name is missing.",
     ...(personas.length > 0 ? [`Known personas: ${personas.join(", ")}.`] : []),
     "",
     "1. Call `rule_tool_impersonation` with `role=<persona>` and `session=true`, the same call `/rule-persona` makes.",
     "   From then on every prompt of this session carries the role.",
-    "2. Read the peer before you write anything: call `rule_tool_state` with `peer=<peer-session>`. It answers",
-    "   with the state the transcript proves, the peer's last prompt and its last turn. `state: working` means a",
-    "   tool call is unanswered, so the peer is inside a tool: wait, and say what you saw. `state: unknown` means",
-    "   the transcript cannot prove it is idle, never that it is. When the name matches no session, say so and",
-    "   stop instead of guessing a folder.",
-    "3. Take the peer's last finished batch and verify it against the tree: run the gates it names, re-read the files",
-    "   it changed, and look for the decision it got wrong. Criticize, refute and correct; do not restate its report.",
-    "4. Write nothing in the repository except `docs/sidecar/`. Everything else this session produces is a message",
-    "   to the peer, or nothing.",
-    "5. When the verdict is ready, send it to `<peer-session>` over the channel your harness has: the verdict, the",
-    "   corrections in the order they must be applied, and the single command the peer runs next. One message per",
-    "   batch.",
-    "6. Then stop and wait. Do not run the peer's next step yourself, and do not start work of your own.",
+    "2. Read the peer before you judge anything: call `rule_tool_state` with `peer=<peer-session>` and the",
+    "   `host` the peer runs in. Follow what it prints. `state: working` means the peer is inside a turn: wait,",
+    "   and say what you saw. `state: idle` is a proof, and it names its `proof`. `state: unknown` means nothing",
+    "   could prove it is idle, never that it is. The `deliver:` and `wake:` lines say who acts: an instruction you",
+    "   use verbatim, or a statement that the server sends it and you only report the state. Never invent a channel.",
+    "3. The unit of review is the peer's last finished batch: the prompts it received and the tree it left, never its",
+    "   whole conversation and never the summary it gave you. Verify that batch against the tree: run the gates it",
+    "   names, re-read the files it changed, and look for the decision it got wrong. Criticize, refute and correct;",
+    "   do not restate its report.",
+    "4. You write nothing: not the fix, not the test, not the plan. Nothing outside `docs/sidecar/` is written by",
+    "   this session, and there only a verdict for a peer, in the fallback file this body names.",
+    "5. When the verdict is ready, send it to `<peer-session>` over the channel your harness has. One message per",
+    "   batch, and it carries three things and nothing else:",
+    VERDICT_SHAPE,
+    "6. Say which path carried it: `SendMessage` or `intercom_send` for a channel, the fallback file for the file,",
+    "   and quote the line you appended. A later reader has to tell a channel message from a file message.",
+    "7. Then stop and wait. Do not run the peer's next step yourself, and do not start work of your own.",
     "",
     ONE_AT_A_TIME,
     "",
-    intercomSection(hosts),
+    `When the tool answers \`unsupported\` for that host, coordinate through \`${OUTBOX}\`, one line per message, and say that you did. Hosts with no documented channel${withoutChannel(hosts)} use the same file.`,
     "",
+    "Three facts about a chat channel, because each one has cost a run: a slash command sent in a message arrives as",
+    "plain text and runs nothing. A message cannot approve a permission request, so a peer waiting at a prompt stays",
+    "waiting. A message you sent is not a message the peer read.",
+    "",
+    "Never ask the peer to run an action this session was denied. A refusal is a decision about the work, not about",
+    "the session that asked.",
     "A verdict is `PASS` only when you ran the gate yourself and saw it green. Silence is not idleness, and a file",
     "that changed after your run is a measurement from a tree that no longer exists.",
     "",

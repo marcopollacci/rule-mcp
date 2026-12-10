@@ -1,0 +1,6 @@
+{"type":"session","version":3,"id":"sess-open","timestamp":"2026-12-07T10:00:00.000Z","cwd":"/projects/a"}
+{"type":"session_info","name":"worker","timestamp":"2026-12-07T10:00:01.000Z"}
+{"type":"message","id":"m1","parentId":null,"timestamp":"2026-12-07T10:00:02.000Z","message":{"role":"user","content":[{"type":"text","text":"run the gate"}]}}
+{"type":"message","id":"m2","parentId":"m1","timestamp":"2026-12-07T10:00:03.000Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"call_a","name":"bash","arguments":{"command":"pnpm test"}}]}}
+{"type":"message","id":"m3","parentId":"m2","timestamp":"2026-12-07T10:00:04.000Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"call_b","name":"bash","arguments":{"command":"pnpm lint"}}]}}
+{"type":"message","id":"m4","parentId":"m3","timestamp":"2026-12-07T10:00:05.000Z","message":{"role":"toolResult","toolCallId":"call_a","toolName":"bash","content":[{"type":"text","text":"ok"}]}}

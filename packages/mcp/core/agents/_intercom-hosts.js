@@ -18,24 +18,24 @@ export const OUTBOX = "docs/sidecar/outbox.md";
 export const CHANNELS = {
   pi: {
     kind: "chat",
-    peers: "intercom_peers",
+    peers: "intercom_peers, or the registry under ~/.pi/agent/intercom/peers",
     send: "intercom_send",
-    note: "`@pixu1980/pi-intercom` provides both tools; `intercom_peers` says which session is idle. The upstream extension names the same call `intercom` and documents a local broker.",
-    source: "https://github.com/nicobailon/pi-intercom",
+    note: "The extension binds one unix socket per session and publishes `busy` from the host's own start and settle events, so idle is provable while it runs. Delivery stays model-executed until the package accepts a caller-chosen envelope id.",
+    source: "https://github.com/pixu1980/pi-coding-agent-extensions/tree/main/packages/pi-intercom",
   },
   claude: {
     kind: "chat",
     peers: "ListAgents",
     send: "SendMessage",
-    note: "Ask for one notice when the peer next goes idle: it arrives as a message, and that is your turn token.",
+    note: "Ask for one notice when the peer next goes idle: it arrives as a message, and that is your turn token. Messaging needs 2.1.224; the notice needs 2.1.236 in both sessions, same machine, main conversation, twelve hours.",
     source: "https://code.claude.com/docs/en/cross-session-messaging",
   },
   codex: {
     kind: "api",
-    peers: "the thread list of the SDK",
-    send: "@openai/codex-sdk",
-    note: "`codex.resumeThread(id).run(prompt)` continues the peer thread from outside its window.",
-    source: "https://developers.openai.com/codex/sdk",
+    peers: "the rollout under ~/.codex/sessions, or the app-server `thread/list`",
+    send: "codex queue --thread <uuid> --message <text>",
+    note: "The CLI queues one nudge on a session UUID; `--resume` is a separate activation that warns and still exits zero when it fails, so exit status proves queueing only.",
+    source: "https://learn.chatgpt.com/docs/developer-commands",
   },
   devin: {
     kind: "api",
@@ -46,9 +46,9 @@ export const CHANNELS = {
   },
   opencode: {
     kind: "api",
-    peers: "the agent list of the server API",
-    send: "the sessions API",
-    note: "The server exposes sessions and agents over HTTP, so the sidecar prompts the peer's session through the API instead of a chat tool.",
+    peers: "GET /api/session, filtered by directory and excluding parentID",
+    send: "POST /api/session/{id}/prompt with delivery queue and resume false",
+    note: "The caller chooses the session id at create, and the prompt carries an idempotency key: the same id twice is a 409. Activation is `resume: true` or `delivery: steer`, never the default. The API is labeled experimental.",
     source: "https://opencode.ai/docs/build/api",
   },
 };
@@ -74,7 +74,11 @@ export const LOOKED_AT = {
     source: "https://antigravity.google/docs",
     found: "unreachable: the page returned no text, and the product page sends Gemini CLI users to antigravity.google/docs/cli",
   },
-  copilot: { source: "https://docs.github.com/en/copilot", found: "the coding agent is driven by issues and pull requests, not by messages between windows" },
+  copilot: {
+    source: "https://docs.github.com/en/copilot/reference/hooks-reference",
+    found:
+      "GitHub Copilot CLI 1.0.103 documents hooks with a `preToolUse` deny and an `agentStop` continuation, reads `~/.copilot/hooks/` and a repository's `.claude/settings.json`, and documents no messaging between sessions; delivery is pull-only, and the cloud agent is driven by issues and pull requests",
+  },
   vscode: { source: "https://code.visualstudio.com/docs/copilot/overview", found: "chat sessions and agents inside one window; no messaging between them documented" },
   jetbrains: { source: "https://www.jetbrains.com/help/ai-assistant/", found: "chat and Junie inside the IDE; no messaging between windows documented" },
   gemini: {

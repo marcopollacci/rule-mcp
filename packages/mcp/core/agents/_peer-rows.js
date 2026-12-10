@@ -1,9 +1,11 @@
 /**
  * @module core/agents/peer-rows
  *
- * The two shapes a pi session file has: one JSON row per line, and one message
- * whose text may be a string or a list of parts. It survives a row that is not
- * JSON, because a session being written while it is read is the normal case.
+ * The two shapes a session file has: one JSON row per line, and one message whose
+ * text may be a string or a list of parts. The part types are the three the
+ * hosts use: pi writes `text`, Codex writes `input_text` and `output_text`. It
+ * survives a row that is not JSON, because a session being written while it is
+ * read is the normal case.
  */
 
 import { readFileSync } from "node:fs";
@@ -39,7 +41,7 @@ export function textOf(row) {
   }
 
   return content
-    .filter((part) => part && part.type === "text" && typeof part.text === "string")
+    .filter((part) => part && ["text", "input_text", "output_text"].includes(part.type) && typeof part.text === "string")
     .map((part) => part.text)
     .join("\n");
 }

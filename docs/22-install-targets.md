@@ -11,7 +11,7 @@ The other hosts get the MCP configuration and use the same prompts through the s
 | `--agent`     | Command files                   | Transport             | Notes                                                                                                                     |
 | ------------- | ------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `claude`      | yes: args (global)              | stdio                 |                                                                                                                           |
-| `codex`       | yes: skill (global)             | stdio                 |                                                                                                                           |
+| `codex`       | yes: args (global)              | stdio                 |                                                                                                                           |
 | `cursor`      | yes: args (project)             | stdio                 |                                                                                                                           |
 | `copilot`     | yes: skill (global)             | stdio                 |                                                                                                                           |
 | `gemini`      | yes: gemini (global)            | stdio                 |                                                                                                                           |
@@ -47,7 +47,7 @@ The ceiling is the deepest level that a host supports. [Integration levels](06-i
 | `claude`      | L3      | yes   | yes      | yes   | -            |
 | `codex`       | L3      | yes   | yes      | yes   | -            |
 | `cursor`      | L3      | yes   | yes      | yes   | -            |
-| `copilot`     | L4      | yes   | yes      | -     | experimental |
+| `copilot`     | L4      | yes   | yes      | yes   | experimental |
 | `gemini`      | L3      | yes   | yes      | yes   | -            |
 | `cline`       | L2      | -     | yes      | -     | -            |
 | `roo`         | L2      | -     | yes      | -     | -            |
