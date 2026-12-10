@@ -8,6 +8,8 @@ them by `handoff doctor`, so editing it by hand is work the next run throws away
 
 | #                                                                  | Title                                                                          | Date       | Branch                       |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ---------- | ---------------------------- |
+| [65](65-coverage-gate-red-ubuntu.md)                               | coverage gate red on ubuntu, WS0-T4 blocked                                    | 2026-11-30 | main                         |
+| [64](64-green-main-and-the-pr-backlog.md)                          | a green main and the pull-request backlog                                      | 2026-11-27 | main                         |
 | [63](63-the-corpus-becomes-five-tools.md)                          | The corpus becomes five tools, and the plan closes itself                      | 2026-11-25 | main                         |
 | [62](62-oss-audit-baseline.md)                                     | OSS audit baseline                                                             | 2026-11-23 | main. It is the only branch. |
 | [61](61-collapsed-surface-and-release-prep.md)                     | Collapsed surface, completions, and the release prep                           | 2026-11-23 | main                         |
