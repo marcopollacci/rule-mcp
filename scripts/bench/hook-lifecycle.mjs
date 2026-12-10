@@ -28,7 +28,7 @@ import { dependenciesHold, skillDigest } from "../../packages/mcp/core/cache/too
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const ENTRY = fileURLToPath(new URL("../../bin/rule-mcp.js", import.meta.url));
-const HOOK_KINDS = ["session-start", "prompt-submit", "structure", "write", "bash"];
+const HOOK_KINDS = ["session-start", "prompt-submit", "structure", "write", "bash", "stop", "session-end"];
 const RUNS = 5;
 
 /** A payload shaped like the one a host sends on the wire. */
@@ -38,7 +38,9 @@ const payloadFor = (kind) =>
       ? { source: "startup", cwd: ROOT }
       : kind === "prompt-submit"
         ? { prompt: "add pagination to the users endpoint", cwd: ROOT }
-        : { tool_input: { file_path: `${ROOT}/README.md`, command: "git status" }, cwd: ROOT },
+        : kind === "stop" || kind === "session-end"
+          ? { session_id: `bench-${kind}`, cwd: ROOT, last_assistant_message: "green.\nsecond line" }
+          : { tool_input: { file_path: `${ROOT}/README.md`, command: "git status" }, cwd: ROOT },
   );
 
 /** Median of a list of numbers, in milliseconds. */
