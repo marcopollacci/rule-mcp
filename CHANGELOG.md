@@ -17,13 +17,13 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
-- **persona**: the reduced catalog, the lead and team commands, and the router skill (`bb0ddbb`)
-- **install**: one hook writer per host and the pi extension (`ce00a81`)
-- **team**: the record, the ledger, the perimeter and the team tool (`dfc8087`)
-- **guard**: every host payload, the session key and the turn ledger (`49c172d`)
-- **intercom**: the adapter contract and one module per host (`3c0f487`)
-- **sidecar**: the peer's state, and a refusal to send while it works (`8aff3b1`)
-- **sidecar**: read the peer chat by the name the person gave it (`314ca2d`)
+- **persona**: the reduced catalog, the lead and team commands, and the router skill (`28845ee`)
+- **install**: one hook writer per host and the pi extension (`2d5e572`)
+- **team**: the record, the ledger, the perimeter and the team tool (`f9bfa28`)
+- **guard**: every host payload, the session key and the turn ledger (`1154d4b`)
+- **intercom**: the adapter contract and one module per host (`7085549`)
+- **sidecar**: the peer's state, and a refusal to send while it works (`5a65615`)
+- **sidecar**: read the peer chat by the name the person gave it (`53058bb`)
 - **sidecar**: cite a page per channel and record what each host said (`330bd80`)
 - **sidecar**: reach the peer on the channel the harness actually has (`ca2ae11`)
 - **persona**: split the persona switch from planning and add the sidecar (`100dd8e`)
@@ -45,12 +45,12 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- **installer**: drop commit attribution and move Codex back to prompts (`5bfef02`)
+- **installer**: drop commit attribution and move Codex back to prompts (`2d8f400`)
 - **ci**: keep the commit-scopes helper under the line cap (`0286e4a`)
 
 ### Fixed
 
-- **docs**: the preview answers the way the published site does (`a507f42`)
+- **docs**: the preview answers the way the published site does (`79c78af`)
 - **sidecar**: drop the Devin row until its API is documented here (`407087c`)
 - **ci**: a hook that stages a generated file is not another group (`260a364`)
 - **commands**: keep the Pi hint separator out of the source as an escape (`4c99fb0`)
@@ -68,15 +68,15 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
-- **adr**: record the five decisions this feature took (`cd7d27b`)
-- **census**: regenerate the pages this feature changed (`42729eb`)
-- **intercom**: the plans, the analysis and the four test runbooks (`4acdd30`)
-- **plans**: register the intercom team plan on its branch (`15511e1`)
-- **plans**: register the intercom adapters plan on its branch (`d7131aa`)
-- **analysis**: the intercom orchestration, its roles and the server's capacity (`a72763a`)
-- **plans**: the idle token is done, the outbox and the ADR are next (`8ad35d8`)
-- **plans**: the intercom sidecar plan is in progress, not planned (`a02ce59`)
-- **plans**: register the intercom sidecar plan on its branch (`af37564`)
+- **adr**: record the five decisions this feature took (`ab21724`)
+- **census**: regenerate the pages this feature changed (`72947d0`)
+- **intercom**: the plans, the analysis and the four test runbooks (`14d3a69`)
+- **plans**: register the intercom team plan on its branch (`c7f2ba6`)
+- **plans**: register the intercom adapters plan on its branch (`a102a95`)
+- **analysis**: the intercom orchestration, its roles and the server's capacity (`7aa0efb`)
+- **plans**: the idle token is done, the outbox and the ADR are next (`6fcd297`)
+- **plans**: the intercom sidecar plan is in progress, not planned (`fec9b84`)
+- **plans**: register the intercom sidecar plan on its branch (`c69e369`)
 - **project**: the command surface after the persona split (`82d0ae7`)
 - **adr**: record the ASCII, binary-safety and local-gate decisions (`f3fd275`)
 - **project**: document verify, commit-scopes and the placeholder rule (`2682168`)
