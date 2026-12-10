@@ -92,20 +92,20 @@ test("Claude and Pi keep their existing bare-command dirs", () => {
   assert.ok(piOverride.includes(join("/custom/pi", "prompts")), "PI_CODING_AGENT_DIR wins");
 });
 
-test("Codex writes Skills under ~/.agents/skills and sweeps the old prompt directory", () => {
+test("Codex writes custom prompts under ~/.codex/prompts and sweeps the skill directory", () => {
   const written = resolveCommandTargets({ agent: "codex", ...ctx() });
 
   assert.equal(written.length, 1, "one directory is written");
-  assert.equal(written[0].format, "skill", "a skill is a directory holding SKILL.md");
-  assert.equal(written[0].dir, join("/home/u", ".agents", "skills"), "the user scope the Skills documentation lists");
+  assert.equal(written[0].format, "args", "a custom prompt is one flat Markdown file");
+  assert.equal(written[0].dir, join("/home/u", ".codex", "prompts"), "the custom prompts directory Codex reads as /prompts:<name>");
   assert.equal(written[0].legacy, false, "and it is the current target");
 
   const removed = resolveCommandTargets({ agent: "codex", includeLegacy: true, ...ctx() });
 
   assert.deepEqual(
     removed.filter((t) => t.legacy).map((t) => t.dir),
-    [join("/home/u", ".codex", "prompts")],
-    "the custom prompts an earlier release wrote are still swept",
+    [join("/home/u", ".agents", "skills")],
+    "the SKILL.md directories an earlier release wrote are swept, never written again",
   );
 });
 

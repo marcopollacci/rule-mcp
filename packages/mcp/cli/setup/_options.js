@@ -105,11 +105,6 @@ export function resolveSetupOptions(options = {}) {
     refreshProjects: Boolean(options.refreshProjects),
     features: Array.isArray(options.features) ? options.features : [],
     adrPolicy: typeof options.adrPolicy === "string" && options.adrPolicy.trim() ? options.adrPolicy.trim() : null,
-    // Attribution is a per-agent table, so a run carries the mode and the
-    // agents it may touch; absent means "the documented ones, keeping what the
-    // vendor already does" - the install writes nothing in that case.
-    attribution: options.attribution === "hide" ? "hide" : options.attribution === "keep" ? "keep" : null,
-    attributionAgents: Array.isArray(options.attributionAgent) ? options.attributionAgent : [],
     // The Surface step answers apart from the command files; absent leaves
     // the saved server config alone (see `applySurfaceEnv`). A flag arrives
     // as its spec string, the wizard as its answer: both normalize to one.

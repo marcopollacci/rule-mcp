@@ -6,6 +6,8 @@ import { formatInstallResult, formatUninstallResult } from "../_tui-formats.js";
 import { installAgent } from "../install/index.js";
 import { checkLevel } from "./_lifecycle-install.js";
 import { uninstallFromAgent } from "../_uninstall.js";
+import { removeCommandFiles } from "./_targets-remove.js";
+import { removeGlobalSkills } from "../skills-install/_uninstall.js";
 import { forgetInstall, readManifest, recordInstall } from "../install/_manifest.js";
 import { reclaimConfiguration } from "../setup/_config-reclaim.js";
 import { getRuntimePaths } from "../paths/index.js";
@@ -83,12 +85,21 @@ async function uninstallCommand(opts) {
   const recorded = readManifest().agents;
   const targets = opts.agent === "all" && recorded.length > 0 ? recorded : [opts.agent];
   const results = targets.map((agent) => uninstallFromAgent({ agent, dryRun: opts.dryRun }));
+  // The command files outlive the config entries this run edits, and an install
+  // rewrites them, so a machine that reinstalls must not keep the previous build's.
+  const commandFiles = removeCommandFiles({ dryRun: opts.dryRun });
+  // A full uninstall takes the skills with it: they are files this project wrote,
+  // and leaving them behind means the next session still lists `rule-*` skills whose
+  // server is gone. One agent's uninstall leaves the global skills alone.
+  const sweptSkills = opts.agent === "all" ? removeGlobalSkills({ dryRun: opts.dryRun }) : [];
   const result = {
     ok: results.every((entry) => entry.ok),
     dryRun: opts.dryRun,
     note: `Removed rule-mcp from ${targets.join(", ")}.`,
     agents: results.flatMap((entry) => entry.agents),
     uninstalled: Object.assign({}, ...results.map((entry) => entry.uninstalled)),
+    commandFiles,
+    skills: sweptSkills.flatMap((entry) => entry.removed),
   };
 
   if (result.ok && !opts.dryRun) {

@@ -31,6 +31,7 @@ _rule_mcp_commands() {
     'cache:Inspect the on-disk tool cache'
     'roles:Manage review persona roles'
     'guard:Permission-guard payload processor'
+    'team:Walk a team roster: print or start its workers, and read its screen'
     'update:Self-update from the upstream repo'
     'agent-commands:Manage agent slash commands'
     'init:Prepare a project: recorder directory, git hooks, tokensave and the dependency pin report'

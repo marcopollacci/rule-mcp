@@ -48,6 +48,32 @@ export function formatUninstallResult(result) {
     lines.push("", section("Updated configs", "📁"), table(["", "Agent", "Files"], rows));
   }
 
+  const skills = result.skills ?? [];
+
+  if (skills.length > 0) {
+    lines.push(
+      "",
+      section("Skills", "🧠"),
+      table(
+        ["", "Skill"],
+        skills.map((skill) => ["", skill]),
+      ),
+    );
+  }
+
+  const commandFiles = result.commandFiles ?? [];
+
+  if (commandFiles.length > 0) {
+    lines.push(
+      "",
+      section("Command files", "🧩"),
+      table(
+        ["", "File"],
+        commandFiles.map((file) => ["", file]),
+      ),
+    );
+  }
+
   const reclaimed = result.reclaimed ?? [];
 
   if (reclaimed.length > 0) {

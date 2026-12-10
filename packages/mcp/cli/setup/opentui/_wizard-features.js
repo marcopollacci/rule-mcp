@@ -1,15 +1,12 @@
-/** The Features step: one screen per multi-level feature, then attribution. */
+/** The Features step: one screen per multi-level feature. */
 
 import { featureIds, FEATURES, levelsFor, readLevel } from "../../../core/runtime/features/index.js";
 import { mergedEnv } from "../../../core/runtime/features/_store.js";
-import { attributionItems, featureLevelItems } from "./_items.js";
+import { featureLevelItems } from "./_items.js";
 import { BACK, CANCEL } from "./_answers.js";
 
 /**
- * Ask the feature levels and the single attribution question.
- *
- * Attribution is one question, not one per agent: the table holds which agents
- * have a documented key, and the review lists the rest by name.
+ * Ask one question per feature that offers more than on/off.
  *
  * @param {{ screen: object, answers: object }} context
  * @returns {Promise<unknown>} an answer to take for navigation, or undefined to continue
@@ -45,21 +42,6 @@ export async function askFeatures({ screen, answers }) {
 
     answers.features[id] = chosen;
   }
-
-  const attribution = await screen.ask({
-    title: "Commit attribution",
-    help: ["hide writes the documented value for every agent whose vendor page names one.", "keep removes only the value an install wrote; an undocumented agent is left alone."],
-    items: attributionItems(),
-    mode: "radio",
-    initial: [answers.attribution],
-    height: 6,
-  });
-
-  if (attribution === CANCEL || attribution === BACK) {
-    return attribution;
-  }
-
-  answers.attribution = attribution;
 
   return;
 }

@@ -104,14 +104,14 @@ const reset = () => {
 };
 
 /** Default answers for the five Features screens (catalog order). */
-/** One answer per feature screen, then the single attribution question. */
-const FEATURE_ANSWERS = ["on", "full", "notify", "on", "keep"];
+/** One answer per feature screen. */
+const FEATURE_ANSWERS = ["on", "full", "notify", "on"];
 
 /** The Scope answer a global run gives: one radio, nothing else. */
 const SCOPE_ANSWER = "global";
 
 /** The steps a global run plans, in order, without the profile-specific tail. */
-const GLOBAL_PLAN_HEAD = ["runtime-home", "features", "launcher", "attribution", "agent:claude"];
+const GLOBAL_PLAN_HEAD = ["runtime-home", "features", "launcher", "agent:claude"];
 
 export {
   GLOBAL_PLAN_HEAD,

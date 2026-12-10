@@ -24,20 +24,19 @@ export const COMMAND_TARGETS = [
     dirs: (ctx) => [join(ctx.home, ".claude", "commands")],
   },
   {
-    // Codex reads Skills: `$HOME/.agents/skills` is the user scope the Skills
-    // documentation lists, and a skill is a directory holding `SKILL.md` with a
-    // name and a description. Custom prompts in `~/.codex/prompts` still load as
-    // `/prompts:<name>` and were the target until 2026-10-25 (ADR 170, amended):
-    // they are no longer written, and the sync removes them so an install that
-    // has not been migrated does not show every command twice.
+    // Codex reads custom prompts from `$HOME/.codex/prompts` as `/prompts:<name>`.
+    // `$HOME/.agents/skills` was the target from 2026-10-25 to 2026-12-09 (ADR
+    // 170, amended): that directory is also the skill root every other host scans
+    // for `SKILL.md`, so writing the command set there put all 21 commands in
+    // pi's skill list a second time. It is swept now, never written.
     agent: "codex",
     label: "Codex CLI",
-    format: "skill",
+    format: "args",
     scope: "global",
     namespacedPrompts: false,
-    detect: (ctx) => ctx.exists(join(ctx.home, ".codex")) || ctx.exists(join(ctx.home, ".agents")),
-    dirs: (ctx) => [join(ctx.home, ".agents", "skills")],
-    legacy: [{ format: "args", dirs: (ctx) => [join(ctx.home, ".codex", "prompts")] }],
+    detect: (ctx) => ctx.exists(join(ctx.home, ".codex")),
+    dirs: (ctx) => [join(ctx.home, ".codex", "prompts")],
+    legacy: [{ format: "skill", dirs: (ctx) => [join(ctx.home, ".agents", "skills")] }],
   },
   {
     // Copilot CLI personal skills: `~/.copilot/skills/<name>/SKILL.md`, invoked

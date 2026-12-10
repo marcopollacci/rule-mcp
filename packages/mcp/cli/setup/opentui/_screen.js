@@ -24,6 +24,7 @@ import { BACK, CANCEL } from "./_answers.js";
 import { copyToClipboard, toast } from "./_clipboard.js";
 import { detailLines, enabledIds, initialCursor, markOf, moveCursor, selectableIndexes, windowFor } from "./_list.js";
 import { askPathField } from "./_screen-path-field.js";
+import { SIDEBAR_WIDTH, frameLayout } from "./_screen-layout.js";
 
 /**
  * The renderer options the wizard needs.
@@ -62,10 +63,22 @@ export async function openScreen({ title, subtitle = "", steps = [] }) {
     }
   };
 
-  const header = new BoxRenderable(renderer, { flexDirection: "row", justifyContent: "space-between", borderStyle: "rounded", borderColor: COLORS.accent, paddingX: 1 });
-  const rail = new BoxRenderable(renderer, { flexDirection: "row", paddingX: 2 });
-  const body = new BoxRenderable(renderer, { flexDirection: "column", flexGrow: 1, paddingX: 2, paddingTop: 1, overflow: "hidden" });
-  const footer = new BoxRenderable(renderer, { flexDirection: "row", borderStyle: "rounded", borderColor: COLORS.muted, paddingX: 1 });
+  const layout = frameLayout({ hasSteps: steps.length > 0 });
+  const header = new BoxRenderable(renderer, { flexDirection: layout.header, justifyContent: "space-between", borderStyle: "rounded", borderColor: COLORS.accent, paddingX: 1 });
+  // The steps are a sidebar, not a row: a row costs the list its height and
+  // truncates the rail once the flow has eight steps on an 80-column terminal.
+  const rail = new BoxRenderable(renderer, { flexDirection: layout.rail, paddingX: 1, paddingTop: 1 });
+  const sidebar = new BoxRenderable(renderer, {
+    flexDirection: "column",
+    width: SIDEBAR_WIDTH,
+    flexShrink: 0,
+    borderStyle: "rounded",
+    borderColor: COLORS.muted,
+    overflow: "hidden",
+  });
+  const main = new BoxRenderable(renderer, { flexDirection: layout.main, flexGrow: 1, overflow: "hidden" });
+  const body = new BoxRenderable(renderer, { flexDirection: layout.body, flexGrow: 1, paddingX: 2, paddingTop: 1, overflow: "hidden" });
+  const footer = new BoxRenderable(renderer, { flexDirection: layout.footer, borderStyle: "rounded", borderColor: COLORS.muted, paddingX: 1 });
 
   const headerLeft = new BoxRenderable(renderer, { flexDirection: "row" });
 
@@ -78,9 +91,16 @@ export async function openScreen({ title, subtitle = "", steps = [] }) {
 
   header.add(headerLeft);
   header.add(text(`v${pkg.version}`, { fg: COLORS.muted }));
+
+  if (layout.sidebar === "column") {
+    rail.add(text("Steps", { fg: COLORS.accentSoft, attributes: bold }));
+    sidebar.add(rail);
+    main.add(sidebar);
+  }
+
+  main.add(body);
   renderer.root.add(header);
-  renderer.root.add(rail);
-  renderer.root.add(body);
+  renderer.root.add(main);
   renderer.root.add(footer);
 
   // The plan frame needs `body`, so it is built after the layout exists.
@@ -112,10 +132,6 @@ export async function openScreen({ title, subtitle = "", steps = [] }) {
     clear(rail);
 
     for (const [position, step] of steps.entries()) {
-      if (position > 0) {
-        rail.add(text("  ", { fg: COLORS.muted }));
-      }
-
       const state = position === activeStep ? "active" : position < activeStep ? "done" : "ahead";
       const marker = state === "done" ? GLYPHS.ok : state === "active" ? GLYPHS.radioOn : GLYPHS.radioOff;
       const tone = state === "active" ? COLORS.info : state === "done" ? COLORS.ok : COLORS.muted;
@@ -152,7 +168,8 @@ export async function openScreen({ title, subtitle = "", steps = [] }) {
       const selected = new Set(initial.filter((id) => allowed.has(id)));
       let cursor = initialCursor(items, indexes, initial, mode);
 
-      // Header + rail + footer + title + help + note + padding around the list.
+      // Header + footer + title + help + note + padding around the list; the rail
+      // lives in the sidebar now, so it no longer competes for a row.
       const reserved = 9 + help.length + (note ? 1 : 0);
       const listHeight = Math.max(5, Math.min(height ?? Infinity, renderer.terminalHeight - reserved));
       const detailWidth = Math.max(28, Math.min(44, Math.floor(renderer.terminalWidth / 3)));

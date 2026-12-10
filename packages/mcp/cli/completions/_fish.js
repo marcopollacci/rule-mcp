@@ -31,6 +31,7 @@ complete -c rule-mcp -n "__fish_use_subcommand" -a stats     -d "Show telemetry 
 complete -c rule-mcp -n "__fish_use_subcommand" -a cache     -d "Inspect the on-disk tool cache"
 complete -c rule-mcp -n "__fish_use_subcommand" -a roles     -d "Manage review persona roles"
 complete -c rule-mcp -n "__fish_use_subcommand" -a guard     -d "Permission-guard processor"
+complete -c rule-mcp -n "__fish_use_subcommand" -a team      -d "Walk a team roster"
 complete -c rule-mcp -n "__fish_use_subcommand" -a update    -d "Self-update from upstream"
 complete -c rule-mcp -n "__fish_use_subcommand" -a agent-commands -d "Manage agent slash commands"
 complete -c rule-mcp -n "__fish_use_subcommand" -a reinstall -d "Purge deps, install again, refresh global bin"

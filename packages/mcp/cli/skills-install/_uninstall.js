@@ -23,17 +23,18 @@ export function installedSkillNames() {
 }
 
 /**
- * Whether a directory name belongs to the server. Every skill the installer
- * copies lives in the `rule-` namespace, so a `rule-` directory in one of the
- * install targets is the installer's, including a name an earlier release wrote
- * and a later one renamed away (`rule-process-compression`), plus the
- * generated persona skills (`rule-persona-<role>` and the older per-operation shape).
+ * Whether a directory name belongs to the server.
+ *
+ * The namespace is the whole `rule-` prefix, not the shapes one release happened to
+ * write: the installer links the catalog as `rule-<area>` (`rule-adr`, `rule-ai`),
+ * and it wrote `rule-mcp-*` and `rule-persona-*` in earlier releases. A name outside
+ * the prefix (`caveman`, `compress`, `rules`) is the user's and survives.
  *
  * @param {string} name
  * @returns {boolean}
  */
 export function isInstallerOwned(name) {
-  return name === "rule" || (typeof name === "string" && (name.startsWith("rule-mcp-") || name.startsWith("rule-persona-")));
+  return typeof name === "string" && (name === "rule" || name.startsWith("rule-"));
 }
 
 /**
@@ -71,16 +72,36 @@ export function removeInstalledSkills(targetDir, { dryRun = false } = {}) {
   return removed.sort();
 }
 
+/** The agent roots that read skills from a directory of their own. */
+export const AGENT_SKILL_ROOTS = [".agent", ".agents", ".claude", ".codex", ".copilot", ".cursor", ".gemini", ".github"];
+
 /**
- * The global directories an install could have written skills into: the central
- * `~/.agents/skills`, the native `~/.claude/skills`, and `~/.claude` itself,
- * which an older native step wrote catalog directories straight into.
+ * The global directories an install could have written skills into.
+ *
+ * Every agent that reads a skills directory of its own gets a link there, so an
+ * uninstall that knows only two roots leaves the other agents reading skills the
+ * user asked to remove. `~/.claude` itself is one of them: an older native step
+ * wrote catalog directories straight into it.
  *
  * @param {string} [home]
  * @returns {string[]}
  */
 export function globalSkillsDirs(home = homedir()) {
-  return [join(home, ".agents", "skills"), join(home, ".claude", "skills"), join(home, ".claude")];
+  return [...AGENT_SKILL_ROOTS.map((root) => join(home, root, "skills")), join(home, ".claude")];
+}
+
+/**
+ * Remove the installer's skills from every global root.
+ *
+ * This is what a full uninstall calls: the skills are files this project wrote, so
+ * none of them may outlive the uninstall. The user's own skills are outside the
+ * `rule-` namespace and stay.
+ *
+ * @param {{ home?: string, dryRun?: boolean }} [options]
+ * @returns {Array<{ dir: string, removed: string[] }>} only the roots that held something
+ */
+export function removeGlobalSkills({ home, dryRun = false } = {}) {
+  return removeInstalledSkillsFrom(globalSkillsDirs(home), { dryRun });
 }
 
 /**

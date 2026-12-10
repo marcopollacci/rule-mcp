@@ -102,8 +102,6 @@ export async function install(options) {
     completions: options.completions,
     features: options.features,
     adrPolicy: options.adrPolicy,
-    attribution: options.attribution,
-    attributionAgents: options.attributionAgents,
   });
   const { counts } = await runPlain({
     plan,

@@ -43,7 +43,6 @@ test("defaults from the flags seed the answers", async () => {
     projectConfig: "local",
     dryRun: true,
     features: ["adr=on", "broken"],
-    attribution: "hide",
   };
 
   assert.equal(await runInstallWizard({ screen: fakeScreen(["next", CANCEL]), defaults }), null);

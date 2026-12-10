@@ -49,7 +49,7 @@ test("the dimension rows name the agents and the files they touch", () => {
 });
 
 test("the hooks row is disabled, with a reason, when no selected host can take one", () => {
-  const rows = dimensionItems({ agents: ["copilot", "aider"] });
+  const rows = dimensionItems({ agents: ["aider", "vscode"] });
   const hooks = rows.find((row) => row.id === "hooks");
 
   assert.equal(hooks.disabled, true);

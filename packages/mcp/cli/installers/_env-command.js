@@ -18,7 +18,7 @@ const commandConfig = (entrypoint, options = {}) => {
     const port = Number.isInteger(options.port) && options.port > 0 && options.port < 65_536 ? options.port : DEFAULT_SSE_PORT;
     const token = getOrCreateSseBearerToken();
     const config = {
-      url: `http://127.0.0.1:${port}/sse`,
+      url: `http://127.0.0.1:${port}${options.endpoint ?? "/sse"}`,
       headers: { Authorization: `Bearer ${token}` },
     };
     if (isPi) {

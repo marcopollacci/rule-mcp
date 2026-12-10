@@ -1,4 +1,4 @@
-/** The features step can stop on a level or on attribution, and skips a known answer. */
+/** The features step can stop on a level, and skips a level that is already answered. */
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
@@ -18,18 +18,20 @@ for (const [name, leave] of [
     assert.equal(await askFeatures({ screen: { ask: async () => leave }, answers }), leave);
     assert.deepEqual(answers.features, {});
   });
-
-  test(`${name} on attribution leaves the step, with no level asked again`, async () => {
-    const titles = [];
-    const screen = {
-      ask: async (question) => {
-        titles.push(question.title);
-
-        return leave;
-      },
-    };
-
-    assert.equal(await askFeatures({ screen, answers: { features: preset() } }), leave);
-    assert.deepEqual(titles, ["Commit attribution"]);
-  });
 }
+
+test("a level already answered is not asked again", async () => {
+  const asked = [];
+  const screen = {
+    ask: async (question) => {
+      asked.push(question.title);
+
+      return "on";
+    },
+  };
+
+  const answers = { features: preset() };
+
+  assert.equal(await askFeatures({ screen, answers }), undefined);
+  assert.deepEqual(asked, [], "every level arrived with an answer");
+});

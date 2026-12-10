@@ -83,7 +83,7 @@ async function serveCommand(opts = {}) {
     const connectHost = host === "0.0.0.0" || host === "::" ? "127.0.0.1" : host;
     const configSnippet = JSON.stringify(
       {
-        mcpServers: mcpServerConfig(entrypoint, { mode: "daemon", port }),
+        mcpServers: mcpServerConfig(entrypoint, { mode: "daemon", port, endpoint: `/${endpoint}` }),
       },
       null,
       2,

@@ -43,7 +43,6 @@ import {
   surfaceLabel,
   surfaceSkillItems,
   uninstallItems,
-  attributionItems,
 } from "./_items.js";
 
 import { askBundledSkills, askFeatures } from "./_wizard-features.js";
@@ -100,7 +99,6 @@ export async function runInstallWizard({ screen, defaults = {} }) {
     selection: defaults.selection ?? null,
     features: { ...flaggedFeatures },
     adrPolicy: defaults.adrPolicy ?? null,
-    attribution: defaults.attribution ?? "keep",
     scope: defaults.scope === "project" ? "project" : "global",
     projects: Array.isArray(defaults.projects) ? defaults.projects : [],
     projectConfig: defaults.projectConfig === "local" ? "local" : "shared",

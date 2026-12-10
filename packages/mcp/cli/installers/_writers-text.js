@@ -53,9 +53,26 @@ const upsertTomlBlock = (current, blockName, block) => {
 /** Remove a TOML block by name. */
 
 const removeTomlBlock = (current, blockName) => {
-  const re = new RegExp(String.raw`\n?\[${blockName.replaceAll(".", String.raw`\.`)}\][\s\S]*?(?=\n\[[^\]]+\]|$)`, "");
+  const name = blockName.replaceAll(".", String.raw`\.`);
+  // A server's settings live in `[mcp_servers.<name>]` and in its sub-tables,
+  // `[mcp_servers.<name>.tools.<tool>]`. Removing only the parent left five
+  // approvals behind in a Codex config that then still named the server, while the
+  // uninstall reported success. The optional dot segment keeps a server whose name
+  // starts the same (`rule-mcp-other`) out of the match.
+  const pattern = new RegExp(String.raw`\n?\[${name}(?:\.[^\]]*)?\][\s\S]*?(?=\n\[[^\]]+\]|$)`, "u");
+  let text = current;
 
-  return re.test(current) ? current.replace(re, "") : current;
+  while (pattern.test(text)) {
+    const next = text.replace(pattern, "");
+
+    if (next === text) {
+      break;
+    }
+
+    text = next;
+  }
+
+  return text;
 };
 
 /** Whether this text already carries one of the blocks. */
