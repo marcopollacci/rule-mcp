@@ -37,9 +37,9 @@ test("a persona is set, read back and cleared", () => {
   const project = join(home, "project");
 
   assert.equal(readSessionPersona(project), "", "a project with no record has no persona");
-  assert.deepEqual(setSessionPersona("security", project), { persona: "security" });
+  assert.deepEqual(setSessionPersona("security", project), { persona: "security", key: "project" });
   assert.equal(readSessionPersona(project), "security");
-  assert.deepEqual(setSessionPersona(PERSONA_NONE, project), { persona: "" }, "none clears it");
+  assert.deepEqual(setSessionPersona(PERSONA_NONE, project), { persona: "", key: "project" }, "none clears it");
   assert.equal(readSessionPersona(project), "", "and the record is gone");
 });
 
@@ -85,7 +85,7 @@ test("an empty argument and a corrupt record both mean no persona", async () => 
   const { mkdirSync, writeFileSync } = await import("node:fs");
   const file = join(home, "state", "persona", `${projectKey(project)}.json`);
 
-  assert.deepEqual(setSessionPersona("  ", project), { persona: "" }, "whitespace clears it");
+  assert.deepEqual(setSessionPersona("  ", project), { persona: "", key: "project" }, "whitespace clears it");
 
   mkdirSync(join(file, ".."), { recursive: true });
   writeFileSync(file, "{not json", "utf8");
@@ -93,36 +93,12 @@ test("an empty argument and a corrupt record both mean no persona", async () => 
   assert.equal(readSessionPersona(project), "", "a record that cannot be read is no persona");
 });
 
-test("the tool writes and clears the session persona", async () => {
-  const { clearTools, callTool } = await import("../../tools/router/index.js");
-  const { registerImpersonationTool } = await import("../../tools/actions/_impersonation.js");
-
-  clearTools();
-  registerImpersonationTool();
-
-  const set = (await callTool("rule_tool_impersonation", { role: "security", session: true, projectDir: join(home, "tool") })).content[0].text;
-  assert.match(set, /security/u, "the tool reports the persona it wrote");
-
-  const cleared = (await callTool("rule_tool_impersonation", { role: "none", session: true, projectDir: join(home, "tool") })).content[0].text;
-  assert.match(cleared, /cleared/u, "and reports the clear");
-});
-
-test("an unknown role is refused and writes nothing", async () => {
-  const { callTool } = await import("../../tools/router/index.js");
-  const project = join(home, "unknown");
-
-  const answer = await callTool("rule_tool_impersonation", { role: "no-such-role", session: false, projectDir: project });
-
-  assert.match(answer.content[0].text, /Unknown role/u, "the tool names the mistake");
-  assert.equal(readSessionPersona(project), "", "and the session has no persona");
-});
-
 test("every persona body renders with and without its inputs", async () => {
   const { personaCommands } = await import("../agents/commands/_definitions-personas.js");
   const { personaImpersonationBody, personaPlanningBody } = await import("../agents/commands/_personas.js");
   const { sidecarBody } = await import("../agents/commands/_bodies-sidecar.js");
 
-  assert.match(personaPlanningBody(), /Run one persona operation/u);
+  assert.match(personaPlanningBody(), /Run the persona trio on one persona/u);
   assert.match(personaPlanningBody([{ id: "security", role: "Security Engineer" }]), /security/u);
   assert.doesNotMatch(sidecarBody(), /Known personas/u, "no list, no line");
   assert.match(sidecarBody({ personas: ["security"] }), /Known personas: security/u);

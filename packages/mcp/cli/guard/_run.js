@@ -3,9 +3,13 @@
 import { ALLOW, decide } from "./_decide.js";
 import { encodeHookAnswer } from "./_encode.js";
 import { inject } from "./_inject.js";
+import { readPayload, toolInputOf } from "./_payload.js";
+import { commitAsk, perimeterAsk } from "./_perimeter.js";
+import { handleTurn } from "./_turns.js";
 import { secretFailures } from "./_secrets.js";
 import { stagedFailures } from "./_staged.js";
 import { decideStructure } from "./_structure.js";
+import { recordTurn } from "../../core/session/_turns.js";
 import { startTask } from "./_task.js";
 
 /** Write one encoded answer; never throw out of the hook process. */
@@ -37,23 +41,11 @@ session that starts without its handoff.
 @param {NodeJS.ReadStream} stream
 @returns {Promise<object>}
 */
-async function readPayload(stream) {
-  if (stream?.isTTY) {
-    return {};
-  }
-
-  try {
-    return JSON.parse(await readStdin(stream)) ?? {};
-  } catch {
-    return {};
-  }
-}
-
 /**
 Hook entry point. Always exits 0 and answers with JSON: a guard that crashes
 must not become a guard that blocks every command.
 
-@param {"bash"|"structure"|"write"|"migration"|"commit"|"session-start"|"prompt-submit"} kind
+@param {"bash"|"structure"|"write"|"migration"|"commit"|"session-start"|"prompt-submit"|"stop"|"session-end"} kind
 @param {{
   stdin?: NodeJS.ReadStream,
   write?: (text: string) => void,
@@ -63,19 +55,23 @@ must not become a guard that blocks every command.
 export async function runGuard(kind = "bash", io = {}) {
   const { stdin = process.stdin, write = (text) => process.stdout.write(text), payload: given } = io;
 
-  if (kind === "session-start") {
-    write(JSON.stringify(inject(kind, given ?? (await readPayload(stdin)))));
+  if (kind === "session-start" || kind === "prompt-submit") {
+    const hookPayload = given ?? (await readPayload(stdin, readStdin));
+
+    recordTurn(kind, hookPayload);
+    write(JSON.stringify(inject(kind, hookPayload)));
+
+    if (kind === "prompt-submit") {
+      // A prompt is where one task ends and the next begins, so the structural
+      // confirmation the last one gave stops covering this one (ADR 121).
+      startTask(hookPayload?.cwd);
+    }
 
     return;
   }
 
-  if (kind === "prompt-submit") {
-    const payload = given ?? (await readPayload(stdin));
-
-    write(JSON.stringify(inject(kind, payload)));
-    // A prompt is where one task ends and the next begins, so the structural
-    // confirmation the last one gave stops covering this one (ADR 121).
-    startTask(payload?.cwd);
+  if (kind === "stop" || kind === "session-end") {
+    handleTurn(kind, given ?? (await readPayload(stdin, readStdin)), write);
 
     return;
   }
@@ -98,7 +94,7 @@ export async function runGuard(kind = "bash", io = {}) {
     let answer;
 
     try {
-      answer = decideStructure(payload?.tool_input ?? {}, payload?.cwd);
+      answer = perimeterAsk(payload) ?? decideStructure(toolInputOf(payload), payload?.cwd);
     } catch {
       answer = ALLOW;
     }
@@ -116,17 +112,19 @@ export async function runGuard(kind = "bash", io = {}) {
     return;
   }
 
-  const command = payload?.tool_input?.command ?? "";
+  const command = toolInputOf(payload).command ?? "";
+  const commit = kind === "bash" ? commitAsk(payload) : null;
 
   try {
     reply(
       write,
-      decide(
-        command,
-        kind,
-        () => stagedFailures({ cwd: payload?.cwd }),
-        () => secretFailures({ cwd: payload?.cwd }),
-      ),
+      commit ??
+        decide(
+          command,
+          kind,
+          () => stagedFailures({ cwd: payload?.cwd }),
+          () => secretFailures({ cwd: payload?.cwd }),
+        ),
       payload,
     );
   } catch {

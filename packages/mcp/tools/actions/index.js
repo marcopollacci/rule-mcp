@@ -14,6 +14,7 @@ import { registerImpersonationTool } from "./_impersonation.js";
 import { registerPlanTool } from "./_plan.js";
 import { registerWritePlanTool } from "./_write-plan.js";
 import { registerStatsTool } from "./_stats.js";
+import { registerTeamTool } from "../team/_register.js";
 import { registerSyncTool } from "./_sync.js";
 import { registerUpdateTool } from "./_update.js";
 import { registerKeepTool } from "./_keep.js";
@@ -45,6 +46,7 @@ export function registerActionTools() {
   registerWritePlanTool();
   registerImpersonationTool();
   registerStatsTool();
+  registerTeamTool();
   registerKeepTool();
   registerSyncTool();
   registerUsageTool();

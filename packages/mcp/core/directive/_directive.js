@@ -89,14 +89,14 @@ export function directiveEnabled() {
  *
  * @returns {string} the directive, or "" when disabled
  */
-export function sessionDirective() {
+export function sessionDirective(cwd, sessionId) {
   if (!directiveEnabled()) {
     return "";
   }
 
   const flight = sessionFlight();
 
-  const persona = readSessionPersona();
+  const persona = readSessionPersona(cwd, sessionId);
 
   return [
     "## PIX SESSION DIRECTIVE",
@@ -118,15 +118,17 @@ export function sessionDirective() {
  * The per-prompt re-anchor: one short line, or it is not worth the tokens it
  * costs on every single turn.
  *
+ * @param {string} [cwd] the project the caller works in
+ * @param {string} [sessionId] the session the caller works from, when the host names one
  * @returns {string} the one-liner, or "" when disabled
  */
-export function promptDirective() {
+export function promptDirective(cwd, sessionId) {
   if (!directiveEnabled()) {
     return "";
   }
 
   const flight = promptFlight();
-  const persona = readSessionPersona();
+  const persona = readSessionPersona(cwd, sessionId);
   const base = `rule-mcp first. compression on. no subagents. every token saved is a token earned. ${STE100_ANCHOR}`;
   const withPersona = persona ? `${base} ${personaAnchorLine(persona)}` : base;
 

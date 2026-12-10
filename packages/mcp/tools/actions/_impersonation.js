@@ -35,6 +35,7 @@ const ImpersonationSchema = z.object({
   scope: z.string().optional().describe("The binding scope of a scoped run: findings outside it stay untouched instead of resolving."),
   session: z.boolean().optional().describe("Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it."),
   projectDir: z.string().optional(),
+  sessionId: z.string().optional().describe("The host's session id, when the caller knows it. Keys the persona per session instead of per project."),
 });
 
 /** Register the rule_tool_impersonation tool. */
@@ -50,10 +51,10 @@ export function registerImpersonationTool() {
       // on every prompt, the documents stay untouched, and `none` clears it.
       if (arguments_.session === true) {
         const cleared = arguments_.role === PERSONA_NONE;
-        const { persona } = setSessionPersona(cleared ? PERSONA_NONE : arguments_.role, arguments_.projectDir ?? process.cwd());
+        const { persona, key } = setSessionPersona(cleared ? PERSONA_NONE : arguments_.role, arguments_.projectDir ?? process.cwd(), arguments_.sessionId);
         const answer = persona
-          ? `This session runs as ${persona}. Every prompt carries it until \`/rule-persona none\`.`
-          : "Session persona cleared. Every prompt runs without one.";
+          ? `This session runs as ${persona} (record key: ${key}). Every prompt carries it until \`/rule-persona none\`.`
+          : `Session persona cleared (record key: ${key}). Every prompt runs without one.`;
 
         return { content: [{ type: "text", text: answer }] };
       }
