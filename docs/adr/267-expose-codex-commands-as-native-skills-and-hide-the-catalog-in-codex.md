@@ -1,4 +1,4 @@
-# Pending: Expose Codex commands as native skills and hide the catalog in Codex
+# 267: Expose Codex commands as native skills and hide the catalog in Codex
 
 - **Date**: 2026-12-11
 - **Status**: accepted

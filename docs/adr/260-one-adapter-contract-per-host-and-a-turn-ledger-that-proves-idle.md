@@ -1,4 +1,4 @@
-# Pending: One adapter contract per host, and a turn ledger that proves idle
+# 260: One adapter contract per host, and a turn ledger that proves idle
 
 - **Date**: 2026-12-08
 - **Status**: accepted

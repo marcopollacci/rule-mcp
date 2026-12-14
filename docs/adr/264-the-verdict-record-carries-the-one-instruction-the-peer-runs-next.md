@@ -1,4 +1,4 @@
-# Pending: The verdict record carries the one instruction the peer runs next
+# 264: The verdict record carries the one instruction the peer runs next
 
 - **Date**: 2026-12-10
 - **Status**: accepted

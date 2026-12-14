@@ -1,4 +1,4 @@
-# Pending: A team ledger with a perimeter, pulled by the host and reserved before launch
+# 258: A team ledger with a perimeter, pulled by the host and reserved before launch
 
 - **Date**: 2026-12-08
 - **Status**: accepted

@@ -1,4 +1,4 @@
-# Pending: OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
+# 261: OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
 
 - **Date**: 2026-12-10
 - **Status**: accepted

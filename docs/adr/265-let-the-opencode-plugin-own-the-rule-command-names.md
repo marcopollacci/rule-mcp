@@ -1,4 +1,4 @@
-# Pending: Let the opencode plugin own the rule-* command names
+# 265: Let the opencode plugin own the rule-* command names
 
 - **Date**: 2026-12-14
 - **Status**: accepted

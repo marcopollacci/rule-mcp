@@ -1,4 +1,4 @@
-# Pending: Guided team setup shares one interview across CLI and tool
+# 266: Guided team setup shares one interview across CLI and tool
 
 - **Date**: 2026-12-14
 - **Status**: accepted

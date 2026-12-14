@@ -1,4 +1,4 @@
-# Pending: Codex reads flat custom prompts again, and no command set lands in a skill directory
+# 259: Codex reads flat custom prompts again, and no command set lands in a skill directory
 
 - **Date**: 2026-12-10
 - **Status**: accepted

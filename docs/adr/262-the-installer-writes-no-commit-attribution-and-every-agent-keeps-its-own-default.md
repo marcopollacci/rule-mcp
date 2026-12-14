@@ -1,4 +1,4 @@
-# Pending: The installer writes no commit attribution, and every agent keeps its own default
+# 262: The installer writes no commit attribution, and every agent keeps its own default
 
 - **Date**: 2026-12-10
 - **Status**: accepted

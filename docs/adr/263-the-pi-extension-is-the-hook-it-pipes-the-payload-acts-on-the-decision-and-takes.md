@@ -1,4 +1,4 @@
-# Pending: The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
+# 263: The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
 
 - **Date**: 2026-12-10
 - **Status**: accepted
