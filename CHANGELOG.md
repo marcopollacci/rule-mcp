@@ -17,6 +17,8 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **team**: share guided setup across the CLI and the lead commands (`5757b8a`)
+- **cli**: let the opencode plugin own the rule-* commands (`4de142c`)
 - **persona**: the reduced catalog, the lead and team commands, and the router skill (`28845ee`)
 - **install**: one hook writer per host and the pi extension (`2d5e572`)
 - **team**: the record, the ledger, the perimeter and the team tool (`f9bfa28`)
@@ -50,6 +52,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **tools**: validate the persona role in session mode too (`6c92af1`)
 - **docs**: the preview answers the way the published site does (`79c78af`)
 - **sidecar**: drop the Devin row until its API is documented here (`407087c`)
 - **ci**: a hook that stages a generated file is not another group (`260a364`)
