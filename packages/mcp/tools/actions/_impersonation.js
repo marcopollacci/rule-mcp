@@ -47,22 +47,15 @@ export function registerImpersonationTool() {
     zodSchema: ImpersonationSchema,
     advertise: ["role", "findings"],
     handler: async (arguments_) => {
-      // `session` is the whole persona switch: the directives read this record
-      // on every prompt, the documents stay untouched, and `none` clears it.
-      if (arguments_.session === true) {
-        const cleared = arguments_.role === PERSONA_NONE;
-        const { persona, key } = setSessionPersona(cleared ? PERSONA_NONE : arguments_.role, arguments_.projectDir ?? process.cwd(), arguments_.sessionId);
-        const answer = persona
-          ? `This session runs as ${persona} (record key: ${key}). Every prompt carries it until \`/rule-persona none\`.`
-          : `Session persona cleared (record key: ${key}). Every prompt runs without one.`;
-
-        return { content: [{ type: "text", text: answer }] };
-      }
-
+      // One lookup for both branches: an unknown id is refused before anything
+      // is written. The session branch used to take the string as it came, so a
+      // host that sent `help` as an ordinary argument (no help guard in its
+      // command file) recorded a persona that does not exist.
       const { roles: overlays } = loadRoleOverlays({ projectDir: arguments_.projectDir });
-      const role = roleById(arguments_.role, overlays);
+      const clearing = arguments_.role === PERSONA_NONE;
+      const role = clearing ? undefined : roleById(arguments_.role, overlays);
 
-      if (!role) {
+      if (!clearing && !role) {
         const known = allRoles(overlays)
           .map((entry) => `${entry.id} (${entry.status})`)
           .join(", ");
@@ -71,6 +64,17 @@ export function registerImpersonationTool() {
           isError: true,
           content: [{ type: "text", text: `Unknown role "${arguments_.role}". Available: ${known}.` }],
         };
+      }
+
+      // `session` is the whole persona switch: the directives read this record
+      // on every prompt, the documents stay untouched, and `none` clears it.
+      if (arguments_.session === true) {
+        const { persona, key } = setSessionPersona(clearing ? PERSONA_NONE : role.id, arguments_.projectDir ?? process.cwd(), arguments_.sessionId);
+        const answer = persona
+          ? `This session runs as ${persona} (record key: ${key}). Every prompt carries it until \`/rule-persona none\`.`
+          : `Session persona cleared (record key: ${key}). Every prompt runs without one.`;
+
+        return { content: [{ type: "text", text: answer }] };
       }
 
       const result = syncRoleDocs({

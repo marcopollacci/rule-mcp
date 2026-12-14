@@ -105,3 +105,19 @@ test("an unknown role is refused and writes nothing", async () => {
   assert.match(answer.content[0].text, /Unknown role/u, "the tool names the mistake");
   assert.equal(readSessionPersona(project), "", "and the session has no persona");
 });
+
+test("an unknown role is refused in session mode too", async () => {
+  // `/rule-persona help` on a host that cannot answer help itself reaches the
+  // model as an ordinary argument. The command body asks for the persona list,
+  // and the tool has to enforce it: writing "help" as a persona made the
+  // session run as a role that does not exist.
+  const { callTool } = await import("../../tools/router/index.js");
+  const project = join(home, "unknown-session");
+
+  const answer = await callTool("rule_tool_impersonation", { role: "help", session: true, projectDir: project });
+
+  assert.equal(answer.isError, true, "the tool refuses the write");
+  assert.match(answer.content[0].text, /Unknown role "help"/u, "the tool names the mistake");
+  assert.match(answer.content[0].text, /Available: .*security/u, "and lists the roles it knows");
+  assert.equal(readSessionPersona(project), "", "and the session has no persona");
+});
