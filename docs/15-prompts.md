@@ -9,22 +9,22 @@ Claude Code gets `/rule-*` command files with the same names. The install hides 
 
 ### Reusable
 
-| Prompt           | Arguments            | Description                                                                                                                                                                        |
-| ---------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/rule-adr`      | [options]            | Write an ADR via rule_tool_process_adr, then offer /rule-keep so the decision lands in the export decision-cache                                                                   |
-| `/rule-area`     | `<area>` `<request>` | Route a request to one area: ai, backend, data, devops, frontend, meta, platform, process, styleguide, toolchain, ui                                                               |
-| `/rule-compress` | [options]            | Run rule_tool_compress: sole engine for prompt/context preprocessing and prose postprocessing                                                                                      |
-| `/rule-export`   | [options]            | Distill the current project: session map, idempotent telemetry merge, .flight emit (keep by default), then interview dubious decisions into the export decision-cache              |
-| `/rule-git`      | [options]            | Audit the feature history and normalize it: Conventional Commit violations, merge commits, and (with --force) merge-commit removal - every rewrite behind a confirmation gate      |
-| `/rule-handoff`  | [options]            | Produce a compressed context handoff (ADR summary + git context) to resume in a new session, commiting pending work as scoped Conventional Commits first.                          |
-| `/rule-handon`   | [options]            | Resume: verify the last handoff against the repository as it is now, archive what finished, and propose the next workstream                                                        |
-| `/rule-init`     | [options]            | Prepare a project end to end: git hooks, recorder directory, tokensave, dependency pins, then scaffold the missing config and toolchain                                            |
-| `/rule-keep`     | [options]            | Confirm one decision into the export decision-cache via rule_tool_keep                                                                                                             |
-| `/rule-lead`     | `<persona>`          | Impersonate a persona, interview for a team, and lead it over the intercom paradigm: select members, confirm setup, assign, review, integrate, tick                                |
-| `/rule-persona`  | `<persona>`          | Impersonate a persona for the rest of the session: ai, architect, backend, data, design, devops, docs, frontend, i18n, oss, product, qa, reviewer, security, simplicity, team-lead |
-| `/rule-stats`    | [options]            | Read local telemetry via rule_tool_stats: calls, cache hits, tokens, latency                                                                                                       |
-| `/rule-update`   | [options]            | Apply an available server update explicitly, and report what changed                                                                                                               |
-| `/rule-usage`    | [options]            | Declare a usage sidecar via rule_tool_usage when no transcript is available                                                                                                        |
+| Prompt           | Arguments            | Description                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/rule-adr`      | [options]            | Write an ADR via rule_tool_process_adr, then offer /rule-keep so the decision lands in the export decision-cache                                                                                                                                                                                                                                                                                                    |
+| `/rule-area`     | `<area>` `<request>` | Route a request to one area: ai, backend, data, devops, frontend, meta, platform, process, styleguide, toolchain, ui                                                                                                                                                                                                                                                                                                |
+| `/rule-compress` | [options]            | Run rule_tool_compress: sole engine for prompt/context preprocessing and prose postprocessing                                                                                                                                                                                                                                                                                                                       |
+| `/rule-export`   | [options]            | Distill the current project: session map, idempotent telemetry merge, .flight emit (keep by default), then interview dubious decisions into the export decision-cache                                                                                                                                                                                                                                               |
+| `/rule-git`      | [options]            | Audit the feature history and normalize it: Conventional Commit violations, merge commits, and (with --force) merge-commit removal - every rewrite behind a confirmation gate                                                                                                                                                                                                                                       |
+| `/rule-handoff`  | [options]            | Produce a compressed context handoff (ADR summary + git context) to resume in a new session, commiting pending work as scoped Conventional Commits first.                                                                                                                                                                                                                                                           |
+| `/rule-handon`   | [options]            | Resume: verify the last handoff against the repository as it is now, archive what finished, and propose the next workstream                                                                                                                                                                                                                                                                                         |
+| `/rule-init`     | [options]            | Prepare a project end to end: git hooks, recorder directory, tokensave, dependency pins, then scaffold the missing config and toolchain                                                                                                                                                                                                                                                                             |
+| `/rule-keep`     | [options]            | Confirm one decision into the export decision-cache via rule_tool_keep                                                                                                                                                                                                                                                                                                                                              |
+| `/rule-lead`     | `<persona>`          | Impersonate a persona, interview for a team, and lead it over the intercom paradigm: select members, confirm setup, assign, review, integrate, tick                                                                                                                                                                                                                                                                 |
+| `/rule-persona`  | `<persona>`          | Impersonate a persona for the rest of the session: ai, architect, backend, business-analyst, customer-success-manager, data, design, devops, devrel-manager, docs, engineer, engineering-manager, finance-controller, frontend, i18n, legal-compliance, oss, partnerships-manager, product, product-marketing-manager, project-manager, qa, reviewer, sales-manager, security, simplicity, team-lead, ux-researcher |
+| `/rule-stats`    | [options]            | Read local telemetry via rule_tool_stats: calls, cache hits, tokens, latency                                                                                                                                                                                                                                                                                                                                        |
+| `/rule-update`   | [options]            | Apply an available server update explicitly, and report what changed                                                                                                                                                                                                                                                                                                                                                |
+| `/rule-usage`    | [options]            | Declare a usage sidecar via rule_tool_usage when no transcript is available                                                                                                                                                                                                                                                                                                                                         |
 
 ### Persona, one per role
 
@@ -37,24 +37,36 @@ word names the role from the table below. The request sets the depth of the run:
 
 The rest of the request is the optional free-text `topic`, which sets the focus of the run.
 
-| Role         | Command                              |
-| ------------ | ------------------------------------ |
-| `ai`         | `/rule-persona ai <request>`         |
-| `architect`  | `/rule-persona architect <request>`  |
-| `backend`    | `/rule-persona backend <request>`    |
-| `data`       | `/rule-persona data <request>`       |
-| `design`     | `/rule-persona design <request>`     |
-| `devops`     | `/rule-persona devops <request>`     |
-| `docs`       | `/rule-persona docs <request>`       |
-| `frontend`   | `/rule-persona frontend <request>`   |
-| `i18n`       | `/rule-persona i18n <request>`       |
-| `oss`        | `/rule-persona oss <request>`        |
-| `product`    | `/rule-persona product <request>`    |
-| `qa`         | `/rule-persona qa <request>`         |
-| `reviewer`   | `/rule-persona reviewer <request>`   |
-| `security`   | `/rule-persona security <request>`   |
-| `simplicity` | `/rule-persona simplicity <request>` |
-| `team-lead`  | `/rule-persona team-lead <request>`  |
+| Role                        | Command                                             |
+| --------------------------- | --------------------------------------------------- |
+| `ai`                        | `/rule-persona ai <request>`                        |
+| `architect`                 | `/rule-persona architect <request>`                 |
+| `backend`                   | `/rule-persona backend <request>`                   |
+| `business-analyst`          | `/rule-persona business-analyst <request>`          |
+| `customer-success-manager`  | `/rule-persona customer-success-manager <request>`  |
+| `data`                      | `/rule-persona data <request>`                      |
+| `design`                    | `/rule-persona design <request>`                    |
+| `devops`                    | `/rule-persona devops <request>`                    |
+| `devrel-manager`            | `/rule-persona devrel-manager <request>`            |
+| `docs`                      | `/rule-persona docs <request>`                      |
+| `engineer`                  | `/rule-persona engineer <request>`                  |
+| `engineering-manager`       | `/rule-persona engineering-manager <request>`       |
+| `finance-controller`        | `/rule-persona finance-controller <request>`        |
+| `frontend`                  | `/rule-persona frontend <request>`                  |
+| `i18n`                      | `/rule-persona i18n <request>`                      |
+| `legal-compliance`          | `/rule-persona legal-compliance <request>`          |
+| `oss`                       | `/rule-persona oss <request>`                       |
+| `partnerships-manager`      | `/rule-persona partnerships-manager <request>`      |
+| `product-marketing-manager` | `/rule-persona product-marketing-manager <request>` |
+| `product`                   | `/rule-persona product <request>`                   |
+| `project-manager`           | `/rule-persona project-manager <request>`           |
+| `qa`                        | `/rule-persona qa <request>`                        |
+| `reviewer`                  | `/rule-persona reviewer <request>`                  |
+| `sales-manager`             | `/rule-persona sales-manager <request>`             |
+| `security`                  | `/rule-persona security <request>`                  |
+| `simplicity`                | `/rule-persona simplicity <request>`                |
+| `team-lead`                 | `/rule-persona team-lead <request>`                 |
+| `ux-researcher`             | `/rule-persona ux-researcher <request>`             |
 
 ## Related pages
 

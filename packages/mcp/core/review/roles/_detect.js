@@ -54,16 +54,23 @@ export function detectRole(prompt, overlays = []) {
   // "become unfettered".
   const wordBoundary = (word) => new RegExp(String.raw`\b${word.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)}\b`);
   const framed = PERSONA_FRAMES.some((frame) => wordBoundary(frame).test(text));
+  const matches = [];
 
   for (const role of activeRoles(overlays)) {
     for (const name of roleNames(role)) {
-      if (!wordBoundary(name).test(text)) {
-        continue;
-      }
-
-      if (name.includes(" ") || framed) {
-        return role;
+      if (wordBoundary(name).test(text)) {
+        matches.push({ role, name });
       }
     }
   }
+
+  // A specific multi-word name wins over a single-word id it contains, so
+  // "security engineer" stays security and does not become the generic engineer.
+  const specific = matches.filter(({ name }) => name.includes(" ")).sort((a, b) => b.name.length - a.name.length);
+
+  if (specific.length > 0) {
+    return specific[0].role;
+  }
+
+  return framed ? matches[0]?.role : undefined;
 }
