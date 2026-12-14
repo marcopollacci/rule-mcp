@@ -48,6 +48,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **cli**: split the help emitter and tests under the file-size cap (`53d4a00`)
 - **installer**: drop commit attribution and move Codex back to prompts (`2d8f400`)
 - **ci**: keep the commit-scopes helper under the line cap (`0286e4a`)
 
