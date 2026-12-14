@@ -7,7 +7,7 @@
 
 import { allAgents } from "../../../cli/installers/_catalog.js";
 import { activeRoles } from "../../review/roles/index.js";
-import { PERSONA_DISPATCH_NAME } from "@mcp/prompts/_registry.js";
+import { PERSONA_DISPATCH_NAME } from "../../../prompts/_registry.js";
 import { personaImpersonationBody, personaPlanningBody } from "./_personas.js";
 import { sidecarBody } from "./_bodies-sidecar.js";
 import { leadBody } from "./_bodies-lead.js";
@@ -53,7 +53,7 @@ export function personaCommands(name) {
   if (name === LEAD_COMMAND) {
     return {
       name,
-      description: "Impersonate a persona for the whole session and lead a team over the intercom paradigm",
+      description: "Impersonate a persona, interview for a team, and lead it over the intercom paradigm",
       argumentHint: "<persona>",
       body: leadBody({ personas }),
     };

@@ -6,15 +6,13 @@
  * has an implementation behind it.
  */
 
-import { acknowledgeItems, bindMember, closeTeam, createTeam, readTeam, spawnPlan } from "../../core/team/index.js";
-import { assignStep, leadRefusal, submitStep } from "./_assign.js";
+import { acknowledgeItems, closeTeam, createTeam, readTeam, spawnPlan, teamSetup } from "../../core/team/index.js";
+import { assignStep, leadRefusal, submitStep, TEAM_ACTIONS } from "./_assign.js";
 import { reassignStep } from "./_reassign.js";
 import { createAnswer, spawnAnswer } from "./_answers.js";
 import { verdictAnswer } from "./_verdict-answer.js";
-import { hardEdgeRefusal, proposeRole } from "./_plan-gates.js";
-
-/** The actions this workstream answers, and the ones a later workstream owns. */
-const IMPLEMENTED = new Set(["create", "join", "assign", "submit", "spawn", "verdict", "reassign", "close"]);
+import { configuredPrefixes, hardEdgeRefusal, proposeRole } from "./_plan-gates.js";
+import { joinAnswer } from "./_join.js";
 
 /**
  * Run one action.
@@ -26,8 +24,14 @@ export function runTeamAction(arguments_) {
   const repository = arguments_.repository ?? ".";
   const fail = (text) => ({ text, isError: true });
 
-  if (!IMPLEMENTED.has(arguments_.action)) {
+  if (!TEAM_ACTIONS.includes(arguments_.action)) {
     return fail(`${arguments_.action} is not a team action`);
+  }
+
+  if (arguments_.action === "setup") {
+    const result = teamSetup(arguments_);
+
+    return { text: JSON.stringify(result, null, 2), isError: !result.ok };
   }
 
   if (arguments_.action === "reassign") {
@@ -64,18 +68,7 @@ export function runTeamAction(arguments_) {
   }
 
   if (arguments_.action === "join") {
-    const joined = bindMember({
-      repository,
-      teamId: arguments_.teamId,
-      name: arguments_.member ?? "",
-      host: arguments_.host ?? "",
-      runtime: arguments_.runtime ?? "local",
-      sessionId: arguments_.sessionId ?? "",
-    });
-
-    return joined.ok
-      ? { text: `${arguments_.member} joined as ${arguments_.host}:${arguments_.runtime ?? "local"}:${arguments_.sessionId}.`, isError: false }
-      : fail(joined.reason);
+    return joinAnswer(arguments_);
   }
 
   if (arguments_.action === "submit") {
@@ -130,7 +123,7 @@ export function runTeamAction(arguments_) {
     member: arguments_.member ?? "",
     plan: arguments_.plan ?? "",
     step: arguments_.step ?? "",
-    prefixes: arguments_.prefixes ?? [],
+    prefixes: arguments_.prefixes ?? configuredPrefixes({ repository, role: record?.members.find((entry) => entry.name === arguments_.member)?.role }),
   });
 
   if (!assigned.ok) {

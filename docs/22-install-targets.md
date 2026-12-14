@@ -11,7 +11,7 @@ The other hosts get the MCP configuration and use the same prompts through the s
 | `--agent`     | Command files                   | Transport             | Notes                                                                                                                     |
 | ------------- | ------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `claude`      | yes: args (global)              | stdio                 |                                                                                                                           |
-| `codex`       | yes: args (global)              | stdio                 |                                                                                                                           |
+| `codex`       | yes: skill (global)             | stdio                 |                                                                                                                           |
 | `cursor`      | yes: args (project)             | stdio                 |                                                                                                                           |
 | `copilot`     | yes: skill (global)             | stdio                 |                                                                                                                           |
 | `gemini`      | yes: gemini (global)            | stdio                 |                                                                                                                           |

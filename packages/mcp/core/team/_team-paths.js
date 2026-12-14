@@ -6,7 +6,7 @@
  * with two owners is a team-file mistake, and a guess would hide it.
  */
 
-import { matchesGlob } from "node:path";
+import { isAbsolute, matchesGlob } from "node:path";
 
 /**
  * Whether a repository-relative path sits under one prefix.
@@ -20,6 +20,10 @@ import { matchesGlob } from "node:path";
  * @returns {boolean}
  */
 export function underPrefix(path, prefix) {
+  if (prefix === ".") {
+    return path !== "" && !isAbsolute(path) && !path.includes("\\") && !path.split("/").includes("..");
+  }
+
   if (prefix.includes("*")) {
     return matchesGlob(path, prefix);
   }

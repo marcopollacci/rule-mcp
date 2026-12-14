@@ -12,7 +12,7 @@ This page does not list directories. They change with the machine and the agent.
 | Target                 | Agent      | Format     | Scope   | Prefixes MCP prompts |
 | ---------------------- | ---------- | ---------- | ------- | -------------------- |
 | Claude Code            | `claude`   | `args`     | global  | yes                  |
-| Codex CLI              | `codex`    | `args`     | global  | no                   |
+| Codex CLI              | `codex`    | `skill`    | global  | no                   |
 | GitHub Copilot CLI     | `copilot`  | `skill`    | global  | no                   |
 | VS Code (Copilot Chat) | `vscode`   | `prompt`   | global  | yes                  |
 | Pi                     | `pi`       | `args`     | global  | no                   |

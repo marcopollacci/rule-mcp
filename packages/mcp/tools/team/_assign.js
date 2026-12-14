@@ -18,7 +18,7 @@ export { reassignStep } from "./_reassign.js";
 export { hardEdgeRefusal, proposeRole } from "./_plan-gates.js";
 
 /** The actions one team tool call may name. */
-export const TEAM_ACTIONS = /** @type {const} */ (["create", "join", "assign", "submit", "spawn", "verdict", "reassign", "acknowledge", "close"]);
+export const TEAM_ACTIONS = /** @type {const} */ (["setup", "create", "join", "assign", "submit", "spawn", "verdict", "reassign", "acknowledge", "close"]);
 
 /** The actions only the lead session may call. */
 export const LEAD_ACTIONS = /** @type {const} */ (["assign", "reassign", "close"]);
@@ -80,7 +80,7 @@ export function assignStep({ repository, teamId, caller, member, plan, step, pre
     return { ok: false, reason: `no team called "${teamId}" is recorded for this repository` };
   }
 
-  if (caller !== record.lead.sessionId) {
+  if (!record.lead.sessionId || caller !== record.lead.sessionId) {
     return { ok: false, reason: `only the lead session (${record.lead.sessionId}) may assign; this call comes from ${caller}` };
   }
 
@@ -121,5 +121,7 @@ export function leadRefusal(record, action, caller) {
     return "no team is recorded here, so there is no lead to ask";
   }
 
-  return caller === record.lead.sessionId ? null : `only the lead session (${record.lead.sessionId}) may ${action}; this call comes from ${caller}`;
+  return record.lead.sessionId && caller === record.lead.sessionId
+    ? null
+    : `only the lead session (${record.lead.sessionId ?? "not joined"}) may ${action}; this call comes from ${caller}`;
 }

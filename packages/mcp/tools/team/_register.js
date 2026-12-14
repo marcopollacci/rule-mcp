@@ -18,10 +18,10 @@ import { TEAM_ACTIONS } from "./_assign.js";
 
 const TeamSchema = z.object({
   action: z.enum(TEAM_ACTIONS).describe("What to do: create a team, join it, assign a step, submit it, print a spawn command, close it, or one of the later actions"),
-  repository: z.string().optional().default(".").describe("Repository root the team works in"),
+  repository: z.string().min(1).describe("Repository root the team works in; never defaults to the server cwd"),
   teamId: z.string().optional().describe("The team this call is about"),
   caller: z.string().optional().describe("The caller's native session id, which is what the lead check compares"),
-  member: z.string().optional().describe("A member name, for assign"),
+  member: z.string().optional().describe("The reserved member name; with join, omit it to bind the reserved lead"),
   plan: z.string().optional().describe("The plan file the step belongs to"),
   step: z.string().optional().describe("The step id, as rule_tool_next resolves it"),
   planPath: z.string().optional().describe("With assign: the plan file, so the step's own text can propose a role"),
@@ -41,11 +41,25 @@ const TeamSchema = z.object({
   next: z.string().optional().describe("With verdict: the one instruction the peer runs next, which is the third fact of the verdict shape"),
   ids: z.array(z.string()).optional().describe("With acknowledge: the item ids the injection named, which reading it is not"),
   prefixes: z.array(z.string()).optional().describe("The member's path prefixes for this step"),
-  lead: z.object({ host: z.string(), runtime: z.string(), sessionId: z.string() }).optional().describe("The lead, for create"),
+  lead: z
+    .object({ host: z.string(), runtime: z.string().optional(), sessionId: z.string().nullable().optional() })
+    .optional()
+    .describe("The reserved lead; native session identity is bound at join"),
   members: z
-    .array(z.object({ name: z.string(), role: z.string(), host: z.string(), runtime: z.string().optional(), isolation: z.enum(["worktree", "shared"]) }))
+    .array(
+      z.object({
+        name: z.string(),
+        role: z.string(),
+        host: z.string(),
+        runtime: z.string().optional(),
+        isolation: z.enum(["worktree", "shared"]),
+        worktree: z.string().optional(),
+      }),
+    )
     .optional()
     .describe("Reserved members, for create"),
+  roles: z.record(z.string(), z.array(z.string())).optional().describe("With setup: the writable project-relative path prefixes for each selected role"),
+  confirm: z.boolean().optional().describe("With setup: save only after the user confirmed the preview; otherwise return questions or a read-only preview"),
 });
 
 /** The tool result shape. */
@@ -56,7 +70,7 @@ export function registerTeamTool() {
   registerTool({
     name: "rule_tool_team",
     entry: "action",
-    description: "Run one team action over the file ledger: create, join, assign, submit, spawn, verdict, reassign or close. Assign, reassign and close are lead-only.",
+    description: "Interview and set up a team, or run one team action: create, join, assign, submit, spawn, verdict, reassign or close. Assign, reassign and close are lead-only.",
     zodSchema: TeamSchema,
     advertise: ["action"],
     handler: async (arguments_) => {

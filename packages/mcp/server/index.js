@@ -15,14 +15,11 @@
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { ListToolsRequestSchema, CallToolRequestSchema, ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { pkg as package_ } from "../cli/paths/index.js";
 import { registerCompletionHandler } from "./_completions.js";
-import { rememberClient } from "./_client-info.js";
+import { registerToolHandlers } from "./_tool-handlers.js";
 import { registerResourceHandlers } from "./_resource-handlers.js";
 import { registerPromptHandlers } from "./_prompt-handlers.js";
-import { listTools, callTool } from "../tools/router/index.js";
-import { decorateWithTokensave } from "../core/agents/_token-pipeline.js";
 
 /** @type {Server|null} */
 let serverInstance = null;
@@ -55,24 +52,7 @@ export function createServer() {
 
   // ── Tool handlers ──────────────────────────────────────────────
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => {
-    return { tools: listTools() };
-  });
-
-  server.setRequestHandler(CallToolRequestSchema, async (request) => {
-    const { name, arguments: arguments_ } = request.params;
-
-    rememberClient(server);
-
-    if (!name) {
-      throw new McpError(ErrorCode.InvalidParams, "Tool name is required");
-    }
-
-    const result = await callTool(name, arguments_ ?? {});
-    // Token-efficiency decoration happens at the MCP boundary only: internal
-    // callers (CLI, tests, gateway) keep raw payloads.
-    return decorateWithTokensave(name, result, arguments_ ?? {});
-  });
+  registerToolHandlers(server);
 
   registerResourceHandlers(server);
 

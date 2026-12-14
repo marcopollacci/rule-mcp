@@ -32,7 +32,7 @@ export function taskPrompt(name, args, user) {
       // plan): the persona argument replaces the placeholder the command keeps.
       const text = leadBody({ personas: activeRoles().map(({ id }) => id) }).replaceAll("$ARGUMENTS", String(args?.persona ?? "").trim() || "none");
 
-      return { name, description: "Lead a team over the intercom paradigm: assign, wait, review, integrate, tick", messages: user(text) };
+      return { name, description: "Interview for a team, then assign, wait, review, integrate and tick", messages: user(text) };
     }
 
     case "rule-handon": {

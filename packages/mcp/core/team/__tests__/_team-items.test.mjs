@@ -7,15 +7,39 @@
  */
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, test } from "node:test";
 
-import { acknowledge, injectionFor, item, markDelivered, owedBy, UNDELIVERED_AFTER_MS } from "../_team-items.js";
+// The acknowledgment test writes a team record, so the home is fixed for the
+// whole file before any module reads it.
+const home = mkdtempSync(join(tmpdir(), "rule-mcp-team-items-"));
+const saved = { RULE_MCP_HOME: process.env.RULE_MCP_HOME, HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE };
+
+process.env.RULE_MCP_HOME = home;
+process.env.HOME = home;
+process.env.USERPROFILE = home;
+
+const { acknowledge, injectionFor, item, markDelivered, owedBy, UNDELIVERED_AFTER_MS } = await import("../_team-items.js");
+
+after(() => {
+  for (const [key, value] of Object.entries(saved)) {
+    if (value === undefined) {
+      delete process.env[key];
+    } else {
+      process.env[key] = value;
+    }
+  }
+
+  rmSync(home, { recursive: true, force: true });
+});
 
 const member = (items) => ({ name: "backend-a", items });
 
 test("an item needs an id and one of the three kinds", () => {
   assert.throws(() => item({ id: " ", kind: "note" }), /needs an id/u);
-  assert.throws(() => item({ id: "itm_1", kind: "rumour" }), /one of assignment, verdict, note/u);
+  assert.throws(() => item({ id: "itm_1", kind: "rumor" }), /one of assignment, verdict, note/u);
   assert.equal(item({ id: "itm_1", kind: "assignment", text: "read WS1-T2" }).state, "pending");
 });
 

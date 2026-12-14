@@ -78,6 +78,15 @@ export function bindingRefusal(member, binding) {
     return "a binding needs a host and a session id";
   }
 
+  if (
+    current === "" &&
+    member?.host &&
+    (String(member.host).toLowerCase() !== String(binding.host).toLowerCase() ||
+      String(member.runtime ?? "local").toLowerCase() !== String(binding.runtime ?? "local").toLowerCase())
+  ) {
+    return `this identity is reserved for ${member.host}:${member.runtime ?? "local"}; join from that host and runtime`;
+  }
+
   if (current !== "" && current !== next) {
     return `this member is bound to ${current}; a different host or runtime is another member, not an overwrite`;
   }

@@ -14,6 +14,8 @@
  * nothing, which the analysis recorded as a fact of every chat channel.
  */
 
+import { nativeSessionHint } from "./_native-session.js";
+
 /** What each host can start, and how. */
 export const SPAWN = {
   claude: { kind: "command", binary: "claude" },
@@ -24,16 +26,18 @@ export const SPAWN = {
 };
 
 /**
- * The bootstrap a worker reads first.
+ * The bootstrap a worker reads first. It names every argument `join` reads, since
+ * a join without the session id binds nothing.
  *
- * @param {{ teamId: string, name: string, role: string, setup?: string }} options
+ * @param {{ teamId: string, name: string, role: string, host?: string, runtime?: string, setup?: string }} options
  * @returns {string}
  */
-export function bootstrapFor({ teamId, name, role, setup }) {
+export function bootstrapFor({ teamId, name, role, host, runtime = "local", setup }) {
   return [
     `You are ${name}, the ${role} member of team ${teamId}.`,
-    `Read your ledger first: \`rule_tool_team\` with action=join, caller=<your session id>, member=${name}.`,
-    "Then acknowledge the items you were given and do the step they name. Do not run anyone else's step.",
+    `Join first: \`rule_tool_team\` with action=join, teamId=${teamId}, member=${name}, host=${host ?? "<your host>"}, runtime=${runtime}, sessionId=<your session id>.`,
+    nativeSessionHint(host),
+    "Then read your ledger, acknowledge the items you were given and do the step they name. Do not run anyone else's step.",
     ...(setup ? [`Setup the roster names for this worktree: ${setup}`] : []),
   ].join(" ");
 }
@@ -64,15 +68,26 @@ export function spawnPlan({ member, teamId, worktree, permission, settings = [],
     return { ok: false, reasons };
   }
 
-  const bootstrap = bootstrapFor({ teamId, name: member.name, role: member.role, ...(member.setup && { setup: member.setup }) });
+  const bootstrap = bootstrapFor({
+    teamId,
+    name: member.name,
+    role: member.role,
+    host: member.host,
+    ...(member.runtime && { runtime: member.runtime }),
+    ...(member.setup && { setup: member.setup }),
+  });
 
   if (surface === "desktop") {
     return { ok: true, instruction: desktopInstruction({ member, bootstrap, ...(worktree && { worktree }) }), bootstrap };
   }
 
-  const args = [member.host === "claude" ? "--name" : "-n", member.name, "-p", bootstrap];
+  // A Claude `-p` worker answers one turn and exits, and nobody answers its
+  // permission asks. `--bg` keeps a session the lead can message; Claude Code
+  // rejects it with `-p`, so the bootstrap is the positional prompt, pushed last.
+  const isClaude = member.host === "claude";
+  const args = isClaude ? ["--bg", "--name", member.name] : ["-n", member.name, "-p", bootstrap];
 
-  if (member.host === "claude" && worktree) {
+  if (isClaude && worktree) {
     args.push("--worktree", worktree);
   }
 
@@ -84,37 +99,14 @@ export function spawnPlan({ member, teamId, worktree, permission, settings = [],
     args.push("--settings", setting);
   }
 
+  if (isClaude) {
+    args.push(bootstrap);
+  }
+
   return { ok: true, command: host.binary, args, bootstrap };
 }
 
-/**
- * Why a spawn may not produce this reviewer, or null.
- *
- * A reviewer is always a new session, and it cannot hold the step it would review:
- * the auditor is not the author. The record is the only place that knows who holds
- * what, so the check reads it rather than the roster's role.
- *
- * @param {{ record: object, member: object, step: string }} options
- * @returns {string|null}
- */
-export function reviewRefusal({ record, member, step }) {
-  const holder = record?.members?.find((entry) => entry.assignment?.step === step);
-
-  if (holder?.name === member?.name) {
-    return `${holder.name} holds ${step}; a reviewer must be a session that never held the step`;
-  }
-
-  if (entryIsBound(record, member)) {
-    return `${member?.name} is already a bound session; a reviewer is spawned as a new one`;
-  }
-
-  return null;
-}
-
-/** Whether a member already carries a native session. */
-function entryIsBound(record, member) {
-  return record?.members?.some((entry) => entry.name === member?.name && typeof entry.sessionId === "string");
-}
+export { reviewRefusal } from "./_spawn-review.js";
 
 /**
  * The instruction a person follows when the worker starts in a desktop app.

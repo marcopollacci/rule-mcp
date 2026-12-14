@@ -19,10 +19,36 @@ test("the command is an argument list, and the bootstrap names team, role and th
   assert.equal(plan.ok, true);
   assert.equal(plan.command, "claude");
   assert.ok(Array.isArray(plan.args), "an array, never a shell string");
-  assert.deepEqual(plan.args.slice(0, 2), ["--name", "backend-a"]);
+  assert.deepEqual(plan.args.slice(0, 3), ["--bg", "--name", "backend-a"]);
   assert.match(plan.bootstrap, /backend member of team t1/u);
   assert.match(plan.bootstrap, /action=join/u);
   assert.doesNotMatch(plan.bootstrap, /\/(rule|team|planning)\b/u, "no slash command: a command in a prompt runs nothing");
+});
+
+test("a claude worker starts as a background session that stays alive, with the bootstrap as its prompt", () => {
+  const plan = spawnPlan({ member: row(), teamId: "t1", worktree: "w1", permission: "acceptEdits", settings: ["/tmp/s.json"] });
+
+  assert.equal(plan.args[0], "--bg", "a -p worker answers one turn and exits, so the lead cannot reach it again");
+  assert.equal(
+    plan.args.some((arg) => arg === "-p" || arg === "--print"),
+    false,
+    "Claude Code rejects --bg combined with -p",
+  );
+  assert.equal(plan.args.at(-1), plan.bootstrap, "the prompt is the positional argument, after every flag");
+});
+
+test("the bootstrap names the arguments join reads, and a claude worker is told where its session id is", () => {
+  const claude = spawnPlan({ member: row(), teamId: "t1" }).bootstrap;
+  const pi = spawnPlan({ member: row({ host: "pi" }), teamId: "t1" }).bootstrap;
+
+  for (const key of ["action=join", "teamId=t1", "member=backend-a", "host=claude", "sessionId="]) {
+    assert.ok(claude.includes(key), key);
+  }
+
+  assert.doesNotMatch(claude, /caller=/u, "join reads sessionId; a caller argument binds nothing");
+  assert.match(claude, /CLAUDE_CODE_SESSION_ID/u);
+  assert.match(pi, /host=pi/u);
+  assert.doesNotMatch(pi, /CLAUDE_CODE_SESSION_ID/u, "only the host that documents the variable is told about it");
 });
 
 test("only the flags the roster names are passed", () => {

@@ -17,6 +17,14 @@ import { findTeamFile, readTeamFile, roleForPath } from "../../core/team/index.j
 import { dependencyState, readPlans, retiredPlans } from "../handon/_plan-graph-read.js";
 import { matchStep } from "../next/_step-scan.js";
 
+/** Use the saved role scope when an assignment does not name a narrower scope. */
+export function configuredPrefixes({ repository, role }) {
+  const file = findTeamFile(repository);
+  const loaded = file === null ? { ok: false } : readTeamFile(file, new Set(activeRoles().map(({ id }) => id)));
+
+  return loaded.ok ? (loaded.document.roles[role] ?? []) : [];
+}
+
 /**
  * The role a step's own text points at, or null when nothing points.
  *

@@ -7,6 +7,9 @@ import { createMemoryStore } from "rule-mcp-shared/ports";
  * (timestamps, receipts).
  */
 export const NON_CACHEABLE = new Set([
+  // Setup generates team ids; joins mutate identities and the screen reads them live.
+  "rule_tool_team",
+  "rule_tool_state",
   // mode=interview spawns a process and returns an ephemeral port: a replayed
   // result hands the user a dead URL and skips the spawn entirely.
   "rule_tool_architect",

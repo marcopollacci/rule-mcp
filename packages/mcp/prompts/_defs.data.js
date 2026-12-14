@@ -9,8 +9,7 @@
 export const PROMPT_DEFS = [
   {
     name: "rule-lead",
-    description:
-      "Impersonate a persona for the whole session and lead a team over the intercom paradigm: assign one step, wait, hand the submit to a fresh reviewer, integrate, tick",
+    description: "Impersonate a persona, interview for a team, and lead it over the intercom paradigm: select members, confirm setup, assign, review, integrate, tick",
     arguments: [
       {
         name: "persona",

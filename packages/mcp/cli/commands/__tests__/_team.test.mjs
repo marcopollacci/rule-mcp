@@ -78,7 +78,7 @@ test("spawn --dry-run prints every command and starts nothing", () => {
   const { code, out } = capture(() => teamSpawnCommand({ projectDir: repository, dryRun: true }));
 
   assert.equal(code, 0);
-  assert.match(out, /^claude --name backend-a -p /u, "the command is printed as an argv a person can read");
+  assert.match(out, /^claude --bg --name backend-a /u, "the command is printed as an argv a person can read");
   assert.match(out, /action=join/u, "and it carries the bootstrap");
   assert.doesNotMatch(out, /started as pid/u, "nothing started");
 });

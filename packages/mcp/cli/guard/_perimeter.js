@@ -10,8 +10,9 @@
  */
 
 import { isCommitCommand } from "../../core/agents/_hook-commands.js";
+import { checkoutRoot } from "../../core/session/_repository-root.js";
 import { perimeterVerdict, teamOfSession } from "../../core/team/index.js";
-import { isAbsolute, join } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 
 import { filePathsOf } from "./_payload.js";
 import { ask } from "./_verdict.js";
@@ -27,21 +28,24 @@ import { ask } from "./_verdict.js";
  * @returns {object|null}
  */
 export function perimeterAsk(payload = {}) {
-  const root = typeof payload.cwd === "string" ? payload.cwd : "";
+  const cwd = typeof payload.cwd === "string" ? payload.cwd : "";
   const files = filePathsOf(payload);
 
-  if (root === "" || files.length === 0) {
+  if (cwd === "" || files.length === 0) {
     return null;
   }
 
+  // Prefixes are relative to the checkout that writes the file, which a `cd`
+  // does not move; the team itself is found through the repository.
+  const root = checkoutRoot(cwd) ?? resolve(cwd);
   const found = teamOfSession(root, payload.session_id ?? payload.sessionId);
 
   // A patch names several files, so every one of them has to stay inside the
   // prefixes: the first that does not is the one worth asking about. A payload
-  // names them relative to the session's directory, which is the root here, so
-  // they are resolved against it before anything compares them.
+  // names them relative to the session's directory, so they are resolved
+  // against it before anything compares them.
   for (const named of files) {
-    const file = isAbsolute(named) ? named : join(root, named);
+    const file = isAbsolute(named) ? named : join(cwd, named);
     const verdict = perimeterVerdict({ found, file, root });
 
     if (verdict.decision === "ask") {
