@@ -77,6 +77,8 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: update the pending ADR references after landing (`8684d24`)
+- **adr**: number pending ADRs on landing (`ceae2c9`)
 - **sidecar**: verify the team setup and codex skills worktree as PASS (`7da7ee4`)
 - **docs**: fix stale references, handoff placeholders and sidecar verdict (`7271789`)
 - **adr**: record the five decisions this feature took (`ab21724`)
