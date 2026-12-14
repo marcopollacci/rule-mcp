@@ -2,7 +2,17 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { COMMAND_TARGETS, FORMATS, FORMAT_EXT, commandHelp, ctx, listAgentCommands, renderAgentCommand, renderAgentCommandFiles, suppressesMcpPrompts } from "./_targets.fixture.mjs";
+import {
+  COMMAND_TARGETS,
+  FORMATS,
+  FORMAT_EXT,
+  commandHelp,
+  ctx,
+  listAgentCommands,
+  renderAgentCommand,
+  renderAgentCommandFiles,
+  suppressesMcpPrompts,
+} from "./_targets.fixture.mjs";
 
 console.log("agent command targets test: rendering");
 

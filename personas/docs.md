@@ -12,7 +12,7 @@ skills:
   - "commit-driven doc maintenance"
   - "plain-language editing"
 evidenceSkills:
-    - "rule-styleguide-markdown"
+  - "rule-styleguide-markdown"
   - "rule-process-readme"
   - "rule-process-adr"
   - "rule-styleguide-javascript"
