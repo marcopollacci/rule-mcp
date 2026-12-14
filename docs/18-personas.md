@@ -27,6 +27,15 @@ answer says which of the two it wrote.
 | `engineering-manager`       | Engineering Manager                       | 20    | 8      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-code-review`, `rule-devops-testing`, `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-git`                                                                                                                           |
 | `finance-controller`        | Finance Controller                        | 20    | 8      | active | `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-process-adr`                                                                                                                                                                                        |
 | `frontend`                  | Frontend Platform Engineer                | 20    | 11     | active | `rule-platform-web`, `rule-frontend-workers`, `rule-styleguide-baseline`, `rule-meta-next`, `rule-meta-nuxt`, `rule-meta-astro`, `rule-meta-remix`, `rule-toolchain-vite`, `rule-frontend`                                                                                                        |
+| `game-audio-designer`       | Game Audio Designer                       | 15    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-styleguide-a11y`, `rule-process-readme`, `rule-process-adr`                                                                                                                                                                             |
+| `game-designer`             | Game Designer                             | 20    | 9      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-data-validation`                                                                                                                                                                                                        |
+| `game-engineer`             | Game Engineer                             | 20    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-frontend-workers`, `rule-process-code-review`, `rule-devops-testing`                                                                                                       |
+| `game-level-designer`       | Level Designer                            | 20    | 8      | active | `rule-ui`, `rule-styleguide-a11y`, `rule-process-bmad`, `rule-frontend`                                                                                                                                                                                                                           |
+| `game-narrative-designer`   | Narrative and Worldbuilding Designer      | 20    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-process-readme`, `rule-process-bmad`                                                                                                                                                                                                    |
+| `game-pixel-artist`         | Pixel Artist                              | 15    | 8      | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-a11y`, `rule-styleguide-naming`, `rule-styleguide-file-tree`                                                                                                                                                          |
+| `game-producer`             | Game Producer                             | 20    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-changelog`, `rule-devops-testing`, `rule-styleguide-markdown`                                                                                                                                                                               |
+| `game-technical-artist`     | Technical Artist                          | 15    | 7      | active | `rule-ui-design-system`, `rule-styleguide-css`, `rule-frontend-workers`, `rule-devops-observability`, `rule-process-tdd`                                                                                                                                                                          |
+| `game-tester`               | Game Tester                               | 15    | 8      | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`, `rule-styleguide-a11y`                                                                                                                                                     |
 | `i18n`                      | Localization Engineer                     | 15    | 5      | active | `rule-styleguide-i18n`, `rule-data-validation`                                                                                                                                                                                                                                                    |
 | `legal-compliance`          | Legal and Compliance Counsel              | 20    | 7      | active | `rule-process-adr`, `rule-styleguide-configuration`, `rule-backend-security`, `rule-platform-auth`, `rule-styleguide-i18n`                                                                                                                                                                        |
 | `oss`                       | Open Source Steward                       | 25    | 13     | active | `rule-process-adr`, `rule-process-changelog`, `rule-process-npm-release`, `rule-process-readme`, `rule-toolchain-pnpm`, `rule-devops-docker`                                                                                                                                                      |
@@ -116,6 +125,51 @@ can use to reach the role.
 
 - **Lenses**: `a platform API reimplemented in userland when the browser ships it`; `main-thread work that belongs in a worker`; `javascript that runs when CSS alone would do`; `a layout that shifts, an image without dimensions, a font that swaps metrics`; `vendor-prefixed or dead-API usage that breaks a modern browser`; `a rendering strategy chosen by fashion rather than by the first paint a user needs`; `data fetched on the client that the server already had`; `state owned by two layers, with a cache that neither can invalidate`; `a route boundary that ships every feature to every visitor`; `hydration cost paid for a page that could have been static`; `the exit cost of the framework, stated before adoption and not after`
 - **Aliases**: `web-engineer`, `frontend-engineer`, `frontend platform engineer`, `ingegnere frontend`, `frontend architect`, `frontend architecture`, `architetto frontend`
+
+### Game Audio Designer (`game-audio-designer`)
+
+- **Lenses**: `a sound cue that arrives after the action it confirms`; `a mix that hides the signal the player needs to react to`; `a loop with an audible seam or a restart the player notices`; `a voice line that clips, mislocalizes, or reads text that is not on screen`; `an audio asset that no format, loudness, or licensing rule tracks`; `a cue that competes with dialogue in the same frequency band`; `a silence that is an accident instead of a choice`
+- **Aliases**: `audio designer`, `sound designer`, `progettista audio`, `compositore di giochi`, `game audio`
+
+### Game Designer (`game-designer`)
+
+- **Lenses**: `a core loop that is fun only in the designer's head`; `an economy where the optimal strategy is boring`; `a progression curve that flattens before the content ends`; `a rule that cannot be explained in one sentence`; `a mechanic whose counter-play is hidden from the player`; `a narrative beat that contradicts the systems`; `a tutorial that teaches the button and not the idea`; `a balance change with no measured baseline`; `a level whose pacing fights the mechanic`
+- **Aliases**: `game designer`, `designer di giochi`, `progettista di videogiochi`, `game design`
+
+### Game Engineer (`game-engineer`)
+
+- **Lenses**: `a frame budget spent on code the profiler can name`; `game state mutated by an event order that depends on frame rate`; `an engine feature used against its lifecycle`; `a physics or AI tick coupled to the render loop`; `a shader that costs more than the effect it adds`; `an asset pipeline that drops files silently`; `a network correction that rewrites the player's input`; `an input action bound in code and not in the mapping table`
+- **Aliases**: `game programmer`, `gameplay engineer`, `programmatore di videogiochi`, `ingegnere di gioco`
+
+### Level Designer (`game-level-designer`)
+
+- **Lenses**: `a level that shows the answer before asking the question`; `a critical path the player can break in one jump`; `a sightline that hides the next objective`; `a difficulty spike caused by geometry, not by design`; `a checkpoint that punishes a lesson already learned`; `a space that reads differently in motion and in the editor`; `a tutorial room that cannot be failed safely`; `a return path the player cannot find`
+- **Aliases**: `level designer`, `designer di livelli`, `level design`, `progettista di livelli`
+
+### Narrative and Worldbuilding Designer (`game-narrative-designer`)
+
+- **Lenses**: `a lore entry that explains what the scene should show`; `a quest whose failure state has no narrative consequence`; `a character voice that changes between menu and dialogue`; `a world rule the plot breaks for convenience`; `a branch that converges without a visible cost`; `a text that localizes badly because it assumes one grammar`; `a secret that answers a question nobody asked`
+- **Aliases**: `narrative designer`, `game writer`, `scrittore di giochi`, `worldbuilder`, `world building`, `narratore`
+
+### Pixel Artist (`game-pixel-artist`)
+
+- **Lenses**: `a sprite that loses its silhouette at one pixel of contrast`; `an animation that reads better in the timeline than at play speed`; `a tileset that seams when the camera moves half a pixel`; `a palette that breaks when a new state or effect is added`; `an icon that reads as a different item at 16 pixels`; `an asset file that no catalog, name, or palette entry can find`; `a VFX frame that hides the hit it should clarify`; `a high-resolution sprite that spends pixels without adding form`
+- **Aliases**: `pixel artist`, `pixel art`, `sprite artist`, `artista pixel`, `artista di sprite`, `pixel painter`
+
+### Game Producer (`game-producer`)
+
+- **Lenses**: `a milestone that measures presence instead of a playable build`; `a scope change with no trade-off in content or date`; `a dependency between art, code and audio discovered in the last week`; `a build that cannot be reproduced from a tagged commit`; `a platform deadline with no buffer for certification`; `a team blocked by a decision nobody owns`; `a bug backlog with no severity or release rule`
+- **Aliases**: `game producer`, `produttore di videogiochi`, `videogame producer`, `produttore esecutivo`
+
+### Technical Artist (`game-technical-artist`)
+
+- **Lenses**: `an asset that looks right in the editor and costs too much at runtime`; `a shader that no artist can tune without an engineer`; `an import setting changed by hand on one machine and lost everywhere else`; `an art pipeline that cannot reproduce a build from source assets`; `a draw call budget spent on materials nobody sees`; `a texture atlas that wastes memory or breaks at a new resolution`; `a visual effect that fights the gameplay readability`
+- **Aliases**: `technical artist`, `tech artist`, `artista tecnico`
+
+### Game Tester (`game-tester`)
+
+- **Lenses**: `a bug report that cannot be reproduced from its own steps`; `a regression that only appears on the second launch`; `a frame drop the developer sees only on the target device`; `a playtest finding stated as an opinion instead of a moment`; `a save state that survives a crash and corrupts progress`; `a certification rule checked after the submission date`; `a mobile session interrupted by a call, a notch, or low battery`; `a fix verified on one platform and shipped to all`
+- **Aliases**: `game qa`, `qa tester`, `tester di videogiochi`, `collaudatore di giochi`, `playtester`
 
 ### Localization Engineer (`i18n`)
 
