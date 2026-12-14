@@ -77,6 +77,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **sidecar**: verify the team setup and codex skills worktree as PASS (`7da7ee4`)
 - **docs**: fix stale references, handoff placeholders and sidecar verdict (`7271789`)
 - **adr**: record the five decisions this feature took (`ab21724`)
 - **census**: regenerate the pages this feature changed (`72947d0`)
