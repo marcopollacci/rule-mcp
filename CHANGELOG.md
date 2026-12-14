@@ -54,6 +54,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **cli**: keep catalog and persona skills in the shared legacy sweep (`f9e2b9e`)
 - **skills**: add router skill metadata and See also links (`8bb1c8d`)
 - **directive**: keep the persona anchor within budget and read legacy state keys (`98acd55`)
 - **tools**: validate the persona role in session mode too (`6c92af1`)
