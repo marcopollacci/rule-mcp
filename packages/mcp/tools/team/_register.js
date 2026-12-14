@@ -18,7 +18,7 @@ import { TEAM_ACTIONS } from "./_assign.js";
 
 const TeamSchema = z.object({
   action: z.enum(TEAM_ACTIONS).describe("What to do: create a team, join it, assign a step, submit it, print a spawn command, close it, or one of the later actions"),
-  repository: z.string().min(1).describe("Repository root the team works in; never defaults to the server cwd"),
+  repository: z.string().optional().describe("Repository root the team works in; setup and create require it and never use the server cwd"),
   teamId: z.string().optional().describe("The team this call is about"),
   caller: z.string().optional().describe("The caller's native session id, which is what the lead check compares"),
   member: z.string().optional().describe("The reserved member name; with join, omit it to bind the reserved lead"),

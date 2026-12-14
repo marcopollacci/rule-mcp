@@ -33,6 +33,13 @@ test("setup with no repository fails instead of writing into the server cwd", as
   assert.match(JSON.stringify(missing.content), /repository/iu);
 });
 
+test("assign accepts a call without repository", async () => {
+  const answer = await callTool("rule_tool_team", { action: "assign", teamId: "missing", caller: "lead", member: "dev", plan: "p", step: "WS1-T1" });
+
+  assert.equal(answer.isError, true, "no team is recorded there");
+  assert.doesNotMatch(answer.content[0].text, /repository is required|needs an explicit repository|invalid_type/iu, "the schema accepts the lead body's assign call");
+});
+
 test("the schema exposes questions, preview, confirmation and member worktree", async () => {
   const questions = await callTool("rule_tool_team", { action: "setup", repository: home });
   assert.notEqual(questions.isError, true);

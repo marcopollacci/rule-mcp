@@ -23,9 +23,14 @@ import { joinAnswer } from "./_join.js";
 export function runTeamAction(arguments_) {
   const repository = arguments_.repository ?? ".";
   const fail = (text) => ({ text, isError: true });
+  const explicitRepository = typeof arguments_.repository === "string" && arguments_.repository.trim() !== "";
 
   if (!TEAM_ACTIONS.includes(arguments_.action)) {
     return fail(`${arguments_.action} is not a team action`);
+  }
+
+  if (["setup", "create"].includes(arguments_.action) && !explicitRepository) {
+    return fail(`${arguments_.action} needs an explicit repository; the server cwd is never used`);
   }
 
   if (arguments_.action === "setup") {
