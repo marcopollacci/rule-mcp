@@ -20,7 +20,6 @@ export const FILE_SIZE_RATCHET = new Map([
   ["packages/mcp/core/git-hooks/_land-hooks.js", 182],
   ["packages/mcp/core/guardrails/__tests__/_false-positives.test.mjs", 158],
   ["packages/mcp/cli/__tests__/_register-handoff-branches.test.mjs", 157],
-  ["packages/mcp/cli/commands/__tests__/_targets-sync.test.mjs", 166],
   ["packages/mcp/cli/install/_hook-files.js", 223],
   ["packages/mcp/cli/setup/__tests__/_setup-index-branches.test.mjs", 219],
   ["packages/mcp/cli/setup/__tests__/_task-core-branches.test.mjs", 159],
