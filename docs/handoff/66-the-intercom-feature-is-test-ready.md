@@ -393,11 +393,11 @@ ce00a812 feat(install): one hook writer per host and the pi extension (36 second
 **Key documents:**
 
 - `docs/handoff/HANDOFF.md` (13591B, 2026-12-10)
-- `docs/adr/_pending/codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md` (1913B, 2026-12-10)
-- `docs/adr/_pending/opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md` (1911B, 2026-12-10)
-- `docs/adr/_pending/the-installer-writes-no-commit-attribution-and-every-agent-keeps-its-own-default.md` (2062B, 2026-12-10)
-- `docs/adr/_pending/the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md` (2428B, 2026-12-10)
-- `docs/adr/_pending/the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md` (1730B, 2026-12-10)
+- `docs/adr/259-codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md` (1913B, 2026-12-10)
+- `docs/adr/261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md` (1911B, 2026-12-10)
+- `docs/adr/262-the-installer-writes-no-commit-attribution-and-every-agent-keeps-its-own-default.md` (2062B, 2026-12-10)
+- `docs/adr/263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md` (2428B, 2026-12-10)
+- `docs/adr/264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md` (1730B, 2026-12-10)
 - `docs/10-env-variables.md` (14585B, 2026-12-09)
 - `docs/14-tools.md` (55353B, 2026-12-09)
 - `docs/23-env-readers.md` (34405B, 2026-12-09)
