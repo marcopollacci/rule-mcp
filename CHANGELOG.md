@@ -74,6 +74,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **docs**: fix stale references, handoff placeholders and sidecar verdict (`7271789`)
 - **adr**: record the five decisions this feature took (`ab21724`)
 - **census**: regenerate the pages this feature changed (`72947d0`)
 - **intercom**: the plans, the analysis and the four test runbooks (`14d3a69`)
