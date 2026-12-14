@@ -54,6 +54,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **roles**: prefer multi-word persona names over single-word ids (`8669482`)
 - **persona**: key impersonation strictly by session id (`2618911`)
 - **team**: keep repository optional for assign and require it for setup and create (`37f13ec`)
 - **cli**: keep catalog and persona skills in the shared legacy sweep (`f9e2b9e`)
