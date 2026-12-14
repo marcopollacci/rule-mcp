@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [268](268-close-out-plan-team-setup-interview.md)                                                                       | Close out plan _team-setup-interview                                                                                 | 2026-12-14 | accepted   | docs, closeout, plan                                                                |
 | [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md)                                      | Expose Codex commands as native skills and hide the catalog in Codex                                                 | 2026-12-11 | accepted   | installer, codex, skills, commands                                                  |
 | [266](266-guided-team-setup-shares-one-interview-across-cli-and-tool.md)                                                | Guided team setup shares one interview across CLI and tool                                                           | 2026-12-14 | accepted   | team, cli, commands, installer                                                      |
 | [265](265-let-the-opencode-plugin-own-the-rule-command-names.md)                                                        | Let the opencode plugin own the rule-* command names                                                                 | 2026-12-14 | accepted   | opencode, commands, installer, plugin                                               |
@@ -283,6 +284,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [268](268-close-out-plan-team-setup-interview.md)                                                                       | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_team-setup-interview.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                           |
 | [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md)                                      | Generate the command set as `SKILL.md` files under `~/.codex/skills/rule-commands/<name>`. Manage a bounded block of [[skills.config]] entries in the Codex user configuration.                                                 | Codex exposes native invocations such as $rule-check and $rule-handoff.                                                                                                                                                         |
 | [266](266-guided-team-setup-shares-one-interview-across-cli-and-tool.md)                                                | Share one interview, preview and confirmed save path between `rule-mcp team setup` and `rule_tool_team action=setup`. Reserve an unbound logical lead with a generated team id, bind native identities at join, and scope...    | One roster and one validation path serve the CLI and every host command.                                                                                                                                                        |
 | [265](265-let-the-opencode-plugin-own-the-rule-command-names.md)                                                        | opencode's command bodies are written to `~/.config/opencode/rule-mcp/commands` (and `<project>/.opencode/rule-mcp/commands`), a directory opencode does not scan.                                                              | Positive: `/<command> help` shows only the usage block in the transcript, no template and no task run; a normal invocation still runs the command because the plugin forwards the body itself; project-level sets work per...   |
@@ -558,6 +560,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### docs
 
+- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
 - [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
 - [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
 - [244](244-the-documentation-holds-no-html-and-the-census-writes-whole-files.md) The documentation holds no HTML and the census writes whole files
@@ -650,6 +653,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### closeout
 
+- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
 - [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
 - [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
 - [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
@@ -778,6 +782,33 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
+### plan
+
+- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
+- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
+- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
+- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
+- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
+- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
+- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
+- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
+- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
+- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
+- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
+- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
+- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
+- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
+- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
+- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
+- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
+- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
+- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
+- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
+- [190](190-close-out-plan-export.md) Close out plan _export
+- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
+- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
+- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
+
 ### governance
 
 - [241](241-turn-off-the-asterisk-prefix-documentation-rule.md) Turn off the asterisk-prefix documentation rule
@@ -803,32 +834,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [075](075-governance-is-an-explicit-bdfl-with-a-path-to-co-maintainers.md) Governance is an explicit BDFL with a path to co-maintainers
 - [071](071-add-the-oss-architect-review-persona.md) Add the OSS Architect review persona
 - [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
-
-### plan
-
-- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
-- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
-- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
-- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
-- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
-- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
-- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
-- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
-- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
-- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
-- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
-- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
-- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
-- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
-- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
-- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
-- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
-- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
-- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
-- [190](190-close-out-plan-export.md) Close out plan _export
-- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
-- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
-- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
 ### release
 

@@ -51,7 +51,7 @@ Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 17
 | The sidecar: evidence for every channel, then a peer the command can trust | `_intercom-sidecar.md` | `in-progress` | WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs |
 | Intercom adapters: one contract per host, Claude first, pi moved onto it | `_intercom-adapters.md` | `in-progress` | WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance |
 | Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull | `_intercom-team.md` | `in-progress` | WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates |
-| Guided team setup from lead commands and CLI | `_team-setup-interview.md` | `done` | no open steps |
+| Guided team setup from lead commands and CLI | _(retired)_ | done -> ADR 268 | no open steps |
 
 ## 2 - What this file is not
 
