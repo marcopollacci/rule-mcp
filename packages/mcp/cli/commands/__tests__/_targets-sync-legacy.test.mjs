@@ -5,7 +5,7 @@
  * lands inside a scratch directory rather than the real agent configuration.
  */
 import { strict as assert } from "node:assert";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -56,6 +56,22 @@ test("a write sweeps opencode's old command files off the directory it scans", (
   assert.equal(existsSync(join(scanned, "keep-me.md")), true, "a command the user wrote stays");
   assert.ok(existsSync(join(data, "rule-adr.md")), "the body lands in the data directory");
   assert.match(text, /rule-mcp[\\/]commands/u, "the write names the directory it now uses");
+});
+
+test("the shared skill root sweeps old command copies and keeps catalog symlinks", () => {
+  const shared = join(home, ".agents", "skills");
+  const oldCommand = join(shared, "rule-check");
+
+  mkdirSync(oldCommand, { recursive: true });
+  writeFileSync(join(oldCommand, "SKILL.md"), "old command\n");
+  symlinkSync(join(home, "catalog", "rule"), join(shared, "rule"));
+  mkdirSync(join(home, "catalog", "rule"), { recursive: true });
+  writeFileSync(join(home, "catalog", "rule", "SKILL.md"), "catalog\n");
+
+  out(() => syncCommandTargets({ agent: "codex" }));
+
+  assert.equal(existsSync(oldCommand), false, "a command copy from an older release is swept");
+  assert.equal(existsSync(join(shared, "rule")), true, "the catalog skill symlink survives");
 });
 
 test("a nested skill target writes <name>/SKILL.md and remove sweeps those dirs", () => {

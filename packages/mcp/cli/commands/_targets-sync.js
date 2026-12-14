@@ -7,14 +7,17 @@ import { isRuleCommandEntry, stalePersonaFiles } from "./_targets-stale.js";
 import { dirname, resolve } from "node:path";
 import { resolvedTargets } from "./_targets-resolve.js";
 import { syncCodexSkills } from "./_codex-skills.js";
+import { installedSkillNames } from "../skills-install/_uninstall.js";
 
 const COMMAND_NAMES = new Set(commandNames());
+const INSTALLED_SKILLS = new Set(installedSkillNames());
 
-/** In a shared skill root only the command copies are ours, never the catalog skills. */
-function legacyCommandEntry(dir, entry) {
+/** In a shared skill root only the command copies are ours, never the catalog or persona skills. */
+function legacyCommandEntry(dir, entry, format) {
   const name = entry.replace(/\.(?:md|toml)$/u, "");
+  const savedSkill = format === "skill" && INSTALLED_SKILLS.has(name);
 
-  return isRuleCommandEntry(dir, entry) && (COMMAND_NAMES.has(name) || entry.startsWith("rule-persona-"));
+  return !savedSkill && isRuleCommandEntry(dir, entry) && (COMMAND_NAMES.has(name) || entry.startsWith("rule-persona-"));
 }
 
 /**
@@ -68,7 +71,7 @@ export function syncCommandTargets(opts) {
         continue;
       }
 
-      const matches = fromLegacy ? legacyCommandEntry : isRuleCommandEntry;
+      const matches = fromLegacy ? (dirArg, entryArg) => legacyCommandEntry(dirArg, entryArg, format) : isRuleCommandEntry;
       const stale = readdirSync(dir).filter((entry) => matches(dir, entry));
 
       for (const entry of stale) {
@@ -116,12 +119,12 @@ export function syncCommandTargets(opts) {
   // A write purges the rule namespace from the directories older releases used:
   // what is left there would shadow the command the plugin now registers.
   if (!opts.remove) {
-    for (const { label, dir } of legacy) {
+    for (const { label, format, dir } of legacy) {
       if (!existsSync(dir)) {
         continue;
       }
 
-      const stale = readdirSync(dir).filter((entry) => legacyCommandEntry(dir, entry));
+      const stale = readdirSync(dir).filter((entry) => legacyCommandEntry(dir, entry, format));
 
       for (const entry of stale) {
         if (!opts.dryRun) {
