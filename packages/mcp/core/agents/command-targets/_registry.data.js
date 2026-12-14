@@ -24,19 +24,19 @@ export const COMMAND_TARGETS = [
     dirs: (ctx) => [join(ctx.home, ".claude", "commands")],
   },
   {
-    // Codex reads custom prompts from `$HOME/.codex/prompts` as `/prompts:<name>`.
-    // `$HOME/.agents/skills` was the target from 2026-10-25 to 2026-12-09 (ADR
-    // 170, amended): that directory is also the skill root every other host scans
-    // for `SKILL.md`, so writing the command set there put all 21 commands in
-    // pi's skill list a second time. It is swept now, never written.
+    // Codex discovers native skills recursively. Keep commands separate from
+    // catalog links and from the shared skill root other hosts also scan.
     agent: "codex",
     label: "Codex CLI",
-    format: "args",
+    format: "skill",
     scope: "global",
     namespacedPrompts: false,
     detect: (ctx) => ctx.exists(join(ctx.home, ".codex")),
-    dirs: (ctx) => [join(ctx.home, ".codex", "prompts")],
-    legacy: [{ format: "skill", dirs: (ctx) => [join(ctx.home, ".agents", "skills")] }],
+    dirs: (ctx) => [join(ctx.home, ".codex", "skills", "rule-commands")],
+    legacy: [
+      { format: "skill", dirs: (ctx) => [join(ctx.home, ".agents", "skills")] },
+      { format: "args", dirs: (ctx) => [join(ctx.home, ".codex", "prompts")] },
+    ],
   },
   {
     // Copilot CLI personal skills: `~/.copilot/skills/<name>/SKILL.md`, invoked
@@ -178,8 +178,7 @@ export const COMMAND_TARGETS = [
     scope: "global",
     namespacedPrompts: false,
     detect: (ctx) => ctx.exists(join(ctx.home, ".config", "opencode")),
-    dirs: (ctx) =>
-      ifParentExists(ctx, join(ctx.home, ".config", "opencode"), join(ctx.home, ".config", "opencode", "rule-mcp", "commands")),
+    dirs: (ctx) => ifParentExists(ctx, join(ctx.home, ".config", "opencode"), join(ctx.home, ".config", "opencode", "rule-mcp", "commands")),
     // Releases before the plugin owned the names wrote them into the directory
     // opencode scans; those files must go or they keep the plugin's names dead.
     legacy: [{ format: "opencode", dirs: (ctx) => [join(ctx.home, ".config", "opencode", "command")] }],

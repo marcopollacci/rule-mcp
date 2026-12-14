@@ -1,12 +1,21 @@
 /** @module cli/commands/targets-sync - write the command files into every resolved target */
 
-import { renderAgentCommandFiles } from "../../core/agents/commands/index.js";
+import { commandNames, renderAgentCommandFiles } from "../../core/agents/commands/index.js";
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { print } from "./_shared.js";
 import { isRuleCommandEntry, stalePersonaFiles } from "./_targets-stale.js";
 import { dirname, resolve } from "node:path";
 import { resolvedTargets } from "./_targets-resolve.js";
 import { syncCodexSkills } from "./_codex-skills.js";
+
+const COMMAND_NAMES = new Set(commandNames());
+
+/** In a shared skill root only the command copies are ours, never the catalog skills. */
+function legacyCommandEntry(dir, entry) {
+  const name = entry.replace(/\.(?:md|toml)$/u, "");
+
+  return isRuleCommandEntry(dir, entry) && (COMMAND_NAMES.has(name) || entry.startsWith("rule-persona-"));
+}
 
 /**
  * Write, or remove, the rendered command set in every resolved target.
@@ -30,7 +39,7 @@ export function syncCommandTargets(opts) {
   let files = 0;
   let dirs = 0;
 
-  for (const { label, format, dir, helpGuard } of opts.remove ? resolved : targets) {
+  for (const { label, format, dir, helpGuard, legacy: fromLegacy } of opts.remove ? resolved : targets) {
     const rendered = renderAgentCommandFiles(format, opts.only ?? undefined, { helpGuard });
 
     if (!opts.dryRun && !opts.remove) {
@@ -41,6 +50,7 @@ export function syncCommandTargets(opts) {
     if (opts.remove && !opts.dryRun && !existsSync(dir)) {
       continue;
     }
+
     dirs += 1;
 
     // Remove sweeps the whole `rule-mcp` namespace in the target dir, so names that
@@ -58,7 +68,8 @@ export function syncCommandTargets(opts) {
         continue;
       }
 
-      const stale = readdirSync(dir).filter((entry) => isRuleCommandEntry(dir, entry));
+      const matches = fromLegacy ? legacyCommandEntry : isRuleCommandEntry;
+      const stale = readdirSync(dir).filter((entry) => matches(dir, entry));
 
       for (const entry of stale) {
         const file = resolve(dir, entry);
@@ -110,7 +121,7 @@ export function syncCommandTargets(opts) {
         continue;
       }
 
-      const stale = readdirSync(dir).filter((entry) => isRuleCommandEntry(dir, entry));
+      const stale = readdirSync(dir).filter((entry) => legacyCommandEntry(dir, entry));
 
       for (const entry of stale) {
         if (!opts.dryRun) {
@@ -118,10 +129,12 @@ export function syncCommandTargets(opts) {
         }
       }
 
-      if (stale.length > 0) {
-        files += stale.length;
-        print(`  ${opts.dryRun ? "[dry-run] " : ""}${label}: removed ${stale.length} file(s) from the older directory -> ${dir}`);
+      if (stale.length === 0) {
+        continue;
       }
+
+      files += stale.length;
+      print(`  ${opts.dryRun ? "[dry-run] " : ""}${label}: removed ${stale.length} file(s) from the older directory -> ${dir}`);
     }
   }
 

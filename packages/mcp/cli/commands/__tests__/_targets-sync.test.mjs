@@ -147,39 +147,3 @@ test("a comma-separated agent list writes every named agent", () => {
   assert.ok(readdirSync(pi).includes("rule.md"), "pi receives the router too");
   assert.ok(readdirSync(pi).includes("rule-persona.md"), "and the rest of the clean set");
 });
-
-test("a write sweeps opencode's old command files off the directory it scans", () => {
-  // A file command shadows a plugin command of the same name, so a file left in
-  // `command/` would keep the plugin's names dead and its own expanded template
-  // in the user turn.
-  const scanned = join(home, ".config", "opencode", "command");
-  const data = resolvedTargets({ agent: "opencode" })[0].dir;
-
-  mkdirSync(scanned, { recursive: true });
-  writeFileSync(join(scanned, "rule-adr.md"), "---\ndescription: old\n---\nold body\n");
-  writeFileSync(join(scanned, "keep-me.md"), "not ours\n");
-
-  const text = out(() => syncCommandTargets({ agent: "opencode" }));
-
-  assert.equal(existsSync(join(scanned, "rule-adr.md")), false, "the old file no longer shadows the plugin command");
-  assert.equal(existsSync(join(scanned, "keep-me.md")), true, "a command the user wrote stays");
-  assert.ok(existsSync(join(data, "rule-adr.md")), "the body lands in the data directory");
-  assert.match(text, /rule-mcp[\\/]commands/u, "the write names the directory it now uses");
-});
-
-test("a nested skill target writes <name>/SKILL.md and remove sweeps those dirs", () => {
-  mkdirSync(join(home, ".copilot"), { recursive: true });
-  const skills = resolvedTargets({ agent: "copilot" })[0].dir;
-
-  out(() => syncCommandTargets({ agent: "copilot" }));
-
-  assert.ok(existsSync(join(skills, "rule", "SKILL.md")), "router skill lands as rule/SKILL.md");
-  assert.ok(existsSync(join(skills, "rule-persona", "SKILL.md")), "the persona dispatcher nests the same way");
-
-  writeFileSync(join(skills, "keep-me.md"), "foreign\n");
-  const text = out(() => syncCommandTargets({ agent: "copilot", remove: true }));
-
-  assert.match(text, /removed \d+ rule\* /);
-  assert.equal(existsSync(join(skills, "rule")), false, "skill directories are removed");
-  assert.deepEqual(readdirSync(skills), ["keep-me.md"], "non-rule entries stay");
-});

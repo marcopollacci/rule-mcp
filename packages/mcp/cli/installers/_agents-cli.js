@@ -9,6 +9,7 @@ import { HOME, atomicWrite, readText, writeText, serverName } from "./_paths.js"
 import { commandConfig } from "./_env-command.js";
 import { parseJson, toJson, upsertJsonServer } from "./_writers-json.js";
 import { commandTemplate, geminiCommand, copilotAgent, appendInstruction, upsertTomlBlock } from "./_writers-text.js";
+import { codexSkillConfig, removeCodexSkillConfig } from "../commands/_codex-skills.js";
 
 /** Install into Claude Code only (~/.claude/commands/rule.md, never other agents). */
 const installClaude = ({ entrypoint, dryRun = false, global = false, force = false }) => {
@@ -43,9 +44,10 @@ const installCodex = ({ entrypoint, dryRun = false, global = false }) => {
   const config = commandConfig(entrypoint, { global });
   const block = `command = "${config.command.replaceAll("\\", "\\\\")}"\nargs = [${config.args.map((a) => `"${a.replaceAll("\\", "\\\\")}"`).join(", ")}]`;
   const mdFile = join(HOME, ".codex", "AGENTS.md");
+  const current = removeCodexSkillConfig(readText(file));
 
   return [
-    writeText({ file, content: upsertTomlBlock(readText(file), `mcp_servers.${serverName}`, block), dryRun }),
+    writeText({ file, content: codexSkillConfig(upsertTomlBlock(current, `mcp_servers.${serverName}`, block)), dryRun }),
     writeText({ file: mdFile, content: appendInstruction(readText(mdFile)), dryRun }),
   ];
 };

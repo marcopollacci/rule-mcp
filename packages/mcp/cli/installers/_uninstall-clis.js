@@ -9,6 +9,7 @@ import { HOME, readText, removeFile, serverName, writeText } from "./_paths.js";
 import { parseJson, toJson, removeJsonServer } from "./_writers-json.js";
 import { removeInstruction, removeTomlBlock } from "./_writers-text.js";
 import { hostRecord } from "./hosts/_core.js";
+import { removeCodexSkillConfig } from "../commands/_codex-skills.js";
 
 /** Per-agent removal: each uninstaller touches its own agent dir only. */
 
@@ -29,7 +30,7 @@ const uninstallCodex = ({ dryRun }) => {
   const mdFile = join(HOME, ".codex", "AGENTS.md");
 
   return [
-    writeText({ file, content: removeTomlBlock(readText(file), `mcp_servers.${serverName}`), dryRun }),
+    writeText({ file, content: removeTomlBlock(removeCodexSkillConfig(readText(file)), `mcp_servers.${serverName}`), dryRun }),
     writeText({ file: mdFile, content: removeInstruction(readText(mdFile)), dryRun }),
   ];
 };

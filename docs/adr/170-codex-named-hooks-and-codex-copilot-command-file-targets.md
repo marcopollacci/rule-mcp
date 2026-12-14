@@ -21,6 +21,8 @@ Positive: /hooks shows rule-mcp titles after reinstall+trust; install sync drops
 
 **Amendment 2026-10-25 (same day, second row):** this ADR's companion claim in `_hook-hosts.js` - that Roo Code extension was shut down in May 2026 - was wrong. documentation at `https://roocodeinc.github.io/Roo-Code/features/slash-commands/` is live and describes `.roo/commands/` and `~/.roo/commands/`; row keeps `mechanism: "none"` for reason study measured, which is that no tool hook is documented.
 
+**Amendment 2026-12-14:** the Codex target moves to `~/.codex/skills/rule-commands` (pending ADR). `~/.agents/skills` stays a legacy target that is swept, never written.
+
 ## What would end this
 
 The assumption this leans on, and the observation that would make it wrong.
