@@ -53,6 +53,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **directive**: keep the persona anchor within budget and read legacy state keys (`98acd55`)
 - **tools**: validate the persona role in session mode too (`6c92af1`)
 - **docs**: the preview answers the way the published site does (`79c78af`)
 - **sidecar**: drop the Devin row until its API is documented here (`407087c`)
