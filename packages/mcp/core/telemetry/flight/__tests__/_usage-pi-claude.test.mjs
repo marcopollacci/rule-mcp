@@ -12,6 +12,7 @@ const { check, finish } = makeCheck("Flight recorder: pi and claude usage");
 const { workspace, project } = makeSandbox();
 
 const { AGENT_TRANSCRIPTS, readAgentUsage, supportedAgents, unsupportedAgents } = await import("../../../agents/transcripts/index.js");
+const { slugsFor } = await import("../../../agents/transcripts/_fs.js");
 
 check(
   "F4 every adapter names the agent it reads",
@@ -40,15 +41,15 @@ check("F4.11.1 a pi tool result is not a user turn", piUsage.userTurns === 1 && 
 check("F4.12 pi reports the model", piUsage.model === "deepseek-v4-flash");
 
 // claude: message.usage, Anthropic field names, no cost.
-const claudeDir = join(fake, ".claude", "projects", project.replaceAll("/", "-"));
+const claudeDir = join(fake, ".claude", "projects", slugsFor(project).claude);
 
 mkdirSync(claudeDir, { recursive: true });
 writeFileSync(
   join(claudeDir, "session.jsonl"),
   [
     JSON.stringify({ type: "user", message: { role: "user", content: "usa rule-mcp MCP" } }),
-    // Claude Code returns tool results as user-role rows: 196 of them against
-    // 3 prompts in the transcript this was checked against.
+    // Claude Code writes a tool result as a user-role row, so the reader must
+    // not count it as a prompt.
     JSON.stringify({ type: "user", message: { role: "user", content: [{ type: "tool_result", content: "ok" }] } }),
     JSON.stringify({
       type: "assistant",

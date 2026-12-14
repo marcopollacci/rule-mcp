@@ -19,40 +19,21 @@
  * record stores `updatedAt` and why a reader reports the age.
  */
 
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { projectKey } from "rule-mcp-shared";
-
-import { getRuntimePaths } from "../../cli/paths/index.js";
 import { PERSONA_NONE, setSessionPersona } from "../directive/_session-persona.js";
 import { headCommit, firstLineOf } from "./_turn-probes.js";
 import { projectDirOf, sessionIdOf } from "./_identity.js";
+import { readTurn, turnFile } from "./_turn-files.js";
+
+export { readTurn, turnFile } from "./_turn-files.js";
 
 /** The states a turn record can hold. */
 export const TURN_STATES = /** @type {const} */ (["working", "idle", "ended"]);
 
 /** How long a `working` record stays a proof, in milliseconds. */
 export const STALE_AFTER_MS = 30 * 60 * 1000;
-
-/** A session id reduced to what a file name accepts. */
-function cleanId(sessionId) {
-  return String(sessionId ?? "")
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9-]/gu, "")
-    .slice(0, 64);
-}
-
-/**
- * Where one session's turn record lives.
- *
- * @param {string} [projectDir]
- * @param {string} [sessionId]
- * @returns {string}
- */
-export function turnFile(projectDir, sessionId) {
-  return join(getRuntimePaths().stateDir, "turns", projectKey(projectDir), `${cleanId(sessionId)}.json`);
-}
 
 /**
  * The state one record proves, and how old the proof is.
@@ -73,21 +54,6 @@ export function turnState(record, now = Date.now()) {
   }
 
   return { state: record.state, age };
-}
-
-/**
- * The latest turn record for one session, or null.
- *
- * @param {string} [projectDir]
- * @param {string} [sessionId]
- * @returns {object|null}
- */
-export function readTurn(projectDir, sessionId) {
-  try {
-    return JSON.parse(readFileSync(turnFile(projectDir, sessionId), "utf8"));
-  } catch {
-    return null;
-  }
 }
 
 /**

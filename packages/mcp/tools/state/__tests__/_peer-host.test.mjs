@@ -20,6 +20,7 @@ const previousState = process.env.RULE_MCP_HOME;
 process.env.RULE_MCP_HOME = stateHome;
 
 const { peerScreen } = await import("../../../core/agents/_peer-message.js");
+const { slugsFor } = await import("../../../core/agents/transcripts/_fs.js");
 const { hostFromClient } = await import("../../../core/agents/peers/index.js");
 const { recordTurn } = await import("../../../core/session/_turns.js");
 const { projectState } = await import("../_state.js");
@@ -37,7 +38,7 @@ after(() => {
 
 /** A Claude transcript under the project slug the host uses. */
 function claudeSession(projectDir, sessionId, name) {
-  const dir = join(home, ".claude", "projects", projectDir.replaceAll("/", "-"));
+  const dir = join(home, ".claude", "projects", slugsFor(projectDir).claude);
 
   mkdirSync(dir, { recursive: true });
   writeFileSync(

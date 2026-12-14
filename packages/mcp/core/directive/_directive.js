@@ -129,7 +129,7 @@ export function promptDirective(cwd, sessionId) {
 
   const flight = promptFlight();
   const persona = readSessionPersona(cwd, sessionId);
-  const base = `rule-mcp first. compression on. no subagents. every token saved is a token earned. ${STE100_ANCHOR}`;
+  const base = `rule-mcp first. compression on. no subagents. token saved = earned. ${STE100_ANCHOR}`;
   const withPersona = persona ? `${base} ${personaAnchorLine(persona)}` : base;
 
   return flight ? `${withPersona} ${flight}` : withPersona;

@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const { listSessions } = await import("../index.js");
+const { slugsFor } = await import("../_fs.js");
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-sessions-home-"));
 
 test.after(() => rmSync(home, { recursive: true, force: true }));
@@ -19,7 +20,8 @@ function stamp(file, ms) {
 
 test("claude sessions list oldest to newest and mark the newest current", () => {
   const projectDir = mkdtempSync(join(tmpdir(), "rule-mcp-sessions-claude-"));
-  const dir = join(home, ".claude", "projects", projectDir.replaceAll("/", "-"));
+  const dir = join(home, ".claude", "projects", slugsFor(projectDir).claude);
+
   mkdirSync(dir, { recursive: true });
 
   const older = join(dir, "old.jsonl");
@@ -47,7 +49,8 @@ test("claude sessions list oldest to newest and mark the newest current", () => 
 
 test("a tied newest mtime flags currentUnknown and marks no current", () => {
   const projectDir = mkdtempSync(join(tmpdir(), "rule-mcp-sessions-tie-"));
-  const dir = join(home, ".claude", "projects", projectDir.replaceAll("/", "-"));
+  const dir = join(home, ".claude", "projects", slugsFor(projectDir).claude);
+
   mkdirSync(dir, { recursive: true });
 
   const a = join(dir, "a.jsonl");
@@ -140,6 +143,7 @@ test("an unsupported agent is skipped with its reason and lists nothing", () => 
 test("an empty project returns an empty map without inventing current", () => {
   const projectDir = mkdtempSync(join(tmpdir(), "rule-mcp-sessions-empty-"));
   const map = listSessions({ agent: "claude", projectDir, home });
+
   assert.deepEqual(map.sessions, []);
   assert.equal(map.currentUnknown, false);
   rmSync(projectDir, { recursive: true, force: true });

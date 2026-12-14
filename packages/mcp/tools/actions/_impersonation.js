@@ -48,9 +48,8 @@ export function registerImpersonationTool() {
     advertise: ["role", "findings"],
     handler: async (arguments_) => {
       // One lookup for both branches: an unknown id is refused before anything
-      // is written. The session branch used to take the string as it came, so a
-      // host that sent `help` as an ordinary argument (no help guard in its
-      // command file) recorded a persona that does not exist.
+      // is written. The session branch validates the id like every other branch,
+      // so a host that sends `help` as an ordinary argument records no persona.
       const { roles: overlays } = loadRoleOverlays({ projectDir: arguments_.projectDir });
       const clearing = arguments_.role === PERSONA_NONE;
       const role = clearing ? undefined : roleById(arguments_.role, overlays);

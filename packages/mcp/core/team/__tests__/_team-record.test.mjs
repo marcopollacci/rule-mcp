@@ -91,6 +91,18 @@ test("two teams in one repository do not share a record", () => {
   assert.equal(readTeam(repository, "team-1").lead.sessionId, "lead-1");
 });
 
+test("a team record written under an old directory key is still read", async () => {
+  const { projectKey } = await import("rule-mcp-shared");
+  const { mkdirSync, writeFileSync } = await import("node:fs");
+  const subdir = join(repository, "packages", "api");
+  const legacyDir = join(home, "state", "team", projectKey(subdir));
+
+  mkdirSync(legacyDir, { recursive: true });
+  writeFileSync(join(legacyDir, "old.json"), JSON.stringify({ id: "old" }), "utf8");
+
+  assert.equal(readTeam(subdir, "old")?.id, "old", "a record keyed by the hook cwd is a fallback");
+});
+
 test("closing removes the record and leaves the other team alone", () => {
   closeTeam({ repository, teamId: "team-2" });
 

@@ -22,7 +22,7 @@ function stamp(file, ms) {
 }
 
 function writeClaudeSessions(home, projectDir, ids) {
-  const dir = join(home, ".claude", "projects", projectDir.replaceAll("/", "-"));
+  const dir = join(home, ".claude", "projects", projectDir.replaceAll(/[^a-zA-Z0-9]/gu, "-"));
   mkdirSync(dir, { recursive: true });
 
   return ids.map(({ id, at }) => {

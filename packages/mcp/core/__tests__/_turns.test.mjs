@@ -87,6 +87,17 @@ test("a payload with no session id writes nothing", () => {
   assert.equal(recordTurn("stop", { session_id: "sess-3" }), null, "and neither does a payload with no project");
 });
 
+test("a record written under the old project key is still read", async () => {
+  const { projectKey } = await import("rule-mcp-shared");
+  const { mkdirSync, writeFileSync } = await import("node:fs");
+  const legacyFile = join(home, "state", "turns", projectKey(project), "legacy.json");
+
+  mkdirSync(join(legacyFile, ".."), { recursive: true });
+  writeFileSync(legacyFile, JSON.stringify({ sessionId: "legacy", state: "idle", updatedAt: 1 }), "utf8");
+
+  assert.equal(readTurn(project, "legacy").state, "idle", "an old key is a fallback, not a lost record");
+});
+
 test("an unreadable record is no record", () => {
   const file = turnFile(project, "sess-broken");
 

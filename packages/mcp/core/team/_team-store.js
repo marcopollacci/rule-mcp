@@ -12,18 +12,22 @@ import { join } from "node:path";
 import { projectKey } from "rule-mcp-shared";
 
 import { getRuntimePaths } from "../../cli/paths/index.js";
+import { repositoryRoot } from "../session/_repository-root.js";
 
-/** The directory that holds one repository's teams. */
+/** The directory that holds one repository's teams, keyed by the repository and not the directory a hook ran in. */
 export function teamDir(repository) {
+  return join(getRuntimePaths().stateDir, "team", projectKey(repositoryRoot(repository)));
+}
+
+/** Where a release before the repository-key fix wrote one repository's teams. */
+function legacyTeamDir(repository) {
   return join(getRuntimePaths().stateDir, "team", projectKey(repository));
 }
 
 /** Where one team's record lives: state directory, project key, team id. */
 export function teamFile(repository, teamId) {
   return join(
-    getRuntimePaths().stateDir,
-    "team",
-    projectKey(repository),
+    teamDir(repository),
     `${String(teamId)
       .replaceAll(/[^a-zA-Z0-9._-]/gu, "")
       .slice(0, 64)}.json`,
@@ -38,11 +42,17 @@ export function teamFile(repository, teamId) {
  * @returns {object|null}
  */
 export function readTeam(repository, teamId) {
-  try {
-    return JSON.parse(readFileSync(teamFile(repository, teamId), "utf8"));
-  } catch {
-    return null;
+  const name = teamFile(repository, teamId).split("/").at(-1);
+
+  for (const dir of [teamDir(repository), legacyTeamDir(repository)]) {
+    try {
+      return JSON.parse(readFileSync(join(dir, name), "utf8"));
+    } catch {
+      // try the next key
+    }
   }
+
+  return null;
 }
 
 /** Write one record, atomically, so a crash cannot leave half a team. */
@@ -66,19 +76,23 @@ export function writeTeam(repository, record, { now = Date.now() } = {}) {
  * @returns {object[]}
  */
 export function teamRecords(repository) {
-  let names;
+  const names = new Set();
 
-  try {
-    names = readdirSync(teamDir(repository));
-  } catch {
-    return [];
+  for (const dir of [teamDir(repository), legacyTeamDir(repository)]) {
+    try {
+      for (const name of readdirSync(dir)) {
+        if (name.endsWith(".json")) {
+          names.add(name);
+        }
+      }
+    } catch {
+      // a missing directory holds no teams
+    }
   }
 
-  return names
-    .filter((name) => name.endsWith(".json"))
-    .flatMap((name) => {
-      const record = readTeam(repository, name.replace(/\.json$/u, ""));
+  return [...names].flatMap((name) => {
+    const record = readTeam(repository, name.replace(/\.json$/u, ""));
 
-      return record === null ? [] : [record];
-    });
+    return record === null ? [] : [record];
+  });
 }

@@ -1,7 +1,7 @@
 /** Read Claude Code transcripts for one project window. */
 import { join } from "node:path";
 import { inWindow, emptyUsage } from "./_window.js";
-import { readJsonl, filesUnder, slugsFor, isToolResult } from "./_fs.js";
+import { readJsonl, filesUnder, claudeSlugsFor, isToolResult } from "./_fs.js";
 
 /**
  * Claude Code: one JSONL per session under a per-project directory, Anthropic's
@@ -12,8 +12,10 @@ import { readJsonl, filesUnder, slugsFor, isToolResult } from "./_fs.js";
  * @returns {object|undefined}
  */
 export function readClaude({ projectDir, home, ...window }) {
-  const dir = join(home, ".claude", "projects", slugsFor(projectDir).claude);
-  const files = filesUnder(dir, 0);
+  const seen = new Set();
+  const files = claudeSlugsFor(projectDir)
+    .flatMap((slug) => filesUnder(join(home, ".claude", "projects", slug), 0))
+    .filter((file) => !seen.has(file) && seen.add(file));
 
   if (files.length === 0) {
     return;

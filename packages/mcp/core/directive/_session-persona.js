@@ -129,7 +129,7 @@ export function setSessionPersona(role, cwd, sessionId) {
  * @returns {string}
  */
 export function personaDirectiveLine(role) {
-  return `- Persona: this session runs as **${role}**. Audit, review and plan in that voice, and say which persona you used. \`/rule-persona none\` ends it.`;
+  return `- Persona: user-selected **${role}**. Audit, review and plan in that voice, and say which persona you used. \`/rule-persona <role>\` replaces this saved role; \`/rule-persona none\` clears it. Honor either command.`;
 }
 
 /**

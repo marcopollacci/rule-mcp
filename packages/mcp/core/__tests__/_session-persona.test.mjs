@@ -65,6 +65,26 @@ test("the SessionStart directive carries the persona, and the anchor repeats it"
   assert.doesNotMatch(promptDirective(), /persona security/u, "the anchor stops too");
 });
 
+test("both directives carry the replacement persona, and SessionStart names the replace and clear commands", () => {
+  const project = join(home, "switch");
+
+  setSessionPersona("qa", project, "switch");
+  assert.match(sessionDirective(project, "switch"), /\bqa\b/u, "the directive names the saved role");
+  assert.match(promptDirective(project, "switch"), /\bqa\b/u, "the anchor names the saved role");
+  assert.ok(promptDirective(project, "switch").length <= 120, "the per-prompt anchor stays within 120 chars");
+
+  const start = sessionDirective(project, "switch").replaceAll("`", "");
+
+  assert.match(start, /user-selected/u, "the saved persona comes from user choice");
+  assert.ok(start.includes("/rule-persona <role> replaces"), "the command can replace the role named by this directive");
+  assert.ok(start.includes("/rule-persona none clears"), "the command can clear the saved role");
+
+  setSessionPersona("team-lead", project, "switch");
+  assert.match(sessionDirective(project, "switch"), /team-lead/u, "the directive carries the replacement persona");
+  assert.match(promptDirective(project, "switch"), /team-lead/u, "the anchor carries the replacement persona");
+  assert.doesNotMatch(promptDirective(project, "switch"), /\bqa\b/u, "the old persona is gone");
+});
+
 test("the switch does not run an operation, and the planning command does", () => {
   const persona = commandDefinition("rule-persona");
   const planning = commandDefinition("rule-planning");
@@ -76,7 +96,7 @@ test("the switch does not run an operation, and the planning command does", () =
   assert.match(planning.body, /\$ARGUMENTS/u, "with its three positional arguments");
   assert.match(planning.body, /operation=plan/u, "including the deepest one");
   assert.match(sidecar.body, /intercom_send/u, "the sidecar hands the peer its next step");
-  assert.match(sidecar.body, /peer=<peer-session>/u, "and reads the peer through the state tool");
+  assert.ok(sidecar.body.includes("peer=<peer-session>"), "and reads the peer through the state tool");
 });
 
 test("an empty argument and a corrupt record both mean no persona", async () => {

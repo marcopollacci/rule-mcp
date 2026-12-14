@@ -9,7 +9,7 @@ Session map for export: list, sort oldest->newest, mark current. No deletes.
 import { basename, dirname, join } from "node:path";
 import { homedir } from "node:os";
 
-import { filesUnder, mtime, readJson, readJsonl, slugsFor } from "./_fs.js";
+import { claudeSlugsFor, filesUnder, mtime, readJson, readJsonl, slugsFor } from "./_fs.js";
 import { AGENT_TRANSCRIPTS } from "./_registry.js";
 
 /**
@@ -46,7 +46,12 @@ function listForAgent({ agent, projectDir, home }) {
   }
 
   if (agent === "claude") {
-    return jsonlSessions(join(home, ".claude", "projects", slugsFor(projectDir).claude));
+    const seen = new Set();
+
+    return claudeSlugsFor(projectDir)
+      .flatMap((slug) => jsonlSessions(join(home, ".claude", "projects", slug)))
+      .filter((row) => !seen.has(row.path) && seen.add(row.path))
+      .sort((a, b) => a.mtime - b.mtime);
   }
 
   if (agent === "codex") {

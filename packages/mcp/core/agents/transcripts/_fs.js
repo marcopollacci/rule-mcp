@@ -1,6 +1,6 @@
 /** Transcript filesystem helpers: jsonl/json reads, listings, mtimes, project slugs. */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 /**
  * Read a JSONL file into parsed objects, skipping anything unparseable.
@@ -114,7 +114,25 @@ export function slugsFor(projectDir) {
   return {
     // `--Users-me-Projects-app--`: separators become dashes, wrapped in a pair.
     pi: `--${projectDir.replace(/^\//, "").replaceAll("/", "-")}--`,
-    // `-Users-me-Projects-app`: separators become dashes, leading one kept.
-    claude: projectDir.replaceAll("/", "-"),
+    // `-Users-me-app--claude-worktrees-w1`: Claude Code turns every
+    // non-alphanumeric character into a dash, so a worktree's `.claude` and any
+    // dotted directory change the slug too. A relative path is resolved first.
+    claude: resolve(projectDir).replaceAll(/[^a-zA-Z0-9]/gu, "-"),
   };
+}
+
+/**
+ * Every directory name a Claude Code project may have used, new slug first.
+ *
+ * Releases before the dotted-path fix replaced only `/` with `-`, so a path
+ * with `.` or `_` had a different directory. Readers check both, oldest last.
+ *
+ * @param {string} projectDir
+ * @returns {string[]}
+ */
+export function claudeSlugsFor(projectDir) {
+  const legacy = projectDir.replaceAll("/", "-");
+  const current = slugsFor(projectDir).claude;
+
+  return current === legacy ? [current] : [current, legacy];
 }
