@@ -198,7 +198,7 @@ Create or refresh audit/review/plan documents for review persona run (impersonat
 | `scope`      | string          | no       | -       | The binding scope of a scoped run: findings outside it stay untouched instead of resolving.                      |
 | `session`    | boolean         | no       | -       | Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it. |
 | `projectDir` | string          | no       | -       |                                                                                                                  |
-| `sessionId`  | string          | no       | -       | The host's session id, when the caller knows it. Keys the persona per session instead of per project.            |
+| `sessionId`  | string          | no       | -       | The host's session id. Required with session=true: the persona record is always per session.                     |
 
 ### rule_tool_stats
 

@@ -17,10 +17,10 @@
  * platform.
  *
  * So the key travels in the payload or the argument. A hook payload carries it
- * for Claude, Codex and Copilot (`session_id` or `sessionId`), and the tool
- * accepts it as `sessionId`. A caller that supplies it gets a session record; a
- * caller that does not gets the project record, and the answer says which one
- * was written.
+ * for Claude, Codex and Copilot (`session_id` or `sessionId`), the pi extension
+ * injects it into persona switches, and the tool accepts it as `sessionId`. A
+ * caller without a session id gets no persona record: the record is always per
+ * session, never per project.
  *
  * @see module:core/directive - where the line lands
  */
@@ -54,12 +54,11 @@ function cleanSessionId(sessionId) {
     : "";
 }
 
-/** Where a persona is recorded: the session when known, the project otherwise. */
+/** Where one session's persona is recorded, or null when no session id was given. */
 function personaFile(cwd, sessionId) {
-  const project = projectKey(cwd);
   const session = cleanSessionId(sessionId);
 
-  return join(getRuntimePaths().stateDir, "persona", `${session === "" ? project : `${project}-s-${session}`}.json`);
+  return session === "" ? null : join(getRuntimePaths().stateDir, "persona", `${projectKey(cwd)}-s-${session}.json`);
 }
 
 /** The role one record holds, or "" when it holds none. */
@@ -77,49 +76,46 @@ function roleAt(file) {
 /**
  * The role this session runs as, or "" when none was set.
  *
- * A session record wins. A caller with no session id reads the project record,
- * and a session with no record of its own falls back to the project, so a
- * persona set from a tool still reaches the directives.
+ * A persona belongs to one session id and never to the project. A caller with
+ * no session id reads no persona, so two chats in one folder cannot share one.
  *
  * @param {string} [cwd]
  * @param {string} [sessionId]
  * @returns {string}
  */
 export function readSessionPersona(cwd, sessionId) {
-  if (cleanSessionId(sessionId) !== "") {
-    const session = roleAt(personaFile(cwd, sessionId));
+  const file = personaFile(cwd, sessionId);
 
-    if (session !== "") {
-      return session;
-    }
-  }
-
-  return roleAt(personaFile(cwd));
+  return file === null ? "" : roleAt(file);
 }
 
 /**
  * Set the persona, or clear it with {@link PERSONA_NONE}. A record that cannot
- * be written costs a persona, never a crash.
+ * be written costs a persona, never a crash. Without a session id nothing is
+ * written and the answer names key "none".
  *
  * @param {string} role
  * @param {string} [cwd]
  * @param {string} [sessionId]
- * @returns {{ persona: string, key: "session"|"project" }}
+ * @returns {{ persona: string, key: "session"|"none" }}
  */
 export function setSessionPersona(role, cwd, sessionId) {
-  const key = cleanSessionId(sessionId) === "" ? "project" : "session";
   const file = personaFile(cwd, sessionId);
   const value = (role ?? "").trim();
   const clearing = !value || value === PERSONA_NONE;
+
+  if (file === null) {
+    return { persona: "", key: "none" };
+  }
 
   if (clearing) {
     rmSync(file, { force: true });
   } else {
     mkdirSync(join(file, ".."), { recursive: true });
-    writeFileSync(file, JSON.stringify({ role: value, key, at: Date.now() }), "utf8");
+    writeFileSync(file, JSON.stringify({ role: value, key: "session", at: Date.now() }), "utf8");
   }
 
-  return { persona: clearing ? "" : value, key };
+  return { persona: clearing ? "" : value, key: "session" };
 }
 
 /**

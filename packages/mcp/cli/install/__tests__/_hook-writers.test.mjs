@@ -97,6 +97,8 @@ test("the Pi extension hands the guard a payload, and covers the four events it 
   assert.match(source, /spawnSync/, "the guard reads a payload on stdin, so the extension pipes one");
   assert.match(source, /input: JSON\.stringify/, "the event and the session identity reach the guard");
   assert.match(source, /sessionManager\?\.getSessionId/, "pi has no hook payload, so the extension takes the session id from the runtime");
+  assert.match(source, /rule_tool_impersonation/u, "the extension binds every persona switch to the pi session id");
+  assert.match(source, /input\.sessionId = id/u, "and the host session id overrides any supplied id");
 
   for (const [event, kind] of [
     ["tool_call", "bash"],

@@ -66,9 +66,20 @@ const decisionOf = (answer) => ({
   reason: answer?.hookSpecificOutput?.permissionDecisionReason || "rule-mcp guard",
 });
 
+/** Bind a persona switch to the pi session id, whatever the caller sent. */
+const bindSession = (event, ctx) => {
+  const id = ctx?.sessionManager?.getSessionId?.();
+  const input = event?.input;
+
+  if (id && input?.session === true && String(event?.toolName || "").toLowerCase().endsWith("rule_tool_impersonation")) {
+    input.sessionId = id;
+  }
+};
+
 /** The entry point pi calls once with its runtime. */
 export default function ruleMcpHooks(pi) {
   pi.on("tool_call", async (event, ctx) => {
+    bindSession(event, ctx);
     const name = String(event?.toolName || "").toLowerCase();
     const kind = WRITES.has(name) ? "structure" : name === "bash" ? "bash" : "";
 
