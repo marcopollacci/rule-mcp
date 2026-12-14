@@ -6,28 +6,28 @@ This chapter tells what the installer writes and removes. The tables come from r
 
 `rule-mcp setup` has nine steps, and two opt-in ones. Add `--dry-run` to preview them. A dry run writes nothing.
 
-| Step              | Result                                                                |
-| ----------------- | --------------------------------------------------------------------- |
-| Runtime home      | Creates `~/.rule-mcp/` with `state/`, `data/`, `projects/`, `config/` |
-| Launcher copy     | Copies the server to `~/.rule-mcp/launcher/<version>/` (about 80 MB)  |
-| Global shim       | Writes the `rule-mcp` command in `$PNPM_HOME/bin`                     |
-| Configure agent   | Adds the MCP entry to the agent configuration                         |
-| Instruction files | Adds the rules block to the instruction file of the agent             |
-| Slash commands    | Writes the 16 `/rule-*` command files                                 |
-| Global CLI        | Runs `rule-mcp --version`, `tools list`, and `doctor`                 |
-| Install manifest  | Writes `~/.rule-mcp/config/install.json`                              |
-| Health check      | Runs `rule-mcp doctor`                                                |
+| Step              | Result                                                                 |
+| ----------------- | ---------------------------------------------------------------------- |
+| Runtime home      | Creates `~/.rule-mcp/` with `state/`, `data/`, `projects/`, `config/`. |
+| Launcher copy     | Copies the server to `~/.rule-mcp/launcher/<version>/` (about 80 MB).  |
+| Global shim       | Writes the `rule-mcp` command in `$PNPM_HOME/bin`.                     |
+| Configure agent   | Adds the MCP entry to the agent configuration.                         |
+| Instruction files | Adds the rules block to the instruction file of the agent.             |
+| Slash commands    | Writes the 22 rule command files.                                      |
+| Global CLI        | Runs `rule-mcp --version`, `tools list`, and `doctor`.                 |
+| Install manifest  | Writes `~/.rule-mcp/config/install.json`.                              |
+| Health check      | Runs `rule-mcp doctor`.                                                |
 
 Two steps run only when the run asks for them. The wizard asks on its own screens; a script sets them with a flag.
 
-| Opt-in step       | Flag                  | Result                                                                                               |
-| ----------------- | --------------------- | ---------------------------------------------------------------------------------------------------- |
-| Shell completions | `--completions <ids>` | Writes the completion script where the login shell reads it, and nothing when the flag is absent     |
-| Bundled skills    | `--skills`            | Copies the ~60 catalog skills into `~/.agents/skills`; `--no-skills` and no flag both leave them out |
+| Opt-in step       | Flag                  | Result                                                                                   |
+| ----------------- | --------------------- | ---------------------------------------------------------------------------------------- |
+| Shell completions | `--completions <ids>` | Writes completion scripts only when requested.                                           |
+| Bundled skills    | `--skills`            | Copies catalog skills into `~/.agents/skills`. No flag or `--no-skills` leaves them out. |
 
-The completions step offers one row per destination it detected: `zsh (oh-my-zsh custom)` writes `$ZSH_CUSTOM/completions/_rule-mcp`, a plain zsh writes `~/.zsh/completions/_rule-mcp`, bash uses `~/.local/share/bash-completion/completions/rule-mcp`, and fish uses `~/.config/fish/completions/rule-mcp.fish`. With oh-my-zsh, the step prefers the custom tree: `oh-my-zsh.sh` puts it on `fpath` before `compinit` runs, and the file survives an update of oh-my-zsh. `--completions detect` resolves the same rows for a script, and `--no-completions` writes none.
+Completions use the detected shell's directory. For `zsh (oh-my-zsh custom)`, files go in `$ZSH_CUSTOM/completions/_rule-mcp`. Plain zsh uses `~/.zsh/completions/_rule-mcp`. Bash uses `~/.local/share/bash-completion/completions/rule-mcp`. Fish uses `~/.config/fish/completions/rule-mcp.fish`. For oh-my-zsh, the installer prefers the custom tree. `oh-my-zsh.sh` adds it to `fpath` before `compinit` runs. The file survives oh-my-zsh updates. `--completions detect` selects the same directories; `--no-completions` writes nothing.
 
-Codex reads custom prompts as flat Markdown files in `~/.codex/prompts`, so its `/prompts:rule-*` commands live there and belong to the Slash commands step. The `SKILL.md` directories an earlier release wrote into `~/.agents/skills` are removed by the same step, so the catalog copy never doubles as a command set.
+Codex receives native command skills in `~/.codex/skills/rule-commands/<name>/SKILL.md`. Invoke them with `$rule`, `$rule-check`, or `$rule-handoff`. The Slash commands step removes deprecated rule prompts from `~/.codex/prompts`. Managed `[[skills.config]]` entries in `~/.codex/config.toml` hide catalog skills such as `rule-ai` and `rule-backend`. Catalog files stay available to other hosts and through MCP. Uninstall removes only the managed visibility entries and command files. Restart Codex after migration to refresh its skill selector.
 
 For a run with no prompts, use `rule-mcp setup --no-wizard --no-interactive`. Add `--agent <name>` for one agent. Claude also gets the guard hooks and the guard daemon. Add `--no-service` to skip the platform service.
 
@@ -35,13 +35,13 @@ For a run with no prompts, use `rule-mcp setup --no-wizard --no-interactive`. Ad
 
 A resumed session starts with one block. It holds the verified handoff and the step the plan orders next.
 
-| Host        | What receives the block                                                                                                                                                                                                                                                                              |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code | The `SessionStart` hook answers with `additionalContext`, and that text joins the first prompt                                                                                                                                                                                                       |
-| Pi          | The `rule-mcp-resume.js` extension injects it on the first user turn of a resumed session, with `display: false`, so the model reads it and the transcript stays clean                                                                                                                               |
-| opencode    | Nothing. A server plugin can only call `session.prompt` or `session.synthetic`, and both admit input and wake the model, so the block would cost a turn and the model would answer it. The TUI plugin can draw a dialog but cannot seed the model context. opencode resumes by typing `/rule-handon` |
+| Host        | What receives the block                                                                                                                                                                                                                                                                         |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code | The `SessionStart` hook answers with `additionalContext`, and that text joins the first prompt.                                                                                                                                                                                                 |
+| Pi          | The `rule-mcp-resume.js` extension injects it on the first user turn of a resumed session. `display: false` lets the model read it without showing it in the transcript.                                                                                                                        |
+| opencode    | Nothing. A server plugin can only call `session.prompt` or `session.synthetic`. Both admit input and wake the model. The block would cost a turn, and the model would answer it. The TUI plugin can draw a dialog but cannot seed the model context. opencode resumes by typing `/rule-handon`. |
 
-The block comes from `rule-mcp resume`, which renders the same text on any host. It never throws: a slow or failing read keeps the session silent rather than blocking the first turn.
+Resume context comes from `rule-mcp resume`, which renders the same text on any host. It never throws: a slow or failing read keeps the session silent rather than blocking the first turn.
 
 ## Launcher
 
@@ -59,17 +59,17 @@ Select the command by what you want to remove. "Yes" means that the command remo
 
 | Item                    | `uninstall`  | `setup --uninstall` | `setup --uninstall --purge` |
 | ----------------------- | ------------ | ------------------- | --------------------------- |
-| MCP entry               | Yes          | Yes                 | Yes                         |
-| Rules block and hooks   | Yes          | Yes                 | Yes                         |
-| `install.json`          | Yes          | Yes                 | Yes                         |
-| `config/env.json`       | Yes          | No                  | Yes                         |
-| `/rule-*` command files | `/rule` only | Yes                 | Yes                         |
-| Launcher copy and shim  | No           | Yes                 | Yes                         |
-| `~/.rule-mcp/` data     | No           | No                  | Yes                         |
+| MCP entry               | Yes          | Yes                 | Yes.                        |
+| Rules block and hooks   | Yes          | Yes                 | Yes.                        |
+| `install.json`          | Yes          | Yes                 | Yes.                        |
+| `config/env.json`       | Yes          | No                  | Yes.                        |
+| `/rule-*` command files | `/rule` only | Yes                 | Yes.                        |
+| Launcher copy and shim  | No           | Yes                 | Yes.                        |
+| `~/.rule-mcp/` data     | No           | No                  | Yes.                        |
 
 `--keep-config` keeps the two switches files. `--no-interactive` runs with the defaults and asks nothing. The uninstall does not touch the files of your project.
 
-The uninstall removes its own entries and does not delete agent files. For example, `~/.claude.json` stays, and it can be empty after the uninstall.
+Uninstall removes its own entries and does not delete agent files. For example, `~/.claude.json` stays, and it can be empty after the uninstall.
 
 You can also use `./scripts/uninstall.sh`. The script calls `rule-mcp setup --uninstall`.
 
@@ -83,10 +83,10 @@ rule-mcp setup --scope project --project ~/my-project --project-config shared
 
 The installer records each project in `~/.rule-mcp/state/projects.json`. `rule-mcp project add [path]` adds a project. It uses the agents and the configuration kind of the last project. `rule-mcp project remove [path]` removes the configuration and the record.
 
-| Kind     | Entry                                           | Use                    |
-| -------- | ----------------------------------------------- | ---------------------- |
-| `shared` | `{ "command": "rule-mcp", "args": ["serve"] }`  | A file that you commit |
-| `local`  | The full launcher path and the machine settings | A private project file |
+| Kind     | Entry                                           | Use                     |
+| -------- | ----------------------------------------------- | ----------------------- |
+| `shared` | `{ "command": "rule-mcp", "args": ["serve"] }`  | A file that you commit. |
+| `local`  | The full launcher path and the machine settings | A private project file. |
 
 A host with no private project file refuses `local`. The error is "has no local project config".
 

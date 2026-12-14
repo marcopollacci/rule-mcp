@@ -395,7 +395,7 @@ The intuition behind the question is right, with one. a daemon turns intercom fr
 | 12a | Fix the SSE `touch` path, or run `/mcp` and keep `/sse` for pi and vscode   | a peer must not vanish after an hour                       | `_message-route.js`, SDK `sse.js`, `_constants.js` |
 | 12b | A claim tool: `{ chat, role, projectDir, peer }`, stored per MCP session id | the registry has no identity                               | `_sse-route.js:25-31`                              |
 | 12c | Per-session client identity instead of `_client`                            | the team view must not lie                                 | `_client-info.js`, `_session.js`                   |
-| 12d | An adapter registry behind one `rule_tool_send`                             | the send must be executable, not described                 | `CHANNELS` has no `send` function                  |
+| 12d | An adapter registry behind one send tool                                    | the send must be executable, not described                 | `CHANNELS` has no `send` function                  |
 | 12e | A turn lease with TTL, heartbeat and crash recovery                         | `turn.json` is not written and cannot expire a dead holder | section 9, increment 1                             |
 | 12f | `rule_tool_state team=` over registry plus ledger                           | one screen for N sessions                                  | section 9, increment 2                             |
 | 12g | An inbox tool or stream, replacing the repo outbox                          | the fallback must not write in the client's tree           | `docs/sidecar/` absent; WS5-T2 open                |
@@ -1152,3 +1152,66 @@ So the capability row is asymmetric, and it should be published that way. Discov
 ### 19.11 Verification
 
 This pass ran `copilot --version`, `copilot --help`, `copilot plugin --help`, `copilot sessions --help`, `copilot workflow --help` and `copilot app --help`, and read four documentation pages. It sent no prompt, started no session and installed no hook. The new section is checked against all 67 `rule-styleguide-markdown` guardrails.
+
+## 20. OpenCode TUI compatibility review (2026-12-10)
+
+Scope: the intercom feature on `feat/intercom` at `da5691bf`, against the OpenCode TUI installed on this machine. Evidence: the code at that commit, the OpenCode TUI, MCP and permission pages, `opencode mcp list`, and the installed config. It also includes `~/.local/state/opencode/service.json`, the adapter tests, and two read-only `rule_tool_state` calls from this TUI.
+
+### 20.1 Verdict in one line
+
+Install and command surface are compatible. Discovery and observation are implemented and unit-tested. Delivery and activation are not functional end to end. On this TUI the sidecar gets `unsupported` and falls back to the outbox.
+
+### 20.2 What works
+
+- **Config shape.** The installer writes OpenCode V2, not V1. It uses `mcp.servers`, a `command` array that already holds the arguments, and `disabled` instead of `enabled`. It sets `oauth: false` when a header carries the bearer. `opencode mcp list` answers `rule-mcp connected`. Evidence: `packages/mcp/cli/installers/_writers-opencode.js:4-13,22-38,80-100`; the installed `opencode.json`.
+- **Command surface.** `/rule-sidecar` is installed at `~/.config/opencode/command/rule-sidecar.md`. Its body names `rule_tool_state` with `host`, reads `deliver:` and `wake:`, and states that a message cannot approve a permission request. Evidence: the installed command, lines 13-17 and 41-42; `packages/mcp/core/agents/commands/_bodies-sidecar.js:70-74,92-94`.
+- **Client mapping.** `hostFromClient` maps the handshake name to `opencode`, and a live call without `host` resolved `host: opencode`. Evidence: `packages/mcp/core/agents/peers/_client-host.js:13-21`; the live call.
+- **Adapter unit.** Discovery excludes `parentID`, prefers the claim marker, and refuses an ambiguous title. Delivery is a queued prompt with an idempotency key and a 409 on reuse. A permission request is surfaced, never answered. The adapter suite passes: 17 tests across the OpenCode and state files. Evidence: `packages/mcp/core/agents/peers/_opencode.js`; `.../__tests__/_opencode.test.mjs`.
+
+### 20.3 Findings
+
+| #   | Severity | Finding                                                                         | Evidence                                                                                                                                                                                   | Effect on the TUI                                                                                                                                    |
+| --- | -------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | critical | The OpenCode adapter is registered only when `RULE_MCP_OPENCODE_URL` is set     | `packages/mcp/core/agents/peers/index.js:49,63`; `packages/mcp/cli/installers/_env.js`; installed config; shell has `OPENCODE=1` but no URL                                                | The live `rule_tool_state` answers `state: unsupported, this build has no adapter for that host`; the sidecar falls back to `docs/sidecar/outbox.md` |
+| C2  | critical | The adapter is async, the screen is sync                                        | `peers/_opencode.js:74,87`; `core/agents/_peer-message.js:74,93`; live probe with the URL set                                                                                              | `peerScreen` throws `Cannot read properties of undefined (reading 'sessionId')`; no test covers `host=opencode` through the screen                   |
+| C3  | critical | Nothing calls `adapter.deliver` for a server executor                           | `_peer-message.js:34` calls it only for `executor: "model"`; no send or deliver tool; `grep .deliver(` finds no other production caller                                                    | The screen says "the server sends it", but no tool sends; the verdict is never delivered                                                             |
+| C4  | critical | An idle TUI session cannot be woken                                             | `peers/_opencode.js:43-51,102-105,127-129`; `activate` is claimed `server` but no `activate()` method exists                                                                               | A queued verdict waits for the person to run the session; the sidecar cannot hand the next step to an idle peer                                      |
+| H1  | high     | `projectDir="."` is sent as the API `directory`, which expects an absolute path | `tools/state/_register.js:28`; `tools/state/_state.js:114`; `peers/_opencode.js:66,120`                                                                                                    | Discovery and claim can match nothing, or the wrong project on a pooled server                                                                       |
+| H2  | high     | Discovery reads at most 50 sessions and never paginates                         | `peers/_opencode.js:66`; the API exposes `cursor`                                                                                                                                          | A peer can be missed in a project with a long TUI history                                                                                            |
+| H3  | high     | `_meta["ai.opencode/sessionID"]` is dropped                                     | OpenCode MCP page; `packages/mcp/server/index.js:71` calls `callTool(name, arguments_)`; `grep _meta` finds only result metadata                                                           | No per-call session identity: a pooled or remote server cannot scope the peer to the caller's project, and team `join` cannot bind automatically     |
+| H4  | high     | A permission request stalls the peer, and the state screen does not show it     | `peers/_opencode.js:110-112` surfaces and never answers; the installed command line 41 says a message cannot approve                                                                       | A queued prompt that hits `ask` waits at the TUI dialog; unattended orchestration stalls unless the TUI runs with `--auto`                           |
+| H5  | high     | The service URL is env-only, and `--standalone` is not handled                  | `peers/index.js:49`; `opencode service status` prints `http://127.0.0.1:49374`; `~/.local/state/opencode/service.json` holds `url`, `pid` and `password`; `_opencode-api.js` sends no auth | A static env goes stale on restart, and a standalone TUI uses a different server                                                                     |
+| M1  | medium   | `proof: "hook"` for API timestamps, and `batchId` is set to `outcome`           | `peers/_opencode.js:36-39,100`; `_peer-message.js:102-103`                                                                                                                                 | The screen prints `batch: succeeded`, so a verdict can be bound to an outcome string instead of a batch                                              |
+| M2  | medium   | There is no pull path, and the team nudge is never called                       | `peers/_opencode.js:45` marks pull unsupported; `core/team/_spawn.js:147` defines `deliverNudge` with no caller                                                                            | The team ledger's pull delivery cannot reach OpenCode; only push would work, and C3 blocks it                                                        |
+| M3  | medium   | The MCP protocol probe is not pinned for a remote daemon                        | OpenCode MCP page: it probes `2026-07-28` and falls back; `transport/http/index.js` speaks up to `2025-11-25`                                                                              | A local stdio server pays a short probe; a remote daemon should set `protocol: "legacy"`                                                             |
+| M4  | medium   | Code Mode is the default, and the command names bare tools                      | OpenCode MCP page: tools group under `tools.<server>.<tool>`                                                                                                                               | Not fatal, but the model must find the Code Mode path; the body does not say so                                                                      |
+| M5  | medium   | The adapter is pinned to 2.4.5, the running service reports 2.5.0               | `peers/_opencode-api.js:7`; `~/.local/state/opencode/service.json`                                                                                                                         | The exercised version and the running version differ; re-run the suite against the running one                                                       |
+| M6  | medium   | A queued prompt in a non-active tab has no documented notification              | OpenCode TUI page: tabs, `/sessions`, `Ctrl+O`; no external-prompt notice                                                                                                                  | The person may not see the verdict until they open the session                                                                                       |
+
+### 20.4 The TUI flow as it runs today
+
+1. The person opens a peer session in a TUI tab and names it in the sidecar chat.
+2. The sidecar calls `rule_tool_state peer=<name> host=opencode`.
+3. The installed server answers `state: unsupported`, because no adapter is registered. The sidecar is told to use `docs/sidecar/outbox.md`.
+4. If `RULE_MCP_OPENCODE_URL` is set to the service URL, step 2 throws instead of answering.
+5. If the screen awaited the adapter, discovery and observation would work; `deliver:` would print a sentence, `wake:` would say unsupported, and no send would occur.
+6. The flow stops at step 2 or step 5. It never reaches the peer.
+
+This is the same wall the Claude pass recorded, with a different cause. The channel is not missing. The wiring between a correct adapter and the tool that should use it is.
+
+### 20.5 What would make it functional, in order
+
+1. **Register the adapter from the runtime.** When `RULE_MCP_OPENCODE_URL` is absent, read `~/.local/state/opencode/service.json` for `url` and `password`, and send the password when the API asks. Keep the env as an override. Document `--standalone` as a separate URL.
+2. **Make the screen await the adapter.** `peerScreen` becomes async, or a sync cache is preloaded; add a `host=opencode` case to `packages/mcp/tools/state/__tests__/_peer-host.test.mjs` with a fake API.
+3. **Add the send path.** One tool or team action calls `adapter.deliver(session, item).run()`, with the ledger item id as the idempotency key. Make `deliver` lazy so building a screen cannot send.
+4. **Add activation as a separate capability.** `activate()` uses `resume: true`; `delivery: "steer"` stays a declared policy. Alternatively, watch `session.idle` on `/api/event` and activate then. Report queued, activated and acknowledged as three outcomes.
+5. **Carry the per-call session id.** Read `request.params._meta["ai.opencode/sessionID"]` in the MCP handler. Pass it through `callTool`. Use it to scope the project and to bind a team member. Treat it as opaque, never as authentication.
+6. **Show the pending permission.** Add it to the state screen, and make the sidecar stop and tell the person instead of waiting.
+7. **Resolve the project and paginate.** `path.resolve(projectDir)` before the API call; follow `cursor` until the peer is found or the list ends.
+8. **Fix the semantics.** A runtime API is not a hook; `outcome` is not a batch id. Add a proof that names the runtime, and bind the batch to a commit or prompt id.
+
+### 20.6 Verdict
+
+The OpenCode TUI is compatible with intercom at install, config and command level. It is partially compatible at discovery and observation, and not compatible at delivery and activation. The adapter is the right design and its unit tests pass. The feature is not reachable from the TUI. The adapter is not registered, the screen cannot await it, and no tool calls its send.
+
+Until C1 to C4 are closed, the honest state is the one the tool already prints. The pair on OpenCode TUI is `unsupported`, and the outbox is the only channel.
