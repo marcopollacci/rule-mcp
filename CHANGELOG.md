@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **codex**: write native command skills and sweep old shared copies (`714c104`)
 - **team**: share guided setup across the CLI and the lead commands (`5757b8a`)
 - **cli**: let the opencode plugin own the rule-* commands (`4de142c`)
 - **persona**: the reduced catalog, the lead and team commands, and the router skill (`28845ee`)
