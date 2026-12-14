@@ -26,9 +26,12 @@ const HINT_SEPARATOR = "\u2014";
  * the host substitutes every occurrence, so `$ARGUMENTS` here would render as
  * "If ui check this HTML is exactly help" - a condition no reader can apply.
  *
- * The guard travels only where the host cannot answer help itself. A host with
- * an input hook (Pi) or a plugin (opencode) already stops the command before a
- * model turn, and there the block is noise the user reads in the transcript.
+ * The guard travels only where the host cannot answer help itself. Pi stops
+ * `/<command> help` in its input hook and declares `helpGuard: "none"`; there
+ * the block is noise the user reads in the transcript. opencode declared it too
+ * on the assumption that its plugin answered `/<command> help`, but the plugin
+ * registers `/rule-help [command]` only and a plugin command cannot shadow a
+ * same-named markdown command (measured on 2.5.1), so opencode keeps the guard.
  *
  * @param {{ name: string }} command
  * @param {"block"|"none"} [mode]

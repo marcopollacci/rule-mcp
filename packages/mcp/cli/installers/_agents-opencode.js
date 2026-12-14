@@ -56,8 +56,10 @@ const installOpencode = ({ entrypoint, dryRun = false, global = false, mode = "s
   const dir = join(HOME, ".config", "opencode");
   const file = join(dir, "opencode.json");
   const instructionsFile = join(dir, "instructions.md");
-  // One plugin command answers `/rule-help [command]` without a model turn.
+  // One plugin owns every `/rule-*` command: it answers `help` before a message
+  // exists and forwards the body for everything else.
   const helpFile = join(dir, "plugins", "rule-mcp-help.js");
+  const commandsDir = join(dir, "rule-mcp", "commands");
   const results = [
     writeText({
       file,
@@ -65,7 +67,7 @@ const installOpencode = ({ entrypoint, dryRun = false, global = false, mode = "s
       dryRun,
     }),
     writeText({ file: instructionsFile, content: appendInstruction(readText(instructionsFile)), dryRun }),
-    writeText({ file: helpFile, content: opencodeHelpPlugin(), dryRun }),
+    writeText({ file: helpFile, content: opencodeHelpPlugin(commandsDir), dryRun }),
   ];
   const legacy = sweepJsonServer(join(dir, "mcp.json"), dryRun);
 

@@ -10,9 +10,12 @@
  *     returning `{ action: "handled" }` skips the agent entirely. `appendEntry`
  *     plus `registerEntryRenderer` persists and paints the block as a TUI-only
  *     entry that never enters LLM context.
- *   - opencode 2.4.0: a plugin adds a command through
- *     `ctx.command.transform`, and `ctx.session.synthetic` stores a message
- *     without requesting a generation.
+ *   - opencode 2.5.1: a file command shadows a plugin command of the same name
+ *     and puts its expanded template in the user turn (measured), so the bodies
+ *     sit in a directory opencode does not scan and the plugin registers every
+ *     `/rule-*` name through `ctx.command.transform`. `ctx.session.synthetic`
+ *     stores a message without requesting a generation, and everything that is
+ *     not `help` is forwarded with `ctx.session.prompt`.
  *
  * Every other host reads command files only: the text there always reaches the
  * model, so no artifact is generated for it.

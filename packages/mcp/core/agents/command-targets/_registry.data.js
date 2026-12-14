@@ -170,24 +170,30 @@ export const COMMAND_TARGETS = [
     // the field is not there, so `argument-hint` is dropped and the hint has to
     // ride in the description its completion popup renders.
     format: "opencode",
-    // Pi stops `/<command> help` in its input hook, so the block here is text
-    // the user would read in the transcript and the model would never use.
+    // The plugin registers these names, so no guard: `/<command> help` is
+    // answered before a message exists. The files below are data it reads, not
+    // commands opencode loads - a file command would shadow the plugin entry and
+    // put its expanded template in the user turn.
     helpGuard: "none",
     scope: "global",
     namespacedPrompts: false,
     detect: (ctx) => ctx.exists(join(ctx.home, ".config", "opencode")),
-    dirs: (ctx) => ifParentExists(ctx, join(ctx.home, ".config", "opencode"), join(ctx.home, ".config", "opencode", "command")),
+    dirs: (ctx) =>
+      ifParentExists(ctx, join(ctx.home, ".config", "opencode"), join(ctx.home, ".config", "opencode", "rule-mcp", "commands")),
+    // Releases before the plugin owned the names wrote them into the directory
+    // opencode scans; those files must go or they keep the plugin's names dead.
+    legacy: [{ format: "opencode", dirs: (ctx) => [join(ctx.home, ".config", "opencode", "command")] }],
   },
   {
     agent: "opencode",
     label: "opencode project",
     format: "opencode",
-    // Pi stops `/<command> help` in its input hook, so the block here is text
-    // the user would read in the transcript and the model would never use.
+    // Same reason as the global target: the plugin owns the names.
     helpGuard: "none",
     scope: "project",
     namespacedPrompts: false,
     detect: (ctx) => ctx.exists(join(ctx.cwd, ".opencode")),
-    dirs: (ctx) => ifParentExists(ctx, join(ctx.cwd, ".opencode"), join(ctx.cwd, ".opencode", "command")),
+    dirs: (ctx) => ifParentExists(ctx, join(ctx.cwd, ".opencode"), join(ctx.cwd, ".opencode", "rule-mcp", "commands")),
+    legacy: [{ format: "opencode", dirs: (ctx) => [join(ctx.cwd, ".opencode", "command")] }],
   },
 ];

@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { commandHelp, listAgentCommands, renderAgentCommand } from "./_targets.fixture.mjs";
+import { COMMAND_TARGETS, commandHelp, listAgentCommands, renderAgentCommand } from "./_targets.fixture.mjs";
 
 test("the help guard keeps the host's own argument token", () => {
   const [command] = listAgentCommands();
@@ -17,9 +17,12 @@ test("the help guard keeps the host's own argument token", () => {
 });
 
 test("a host that answers help itself renders no guard", () => {
-  // Pi stops `/<command> help` in its input hook and opencode in its plugin, so
-  // the block there is text the user reads in the transcript and the model
-  // never uses. Both targets declare `helpGuard: "none"`.
+  // Pi stops `/<command> help` in its input hook, so the block there is text the
+  // user reads in the transcript and the model never uses. It is the only host
+  // that declares `helpGuard: "none"`. opencode declared it too, on the
+  // assumption that its plugin answered `/<command> help`: the plugin registers
+  // only `/rule-help [command]`, and a plugin command cannot shadow a same-named
+  // markdown command, so opencode keeps the guard.
   for (const command of listAgentCommands()) {
     const out = renderAgentCommand(command, "args", { helpGuard: "none" });
 
@@ -31,6 +34,16 @@ test("a host that answers help itself renders no guard", () => {
     assert.ok(out.includes(opening), `${command.name}: the task starts the body`);
     assert.ok(!out.includes("\n".repeat(3)), `${command.name}: no blank block left behind`);
   }
+});
+
+test("only a host that answers help before the model omits the guard", () => {
+  // Pi's input hook fires before template expansion, and opencode's plugin owns
+  // the command names, so both answer `/<command> help` before any body becomes
+  // a user turn. Every other host reads the file itself: there the guard is the
+  // only thing that can stop `help` from running the task.
+  const agents = [...new Set(COMMAND_TARGETS.filter((target) => target.helpGuard === "none").map((target) => target.agent))].sort();
+
+  assert.deepEqual(agents, ["opencode", "pi"], "the two hosts that answer help in code");
 });
 
 test("the guard names the text it tests instead of interpolating the placeholder", () => {

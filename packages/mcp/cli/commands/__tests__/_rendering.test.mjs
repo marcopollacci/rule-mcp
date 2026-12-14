@@ -2,7 +2,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { COMMAND_TARGETS, FORMATS, FORMAT_EXT, commandHelp, listAgentCommands, renderAgentCommand, renderAgentCommandFiles, suppressesMcpPrompts } from "./_targets.fixture.mjs";
+import { COMMAND_TARGETS, FORMATS, FORMAT_EXT, commandHelp, ctx, listAgentCommands, renderAgentCommand, renderAgentCommandFiles, suppressesMcpPrompts } from "./_targets.fixture.mjs";
 
 console.log("agent command targets test: rendering");
 
@@ -50,6 +50,12 @@ test("the opencode targets render the opencode format", () => {
   assert.equal(targets.length, 2, "opencode has a global and a project target");
   for (const target of targets) {
     assert.equal(target.format, "opencode", `${target.label}: argument-hint is dropped by opencode, so the hint moves into the description`);
+    // The bodies are data the plugin reads, not commands opencode loads: a file
+    // in its scanned directory wins over a plugin command of the same name, and
+    // its expanded template lands in the user turn.
+    for (const dir of target.dirs(ctx())) {
+      assert.match(dir, /[\\/]rule-mcp[\\/]commands$/u, `${target.label}: the bodies live outside the directories opencode scans`);
+    }
   }
 });
 
