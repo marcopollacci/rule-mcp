@@ -19,7 +19,7 @@ Positive: `/<command> help` shows only the usage block in the transcript, no tem
 
 ## What would end this
 
-The assumption this leans on, and the observation that would make it wrong.
+This decision ends if opencode stops exposing `ctx.command.transform` or `ctx.session.synthetic`, or adds a native way to answer `help` before a file command expands its template.
 
 ## Alternatives Considered
 
