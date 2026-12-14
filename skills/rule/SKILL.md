@@ -1,6 +1,10 @@
 ---
 name: rule
 description: "Explicitly route a request through rule-mcp"
+tags:
+  - "router"
+  - "command"
+frameworks: [all]
 ---
 
 # rule
@@ -47,3 +51,9 @@ Otherwise (no check intent), strongly recommended sequence:
 9. Finish by proposing conventional commit message with mandatory scope.
 
 Responses are compressed automatically by the server: keep them factual and free of filler.
+
+## See also
+
+- [rule-backend-graphql](../rule-backend-graphql/SKILL.md)
+- [rule-devops-observability](../rule-devops-observability/SKILL.md)
+- [rule-process-code-review](../rule-process-code-review/SKILL.md)
