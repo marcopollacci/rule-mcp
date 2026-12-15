@@ -76,6 +76,30 @@ export const MAIN_DOCUMENTS = {
           ],
         },
       ],
+      Stop: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" guard stop  # rule-mcp-guard',
+              timeout: 60,
+              statusMessage: "rule-mcp: turn ended",
+            },
+          ],
+        },
+      ],
+      SessionEnd: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" guard session-end  # rule-mcp-guard',
+              timeout: 60,
+              statusMessage: "rule-mcp: session ended",
+            },
+          ],
+        },
+      ],
     },
   },
   codex: {
@@ -132,6 +156,28 @@ export const MAIN_DOCUMENTS = {
               type: "command",
               command: 'env RULE_MCP_HOOK_HOST=codex /usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" guard --send prompt-submit  # rule-mcp-guard',
               statusMessage: "rule-mcp: prompt submit",
+            },
+          ],
+        },
+      ],
+      Stop: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: 'env RULE_MCP_HOOK_HOST=codex /usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" guard --send stop  # rule-mcp-guard',
+              statusMessage: "rule-mcp: stop",
+            },
+          ],
+        },
+      ],
+      SessionEnd: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: 'env RULE_MCP_HOOK_HOST=codex /usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" guard --send session-end  # rule-mcp-guard',
+              statusMessage: "rule-mcp: session-end",
             },
           ],
         },
@@ -321,6 +367,30 @@ export const MAIN_DOCUMENTS = {
               command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" serve guard prompt-submit  # rule-mcp-guard',
               timeout: 60,
               statusMessage: "rule-mcp: prompt directive",
+            },
+          ],
+        },
+      ],
+      Stop: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" serve guard stop  # rule-mcp-guard',
+              timeout: 60,
+              statusMessage: "rule-mcp: turn ended",
+            },
+          ],
+        },
+      ],
+      SessionEnd: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" serve guard session-end  # rule-mcp-guard',
+              timeout: 60,
+              statusMessage: "rule-mcp: session ended",
             },
           ],
         },

@@ -40,7 +40,6 @@ export { HOOK_MARKER, isCommitCommand, isMigrationCommand, MIGRATION_PATTERNS } 
 
 /** The hook events we install into, in the order they fire. */
 export const HOOK_EVENTS = ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"];
-
 /**
  * Our hook entries, keyed by event, ready to merge into a settings file.
  *
