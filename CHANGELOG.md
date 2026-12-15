@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **prose**: switch the inline scanner for the lint rule (`70494a2`)
 - **tokensave**: resolve shims and await remaining MCP graph calls (`a3aac3e`)
 - **a11y**: correct role button and button name guardrails (`dcbb0ce`)
 
