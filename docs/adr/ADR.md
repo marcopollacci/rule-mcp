@@ -8,6 +8,8 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md)                  | TokenSave behavior is discovered per capability and request-time graph work stays async                              | 2026-12-15 | accepted   | tokensave, integration, ci                                                          |
+| [270](270-server-json-names-no-npm-package-until-one-is-published.md)                                                   | server.json names no npm package until one is published                                                              | 2026-12-15 | accepted   | registry, packaging, server                                                         |
 | [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md)                                                  | Retire the bundler family plan into the toolchain record                                                             | 2026-12-15 | accepted   | plans, toolchain, bundler, skills                                                   |
 | [268](268-close-out-plan-team-setup-interview.md)                                                                       | Close out plan _team-setup-interview                                                                                 | 2026-12-14 | accepted   | docs, closeout, plan                                                                |
 | [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md)                                      | Expose Codex commands as native skills and hide the catalog in Codex                                                 | 2026-12-11 | accepted   | installer, codex, skills, commands                                                  |
@@ -285,6 +287,8 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md)                  | Use the public CLI tool response as the per-capability contract.                                                                                                                                                                | Read fallbacks remain available when individual capabilities are missing.                                                                                                                                                       |
+| [270](270-server-json-names-no-npm-package-until-one-is-published.md)                                                   | The registry entry describes the GitHub repository, not an npm package.                                                                                                                                                         | `node scripts/build/version/index.mjs --check` exits zero on the file on disk, and the registry entry no longer claims an install that returns 404. The version check covers every existing place.                              |
 | [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md)                                                  | Retire the plan into this ADR and delete the source file.                                                                                                                                                                       | The skills graph has one fewer node and no dangling reference.                                                                                                                                                                  |
 | [268](268-close-out-plan-team-setup-interview.md)                                                                       | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_team-setup-interview.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                           |
 | [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md)                                      | Generate the command set as `SKILL.md` files under `~/.codex/skills/rule-commands/<name>`. Manage a bounded block of [[skills.config]] entries in the Codex user configuration.                                                 | Codex exposes native invocations such as $rule-check and $rule-handoff.                                                                                                                                                         |
@@ -951,6 +955,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### ci
 
+- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
 - [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
 - [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
 - [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
@@ -1174,6 +1179,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 - [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
 
+### tokensave
+
+- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
+- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
+- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
+- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
+- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
+- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
+- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
+- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
+
 ### adr
 
 - [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
@@ -1213,16 +1229,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
 - [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-
-### tokensave
-
-- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
-- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
-- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
-- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
-- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
-- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
-- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
 
 ### auto-log
 
@@ -1434,6 +1440,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [042](042-round-two-hardening-cycles-daemon-cleanup-diagnostics.md) Round-2 hardening - cycles, daemon/commands split, diagnostics, HTTP verification
 - [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
 
+### registry
+
+- [270](270-server-json-names-no-npm-package-until-one-is-published.md) server.json names no npm package until one is published
+- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
+- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
+- [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
+
 ### versioning
 
 - [125](125-first-release-is-v0-1-0-then-semver-from-commits.md) First release is v0.1.0, then SemVer from commits
@@ -1518,12 +1531,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [042](042-round-two-hardening-cycles-daemon-cleanup-diagnostics.md) Round-2 hardening - cycles, daemon/commands split, diagnostics, HTTP verification
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
-
-### registry
-
-- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
-- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
-- [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
 
 ### structure
 
