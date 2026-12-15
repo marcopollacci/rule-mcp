@@ -38,11 +38,10 @@ const typedLine = (text) =>
     .pop() ?? "").trim();
 
 export default function ruleMcpHelp(pi) {
-  pi.registerEntryRenderer(HELP_EVENT, (entry, { expanded }, theme) => {
+  pi.registerEntryRenderer(HELP_EVENT, (entry, _options, theme) => {
     const data = entry.data ?? {};
-    const text = expanded ? data.text : data.text.split("\\n").slice(0, 24).join("\\n");
 
-    return new Text(theme.fg("dim", text));
+    return new Text(theme.fg("dim", data.text));
   });
 
   // Runs before skill and prompt-template expansion, so the template for

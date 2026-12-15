@@ -19,3 +19,10 @@ test("the Pi extension answers /rule-state from the CLI, in the same handler", (
   assert.match(source, /execFileSync\("rule-mcp", \["state", "--dir"/u, "the screen comes from the CLI");
   assert.equal((source.match(/pi\.on\("input"/gu) ?? []).length, 1, "one input handler, not two");
 });
+
+test("the Pi help renderer shows the whole block, not a 24-line preview", () => {
+  const source = piHelpExtension();
+
+  assert.ok(!source.includes("slice(0, 24)"), "no line cap hides the persona table");
+  assert.match(source, /new Text\(theme\.fg\("dim", data\.text\)\)/u, "the entry renders every line of its text");
+});
