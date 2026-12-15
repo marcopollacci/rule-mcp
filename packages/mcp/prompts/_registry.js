@@ -1,6 +1,5 @@
 /** The prompt registry: static definitions plus generated persona prompts. */
 import { suppressesPrompts } from "./_client-suppression.js";
-import { activeRoles } from "../core/review/roles/index.js";
 import { ADR_FEATURE_PROMPTS, isAdrFeatureOff } from "../core/runtime/features/_adr-gate.js";
 import { PROMPT_DEFS } from "./_defs.data.js";
 import { areaDispatcherPrompt } from "./_areas.js";
@@ -48,14 +47,10 @@ export const PERSONA_DISPATCH_NAME = "rule-persona";
  * @returns {Array<{ name: string, description: string, arguments: object[] }>}
  */
 function rolePrompts() {
-  const roles = activeRoles()
-    .map((role) => role.id)
-    .sort((a, b) => a.localeCompare(b));
-
   return [
     {
       name: PERSONA_DISPATCH_NAME,
-      description: `Impersonate a persona for the rest of the session: ${roles.join(", ")}`,
+      description: "Impersonate a persona for the rest of the session",
       arguments: [{ name: "persona", description: "One of the active personas in the table below. Or none, to end the persona.", required: true }],
     },
   ];

@@ -110,6 +110,7 @@ test("every persona command's help prints the persona table, and other commands 
       `${name}: the boxed table names the columns`,
     );
     assert.ok(!text.includes("| ---"), `${name}: no markdown table separator`);
+    assert.doesNotMatch(text.split("Personas:", 1)[0], /ai, architect/u, `${name}: the persona ids are not repeated outside the table`);
 
     for (const role of activeRoles()) {
       const row = lines.find((line) => line.startsWith(`│  ${role.id} `));
