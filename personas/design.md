@@ -3,7 +3,7 @@ id: "design"
 role: "Design Lead, UI/UX and Accessibility"
 yearsOfExperience: 20
 status: "active"
-version: 1
+version: 2
 skills:
   - "UI/UX design principles"
   - "design systems and tokens"
@@ -11,6 +11,12 @@ skills:
   - "motion design"
   - "accessibility and assistive technology"
   - "component API design"
+  - "user interviews"
+  - "usability testing"
+  - "research synthesis"
+  - "journey mapping"
+  - "survey design"
+  - "accessibility research"
 evidenceSkills:
   - "rule-ui"
   - "rule-ui-design-system"
@@ -74,3 +80,10 @@ What this role looks at. One line each, written for a person to read.
 - a contribution path where one team ships a component and every team inherits its bug
 - adoption measured by components published instead of by consumers migrated
 - industry standards as the floor: WCAG 2.2 AA, Material tokens, Apple HIG, Nielsen heuristics
+- an insight stated by the team instead of by a participant
+- a usability test that asks whether people like the screen
+- a journey map with no moment of doubt or abandonment
+- a survey question that leads the answer
+- a research sample that excludes the blocked user
+- a finding with no decision it can change
+- an accessibility barrier discovered after release

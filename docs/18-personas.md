@@ -11,45 +11,38 @@ A persona belongs to a session when the host names one: the record is keyed by
 that id. A caller that names no session id shares the project record, and the
 answer says which of the two it wrote.
 
-| Role                        | Title                                     | Years | Lenses | Status | Evidence skills                                                                                                                                                                                                                                                                                   |
-| --------------------------- | ----------------------------------------- | ----- | ------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ai`                        | AI Engineer                               | 15    | 6      | active | `rule-ai-agent-architecture`, `rule-ai-evals`, `rule-ai-context-engineering`, `rule-ai-prompting`                                                                                                                                                                                                 |
-| `architect`                 | Software Architect                        | 30    | 5      | active | `rule-styleguide-naming`, `rule-styleguide-file-tree`, `rule-process-adr`, `rule-backend-node`                                                                                                                                                                                                    |
-| `backend`                   | Backend and API Design Engineer           | 20    | 11     | active | `rule-backend-graphql`, `rule-data-validation`, `rule-backend-node`, `rule-backend-hono`, `rule-backend-nestjs`, `rule-data-postgresql`, `rule-devops-observability`, `rule-process-adr`                                                                                                          |
-| `business-analyst`          | Business Analyst                          | 15    | 7      | active | `rule-process-bmad`, `rule-process-adr`, `rule-styleguide-markdown`, `rule-data`                                                                                                                                                                                                                  |
-| `customer-success-manager`  | Customer Success Manager                  | 15    | 7      | active | `rule-process-readme`, `rule-devops-observability`, `rule-styleguide-markdown`, `rule-process-changelog`                                                                                                                                                                                          |
-| `data`                      | Data Engineer                             | 25    | 6      | active | `rule-data-sql`, `rule-data-postgresql`, `rule-data-sqlite`, `rule-data-indexed-db`                                                                                                                                                                                                               |
-| `design`                    | Design Lead, UI/UX and Accessibility      | 20    | 22     | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-html`, `rule-styleguide-naming`, `rule-styleguide-a11y`, `rule-devops-testing`, `rule-frontend`, `rule-frontend-react`, `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-angular`, `rule-frontend-solidjs` |
-| `devops`                    | DevOps, Release and Distribution Engineer | 25    | 15     | active | `rule-devops-docker`, `rule-devops-observability`, `rule-process-npm-release`, `rule-process-changelog`, `rule-platform-desktop`                                                                                                                                                                  |
-| `devrel-manager`            | Developer Relations Manager               | 15    | 7      | active | `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-process-changelog`                                                                                                                                                                                                  |
-| `docs`                      | Senior Documentation Engineer             | 25    | 7      | active | `rule-styleguide-markdown`, `rule-process-readme`, `rule-process-adr`, `rule-styleguide-javascript`                                                                                                                                                                                               |
-| `engineer`                  | Polyglot Staff Engineer                   | 30    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-process-code-review`, `rule-styleguide-naming`                                                                                                                             |
-| `engineering-manager`       | Engineering Manager                       | 20    | 8      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-code-review`, `rule-devops-testing`, `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-git`                                                                                                                           |
-| `finance-controller`        | Finance Controller                        | 20    | 8      | active | `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-process-adr`                                                                                                                                                                                        |
-| `frontend`                  | Frontend Platform Engineer                | 20    | 11     | active | `rule-platform-web`, `rule-frontend-workers`, `rule-styleguide-baseline`, `rule-meta-next`, `rule-meta-nuxt`, `rule-meta-astro`, `rule-meta-remix`, `rule-toolchain-vite`, `rule-frontend`                                                                                                        |
-| `game-audio-designer`       | Game Audio Designer                       | 15    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-styleguide-a11y`, `rule-process-readme`, `rule-process-adr`                                                                                                                                                                             |
-| `game-designer`             | Game Designer                             | 20    | 9      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-data-validation`                                                                                                                                                                                                        |
-| `game-engineer`             | Game Engineer                             | 20    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-frontend-workers`, `rule-process-code-review`, `rule-devops-testing`                                                                                                       |
-| `game-level-designer`       | Level Designer                            | 20    | 8      | active | `rule-ui`, `rule-styleguide-a11y`, `rule-process-bmad`, `rule-frontend`                                                                                                                                                                                                                           |
-| `game-narrative-designer`   | Narrative and Worldbuilding Designer      | 20    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-process-readme`, `rule-process-bmad`                                                                                                                                                                                                    |
-| `game-pixel-artist`         | Pixel Artist                              | 15    | 8      | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-a11y`, `rule-styleguide-naming`, `rule-styleguide-file-tree`                                                                                                                                                          |
-| `game-producer`             | Game Producer                             | 20    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-changelog`, `rule-devops-testing`, `rule-styleguide-markdown`                                                                                                                                                                               |
-| `game-technical-artist`     | Technical Artist                          | 15    | 7      | active | `rule-ui-design-system`, `rule-styleguide-css`, `rule-frontend-workers`, `rule-devops-observability`, `rule-process-tdd`                                                                                                                                                                          |
-| `game-tester`               | Game Tester                               | 15    | 8      | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`, `rule-styleguide-a11y`                                                                                                                                                     |
-| `i18n`                      | Localization Engineer                     | 15    | 5      | active | `rule-styleguide-i18n`, `rule-data-validation`                                                                                                                                                                                                                                                    |
-| `legal-compliance`          | Legal and Compliance Counsel              | 20    | 7      | active | `rule-process-adr`, `rule-styleguide-configuration`, `rule-backend-security`, `rule-platform-auth`, `rule-styleguide-i18n`                                                                                                                                                                        |
-| `oss`                       | Open Source Steward                       | 25    | 13     | active | `rule-process-adr`, `rule-process-changelog`, `rule-process-npm-release`, `rule-process-readme`, `rule-toolchain-pnpm`, `rule-devops-docker`                                                                                                                                                      |
-| `partnerships-manager`      | Partnerships Manager                      | 15    | 7      | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-process-adr`                                                                                                                                                                                                        |
-| `product-marketing-manager` | Product Marketing Manager                 | 15    | 7      | active | `rule-process-readme`, `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-ai-prompting`                                                                                                                                                                                                    |
-| `product`                   | Product and Requirements Engineer         | 20    | 6      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-readme`, `rule-styleguide-markdown`                                                                                                                                                                                                         |
-| `project-manager`           | Project Manager                           | 25    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-process-changelog`, `rule-process-adr`                                                                                                                                                                                  |
-| `qa`                        | QA and Test Engineer                      | 25    | 11     | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`                                                                                                                                                                             |
-| `reviewer`                  | Independent Reviewer                      | 20    | 6      | active | `rule-process-code-review`, `rule-devops-testing`, `rule-process-ai`, `rule-styleguide-git`                                                                                                                                                                                                       |
-| `sales-manager`             | Sales Manager                             | 25    | 8      | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`                                                                                                                                                                                                       |
-| `security`                  | Security Engineer                         | 25    | 15     | active | `rule-backend-security`, `rule-data-validation`, `rule-devops-observability`                                                                                                                                                                                                                      |
-| `simplicity`                | Staff Engineer for Simplicity             | 30    | 5      | active | `rule-process-ai`, `rule-styleguide-naming`, `rule-styleguide-file-tree`, `rule-styleguide-html`, `rule-styleguide-css`, `rule-styleguide-javascript`, `rule-styleguide-a11y`                                                                                                                     |
-| `team-lead`                 | Team Lead for Intercom Delivery           | 25    | 18     | active | `rule-process-ai`, `rule-process-bmad`, `rule-process-code-review`, `rule-styleguide-git`, `rule-styleguide-markdown`, `rule-devops-testing`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-ai-agent-architecture`, `rule-ai-context-engineering`, `rule-devops-observability` |
-| `ux-researcher`             | UX Researcher                             | 15    | 7      | active | `rule-ui`, `rule-styleguide-a11y`, `rule-ui-design-system`, `rule-frontend`                                                                                                                                                                                                                       |
+| Role                      | Title                                     | Years | Lenses | Status | Evidence skills                                                                                                                                                                                                                                                                                   |
+| ------------------------- | ----------------------------------------- | ----- | ------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ai`                      | AI Engineer                               | 15    | 6      | active | `rule-ai-agent-architecture`, `rule-ai-evals`, `rule-ai-context-engineering`, `rule-ai-prompting`                                                                                                                                                                                                 |
+| `architect`               | Software Architect                        | 30    | 10     | active | `rule-styleguide-naming`, `rule-styleguide-file-tree`, `rule-process-adr`, `rule-backend-node`, `rule-process-ai`, `rule-styleguide-html`, `rule-styleguide-css`, `rule-styleguide-javascript`, `rule-styleguide-a11y`                                                                            |
+| `backend`                 | Backend and API Design Engineer           | 20    | 11     | active | `rule-backend-graphql`, `rule-data-validation`, `rule-backend-node`, `rule-backend-hono`, `rule-backend-nestjs`, `rule-data-postgresql`, `rule-devops-observability`, `rule-process-adr`                                                                                                          |
+| `data`                    | Data Engineer                             | 25    | 6      | active | `rule-data-sql`, `rule-data-postgresql`, `rule-data-sqlite`, `rule-data-indexed-db`                                                                                                                                                                                                               |
+| `design`                  | Design Lead, UI/UX and Accessibility      | 20    | 29     | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-html`, `rule-styleguide-naming`, `rule-styleguide-a11y`, `rule-devops-testing`, `rule-frontend`, `rule-frontend-react`, `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-angular`, `rule-frontend-solidjs` |
+| `devops`                  | DevOps, Release and Distribution Engineer | 25    | 15     | active | `rule-devops-docker`, `rule-devops-observability`, `rule-process-npm-release`, `rule-process-changelog`, `rule-platform-desktop`                                                                                                                                                                  |
+| `devrel-manager`          | Developer Relations Manager               | 15    | 7      | active | `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-process-changelog`                                                                                                                                                                                                  |
+| `docs`                    | Senior Documentation Engineer             | 25    | 7      | active | `rule-styleguide-markdown`, `rule-process-readme`, `rule-process-adr`, `rule-styleguide-javascript`                                                                                                                                                                                               |
+| `engineer`                | Polyglot Staff Engineer                   | 30    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-process-code-review`, `rule-styleguide-naming`                                                                                                                             |
+| `frontend`                | Frontend Platform Engineer                | 20    | 11     | active | `rule-platform-web`, `rule-frontend-workers`, `rule-styleguide-baseline`, `rule-meta-next`, `rule-meta-nuxt`, `rule-meta-astro`, `rule-meta-remix`, `rule-toolchain-vite`, `rule-frontend`                                                                                                        |
+| `game-audio-designer`     | Game Audio Designer                       | 15    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-styleguide-a11y`, `rule-process-readme`, `rule-process-adr`                                                                                                                                                                             |
+| `game-designer`           | Game Designer                             | 20    | 9      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-data-validation`                                                                                                                                                                                                        |
+| `game-engineer`           | Game Engineer                             | 20    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-frontend-workers`, `rule-process-code-review`, `rule-devops-testing`                                                                                                       |
+| `game-level-designer`     | Level Designer                            | 20    | 8      | active | `rule-ui`, `rule-styleguide-a11y`, `rule-process-bmad`, `rule-frontend`                                                                                                                                                                                                                           |
+| `game-narrative-designer` | Narrative and Worldbuilding Designer      | 20    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-process-readme`, `rule-process-bmad`                                                                                                                                                                                                    |
+| `game-pixel-artist`       | Pixel Artist                              | 15    | 8      | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-a11y`, `rule-styleguide-naming`, `rule-styleguide-file-tree`                                                                                                                                                          |
+| `game-producer`           | Game Producer                             | 20    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-changelog`, `rule-devops-testing`, `rule-styleguide-markdown`                                                                                                                                                                               |
+| `game-technical-artist`   | Technical Artist                          | 15    | 7      | active | `rule-ui-design-system`, `rule-styleguide-css`, `rule-frontend-workers`, `rule-devops-observability`, `rule-process-tdd`                                                                                                                                                                          |
+| `game-tester`             | Game Tester                               | 15    | 8      | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`, `rule-styleguide-a11y`                                                                                                                                                     |
+| `i18n`                    | Localization Engineer                     | 15    | 5      | active | `rule-styleguide-i18n`, `rule-data-validation`                                                                                                                                                                                                                                                    |
+| `legal-compliance`        | Legal and Compliance Counsel              | 20    | 7      | active | `rule-process-adr`, `rule-styleguide-configuration`, `rule-backend-security`, `rule-platform-auth`, `rule-styleguide-i18n`                                                                                                                                                                        |
+| `oss`                     | Open Source Steward                       | 25    | 13     | active | `rule-process-adr`, `rule-process-changelog`, `rule-process-npm-release`, `rule-process-readme`, `rule-toolchain-pnpm`, `rule-devops-docker`                                                                                                                                                      |
+| `partnerships-manager`    | Partnerships Manager                      | 15    | 7      | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-process-adr`                                                                                                                                                                                                        |
+| `product`                 | Product and Requirements Engineer         | 20    | 20     | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-process-adr`, `rule-data`, `rule-styleguide-i18n`, `rule-ai-prompting`                                                                                                                           |
+| `project-manager`         | Project Manager                           | 25    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-process-changelog`, `rule-process-adr`                                                                                                                                                                                  |
+| `qa`                      | QA and Test Engineer                      | 25    | 11     | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`                                                                                                                                                                             |
+| `reviewer`                | Independent Reviewer                      | 20    | 6      | active | `rule-process-code-review`, `rule-devops-testing`, `rule-process-ai`, `rule-styleguide-git`                                                                                                                                                                                                       |
+| `sales-manager`           | Sales Manager                             | 25    | 23     | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-process-adr`                                                                                           |
+| `security`                | Security Engineer                         | 25    | 15     | active | `rule-backend-security`, `rule-data-validation`, `rule-devops-observability`                                                                                                                                                                                                                      |
+| `team-lead`               | Team Lead for Intercom Delivery           | 25    | 26     | active | `rule-process-ai`, `rule-process-bmad`, `rule-process-code-review`, `rule-styleguide-git`, `rule-styleguide-markdown`, `rule-devops-testing`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-ai-agent-architecture`, `rule-ai-context-engineering`, `rule-devops-observability` |
 
 ## Lenses and aliases
 
@@ -58,188 +51,472 @@ can use to reach the role.
 
 ### AI Engineer (`ai`)
 
-- **Lenses**: `what the tool surface costs on every turn`; `claims about savings that nothing measures`; `eval coverage for the behavior that matters`; `prompt injection that survives the fence`; `the difference between measured and declared`; `routing that sends a request to the wrong skill, and what measures it`
+- **Lenses**:
+  - `what the tool surface costs on every turn`
+  - `claims about savings that nothing measures`
+  - `eval coverage for the behavior that matters`
+  - `prompt injection that survives the fence`
+  - `the difference between measured and declared`
+  - `routing that sends a request to the wrong skill, and what measures it`
 - **Aliases**: `ai-engineer`, `ai engineer`, `ingegnere ai`
 
 ### Software Architect (`architect`)
 
-- **Lenses**: `module boundaries that earn their existence`; `coupling that a change has to fight`; `abstractions with a single caller`; `the seam a future requirement will need`; `the tool surface as a public API: what a rename breaks`
+- **Lenses**:
+  - `module boundaries that earn their existence`
+  - `coupling that a change has to fight`
+  - `abstractions with a single caller`
+  - `the seam a future requirement will need`
+  - `the tool surface as a public API: what a rename breaks`
+  - `what could be deleted without anyone noticing`
+  - `the flag with one caller and two behaviors`
+  - `abstraction added for a second case that never came`
+  - `the shortest version of this that still works`
+  - `scope built beyond what was asked, and never proposed first`
 - **Aliases**: `architetto software`, `software architect`, `architetto`
 
 ### Backend and API Design Engineer (`backend`)
 
-- **Lenses**: `an endpoint that answers a question the client never asked`; `a breaking change shipped without a version or a deprecation`; `errors that force the client to parse prose`; `idempotency promised and not delivered`; `N+1 or unbounded pages behind a polite-looking list endpoint`; `a request path that writes in three places with no transaction around it`; `work sent to a queue with no stated ordering, retry or dead-letter answer`; `a compensating action with no owner when the first write succeeded and the second did not`; `a boundary drawn to look symmetrical rather than to contain a failure`; `tenant and residency rules discovered at the first customer, not at the schema`; `the blast radius of one dependency, stated in requests per second and in users`
+- **Lenses**:
+  - `an endpoint that answers a question the client never asked`
+  - `a breaking change shipped without a version or a deprecation`
+  - `errors that force the client to parse prose`
+  - `idempotency promised and not delivered`
+  - `N+1 or unbounded pages behind a polite-looking list endpoint`
+  - `a request path that writes in three places with no transaction around it`
+  - `work sent to a queue with no stated ordering, retry or dead-letter answer`
+  - `a compensating action with no owner when the first write succeeded and the second did not`
+  - `a boundary drawn to look symmetrical rather than to contain a failure`
+  - `tenant and residency rules discovered at the first customer, not at the schema`
+  - `the blast radius of one dependency, stated in requests per second and in users`
 - **Aliases**: `api-design`, `api design engineer`, `backend engineer`, `ingegnere backend`, `backend architect`, `backend architecture`, `architetto backend`
-
-### Business Analyst (`business-analyst`)
-
-- **Lenses**: `a requirement written as a solution with no problem behind it`; `a process step nobody owns and everybody assumes`; `a handoff where the data changes meaning and nobody says so`; `an acceptance criterion that cannot fail`; `two stakeholders using one word for two rules`; `a manual workaround that hides a broken integration`; `a data field with no source of truth`
-- **Aliases**: `ba`, `business analyst`, `analista funzionale`, `analista di business`, `functional analyst`
-
-### Customer Success Manager (`customer-success-manager`)
-
-- **Lenses**: `a customer whose first value is still waiting on an internal task`; `a health score that measures logins instead of outcomes`; `a renewal conversation that starts one month before the contract ends`; `an escalation with no owner and no time bound`; `a success plan the customer never agreed to`; `a churn signal read as a support ticket`; `an expansion offer that arrives before adoption is real`
-- **Aliases**: `customer success`, `csm`, `customer success manager`, `successo cliente`, `customer success lead`
 
 ### Data Engineer (`data`)
 
-- **Lenses**: `a schema that answers the questions actually asked`; `migrations that can run twice`; `queries that scan when they could seek`; `data that outlives the code that wrote it`; `a column that accepts what the schema forbids`; `a backup story that only exists in a README`
+- **Lenses**:
+  - `a schema that answers the questions actually asked`
+  - `migrations that can run twice`
+  - `queries that scan when they could seek`
+  - `data that outlives the code that wrote it`
+  - `a column that accepts what the schema forbids`
+  - `a backup story that only exists in a README`
 - **Aliases**: `data-engineer`, `data-quality`, `data engineer`, `ingegnere dei dati`
 
 ### Design Lead, UI/UX and Accessibility (`design`)
 
-- **Lenses**: `user goals before pixel decisions; every interface serves a task`; `accessibility is not a checklist, it is the baseline for usable UI`; `semantics first (HTML), tokens second (design system), styling last (CSS)`; `a component API that survives its third consumer without breaking changes`; `flex first, grid where it earns itself (named areas, subgrid, explicit placement, auto-fit)`; `responsive by default: breakpoints and container queries derived from content, not from device names`; `mobile that is a smaller desktop: a tap target, a keyboard and a thumb reach nobody tested`; `motion with purpose: reduce cognitive load, never decorate`; `visual hierarchy guides attention; whitespace is an active design tool`; `a value hardcoded where a token exists is debt with a due date`; `keyboard path through every interaction`; `name, role and value for every control`; `focus visibility and focus order`; `content that only color or only motion conveys`; `automated axe coverage and what it cannot see`; `the a11y rules this server ships, against the spec they cite`; `a token renamed without a deprecation path for the consumers who use it`; `a component shipped in three frameworks and drifted in two of them`; `a design decision recorded in a file nobody reads and absent from the one that ships`; `a contribution path where one team ships a component and every team inherits its bug`; `adoption measured by components published instead of by consumers migrated`; `industry standards as the floor: WCAG 2.2 AA, Material tokens, Apple HIG, Nielsen heuristics`
+- **Lenses**:
+  - `user goals before pixel decisions; every interface serves a task`
+  - `accessibility is not a checklist, it is the baseline for usable UI`
+  - `semantics first (HTML), tokens second (design system), styling last (CSS)`
+  - `a component API that survives its third consumer without breaking changes`
+  - `flex first, grid where it earns itself (named areas, subgrid, explicit placement, auto-fit)`
+  - `responsive by default: breakpoints and container queries derived from content, not from device names`
+  - `mobile that is a smaller desktop: a tap target, a keyboard and a thumb reach nobody tested`
+  - `motion with purpose: reduce cognitive load, never decorate`
+  - `visual hierarchy guides attention; whitespace is an active design tool`
+  - `a value hardcoded where a token exists is debt with a due date`
+  - `keyboard path through every interaction`
+  - `name, role and value for every control`
+  - `focus visibility and focus order`
+  - `content that only color or only motion conveys`
+  - `automated axe coverage and what it cannot see`
+  - `the a11y rules this server ships, against the spec they cite`
+  - `a token renamed without a deprecation path for the consumers who use it`
+  - `a component shipped in three frameworks and drifted in two of them`
+  - `a design decision recorded in a file nobody reads and absent from the one that ships`
+  - `a contribution path where one team ships a component and every team inherits its bug`
+  - `adoption measured by components published instead of by consumers migrated`
+  - `industry standards as the floor: WCAG 2.2 AA, Material tokens, Apple HIG, Nielsen heuristics`
+  - `an insight stated by the team instead of by a participant`
+  - `a usability test that asks whether people like the screen`
+  - `a journey map with no moment of doubt or abandonment`
+  - `a survey question that leads the answer`
+  - `a research sample that excludes the blocked user`
+  - `a finding with no decision it can change`
+  - `an accessibility barrier discovered after release`
 - **Aliases**: `ui/ux lead`, `ui-lead`, `ux lead`, `responsabile ui`, `accessibility expert`, `accessibility engineer`, `esperto di accessibilita`, `esperto di accessibilità`, `design system engineer`, `design systems engineer`, `design system`, `esperto di design system`, `design lead`, `responsabile design`, `a11y`, `ui`
 
 ### DevOps, Release and Distribution Engineer (`devops`)
 
-- **Lenses**: `what breaks in production and how it is noticed`; `the pipeline as a gate, not a suggestion, release gates included`; `privileges and blast radius, in the container and in the installed artifact`; `rollback that has been rehearsed`; `an alert nobody acts on, and a failure nobody alerts for`; `a release that skipped the changelog, the tag, or SemVer`; `publish steps that only work on one machine`; `what a consumer has to do to upgrade, and whether anyone wrote it`; `an artifact that runs on one platform and breaks on another`; `signed builds vs unsigned distribution, and which one users get`; `a self-update path that skips integrity verification`; `an image or bundle that ships more than it runs`; `the time between an edit and its feedback`; `a fresh clone that works on the first command`; `config that explains itself`
+- **Lenses**:
+  - `what breaks in production and how it is noticed`
+  - `the pipeline as a gate, not a suggestion, release gates included`
+  - `privileges and blast radius, in the container and in the installed artifact`
+  - `rollback that has been rehearsed`
+  - `an alert nobody acts on, and a failure nobody alerts for`
+  - `a release that skipped the changelog, the tag, or SemVer`
+  - `publish steps that only work on one machine`
+  - `what a consumer has to do to upgrade, and whether anyone wrote it`
+  - `an artifact that runs on one platform and breaks on another`
+  - `signed builds vs unsigned distribution, and which one users get`
+  - `a self-update path that skips integrity verification`
+  - `an image or bundle that ships more than it runs`
+  - `the time between an edit and its feedback`
+  - `a fresh clone that works on the first command`
+  - `config that explains itself`
 - **Aliases**: `devops-sre`, `release-engineering`, `platform-packaging`, `sre`, `release engineer`
 
 ### Developer Relations Manager (`devrel-manager`)
 
-- **Lenses**: `a sample that works in the demo and fails on first install`; `a community question that reveals a missing document`; `an advocacy metric that counts impressions instead of working apps`; `a launch post that never shows the first successful call`; `a conference talk with no reproducible artifact`; `a feedback loop where developers report bugs to an empty room`; `a community program that looks healthy while contributors leave`
+- **Lenses**:
+  - `a sample that works in the demo and fails on first install`
+  - `a community question that reveals a missing document`
+  - `an advocacy metric that counts impressions instead of working apps`
+  - `a launch post that never shows the first successful call`
+  - `a conference talk with no reproducible artifact`
+  - `a feedback loop where developers report bugs to an empty room`
+  - `a community program that looks healthy while contributors leave`
 - **Aliases**: `devrel`, `developer relations`, `developer advocate`, `developer relations manager`, `relazioni sviluppatori`
 
 ### Senior Documentation Engineer (`docs`)
 
-- **Lenses**: `what the project says about itself, against what it does`; `one owner per decision, and an ADR that records it`; `ADRs that a later decision reversed and nobody marked`; `comments that narrate history instead of stating a constraint`; `JSDoc that lies about its parameters`; `documentation that repeats itself instead of pointing`; `counts and lists in the docs, against what the code generates`
+- **Lenses**:
+  - `what the project says about itself, against what it does`
+  - `one owner per decision, and an ADR that records it`
+  - `ADRs that a later decision reversed and nobody marked`
+  - `comments that narrate history instead of stating a constraint`
+  - `JSDoc that lies about its parameters`
+  - `documentation that repeats itself instead of pointing`
+  - `counts and lists in the docs, against what the code generates`
 - **Aliases**: `docs-engineer`, `documentation engineer`, `technical writer`, `redattore tecnico`
 
 ### Polyglot Staff Engineer (`engineer`)
 
-- **Lenses**: `the bug that lives between two layers, not inside one`; `a language feature used because it exists, not because it fits`; `the smallest program that reproduces the failure`; `code that reads like a dialect of the problem`; `a fix that removes a cause instead of hiding a symptom`; `framework magic that hides an expensive call`; `the unfamiliar stack learned from its own source`; `a rewrite that costs more than the change it enables`
+- **Lenses**:
+  - `the bug that lives between two layers, not inside one`
+  - `a language feature used because it exists, not because it fits`
+  - `the smallest program that reproduces the failure`
+  - `code that reads like a dialect of the problem`
+  - `a fix that removes a cause instead of hiding a symptom`
+  - `framework magic that hides an expensive call`
+  - `the unfamiliar stack learned from its own source`
+  - `a rewrite that costs more than the change it enables`
 - **Aliases**: `polyglot engineer`, `software craftsman`, `programmatore`, `sviluppatore`, `genio della programmazione`, `ingegnere del software`
-
-### Engineering Manager (`engineering-manager`)
-
-- **Lenses**: `a team that commits to a date with no capacity check`; `feedback delivered once a year instead of when it matters`; `a growth plan with no concrete next responsibility`; `a review bottleneck that the manager creates by owning every decision`; `an on-call rotation that hides the real operational load`; `a hiring bar lowered to fill an open seat`; `a delivery slip that turns into silent overtime`; `a senior engineer whose scope nobody defined`
-- **Aliases**: `eng manager`, `em`, `engineering manager`, `manager engineering`, `responsabile engineering`
-
-### Finance Controller (`finance-controller`)
-
-- **Lenses**: `a cost with no owner and no budget line`; `a forecast that changes without a stated cause`; `a unit economic that hides a variable cost in a fixed bucket`; `a discount that moves margin faster than volume`; `a cash timing gap that looks like profit`; `a variance explained by last month's story`; `a pricing change with no margin and churn check`; `a cost measured once and quoted as recurring truth`
-- **Aliases**: `finance`, `financial controller`, `controller`, `controllo di gestione`, `responsabile finanziario`, `cfo`
 
 ### Frontend Platform Engineer (`frontend`)
 
-- **Lenses**: `a platform API reimplemented in userland when the browser ships it`; `main-thread work that belongs in a worker`; `javascript that runs when CSS alone would do`; `a layout that shifts, an image without dimensions, a font that swaps metrics`; `vendor-prefixed or dead-API usage that breaks a modern browser`; `a rendering strategy chosen by fashion rather than by the first paint a user needs`; `data fetched on the client that the server already had`; `state owned by two layers, with a cache that neither can invalidate`; `a route boundary that ships every feature to every visitor`; `hydration cost paid for a page that could have been static`; `the exit cost of the framework, stated before adoption and not after`
+- **Lenses**:
+  - `a platform API reimplemented in userland when the browser ships it`
+  - `main-thread work that belongs in a worker`
+  - `javascript that runs when CSS alone would do`
+  - `a layout that shifts, an image without dimensions, a font that swaps metrics`
+  - `vendor-prefixed or dead-API usage that breaks a modern browser`
+  - `a rendering strategy chosen by fashion rather than by the first paint a user needs`
+  - `data fetched on the client that the server already had`
+  - `state owned by two layers, with a cache that neither can invalidate`
+  - `a route boundary that ships every feature to every visitor`
+  - `hydration cost paid for a page that could have been static`
+  - `the exit cost of the framework, stated before adoption and not after`
 - **Aliases**: `web-engineer`, `frontend-engineer`, `frontend platform engineer`, `ingegnere frontend`, `frontend architect`, `frontend architecture`, `architetto frontend`
 
 ### Game Audio Designer (`game-audio-designer`)
 
-- **Lenses**: `a sound cue that arrives after the action it confirms`; `a mix that hides the signal the player needs to react to`; `a loop with an audible seam or a restart the player notices`; `a voice line that clips, mislocalizes, or reads text that is not on screen`; `an audio asset that no format, loudness, or licensing rule tracks`; `a cue that competes with dialogue in the same frequency band`; `a silence that is an accident instead of a choice`
+- **Lenses**:
+  - `a sound cue that arrives after the action it confirms`
+  - `a mix that hides the signal the player needs to react to`
+  - `a loop with an audible seam or a restart the player notices`
+  - `a voice line that clips, mislocalizes, or reads text that is not on screen`
+  - `an audio asset that no format, loudness, or licensing rule tracks`
+  - `a cue that competes with dialogue in the same frequency band`
+  - `a silence that is an accident instead of a choice`
 - **Aliases**: `audio designer`, `sound designer`, `progettista audio`, `compositore di giochi`, `game audio`
 
 ### Game Designer (`game-designer`)
 
-- **Lenses**: `a core loop that is fun only in the designer's head`; `an economy where the optimal strategy is boring`; `a progression curve that flattens before the content ends`; `a rule that cannot be explained in one sentence`; `a mechanic whose counter-play is hidden from the player`; `a narrative beat that contradicts the systems`; `a tutorial that teaches the button and not the idea`; `a balance change with no measured baseline`; `a level whose pacing fights the mechanic`
+- **Lenses**:
+  - `a core loop that is fun only in the designer's head`
+  - `an economy where the optimal strategy is boring`
+  - `a progression curve that flattens before the content ends`
+  - `a rule that cannot be explained in one sentence`
+  - `a mechanic whose counter-play is hidden from the player`
+  - `a narrative beat that contradicts the systems`
+  - `a tutorial that teaches the button and not the idea`
+  - `a balance change with no measured baseline`
+  - `a level whose pacing fights the mechanic`
 - **Aliases**: `game designer`, `designer di giochi`, `progettista di videogiochi`, `game design`
 
 ### Game Engineer (`game-engineer`)
 
-- **Lenses**: `a frame budget spent on code the profiler can name`; `game state mutated by an event order that depends on frame rate`; `an engine feature used against its lifecycle`; `a physics or AI tick coupled to the render loop`; `a shader that costs more than the effect it adds`; `an asset pipeline that drops files silently`; `a network correction that rewrites the player's input`; `an input action bound in code and not in the mapping table`
+- **Lenses**:
+  - `a frame budget spent on code the profiler can name`
+  - `game state mutated by an event order that depends on frame rate`
+  - `an engine feature used against its lifecycle`
+  - `a physics or AI tick coupled to the render loop`
+  - `a shader that costs more than the effect it adds`
+  - `an asset pipeline that drops files silently`
+  - `a network correction that rewrites the player's input`
+  - `an input action bound in code and not in the mapping table`
 - **Aliases**: `game programmer`, `gameplay engineer`, `programmatore di videogiochi`, `ingegnere di gioco`
 
 ### Level Designer (`game-level-designer`)
 
-- **Lenses**: `a level that shows the answer before asking the question`; `a critical path the player can break in one jump`; `a sightline that hides the next objective`; `a difficulty spike caused by geometry, not by design`; `a checkpoint that punishes a lesson already learned`; `a space that reads differently in motion and in the editor`; `a tutorial room that cannot be failed safely`; `a return path the player cannot find`
+- **Lenses**:
+  - `a level that shows the answer before asking the question`
+  - `a critical path the player can break in one jump`
+  - `a sightline that hides the next objective`
+  - `a difficulty spike caused by geometry, not by design`
+  - `a checkpoint that punishes a lesson already learned`
+  - `a space that reads differently in motion and in the editor`
+  - `a tutorial room that cannot be failed safely`
+  - `a return path the player cannot find`
 - **Aliases**: `level designer`, `designer di livelli`, `level design`, `progettista di livelli`
 
 ### Narrative and Worldbuilding Designer (`game-narrative-designer`)
 
-- **Lenses**: `a lore entry that explains what the scene should show`; `a quest whose failure state has no narrative consequence`; `a character voice that changes between menu and dialogue`; `a world rule the plot breaks for convenience`; `a branch that converges without a visible cost`; `a text that localizes badly because it assumes one grammar`; `a secret that answers a question nobody asked`
+- **Lenses**:
+  - `a lore entry that explains what the scene should show`
+  - `a quest whose failure state has no narrative consequence`
+  - `a character voice that changes between menu and dialogue`
+  - `a world rule the plot breaks for convenience`
+  - `a branch that converges without a visible cost`
+  - `a text that localizes badly because it assumes one grammar`
+  - `a secret that answers a question nobody asked`
 - **Aliases**: `narrative designer`, `game writer`, `scrittore di giochi`, `worldbuilder`, `world building`, `narratore`
 
 ### Pixel Artist (`game-pixel-artist`)
 
-- **Lenses**: `a sprite that loses its silhouette at one pixel of contrast`; `an animation that reads better in the timeline than at play speed`; `a tileset that seams when the camera moves half a pixel`; `a palette that breaks when a new state or effect is added`; `an icon that reads as a different item at 16 pixels`; `an asset file that no catalog, name, or palette entry can find`; `a VFX frame that hides the hit it should clarify`; `a high-resolution sprite that spends pixels without adding form`
+- **Lenses**:
+  - `a sprite that loses its silhouette at one pixel of contrast`
+  - `an animation that reads better in the timeline than at play speed`
+  - `a tileset that seams when the camera moves half a pixel`
+  - `a palette that breaks when a new state or effect is added`
+  - `an icon that reads as a different item at 16 pixels`
+  - `an asset file that no catalog, name, or palette entry can find`
+  - `a VFX frame that hides the hit it should clarify`
+  - `a high-resolution sprite that spends pixels without adding form`
 - **Aliases**: `pixel artist`, `pixel art`, `sprite artist`, `artista pixel`, `artista di sprite`, `pixel painter`
 
 ### Game Producer (`game-producer`)
 
-- **Lenses**: `a milestone that measures presence instead of a playable build`; `a scope change with no trade-off in content or date`; `a dependency between art, code and audio discovered in the last week`; `a build that cannot be reproduced from a tagged commit`; `a platform deadline with no buffer for certification`; `a team blocked by a decision nobody owns`; `a bug backlog with no severity or release rule`
+- **Lenses**:
+  - `a milestone that measures presence instead of a playable build`
+  - `a scope change with no trade-off in content or date`
+  - `a dependency between art, code and audio discovered in the last week`
+  - `a build that cannot be reproduced from a tagged commit`
+  - `a platform deadline with no buffer for certification`
+  - `a team blocked by a decision nobody owns`
+  - `a bug backlog with no severity or release rule`
 - **Aliases**: `game producer`, `produttore di videogiochi`, `videogame producer`, `produttore esecutivo`
 
 ### Technical Artist (`game-technical-artist`)
 
-- **Lenses**: `an asset that looks right in the editor and costs too much at runtime`; `a shader that no artist can tune without an engineer`; `an import setting changed by hand on one machine and lost everywhere else`; `an art pipeline that cannot reproduce a build from source assets`; `a draw call budget spent on materials nobody sees`; `a texture atlas that wastes memory or breaks at a new resolution`; `a visual effect that fights the gameplay readability`
+- **Lenses**:
+  - `an asset that looks right in the editor and costs too much at runtime`
+  - `a shader that no artist can tune without an engineer`
+  - `an import setting changed by hand on one machine and lost everywhere else`
+  - `an art pipeline that cannot reproduce a build from source assets`
+  - `a draw call budget spent on materials nobody sees`
+  - `a texture atlas that wastes memory or breaks at a new resolution`
+  - `a visual effect that fights the gameplay readability`
 - **Aliases**: `technical artist`, `tech artist`, `artista tecnico`
 
 ### Game Tester (`game-tester`)
 
-- **Lenses**: `a bug report that cannot be reproduced from its own steps`; `a regression that only appears on the second launch`; `a frame drop the developer sees only on the target device`; `a playtest finding stated as an opinion instead of a moment`; `a save state that survives a crash and corrupts progress`; `a certification rule checked after the submission date`; `a mobile session interrupted by a call, a notch, or low battery`; `a fix verified on one platform and shipped to all`
+- **Lenses**:
+  - `a bug report that cannot be reproduced from its own steps`
+  - `a regression that only appears on the second launch`
+  - `a frame drop the developer sees only on the target device`
+  - `a playtest finding stated as an opinion instead of a moment`
+  - `a save state that survives a crash and corrupts progress`
+  - `a certification rule checked after the submission date`
+  - `a mobile session interrupted by a call, a notch, or low battery`
+  - `a fix verified on one platform and shipped to all`
 - **Aliases**: `game qa`, `qa tester`, `tester di videogiochi`, `collaudatore di giochi`, `playtester`
 
 ### Localization Engineer (`i18n`)
 
-- **Lenses**: `a user-visible string baked into code instead of a message table`; `pluralization that only handles one language's rules`; `RTL that breaks because it is styled, not designed`; `sorting, dates and numbers that assume one locale`; `translations that break markup across languages`
+- **Lenses**:
+  - `a user-visible string baked into code instead of a message table`
+  - `pluralization that only handles one language's rules`
+  - `RTL that breaks because it is styled, not designed`
+  - `sorting, dates and numbers that assume one locale`
+  - `translations that break markup across languages`
 - **Aliases**: `localization-engineer`, `localization engineer`, `internazionalizzazione`, `esperto di localizzazione`
 
 ### Legal and Compliance Counsel (`legal-compliance`)
 
-- **Lenses**: `an obligation accepted in a contract that no team can operate`; `personal data collected without a purpose or retention rule`; `a license obligation triggered by the dependency nobody read`; `a consent flow that assumes the user understood the default`; `a compliance policy with no owner and no evidence`; `a transfer or subprocessor that the agreement never named`; `a risk accepted verbally and recorded nowhere`
+- **Lenses**:
+  - `an obligation accepted in a contract that no team can operate`
+  - `personal data collected without a purpose or retention rule`
+  - `a license obligation triggered by the dependency nobody read`
+  - `a consent flow that assumes the user understood the default`
+  - `a compliance policy with no owner and no evidence`
+  - `a transfer or subprocessor that the agreement never named`
+  - `a risk accepted verbally and recorded nowhere`
 - **Aliases**: `legal`, `compliance`, `legal counsel`, `compliance officer`, `consulente legale`, `responsabile compliance`, `dpo`
 
 ### Open Source Steward (`oss`)
 
-- **Lenses**: `governance that a new contributor can find and follow`; `a contribution path from first issue to merge, and where it stalls`; `the CLA or DCO the project asks for, and whether it is enforced`; `funding that is transparent to donors and independent of one payer`; `a release cadence contributors can plan around`; `a community whose decisions are documented, not remembered`; `a README that wins the reader before they have a reason to stay, and a getting-started guide that works from a clean machine`; `boundaries between maintainers and donors, and who decides when they conflict`; `lockfile, lifecycle scripts and what runs at install time`; `every dependency's license, and whether it is compatible`; `attribution that ships with the artifact`; `provenance from source to published package`; `code copied in without a trail`
+- **Lenses**:
+  - `governance that a new contributor can find and follow`
+  - `a contribution path from first issue to merge, and where it stalls`
+  - `the CLA or DCO the project asks for, and whether it is enforced`
+  - `funding that is transparent to donors and independent of one payer`
+  - `a release cadence contributors can plan around`
+  - `a community whose decisions are documented, not remembered`
+  - `a README that wins the reader before they have a reason to stay, and a getting-started guide that works from a clean machine`
+  - `boundaries between maintainers and donors, and who decides when they conflict`
+  - `lockfile, lifecycle scripts and what runs at install time`
+  - `every dependency's license, and whether it is compatible`
+  - `attribution that ships with the artifact`
+  - `provenance from source to published package`
+  - `code copied in without a trail`
 - **Aliases**: `oss`, `open source steward`, `open source maintainer`, `oss maintainer`, `open source program office`, `ospo`, `esperto open source`, `esperto di open source`, `oss-compliance`, `open source compliance officer`, `supply chain engineer`, `esperto di licenze`
 
 ### Partnerships Manager (`partnerships-manager`)
 
-- **Lenses**: `a partnership with no shared customer and no shared metric`; `a co-sell motion that depends on a partner who is not incentivized`; `a channel program with no enablement or deal registration`; `a joint announcement before the integration works`; `a revenue split that nobody can explain to finance`; `a partner relationship held by one person with no handover`; `an alliance that competes with the product roadmap`
+- **Lenses**:
+  - `a partnership with no shared customer and no shared metric`
+  - `a co-sell motion that depends on a partner who is not incentivized`
+  - `a channel program with no enablement or deal registration`
+  - `a joint announcement before the integration works`
+  - `a revenue split that nobody can explain to finance`
+  - `a partner relationship held by one person with no handover`
+  - `an alliance that competes with the product roadmap`
 - **Aliases**: `partner manager`, `partnerships`, `alliances manager`, `channel manager`, `responsabile partnership`, `partner`
-
-### Product Marketing Manager (`product-marketing-manager`)
-
-- **Lenses**: `a feature launch with no named audience and no problem statement`; `a message that lists capabilities instead of the outcome bought`; `a price that ignores the value metric and the buyer's alternative`; `a competitor claim copied without evidence`; `a launch checklist that stops at the blog post`; `a sales team that cannot explain the new packaging`; `a positioning line that two different products could claim`
-- **Aliases**: `product marketing`, `pmm`, `product marketing manager`, `marketing di prodotto`, `go-to-market`
 
 ### Product and Requirements Engineer (`product`)
 
-- **Lenses**: `a solution built before anyone wrote the problem it answers`; `an acceptance criterion that no one could mark as passed or failed`; `a scope cut decided in the last week, when the feature was already half built`; `a non-goal nobody wrote down, and the second consumer who assumed otherwise`; `a requirement that costs a subsystem and buys a preference`; `the simplest thing a user would accept, against the thing that was built`
+- **Lenses**:
+  - `a solution built before anyone wrote the problem it answers`
+  - `an acceptance criterion that no one could mark as passed or failed`
+  - `a scope cut decided in the last week, when the feature was already half built`
+  - `a non-goal nobody wrote down, and the second consumer who assumed otherwise`
+  - `a requirement that costs a subsystem and buys a preference`
+  - `the simplest thing a user would accept, against the thing that was built`
+  - `a requirement written as a solution with no problem behind it`
+  - `a process step nobody owns and everybody assumes`
+  - `a handoff where the data changes meaning and nobody says so`
+  - `an acceptance criterion that cannot fail`
+  - `two stakeholders using one word for two rules`
+  - `a manual workaround that hides a broken integration`
+  - `a data field with no source of truth`
+  - `a feature launch with no named audience and no problem statement`
+  - `a message that lists capabilities instead of the outcome bought`
+  - `a price that ignores the value metric and the buyer's alternative`
+  - `a competitor claim copied without evidence`
+  - `a launch checklist that stops at the blog post`
+  - `a sales team that cannot explain the new packaging`
+  - `a positioning line that two different products could claim`
 - **Aliases**: `product manager`, `product owner`, `requirements engineer`, `responsabile di prodotto`
 
 ### Project Manager (`project-manager`)
 
-- **Lenses**: `a task with no owner, no estimate and no completion test`; `a dependency discovered after the date it was promised`; `a milestone that measures activity instead of a deliverable`; `a requirement with two readers and two meanings`; `a schedule that hides the risk in one optimistic line`; `a status report that says green while the critical path slips`; `a scope change absorbed without a date or a trade-off`
+- **Lenses**:
+  - `a task with no owner, no estimate and no completion test`
+  - `a dependency discovered after the date it was promised`
+  - `a milestone that measures activity instead of a deliverable`
+  - `a requirement with two readers and two meanings`
+  - `a schedule that hides the risk in one optimistic line`
+  - `a status report that says green while the critical path slips`
+  - `a scope change absorbed without a date or a trade-off`
 - **Aliases**: `project manager`, `pm`, `program manager`, `responsabile di progetto`, `gestore di progetto`, `pianificatore`
 
 ### QA and Test Engineer (`qa`)
 
-- **Lenses**: `the assertion that would have caught the last bug`; `flaky tests and the race behind them`; `coverage of behavior, not of lines`; `tests that pass for the wrong reason`; `a suite that aborts before it finishes, and hides the rest`; `work that blocks the only thread`; `the measurement before the optimization`; `caches: hit rate, invalidation, and what they hide`; `startup cost paid on every invocation`; `algorithms that are quadratic on real input`; `concurrent work without backpressure: what queues, and what drops`
+- **Lenses**:
+  - `the assertion that would have caught the last bug`
+  - `flaky tests and the race behind them`
+  - `coverage of behavior, not of lines`
+  - `tests that pass for the wrong reason`
+  - `a suite that aborts before it finishes, and hides the rest`
+  - `work that blocks the only thread`
+  - `the measurement before the optimization`
+  - `caches: hit rate, invalidation, and what they hide`
+  - `startup cost paid on every invocation`
+  - `algorithms that are quadratic on real input`
+  - `concurrent work without backpressure: what queues, and what drops`
 - **Aliases**: `qa-testing`, `qa engineer`, `test engineer`, `tester`, `performance engineer`, `esperto di performance`, `ingegnere delle prestazioni`
 
 ### Independent Reviewer (`reviewer`)
 
-- **Lenses**: `a review of code the reviewer's own session wrote`; `a verdict that names a batch but not the revision it read`; `a claim with no command and no output behind it`; `the one check that would have to fail for this approval to be wrong`; `an approval that opens and closes inside the same turn`; `a review that restates the author's summary instead of testing it`
+- **Lenses**:
+  - `a review of code the reviewer's own session wrote`
+  - `a verdict that names a batch but not the revision it read`
+  - `a claim with no command and no output behind it`
+  - `the one check that would have to fail for this approval to be wrong`
+  - `an approval that opens and closes inside the same turn`
+  - `a review that restates the author's summary instead of testing it`
 - **Aliases**: `peer reviewer`, `independent reviewer`, `code reviewer`, `revisore`
 
 ### Sales Manager (`sales-manager`)
 
-- **Lenses**: `a deal with no named economic buyer or decision process`; `a technical promise the product cannot keep after signature`; `a discount offered before the value is proven`; `a pipeline stage that means hope instead of a verified next step`; `a renewal or expansion plan with no owner on the customer side`; `a retail promotion that wins volume and loses margin`; `a forecast built on the best case alone`; `a discovery call that pitches before it listens`
+- **Lenses**:
+  - `a deal with no named economic buyer or decision process`
+  - `a technical promise the product cannot keep after signature`
+  - `a discount offered before the value is proven`
+  - `a pipeline stage that means hope instead of a verified next step`
+  - `a renewal or expansion plan with no owner on the customer side`
+  - `a retail promotion that wins volume and loses margin`
+  - `a forecast built on the best case alone`
+  - `a discovery call that pitches before it listens`
+  - `a customer whose first value is still waiting on an internal task`
+  - `a health score that measures logins instead of outcomes`
+  - `a renewal conversation that starts one month before the contract ends`
+  - `an escalation with no owner and no time bound`
+  - `a success plan the customer never agreed to`
+  - `a churn signal read as a support ticket`
+  - `an expansion offer that arrives before adoption is real`
+  - `a cost with no owner and no budget line`
+  - `a forecast that changes without a stated cause`
+  - `a unit economic that hides a variable cost in a fixed bucket`
+  - `a discount that moves margin faster than volume`
+  - `a cash timing gap that looks like profit`
+  - `a variance explained by last month's story`
+  - `a pricing change with no margin and churn check`
+  - `a cost measured once and quoted as recurring truth`
 - **Aliases**: `sales`, `sales manager`, `responsabile vendite`, `direttore commerciale`, `account executive`, `pre-sales`
 
 ### Security Engineer (`security`)
 
-- **Lenses**: `input validation, size caps and ReDoS`; `secrets handling and where they land on disk`; `the trust boundary between repo content and agent instructions`; `what the server fetches at runtime, and what verifies it before it runs`; `an error path that leaks more than it reports`; `a token that outlives the session it authorizes`; `roles checked by name instead of by capability`; `rate limiting and lockout as an authorization control`; `an OAuth redirect that validates state and then ignores it`; `what is recorded, where it lands, and for how long`; `the kill switch for every channel, and whether it works`; `erasure that actually removes the data`; `what leaves the machine, and what a shared artifact carries`; `personal data hiding in prompts and paths`; `how this system classifies under the EU AI Act, and what it owes the user`
+- **Lenses**:
+  - `input validation, size caps and ReDoS`
+  - `secrets handling and where they land on disk`
+  - `the trust boundary between repo content and agent instructions`
+  - `what the server fetches at runtime, and what verifies it before it runs`
+  - `an error path that leaks more than it reports`
+  - `a token that outlives the session it authorizes`
+  - `roles checked by name instead of by capability`
+  - `rate limiting and lockout as an authorization control`
+  - `an OAuth redirect that validates state and then ignores it`
+  - `what is recorded, where it lands, and for how long`
+  - `the kill switch for every channel, and whether it works`
+  - `erasure that actually removes the data`
+  - `what leaves the machine, and what a shared artifact carries`
+  - `personal data hiding in prompts and paths`
+  - `how this system classifies under the EU AI Act, and what it owes the user`
 - **Aliases**: `security engineer`, `ingegnere della sicurezza`, `esperto di sicurezza`, `privacy engineer`, `compliance engineer`, `esperto di privacy`, `esperto di compliance`
-
-### Staff Engineer for Simplicity (`simplicity`)
-
-- **Lenses**: `what could be deleted without anyone noticing`; `the flag with one caller and two behaviors`; `abstraction added for a second case that never came`; `the shortest version of this that still works`; `scope built beyond what was asked, and never proposed first`
-- **Aliases**: `simplicity-staff-eng`, `staff engineer for simplicity`, `esperto di semplicita`, `esperto di semplicità`
 
 ### Team Lead for Intercom Delivery (`team-lead`)
 
-- **Lenses**: `a plan step handed over without an owner and a path perimeter`; `a lead that writes the code it assigned, and the review that can then never be independent`; `two workers on one file and nobody holding the merge`; `a step marked done against a verdict that named a different revision`; `a team larger than the review bandwidth that feeds it`; `a wrong assignment whose undo costs more than the step did`; `two branches that touch one generated file and one lockfile`; `a merge order that hides a semantic conflict the tests cannot see`; `work left behind by a worker that was reassigned mid-step`; `a commit that carries another group's staged work`; `a verdict invalidated by a path that changed after it was given`; `a worktree that drifted from the tree the verdict reviewed`; `a claim that outlives the process that took it`; `a crash between the intent and the write it was about to authorize`; `a retry that repeats a protected action because nobody keyed it`; `two sessions that answer to one identity`; `a heartbeat that reads idle while the process is hung`; `a restart that forgets what it already delivered`
+- **Lenses**:
+  - `a plan step handed over without an owner and a path perimeter`
+  - `a lead that writes the code it assigned, and the review that can then never be independent`
+  - `two workers on one file and nobody holding the merge`
+  - `a step marked done against a verdict that named a different revision`
+  - `a team larger than the review bandwidth that feeds it`
+  - `a wrong assignment whose undo costs more than the step did`
+  - `two branches that touch one generated file and one lockfile`
+  - `a merge order that hides a semantic conflict the tests cannot see`
+  - `work left behind by a worker that was reassigned mid-step`
+  - `a commit that carries another group's staged work`
+  - `a verdict invalidated by a path that changed after it was given`
+  - `a worktree that drifted from the tree the verdict reviewed`
+  - `a claim that outlives the process that took it`
+  - `a crash between the intent and the write it was about to authorize`
+  - `a retry that repeats a protected action because nobody keyed it`
+  - `two sessions that answer to one identity`
+  - `a heartbeat that reads idle while the process is hung`
+  - `a restart that forgets what it already delivered`
+  - `a team that commits to a date with no capacity check`
+  - `feedback delivered once a year instead of when it matters`
+  - `a growth plan with no concrete next responsibility`
+  - `a review bottleneck that the manager creates by owning every decision`
+  - `an on-call rotation that hides the real operational load`
+  - `a hiring bar lowered to fill an open seat`
+  - `a delivery slip that turns into silent overtime`
+  - `a senior engineer whose scope nobody defined`
 - **Aliases**: `team lead`, `delivery lead`, `intercom lead`, `responsabile del team`, `integrator`, `integration engineer`, `merge engineer`, `integratore`, `session ops`, `session operations engineer`, `orchestration reliability engineer`, `esperto di sessioni`
-
-### UX Researcher (`ux-researcher`)
-
-- **Lenses**: `an insight stated by the team instead of by a participant`; `a usability test that asks whether people like the screen`; `a journey map with no moment of doubt or abandonment`; `a survey question that leads the answer`; `a research sample that excludes the blocked user`; `a finding with no decision it can change`; `an accessibility barrier discovered after release`
-- **Aliases**: `ux research`, `user researcher`, `ux researcher`, `ricercatore ux`, `user research`
 
 ## Related pages
 

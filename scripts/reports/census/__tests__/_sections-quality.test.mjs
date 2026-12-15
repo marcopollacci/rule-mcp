@@ -29,7 +29,7 @@ test("a fully described role renders every column", () => {
 
   assert.match(out, /\| `security` +\| Security Engineer +\| 25 +\| 2 +\| active +\| `rule-backend-security` \|/);
   assert.match(out, /### Security Engineer \(`security`\)/);
-  assert.match(out, /- \*\*Lenses\*\*: `threat model`; `secrets`/);
+  assert.match(out, /- \*\*Lenses\*\*:\n  - `threat model`\n  - `secrets`/);
   assert.match(out, /- \*\*Aliases\*\*: `sec`, `appsec`/);
 });
 

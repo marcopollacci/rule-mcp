@@ -38,13 +38,17 @@ export function personaSection(data) {
     "A lens is one thing that the role examines. An alias is a word that a request",
     "can use to reach the role.",
     "",
-    ...data.roles.flatMap((role) => [
-      `### ${role.role} (\`${role.id}\`)`,
-      "",
-      `- **Lenses**: ${(role.lenses ?? []).map((lens) => `\`${lens}\``).join("; ") || "-"}`,
-      `- **Aliases**: ${(role.aliases ?? []).map((alias) => `\`${alias}\``).join(", ") || "-"}`,
-      "",
-    ]),
+    ...data.roles.flatMap((role) => {
+      const lenses = role.lenses ?? [];
+
+      return [
+        `### ${role.role} (\`${role.id}\`)`,
+        "",
+        ...(lenses.length === 0 ? ["- **Lenses**: -"] : ["- **Lenses**:", ...lenses.map((lens) => `  - \`${lens}\``)]),
+        `- **Aliases**: ${(role.aliases ?? []).map((alias) => `\`${alias}\``).join(", ") || "-"}`,
+        "",
+      ];
+    }),
   ];
 }
 
