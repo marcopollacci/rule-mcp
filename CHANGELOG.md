@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **a11y**: correct role button and button name guardrails (`dcbb0ce`)
+
 ### Documentation
 
 - **plans**: re-plan the rollout order and release groups (`9f7b669`)
