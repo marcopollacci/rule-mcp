@@ -63,4 +63,20 @@ function mcpServerConfig(entrypoint, opts = {}) {
   return { [serverName]: commandConfig(entrypoint, opts) };
 }
 
-export { commandConfig, mcpServerConfig };
+/**
+ * The launcher a hook line runs. It mirrors the stdio config the agent gets -
+ * the global shim when one is on PATH, node plus the entrypoint otherwise - but
+ * without `serve`: a hook appends `guard <action>`, and `serve guard <action>`
+ * fails with "too many arguments for 'serve'".
+ *
+ * @param {string} entrypoint
+ * @param {object} [options] - handed to `commandConfig` as they are
+ * @returns {{ command: string, args?: string[] }}
+ */
+function hookLauncher(entrypoint, options = {}) {
+  const config = commandConfig(entrypoint, options);
+
+  return config.command === process.execPath ? { command: config.command, args: [entrypoint] } : { command: config.command };
+}
+
+export { commandConfig, hookLauncher, mcpServerConfig };

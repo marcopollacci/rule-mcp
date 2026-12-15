@@ -18,6 +18,7 @@ import { uninstallProjectHost } from "../_uninstall-project.js";
 import { uninstallClaudeProjectExtras } from "../_uninstall-project.js";
 import { INSTRUCTION_MARKER, RULES_MARKER } from "../_instruction.data.js";
 import { HOOK_MARKER } from "../../../core/agents/_hook-commands.js";
+import { hookLauncher } from "../_env-command.js";
 
 const root = mkdtempSync(join(tmpdir(), "rule-claude-project-"));
 
@@ -40,6 +41,33 @@ test("the extras are the rules block, the slash commands and the hooks", () => {
     false,
     "a shared install does not use the local file",
   );
+});
+
+test("the project hooks run the guard, not the server's serve subcommand", () => {
+  const project = mkdtempSync(join(tmpdir(), "rule-claude-project-serve-"));
+
+  try {
+    installClaudeProjectExtras({ projectRoot: project, projectConfig: "local", entrypoint: "/tmp/rule.js" });
+
+    const settings = JSON.parse(readFileSync(join(project, ".claude", "settings.local.json"), "utf8"));
+    const commands = Object.values(settings.hooks).flatMap((entries) => entries.flatMap((entry) => entry.hooks.map((hook) => hook.command)));
+
+    assert.ok(commands.length > 0, "the hooks are written");
+    assert.ok(
+      commands.every((command) => !/\bserve\b/.test(command)),
+      "`serve guard` is rejected by the CLI: too many arguments for 'serve'",
+    );
+    assert.ok(commands.every((command) => / guard \S+ {2}#/.test(command)));
+  } finally {
+    rmSync(project, { recursive: true, force: true });
+  }
+});
+
+test("the project install still hands the claude options to the launcher, and they do not move the hook line", () => {
+  // `agentName` only feeds the pi.dev switches and nothing reads `global`, so
+  // forwarding them must leave the launcher exactly as the global install's.
+  assert.deepEqual(hookLauncher("/tmp/rule.js", { agentName: "claude", global: false }), hookLauncher("/tmp/rule.js"));
+  assert.deepEqual(hookLauncher("/tmp/rule.js", { agentName: "pi" }), hookLauncher("/tmp/rule.js"), "the pi switches are not hook words");
 });
 
 test("a local project config puts the hooks in settings.local.json", () => {

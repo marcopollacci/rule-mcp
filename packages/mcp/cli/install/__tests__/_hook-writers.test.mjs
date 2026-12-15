@@ -11,6 +11,18 @@ test("the guard line quotes a launcher path with spaces and carries the marker",
   assert.match(line, /^"\/opt\/rule mcp\/bin\/rule-mcp" guard --send bash {2}# rule-mcp-guard$/);
 });
 
+test("the guard line writes a Windows path with forward slashes and quotes it", () => {
+  const line = guardCommand({ command: String.raw`C:\Program Files\nodejs\node.exe`, args: [String.raw`C:\Users\me\rule-mcp\bin\rule-mcp.js`] }, "bash", "win32");
+
+  assert.match(line, /^"C:\/Program Files\/nodejs\/node\.exe" "C:\/Users\/me\/rule-mcp\/bin\/rule-mcp\.js" guard --send bash {2}# rule-mcp-guard$/);
+});
+
+test("the guard line leaves a POSIX backslash alone: not rewritten, not quoted", () => {
+  for (const platform of ["linux", "darwin"]) {
+    assert.equal(guardCommand({ command: String.raw`/tmp/a\b.js` }, "bash", platform), String.raw`/tmp/a\b.js guard --send bash  # rule-mcp-guard`);
+  }
+});
+
 test("Cursor gets its camelCase events, flat hooks and tool matchers", () => {
   const document = cursorHooks(launcher);
 
