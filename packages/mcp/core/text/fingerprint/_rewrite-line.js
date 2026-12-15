@@ -2,6 +2,7 @@
 
 import { CHARACTER_MAP, SEQUENCE_MAP, RE_ENDINGS, WORDS } from "../_fingerprint.data.js";
 import { BIDI_RE, EM_DASH_ALONE, EM_DASH_CLAUSE, EM_DASH_LIST, ISE_RE, OGUE_RE, OUR_RE, RE_RE, WORD_RE } from "./_patterns.js";
+import { maskLine } from "./_protect.js";
 
 // One body, two passes: "is this data rather than prose" is the same question
 // for the compressor and for the fingerprint rewriter, and two copies of the
@@ -138,39 +139,7 @@ function inlineCodeEnd(line, start) {
  * @returns {string}
  */
 export function cleanLine(line, spellingOnly = false) {
-  const spans = [];
-  const protect = (match) => {
-    spans.push(match);
+  const { work, spans } = maskLine(line);
 
-    return `__FP_SPAN_${spans.length - 1}__`;
-  };
-  let work = "";
-  let index = 0;
-
-  while (index < line.length) {
-    if (line[index] === "`") {
-      const end = inlineCodeEnd(line, index);
-
-      if (end !== -1) {
-        work += protect(line.slice(index, end + 1));
-        index = end + 1;
-        continue;
-      }
-    }
-
-    if ((line.startsWith("http://", index) || line.startsWith("https://", index)) && (index === 0 || !/\w/.test(line[index - 1]))) {
-      const match = /^https?:\/\/[^\s`]+/.exec(line.slice(index));
-
-      if (match) {
-        work += protect(match[0]);
-        index += match[0].length;
-        continue;
-      }
-    }
-
-    work += line[index];
-    index++;
-  }
-
-  return americanise(spellingOnly ? work : asciify(work)).replaceAll(/__FP_SPAN_(\d+)__/g, (_, spanIndex) => spans[Number(spanIndex)]);
+  return americanise(spellingOnly ? work : asciify(work)).replaceAll(/__FP_SPAN_(\d+)__/g, (_, where) => spans[Number(where)]);
 }

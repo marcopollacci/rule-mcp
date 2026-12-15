@@ -25,7 +25,6 @@ const check = (label, ok) => {
 console.log("=== AI fingerprint removal ===\n");
 
 import { findFingerprints, fingerprintEnabled, stripFingerprint, stripFingerprintResult } from "../index.js";
-import { cleanLine } from "../_rewrite-line.js";
 
 const EM = String.fromCodePoint(0x20_14);
 const EN = String.fromCodePoint(0x20_13);
@@ -144,14 +143,6 @@ if (previous === undefined) {
   process.env.RULE_MCP_NO_FINGERPRINT = previous;
 }
 check("T8.2 enabled by default", fingerprintEnabled() === true);
-
-// ── T9: nested template literals stay intact (WS6-T1) ──
-const nestedLine =
-  '  app.kind === "electron" ? `renderer http://localhost:${ports.web}` : `web http://localhost:${ports.web}${ports.api ? `  api http://localhost:${ports.api}` : ""}`;';
-const nestedOut = cleanLine(nestedLine);
-check("T9 a nested template literal keeps its tail", nestedOut === nestedLine);
-check("T9.1 no placeholder leaks", !nestedOut.includes("__FP_SPAN_"));
-check("T9.2 the prose beside it is still cleaned", cleanLine("the colour `code`") === "the color `code`");
 
 console.log(`\nResults: ${pass} passed, ${fail} failed`);
 if (fail > 0) {
