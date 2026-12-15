@@ -58,6 +58,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **help**: drop the repeated persona id list from /rule-persona description (`c506ec2`)
 - **help**: render the whole pi help block without a 24-line cap (`6bc3d42`)
 - **roles**: prefer multi-word persona names over single-word ids (`8669482`)
 - **persona**: key impersonation strictly by session id (`2618911`)
