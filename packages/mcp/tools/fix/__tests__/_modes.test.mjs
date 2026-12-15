@@ -28,11 +28,11 @@ function project(files = {}) {
 /** The single text body of a tool result. */
 const text = (result) => result.content[0].text;
 
-test("lint reports a pass with what it scanned", () => {
+test("lint reports a pass with what it scanned", async () => {
   const root = project({ "src/use-theme.js": "export function useTheme() {}\n" });
 
   try {
-    const body = text(lintMode({ path: root }));
+    const body = text(await lintMode({ path: root }));
 
     assert.match(body, /File Tree Validation: PASS/);
     assert.match(body, /Scanned 1 files in 0 directories/, "the counts come from the scan, not a guess");
@@ -41,14 +41,14 @@ test("lint reports a pass with what it scanned", () => {
   }
 });
 
-test("lint lists every issue with its type, path and fix", () => {
+test("lint lists every issue with its type, path and fix", async () => {
   const root = project({
     "src/Button/Button.jsx": "export function Button() {}\n",
     "src/Card/_Orphan.css": "article { color: red; }\n",
   });
 
   try {
-    const body = text(lintMode({ path: root }));
+    const body = text(await lintMode({ path: root }));
 
     assert.match(body, /File Tree Validation: \d+ issues/);
     // Two: src/Button holds a component, and src/Card holds a stylesheet,
@@ -64,12 +64,12 @@ test("lint lists every issue with its type, path and fix", () => {
   }
 });
 
-test("lint honors srcDir and defaults the path to the working directory", () => {
+test("lint honors srcDir and defaults the path to the working directory", async () => {
   const root = project({ "lib/Card.jsx": "export function Card() {}\n" });
 
   try {
-    assert.match(text(lintMode({ path: root, srcDir: "lib" })), /bare-file/, "lib/ is scanned when asked for");
-    assert.match(text(lintMode({})), /File Tree Validation/, "with no path it still answers about the cwd");
+    assert.match(text(await lintMode({ path: root, srcDir: "lib" })), /bare-file/, "lib/ is scanned when asked for");
+    assert.match(text(await lintMode({})), /File Tree Validation/, "with no path it still answers about the cwd");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

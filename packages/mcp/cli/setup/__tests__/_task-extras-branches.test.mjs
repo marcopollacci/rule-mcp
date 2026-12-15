@@ -15,9 +15,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-task-extras-branches-"));
-
 process.env.HOME = home;
-
 process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = join(home, ".rule-mcp");
 process.env.RULE_MCP_SKIP_GLOBAL_LINK = "1";

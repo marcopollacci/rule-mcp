@@ -9,7 +9,6 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-sync-home-"));
 
 process.env.HOME = home;
