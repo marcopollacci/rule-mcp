@@ -16,6 +16,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-skills-commands-branches-"));
 
 process.env.HOME = home;
 
+process.env.USERPROFILE = home;
+
 const { copySkill, getAvailableSkills } = await import("../_catalog.js");
 const { skillsInstallCommand, skillsListCommand } = await import("../_commands.js");
 

@@ -19,7 +19,7 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-pi-guard-"));
 function run(code, env = {}) {
   const child = spawnSync(process.execPath, ["--import", "./scripts/alias-hook.mjs", "--input-type=module", "-e", code], {
     cwd: new URL("../../../../../", import.meta.url).pathname,
-    env: { ...process.env, HOME: home, PI_CODING_AGENT_DIR: join(home, ".pi", "agent"), RULE_MCP_NO_AUTOUPDATE: "1", ...env },
+    env: { ...process.env, HOME: home, USERPROFILE: home, PI_CODING_AGENT_DIR: join(home, ".pi", "agent"), RULE_MCP_NO_AUTOUPDATE: "1", ...env },
     encoding: "utf8",
   });
 

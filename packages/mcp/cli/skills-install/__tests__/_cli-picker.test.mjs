@@ -31,6 +31,7 @@ function sandbox() {
   mkdirSync(project, { recursive: true });
   const previous = { home: process.env.HOME, cwd: process.cwd() };
   process.env.HOME = root;
+  process.env.USERPROFILE = root;
   process.chdir(project);
 
   return {
@@ -38,6 +39,7 @@ function sandbox() {
     installedDir: join(project, ".agents", "skills"),
     restore() {
       process.env.HOME = previous.home;
+      process.env.USERPROFILE = previous.home;
       process.chdir(previous.cwd);
     },
   };

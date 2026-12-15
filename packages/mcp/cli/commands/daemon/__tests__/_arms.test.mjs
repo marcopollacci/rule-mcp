@@ -9,6 +9,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-daemon-arms-home-"));
 const state = mkdtempSync(join(tmpdir(), "rule-mcp-daemon-arms-state-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_STATE_DIR = state;
 
 const { daemonCommand } = await import("../index.js");

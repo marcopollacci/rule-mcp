@@ -9,6 +9,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-copilot-"));
 
 process.env.HOME = home;
 
+process.env.USERPROFILE = home;
+
 const { installCopilot } = await import("../_agents-cli.js");
 const { uninstallCopilot } = await import("../_uninstall-clis.js");
 

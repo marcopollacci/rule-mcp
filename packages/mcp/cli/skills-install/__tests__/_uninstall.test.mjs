@@ -87,6 +87,7 @@ test("skillsUninstallCommand removes the copied skills from the global dirs", ()
   const home = mkdtempSync(join(tmpdir(), "rule-mcp-skills-home-"));
   const previous = process.env.HOME;
   process.env.HOME = home;
+  process.env.USERPROFILE = home;
 
   try {
     const skills = join(home, ".agents", "skills");
@@ -102,6 +103,7 @@ test("skillsUninstallCommand removes the copied skills from the global dirs", ()
     assert.ok(existsSync(join(skills, "keep-me")), "a user skill survives");
   } finally {
     process.env.HOME = previous;
+    process.env.USERPROFILE = previous;
     rmSync(home, { recursive: true, force: true });
   }
 });
@@ -110,6 +112,7 @@ test("skillsUninstallCommand dry-run reports nothing and removes nothing", () =>
   const home = mkdtempSync(join(tmpdir(), "rule-mcp-skills-home-"));
   const previous = process.env.HOME;
   process.env.HOME = home;
+  process.env.USERPROFILE = home;
 
   try {
     const skills = join(home, ".agents", "skills");
@@ -125,6 +128,7 @@ test("skillsUninstallCommand dry-run reports nothing and removes nothing", () =>
     assert.ok(existsSync(join(skills, catalog)), "a dry run removes nothing");
   } finally {
     process.env.HOME = previous;
+    process.env.USERPROFILE = previous;
     rmSync(home, { recursive: true, force: true });
   }
 });

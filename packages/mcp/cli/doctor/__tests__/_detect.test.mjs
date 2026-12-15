@@ -7,6 +7,7 @@ import { test } from "node:test";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-doctor-home-"));
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 process.env.APPDATA = join(home, "AppData", "Roaming");
 
 const { validateAgentConfigs } = await import("../_detect-agents.js");

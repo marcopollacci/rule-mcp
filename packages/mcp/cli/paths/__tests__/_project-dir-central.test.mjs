@@ -15,7 +15,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-central-home-"));
-process.env.HOME = home; // homedir() reads it, so no new knob is needed
+process.env.HOME = home;
+process.env.USERPROFILE = home; // homedir() reads it, so no new knob is needed
 process.env.RULE_MCP_NO_AUTOUPDATE = "1";
 
 const { getProjectPaths, getRuntimePaths, projectSlug } = await import("../index.js");

@@ -24,7 +24,7 @@ const output = execFileSync(
     "--eval",
     `import { installAgent } from ${JSON.stringify(installModule)}; console.log(JSON.stringify(installAgent({ agent: "claude", entrypoint: "/tmp/rule.js", mode: "daemon" })));`,
   ],
-  { env: { ...process.env, HOME: fakeHome }, encoding: "utf8" },
+  { env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome }, encoding: "utf8" },
 );
 const result = JSON.parse(output);
 

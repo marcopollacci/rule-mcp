@@ -17,6 +17,8 @@ import { test } from "node:test";
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-task-extras-branches-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = join(home, ".rule-mcp");
 process.env.RULE_MCP_SKIP_GLOBAL_LINK = "1";
 
@@ -96,7 +98,7 @@ test("a real skills install reports installed", async () => {
 
 test("a skills install that cannot write warns", async () => {
   // /dev/null is a file, so the child cannot create ~/.agents/skills below it.
-  const result = await withEnv({ HOME: "/dev/null" }, () => skillsTask().run({ dryRun: false }));
+  const result = await withEnv({ HOME: "/dev/null", USERPROFILE: "/dev/null" }, () => skillsTask().run({ dryRun: false }));
 
   assert.equal(result.status, "warn");
   assert.equal(result.summary, "had issues");

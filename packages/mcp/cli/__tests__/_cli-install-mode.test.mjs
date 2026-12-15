@@ -10,7 +10,7 @@ const fakeHome = mkdtempSync(join(tmpdir(), "rule-mcp-cli-mode-"));
 const piDir = join(fakeHome, ".pi", "agent");
 const output = execFileSync(process.execPath, [join(root, "bin", "rule-mcp.js"), "install", "--agent", "pi", "--mode", "daemon", "--json"], {
   cwd: root,
-  env: { ...process.env, HOME: fakeHome, PI_CODING_AGENT_DIR: piDir },
+  env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome, PI_CODING_AGENT_DIR: piDir },
   encoding: "utf8",
 });
 

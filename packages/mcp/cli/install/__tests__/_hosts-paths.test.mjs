@@ -101,6 +101,8 @@ test("a generic install writes the documented path and not the legacy one", () =
 
   process.env.HOME = home;
 
+  process.env.USERPROFILE = home;
+
   const format = (id) => HOST_FILES[id].format;
 
   try {
@@ -127,6 +129,7 @@ test("a generic install writes the documented path and not the legacy one", () =
     }
   } finally {
     process.env.HOME = previous;
+    process.env.USERPROFILE = previous;
     rmSync(home, { recursive: true, force: true });
   }
 });

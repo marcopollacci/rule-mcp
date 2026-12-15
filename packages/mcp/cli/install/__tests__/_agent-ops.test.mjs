@@ -10,6 +10,7 @@ const ENTRY = "/tmp/fake-rule-mcp.js";
 
 test.before(() => {
   process.env.HOME = home;
+  process.env.USERPROFILE = home;
   process.env.RULE_MCP_HOME = join(home, "mcp");
 });
 

@@ -17,6 +17,7 @@ import { dirname, join } from "node:path";
 const home = mkdtempSync(join(tmpdir(), "rule-reclaim-home-"));
 process.env.RULE_MCP_HOME = home;
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 
 const { reclaimConfiguration, reclaimConfig, reclaimTargets } = await import("../_config-reclaim.js");
 const { manifestPath } = await import("../../install/_manifest.js");

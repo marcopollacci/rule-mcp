@@ -26,6 +26,7 @@ function sandbox(prefix) {
   return {
     ...process.env,
     HOME: home,
+    USERPROFILE: home,
     // Never let a test write or delete the developer's real global shim.
     PNPM_HOME: join(home, ".pnpm"),
     RULE_MCP_HOME: join(home, ".rule-mcp"),

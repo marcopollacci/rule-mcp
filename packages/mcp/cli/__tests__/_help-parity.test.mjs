@@ -139,7 +139,7 @@ test("installers write the help surface and hand back its path", () => {
   // HOME is read when `_paths.js` loads, so the installer runs in its own process.
   const child = spawnSync(process.execPath, ["--import", "./scripts/alias-hook.mjs", "--input-type=module", "-e", script], {
     cwd: new URL("../../../../", import.meta.url).pathname,
-    env: { ...process.env, HOME: home, PI_CODING_AGENT_DIR: join(home, ".pi", "agent"), RULE_MCP_NO_AUTOUPDATE: "1" },
+    env: { ...process.env, HOME: home, USERPROFILE: home, PI_CODING_AGENT_DIR: join(home, ".pi", "agent"), RULE_MCP_NO_AUTOUPDATE: "1" },
     encoding: "utf8",
   });
   assert.equal(child.status, 0, `${child.stdout}\n${child.stderr}`);

@@ -62,6 +62,81 @@ export function asciify(line) {
  * @param {boolean} [spellingOnly]
  * @returns {string}
  */
+function inlineCodeEnd(line, start) {
+  let i = start + 1;
+  let expressionDepth = 0;
+
+  while (i < line.length) {
+    const character = line[i];
+
+    if (character === "\\") {
+      i += 2;
+      continue;
+    }
+
+    if (expressionDepth === 0) {
+      if (character === "`") {
+        return i;
+      }
+
+      if (character === "$" && line[i + 1] === "{") {
+        expressionDepth = 1;
+        i += 2;
+        continue;
+      }
+    } else if (character === "`") {
+      const nestedEnd = inlineCodeEnd(line, i);
+
+      if (nestedEnd === -1) {
+        return -1;
+      }
+
+      i = nestedEnd + 1;
+      continue;
+    } else if (character === '"' || character === "'") {
+      const quote = character;
+
+      i++;
+      while (i < line.length) {
+        if (line[i] === "\\") {
+          i += 2;
+          continue;
+        }
+
+        if (line[i] === quote) {
+          i++;
+          break;
+        }
+
+        i++;
+      }
+
+      continue;
+    } else if (character === "{") {
+      expressionDepth++;
+    } else if (character === "}") {
+      expressionDepth--;
+    }
+
+    i++;
+  }
+
+  return -1;
+}
+
+/**
+ * Clean one prose line, protecting inline code and URLs from every rule.
+ *
+ * `spellingOnly` keeps the spelling rules and drops the character map. It is
+ * for files whose strings are drawn on a terminal rather than read as prose: an
+ * installer's arrow and bullet are deliberate interface, and rewriting them to
+ * `->` and `-` degrades the thing they were chosen for. British spelling in the
+ * same file is still British spelling.
+ *
+ * @param {string} line
+ * @param {boolean} [spellingOnly]
+ * @returns {string}
+ */
 export function cleanLine(line, spellingOnly = false) {
   const spans = [];
   const protect = (match) => {
@@ -69,7 +144,33 @@ export function cleanLine(line, spellingOnly = false) {
 
     return `__FP_SPAN_${spans.length - 1}__`;
   };
-  const work = line.replaceAll(/`[^`]*`/g, protect).replaceAll(/https?:\/\/\S+/g, protect);
+  let work = "";
+  let index = 0;
 
-  return americanise(spellingOnly ? work : asciify(work)).replaceAll(/__FP_SPAN_(\d+)__/g, (_, index) => spans[Number(index)]);
+  while (index < line.length) {
+    if (line[index] === "`") {
+      const end = inlineCodeEnd(line, index);
+
+      if (end !== -1) {
+        work += protect(line.slice(index, end + 1));
+        index = end + 1;
+        continue;
+      }
+    }
+
+    if ((line.startsWith("http://", index) || line.startsWith("https://", index)) && (index === 0 || !/\w/.test(line[index - 1]))) {
+      const match = /^https?:\/\/[^\s`]+/.exec(line.slice(index));
+
+      if (match) {
+        work += protect(match[0]);
+        index += match[0].length;
+        continue;
+      }
+    }
+
+    work += line[index];
+    index++;
+  }
+
+  return americanise(spellingOnly ? work : asciify(work)).replaceAll(/__FP_SPAN_(\d+)__/g, (_, spanIndex) => spans[Number(spanIndex)]);
 }

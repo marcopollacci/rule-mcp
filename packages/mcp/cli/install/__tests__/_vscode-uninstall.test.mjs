@@ -36,7 +36,7 @@ execFileSync(
   ["--import", ALIAS_HOOK, "--input-type=module", "--eval", `import { uninstallAgent } from ${JSON.stringify(installModule)}; uninstallAgent({ agent: "vscode" });`],
   {
     cwd: fakeProject,
-    env: { ...process.env, HOME: fakeHome },
+    env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome },
   },
 );
 

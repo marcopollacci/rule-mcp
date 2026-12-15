@@ -9,6 +9,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-daemon-status-"));
 const state = mkdtempSync(join(tmpdir(), "rule-mcp-daemon-status-state-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_STATE_DIR = state;
 
 const { checkDaemonService, formatDaemonStatus } = await import("../index.js");

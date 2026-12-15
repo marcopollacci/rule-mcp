@@ -8,6 +8,7 @@ import { test } from "node:test";
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-skills-home-"));
 const ORIGINAL_HOME = process.env.HOME;
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 
 const { copySkill, getAvailableSkills, isInstalled, readSkillMeta } = await import("../_catalog.js");
 const { skillsInstallCommand, skillsListCommand } = await import("../_commands.js");
@@ -17,6 +18,7 @@ test.after(() => {
     delete process.env.HOME;
   } else {
     process.env.HOME = ORIGINAL_HOME;
+    process.env.USERPROFILE = ORIGINAL_HOME;
   }
   rmSync(home, { recursive: true, force: true });
 });

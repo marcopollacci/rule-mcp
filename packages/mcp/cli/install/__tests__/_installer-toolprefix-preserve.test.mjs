@@ -32,7 +32,7 @@ const installForPi = (home, piDir) =>
       "--eval",
       `import { installAgent } from ${JSON.stringify(installModule)}; installAgent({ agent: "pi", entrypoint: "/tmp/rule.js" });`,
     ],
-    { cwd: root, env: { ...process.env, HOME: home, PI_CODING_AGENT_DIR: piDir } },
+    { cwd: root, env: { ...process.env, HOME: home, USERPROFILE: home, PI_CODING_AGENT_DIR: piDir } },
   );
 
 // 1. Reinstall must preserve user-set toolPrefix and unrelated custom keys,
@@ -85,7 +85,7 @@ execFileSync(
   ["--import", ALIAS_HOOK, "--input-type=module", "--eval", `import { uninstallAgent } from ${JSON.stringify(installModule)}; uninstallAgent({ agent: "pi" });`],
   {
     cwd: root,
-    env: { ...process.env, HOME: fakeHome2, PI_CODING_AGENT_DIR: piDir2 },
+    env: { ...process.env, HOME: fakeHome2, USERPROFILE: fakeHome2, PI_CODING_AGENT_DIR: piDir2 },
   },
 );
 const afterUninstall = readFileSync(join(piDir2, "mcp.json"), "utf8").trim();

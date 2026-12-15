@@ -25,7 +25,7 @@ test("an oh-my-zsh machine gets the custom completions directory", () => {
   const home = sandbox();
   mkdirSync(join(home, ".oh-my-zsh"), { recursive: true });
 
-  const targets = completionTargets({ env: { SHELL: "/bin/zsh", HOME: home }, home });
+  const targets = completionTargets({ env: { SHELL: "/bin/zsh", HOME: home, USERPROFILE: home }, home });
   const ohMyZsh = targets.find((target) => target.id === "zsh-oh-my-zsh");
 
   assert.ok(ohMyZsh, "oh-my-zsh is detected from its directory");
@@ -39,7 +39,7 @@ test("an oh-my-zsh machine gets the custom completions directory", () => {
 
 test("a plain zsh machine gets its own fpath directory, and the reason says why", () => {
   const home = sandbox();
-  const targets = completionTargets({ env: { SHELL: "/bin/zsh", HOME: home }, home });
+  const targets = completionTargets({ env: { SHELL: "/bin/zsh", HOME: home, USERPROFILE: home }, home });
   const zsh = targets.find((target) => target.id === "zsh-user");
 
   assert.equal(
@@ -60,7 +60,7 @@ test("a bash or fish login shell preselects its own directory", () => {
     ["/bin/bash", "bash-user"],
     ["/usr/bin/fish", "fish-user"],
   ]) {
-    const { detected } = detectedCompletionTargets({ env: { SHELL: shell, HOME: home }, home });
+    const { detected } = detectedCompletionTargets({ env: { SHELL: shell, HOME: home, USERPROFILE: home }, home });
 
     assert.deepEqual(detected, [id], `${shell}: only its own target is preselected`);
   }
@@ -72,7 +72,7 @@ test("the task writes the script the shell expects, and only where it was told",
   const home = sandbox();
   mkdirSync(join(home, ".oh-my-zsh"), { recursive: true });
 
-  const task = completionsTask({ targets: ["zsh-oh-my-zsh"], env: { SHELL: "/bin/zsh", HOME: home }, home });
+  const task = completionsTask({ targets: ["zsh-oh-my-zsh"], env: { SHELL: "/bin/zsh", HOME: home, USERPROFILE: home }, home });
 
   assert.equal(task.id, "completions");
   const result = task.run({ dryRun: false });
@@ -90,7 +90,7 @@ test("the task writes the script the shell expects, and only where it was told",
 test("a dry run writes nothing and says what it would write", () => {
   const home = sandbox();
 
-  const task = completionsTask({ targets: ["fish-user"], env: { SHELL: "/usr/bin/fish", HOME: home }, home });
+  const task = completionsTask({ targets: ["fish-user"], env: { SHELL: "/usr/bin/fish", HOME: home, USERPROFILE: home }, home });
   const result = task.run({ dryRun: true });
 
   assert.equal(result.status, "ok");
@@ -110,7 +110,7 @@ test("no destination selected is a skip, not an empty success", () => {
 test("the step's rows name the path and whether the directory exists", () => {
   const home = sandbox();
   mkdirSync(join(home, ".config", "fish", "completions"), { recursive: true });
-  const items = completionItems({ env: { SHELL: "/bin/bash", HOME: home }, home });
+  const items = completionItems({ env: { SHELL: "/bin/bash", HOME: home, USERPROFILE: home }, home });
 
   assert.ok(items.length >= 2);
   assert.ok(

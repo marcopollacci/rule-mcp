@@ -16,11 +16,14 @@ const originalHome = process.env.HOME;
 
 process.env.HOME = home;
 
+process.env.USERPROFILE = home;
+
 const { uninstallOpencode } = await import("../_agents-opencode.js");
 const { INSTRUCTION_BLOCKS } = await import("../_instruction.data.js");
 
 test.after(() => {
   process.env.HOME = originalHome;
+  process.env.USERPROFILE = originalHome;
   rmSync(home, { recursive: true, force: true });
 });
 

@@ -19,6 +19,7 @@ process.env.RULE_MCP_HOME = home;
 // this machine is the real user's file: a test that inherited it would read a
 // choice nobody made here.
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 
 const { tokensaveProjectEnv, pruneHistoricalTokensaveDefault } = await import("../_env-tokensave.js");
 const { writeEnvConfig } = await import("../_env.js");

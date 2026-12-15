@@ -14,6 +14,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-sync-legacy-home-"));
 
 process.env.HOME = home;
 
+process.env.USERPROFILE = home;
+
 const { syncCommandTargets } = await import("../_targets-sync.js");
 const { resolvedTargets } = await import("../_targets.js");
 

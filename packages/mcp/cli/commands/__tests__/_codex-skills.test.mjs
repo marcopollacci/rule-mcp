@@ -8,6 +8,8 @@ import { test } from "node:test";
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-codex-skills-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 const { syncCommandTargets } = await import("../_targets-sync.js");
 const { commandNames } = await import("../../../core/agents/commands/index.js");
 const { getAvailableSkills } = await import("../../skills-install/_catalog.js");

@@ -36,6 +36,7 @@ test("install.sh --no-wizard configures the agent even with a broken shim on PAT
       env: {
         ...process.env,
         HOME: home,
+        USERPROFILE: home,
         PATH: [bin, dirname(process.execPath), "/usr/bin", "/bin"].join(":"),
         // Never the real one: the plan writes here.
         PNPM_HOME: join(home, ".pnpm"),

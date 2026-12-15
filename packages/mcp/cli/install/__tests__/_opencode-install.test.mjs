@@ -30,7 +30,7 @@ const legacyFile = join(configDir, "mcp.json");
 const run = (expression) =>
   execFileSync(process.execPath, ["--import", ALIAS_HOOK, "--input-type=module", "--eval", expression], {
     cwd: root,
-    env: { ...process.env, HOME: fakeHome },
+    env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome },
   });
 
 mkdirSync(configDir, { recursive: true });

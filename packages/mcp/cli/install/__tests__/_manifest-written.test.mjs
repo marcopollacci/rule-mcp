@@ -7,6 +7,7 @@ import { test } from "node:test";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-manifest-written-"));
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = home;
 
 const { recordInstall, readManifest, forgetInstall } = await import("../_manifest.js");

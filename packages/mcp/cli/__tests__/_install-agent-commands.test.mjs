@@ -34,7 +34,7 @@ try {
 
   const result = spawnSync("bash", [installer], {
     cwd: project,
-    env: { ...process.env, HOME: home, PNPM_HOME: join(home, ".pnpm") },
+    env: { ...process.env, HOME: home, USERPROFILE: home, PNPM_HOME: join(home, ".pnpm") },
     encoding: "utf8",
   });
 
@@ -115,6 +115,7 @@ try {
       env: {
         ...process.env,
         HOME: chainHome,
+        USERPROFILE: chainHome,
         PNPM_HOME: join(chainHome, ".pnpm"),
         RULE_MCP_SKIP_GLOBAL_LINK: "1",
       },

@@ -7,6 +7,7 @@ import { test } from "node:test";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-ide-writers-"));
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 
 const { createGenericInstaller, installDevin, installEmacs } = await import("../_agents-ide.js");
 

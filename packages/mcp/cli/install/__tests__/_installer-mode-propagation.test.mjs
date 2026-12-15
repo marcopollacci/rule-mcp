@@ -18,7 +18,7 @@ const piDir = join(fakeHome, ".pi", "agent");
 const installModule = new URL("../index.js", import.meta.url).href;
 const source = [`import { installAgent } from ${JSON.stringify(installModule)};`, 'installAgent({ agent: "pi", entrypoint: "/tmp/rule.js", mode: "daemon" });'].join(" ");
 execFileSync(process.execPath, ["--import", ALIAS_HOOK, "--input-type=module", "--eval", source], {
-  env: { ...process.env, HOME: fakeHome, PI_CODING_AGENT_DIR: piDir },
+  env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome, PI_CODING_AGENT_DIR: piDir },
 });
 
 const config = JSON.parse(readFileSync(join(piDir, "mcp.json"), "utf8"));

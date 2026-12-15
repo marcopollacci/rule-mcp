@@ -9,6 +9,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-doctor-run-"));
 const state = mkdtempSync(join(tmpdir(), "rule-mcp-doctor-run-state-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_STATE_DIR = state;
 
 const { runDoctor } = await import("../index.js");

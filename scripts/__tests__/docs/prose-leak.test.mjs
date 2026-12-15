@@ -1,11 +1,10 @@
 /**
  * @module scripts/__tests__/docs/prose-leak
  *
- * The protector cannot put back every span it masks. A nested template literal
- * after a URL is the shape that breaks it: `\\S+` swallows the closing backtick,
- * the placeholder it emitted is never restored, and the file is written with the
- * placeholder in place. The pass must refuse that file instead, which is what
- * this test pins until the protector itself is fixed (WS6-T1).
+ * A nested template literal after a URL used to break the protector: `\\S+`
+ * swallowed the closing backtick and a placeholder survived. The protector now
+ * masks the whole template, so the pass succeeds without leaking a placeholder
+ * (WS6-T1).
  */
 
 import { strict as assert } from "node:assert";
@@ -18,11 +17,10 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT = fileURLToPath(new URL("../../fix/prose/index.mjs", import.meta.url));
 
-test("a line the protector cannot put back is refused, not written", (t) => {
+test("a nested template literal is protected without leaking a placeholder", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "rule-mcp-prose-leak-"));
   const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
-  // The shape that leaks: a nested template literal after a URL, where `\\S+`
-  // swallows the closing backtick and the restoration never runs.
+  // The shape that used to leak: a nested template literal after a URL.
   const source =
     'const target =\n  app.kind === "electron" ? `renderer http://localhost:${ports.web}` : `web http://localhost:${ports.web}${ports.api ? `  api http://localhost:${ports.api}` : ""}`;\n';
   const file = join(dir, "targets.mjs");
@@ -43,7 +41,9 @@ test("a line the protector cannot put back is refused, not written", (t) => {
     failure = `${error.stdout ?? ""}${error.stderr ?? ""}`;
   }
 
-  assert.ok(failure, "the pass must fail when a placeholder survives");
-  assert.match(failure, /leaked a fingerprint placeholder/u);
-  assert.equal(readFileSync(file, "utf8"), source, "and it must leave the file byte for byte");
+  assert.equal(failure, null, "the pass must succeed once the protector handles nesting");
+  const written = readFileSync(file, "utf8");
+  assert.ok(!written.includes("__FP_SPAN_"), "no placeholder may leak into the file");
+  assert.ok(written.includes("api http://localhost:${ports.api}"), "the nested tail survives intact");
+  assert.equal(written, source, "and no prose rule touches this line");
 });

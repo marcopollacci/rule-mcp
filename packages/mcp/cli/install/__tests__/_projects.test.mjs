@@ -7,6 +7,7 @@ import { test } from "node:test";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-projects-"));
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = home;
 
 const { forgetProject, listProjects, projectsPath, readProjects, recordProject } = await import("../_projects.js");

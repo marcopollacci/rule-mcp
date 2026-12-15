@@ -26,6 +26,7 @@ function run(args) {
       env: {
         ...process.env,
         HOME: home,
+        USERPROFILE: home,
         RULE_MCP_HOME: join(home, "mcp"),
         RULE_MCP_STATE_DIR: join(home, "state"),
         RULE_MCP_NO_AUTOUPDATE: "1",

@@ -26,7 +26,7 @@ execFileSync(
     "--eval",
     `import { installAgent } from ${JSON.stringify(installModule)}; for (const agent of ["pi", "claude", "gemini", "cursor", "copilot"]) installAgent({ agent, entrypoint: "/tmp/rule.js" });`,
   ],
-  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome, PI_CODING_AGENT_DIR: piDir } },
+  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome, PI_CODING_AGENT_DIR: piDir } },
 );
 
 const expectations = [
@@ -51,7 +51,7 @@ execFileSync(
     "--eval",
     `import { uninstallAgent } from ${JSON.stringify(installModule)}; for (const agent of ["pi", "claude", "gemini", "cursor", "copilot"]) uninstallAgent({ agent });`,
   ],
-  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome, PI_CODING_AGENT_DIR: piDir } },
+  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome, PI_CODING_AGENT_DIR: piDir } },
 );
 for (const [file, , label] of expectations) {
   assert.ok(!existsSync(file), `${label} must be removed during uninstall`);

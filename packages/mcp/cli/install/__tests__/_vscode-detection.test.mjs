@@ -27,7 +27,7 @@ const output = execFileSync(
       'console.log(JSON.stringify(detectInstalledAgents().find(({ name }) => name === "vscode")));',
     ].join(" "),
   ],
-  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome }, encoding: "utf8" },
+  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome }, encoding: "utf8" },
 );
 const result = JSON.parse(output);
 

@@ -8,6 +8,7 @@ import { test } from "node:test";
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-junie-"));
 const project = mkdtempSync(join(tmpdir(), "rule-mcp-junie-cwd-"));
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 
 const { installJetbrains, junieConfigPath } = await import("../_agents-ide.js");
 const { hostRecord } = await import("../hosts/_core.js");

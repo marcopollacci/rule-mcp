@@ -52,7 +52,7 @@ execFileSync(
     "--eval",
     `import { installAgent } from ${JSON.stringify(installModule)}; installAgent({ agent: "vscode", entrypoint: "/tmp/rule.js", mode: "daemon" });`,
   ],
-  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome } },
+  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome } },
 );
 
 const globalConfig = JSON.parse(readFileSync(globalFile, "utf8"));

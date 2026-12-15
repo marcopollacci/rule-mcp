@@ -93,7 +93,10 @@ test("an install writes hooks only for the agents it was given", () => {
     const agentOps = new URL("../_agent-ops.js", import.meta.url).href;
     const aliasHook = new URL("../../../../../scripts/alias-hook.mjs", import.meta.url).href;
     const script = `import { installAgent } from ${JSON.stringify(agentOps)}; installAgent({ agent: "cursor", entrypoint: "/tmp/rule.js", hooks: true });`;
-    const child = spawnSync(process.execPath, ["--import", aliasHook, "--input-type=module", "--eval", script], { env: { ...process.env, HOME: home }, encoding: "utf8" });
+    const child = spawnSync(process.execPath, ["--import", aliasHook, "--input-type=module", "--eval", script], {
+      env: { ...process.env, HOME: home, USERPROFILE: home },
+      encoding: "utf8",
+    });
 
     assert.equal(child.status, 0, child.stderr);
     assert.equal(existsSync(join(home, ".cursor", "hooks.json")), true);
@@ -115,7 +118,10 @@ test("a Cursor install writes the hook file and a removal empties it", () => {
       'installHookFile({ agent: "cursor", entrypoint: "/tmp/rule.js" });',
       'removeHookFile({ agent: "cursor" });',
     ].join(" ");
-    const child = spawnSync(process.execPath, ["--import", aliasHook, "--input-type=module", "--eval", script], { env: { ...process.env, HOME: home }, encoding: "utf8" });
+    const child = spawnSync(process.execPath, ["--import", aliasHook, "--input-type=module", "--eval", script], {
+      env: { ...process.env, HOME: home, USERPROFILE: home },
+      encoding: "utf8",
+    });
 
     assert.equal(child.status, 0, child.stderr);
 

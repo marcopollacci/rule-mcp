@@ -9,6 +9,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-plan-project-"));
 const project = join(home, "app");
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = home;
 mkdirSync(project, { recursive: true });
 

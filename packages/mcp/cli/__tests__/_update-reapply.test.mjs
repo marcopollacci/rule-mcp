@@ -16,6 +16,8 @@ import { join } from "node:path";
 const home = mkdtempSync(join(tmpdir(), "rule-update-reapply-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = join(home, "rh");
 process.env.RULE_MCP_NO_AUTOUPDATE = "1";
 process.env.RULE_MCP_NO_TELEMETRY = "1";

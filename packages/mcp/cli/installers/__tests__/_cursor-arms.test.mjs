@@ -18,6 +18,8 @@ const originalHome = process.env.HOME;
 const originalCwd = process.cwd();
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.chdir(project);
 
 const { installCursor } = await import("../_agents-cli.js");
@@ -25,6 +27,7 @@ const { installCursor } = await import("../_agents-cli.js");
 test.after(() => {
   process.chdir(originalCwd);
   process.env.HOME = originalHome;
+  process.env.USERPROFILE = originalHome;
   rmSync(home, { recursive: true, force: true });
   rmSync(project, { recursive: true, force: true });
 });

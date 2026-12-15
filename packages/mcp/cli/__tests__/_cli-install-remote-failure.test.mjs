@@ -9,7 +9,7 @@ const root = new URL("../../../../", import.meta.url).pathname;
 const fakeHome = mkdtempSync(join(tmpdir(), "rule-mcp-cli-remote-failure-"));
 const result = spawnSync(process.execPath, [join(root, "bin", "rule-mcp.js"), "install", "--agent", "claude", "--mode", "daemon", "--json"], {
   cwd: root,
-  env: { ...process.env, HOME: fakeHome },
+  env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome },
   encoding: "utf8",
 });
 

@@ -16,6 +16,8 @@ const home = mkdtempSync(join(tmpdir(), "rule-mcp-service-home-"));
 const state = mkdtempSync(join(tmpdir(), "rule-mcp-service-state-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_STATE_DIR = state;
 
 const { escapePlist, generateWrapperScript, resolveEntrypoint } = await import("../_service-shared.js");

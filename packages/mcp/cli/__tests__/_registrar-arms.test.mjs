@@ -17,6 +17,7 @@ function runCli(args, { cwd, env = {} } = {}) {
       env: {
         ...process.env,
         HOME: home,
+        USERPROFILE: home,
         RULE_MCP_HOME: join(home, "mcp"),
         RULE_MCP_NO_AUTOUPDATE: "1",
         RULE_MCP_NO_TELEMETRY: "1",

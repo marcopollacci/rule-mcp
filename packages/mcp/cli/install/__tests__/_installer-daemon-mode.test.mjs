@@ -18,7 +18,7 @@ const fakeHome = mkdtempSync(join(tmpdir(), "rule-mcp-daemon-install-"));
 const installModule = new URL("../index.js", import.meta.url).href;
 const source = [`import { mcpServerConfig } from ${JSON.stringify(installModule)};`, 'console.log(JSON.stringify(mcpServerConfig("/tmp/rule.js", { mode: "daemon" })));'].join(" ");
 const output = execFileSync(process.execPath, ["--import", ALIAS_HOOK, "--input-type=module", "--eval", source], {
-  env: { ...process.env, HOME: fakeHome },
+  env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome },
   encoding: "utf8",
 });
 const config = JSON.parse(output)["rule-mcp"];

@@ -29,7 +29,7 @@ const output = execFileSync(
       'runDoctor().then((r) => console.log(JSON.stringify(r.agents.find(({ name }) => name === "vscode"))));',
     ].join(" "),
   ],
-  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome }, encoding: "utf8" },
+  { cwd: fakeProject, env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome }, encoding: "utf8" },
 );
 const vscode = JSON.parse(output);
 

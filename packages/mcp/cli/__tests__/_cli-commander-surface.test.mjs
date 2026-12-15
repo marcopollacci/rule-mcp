@@ -31,6 +31,7 @@ function run(...args) {
   const env = {
     ...process.env,
     HOME: fakeHome,
+    USERPROFILE: fakeHome,
     PI_CODING_AGENT_DIR: join(fakeHome, ".pi", "agent"),
     RULE_MCP_STATE_DIR: join(fakeHome, ".rule-mcp", "state"),
     RULE_MCP_NO_AUTOUPDATE: "1",
@@ -88,6 +89,7 @@ test("config env collects every repeated --set value", () => {
   const env = {
     ...process.env,
     HOME: home,
+    USERPROFILE: home,
     PI_CODING_AGENT_DIR: join(home, ".pi", "agent"),
     RULE_MCP_STATE_DIR: join(home, ".rule-mcp", "state"),
     RULE_MCP_NO_AUTOUPDATE: "1",

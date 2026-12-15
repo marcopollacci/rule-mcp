@@ -38,7 +38,7 @@ function inHome(home, call) {
   return JSON.parse(
     execFileSync(process.execPath, ["--import", aliasHook, "--input-type=module", "-e", source], {
       encoding: "utf8",
-      env: { ...process.env, HOME: home, RULE_MCP_HOME: "", RULE_MCP_STATE_DIR: "" },
+      env: { ...process.env, HOME: home, USERPROFILE: home, RULE_MCP_HOME: "", RULE_MCP_STATE_DIR: "" },
     }),
   );
 }

@@ -26,7 +26,7 @@ execFileSync(
     "--eval",
     `import { installAgent } from ${JSON.stringify(installModule)}; installAgent({ agent: "pi", entrypoint: "/tmp/rule.js" });`,
   ],
-  { cwd: root, env: { ...process.env, HOME: fakeHome, PI_CODING_AGENT_DIR: piDir } },
+  { cwd: root, env: { ...process.env, HOME: fakeHome, USERPROFILE: fakeHome, PI_CODING_AGENT_DIR: piDir } },
 );
 
 const mcpConfig = join(piDir, "mcp.json");

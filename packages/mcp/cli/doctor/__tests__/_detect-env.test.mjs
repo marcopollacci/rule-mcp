@@ -7,6 +7,7 @@ import { test } from "node:test";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-detect-env-"));
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 
 const { detectIdeConfigs, detectModelConfig, detectStoredModelKeys, getEnvironmentInfo } = await import("../_detect-env.js");
 

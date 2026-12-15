@@ -18,6 +18,7 @@ const stateDir = join(home, ".rule-mcp", "state");
 
 mkdirSync(stateDir, { recursive: true });
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = join(home, ".rule-mcp");
 process.env.RULE_MCP_STATE_DIR = stateDir;
 process.env.RULE_MCP_NO_AUTOUPDATE = "1";
