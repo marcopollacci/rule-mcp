@@ -5,7 +5,7 @@
 - State: `main` at `e60d9f45`, 102 commits ahead of `origin/main`, 0 behind, worktree clean, no `v0.3.0` tag.
 - Derived version: **0.3.0** (minor; 232 commits since `v0.2.1`).
 - R1 closed: `95c52e34 docs(analysis): record the third intercom weak-point review`.
-- R2 closed: `3a83699b fix(persona)` restores `auth`, `devx`, `performance`, `simplicity`, `supply-chain` as `status: deprecated` with `deprecatedBy` to an active role (`security`, `engineer`, `qa`, `architect`, `oss`); files match `v0.2.1` except `status`, `version`, `deprecatedBy`; a test pins the five ids.
+- R2 closed: `3a83699b fix(persona)` restores `auth`, `devx`, `performance`, `simplicity`, `supply-chain` as `status: deprecated`. Each has `deprecatedBy` to an active role (`security`, `engineer`, `qa`, `architect`, `oss`). Files match `v0.2.1` except `status`, `version`, `deprecatedBy`. A test pins the five ids.
 - R3 closed: `e60d9f45 test(transport)` raises the SSE startup timeout from 10 s to 30 s.
 
 ```text
