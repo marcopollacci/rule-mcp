@@ -199,3 +199,35 @@ test("peer screen covers ambiguous, model delivery and missing wake", async () =
   const none = await peerScreen("x", { host: null, registry: { get: () => null } });
   assert.match(none, /host: `unknown`/u);
 });
+
+test("null stdout, default presence live check and codex metadatas fallback", () => {
+  assert.equal(sendOutcome({ status: 0, stdout: null }).accepted, false);
+  assert.equal(sendOutcome({ status: 0, stdout: "12" }).accepted, false);
+  assert.equal(runPiIntercomSend({ to: "peer", text: "hi", spawn: () => ({ status: 0 }) }).accepted, false);
+  const root = mkdtempSync(join(tmpdir(), "rule-mcp-presence2-"));
+  mkdirSync(join(root, "peers"), { recursive: true });
+  writeFileSync(join(root, "peers", "a.json"), JSON.stringify({ id: "x", pid: "bad", updatedAt: 1 }));
+  writeFileSync(join(root, "peers", "b.json"), JSON.stringify({ id: "y", name: null, pid: process.pid, updatedAt: 199_999 }));
+  try {
+    const records = readPresence({ root, now: 200_000 });
+    assert.equal(records.length, 1);
+    assert.equal(records[0].stale, false);
+    assert.equal(presenceOf(records, { name: "y" }).status, "found");
+    assert.equal(presenceOf(records, { name: "zzz" }).status, "none");
+    const file = join(root, "codex.jsonl");
+    writeFileSync(
+      file,
+      [
+        JSON.stringify({ type: "session_meta", payload: { id: "s1" } }),
+        JSON.stringify({ type: "response_item", payload: { type: "message", role: "user", content: [{ type: "input_text", text: "hi" }] } }),
+        JSON.stringify({ type: "response_item", payload: { type: "message", role: "assistant", content: [{ type: "output_text", text: "yo" }] } }),
+      ].join("\n") + "\n",
+    );
+    const session = readCodexSession(file);
+    assert.equal(session.projectDir, "");
+    assert.equal(session.cliVersion, "");
+    assert.deepEqual(session.lastTurn, { prompt: "hi", answer: "yo" });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
