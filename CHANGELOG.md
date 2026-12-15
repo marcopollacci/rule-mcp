@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: re-plan the rollout order and release groups (`9f7b669`)
 - **plans**: normalize the catalog and retire the bundler family plan (`ba69c40`)
 
 ## [0.3.0]
