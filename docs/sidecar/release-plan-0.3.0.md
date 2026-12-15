@@ -2,7 +2,7 @@
 
 - State: `main` at `4c7577d2`, 93 commits ahead of `origin/main`, 0 behind.
 - Derived version: **0.3.0** (minor; 223 commits since `v0.2.1`; no `!` and no `BREAKING` marker).
-- Release route: `pnpm release --dry-run`, then `pnpm release` (`docs/08-release.md`). The command refuses a dirty tree, a branch other than `main`, `main` behind `origin`, or an existing tag, then runs `pnpm run ci`, commits `chore(release): v0.3.0`, tags, and pushes `main` and the tag atomically.
+- Release route: `pnpm release --dry-run`, then `pnpm release` (`docs/08-release.md`). The command refuses a dirty tree, a branch other than `main`, `main` behind `origin`, or an existing tag. Then it runs `pnpm run ci`, commits `chore(release): v0.3.0`, tags, and pushes `main` and the tag atomically.
 - Already done: pending ADRs 265..268 landed, plan `_team-setup-interview.md` retired as ADR 268, `_pending/` empty.
 
 ## Blockers before the dry run
