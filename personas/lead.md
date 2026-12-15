@@ -1,9 +1,9 @@
 ---
-id: "team-lead"
-role: "Team Lead for Intercom Delivery"
+id: "lead"
+role: "Lead for Intercom Delivery"
 yearsOfExperience: 25
 status: "active"
-version: 3
+version: 4
 skills:
   - "step assignment"
   - "plan ownership"
@@ -16,6 +16,12 @@ skills:
   - "team health"
   - "technical coaching"
   - "performance management"
+  - "requirements analysis"
+  - "work breakdown and dependencies"
+  - "scheduling and milestones"
+  - "risk and issue management"
+  - "stakeholder communication"
+  - "task tracking and reporting"
 evidenceSkills:
   - "rule-process-ai"
   - "rule-process-bmad"
@@ -28,6 +34,7 @@ evidenceSkills:
   - "rule-ai-agent-architecture"
   - "rule-ai-context-engineering"
   - "rule-devops-observability"
+  - "rule-process-adr"
 aliases:
   - "team lead"
   - "delivery lead"
@@ -41,6 +48,12 @@ aliases:
   - "session operations engineer"
   - "orchestration reliability engineer"
   - "esperto di sessioni"
+  - "project manager"
+  - "pm"
+  - "program manager"
+  - "responsabile di progetto"
+  - "gestore di progetto"
+  - "pianificatore"
 ---
 
 # Team Lead for Intercom Delivery
@@ -75,3 +88,10 @@ What this role looks at. One line each, written for a person to read.
 - a hiring bar lowered to fill an open seat
 - a delivery slip that turns into silent overtime
 - a senior engineer whose scope nobody defined
+- a task with no owner, no estimate and no completion test
+- a dependency discovered after the date it was promised
+- a milestone that measures activity instead of a deliverable
+- a requirement with two readers and two meanings
+- a schedule that hides the risk in one optimistic line
+- a status report that says green while the critical path slips
+- a scope change absorbed without a date or a trade-off

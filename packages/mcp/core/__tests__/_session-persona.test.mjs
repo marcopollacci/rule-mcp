@@ -83,9 +83,9 @@ test("both directives carry the replacement persona, and SessionStart names the 
   assert.ok(start.includes("/rule-persona <role> replaces"), "the command can replace the role named by this directive");
   assert.ok(start.includes("/rule-persona none clears"), "the command can clear the saved role");
 
-  setSessionPersona("team-lead", project, "switch");
-  assert.match(sessionDirective(project, "switch"), /team-lead/u, "the directive carries the replacement persona");
-  assert.match(promptDirective(project, "switch"), /team-lead/u, "the anchor carries the replacement persona");
+  setSessionPersona("lead", project, "switch");
+  assert.match(sessionDirective(project, "switch"), /lead/u, "the directive carries the replacement persona");
+  assert.match(promptDirective(project, "switch"), /lead/u, "the anchor carries the replacement persona");
   assert.doesNotMatch(promptDirective(project, "switch"), /\bqa\b/u, "the old persona is gone");
 });
 

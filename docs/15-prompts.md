@@ -45,7 +45,7 @@ The rest of the request is the optional free-text `topic`, which sets the focus 
 | `data`                    | `/rule-persona data <request>`                    |
 | `design`                  | `/rule-persona design <request>`                  |
 | `devops`                  | `/rule-persona devops <request>`                  |
-| `devrel-manager`          | `/rule-persona devrel-manager <request>`          |
+| `devrel`                  | `/rule-persona devrel <request>`                  |
 | `docs`                    | `/rule-persona docs <request>`                    |
 | `engineer`                | `/rule-persona engineer <request>`                |
 | `frontend`                | `/rule-persona frontend <request>`                |
@@ -59,16 +59,15 @@ The rest of the request is the optional free-text `topic`, which sets the focus 
 | `game-technical-artist`   | `/rule-persona game-technical-artist <request>`   |
 | `game-tester`             | `/rule-persona game-tester <request>`             |
 | `i18n`                    | `/rule-persona i18n <request>`                    |
+| `lead`                    | `/rule-persona lead <request>`                    |
 | `legal`                   | `/rule-persona legal <request>`                   |
 | `oss`                     | `/rule-persona oss <request>`                     |
 | `privacy`                 | `/rule-persona privacy <request>`                 |
 | `product`                 | `/rule-persona product <request>`                 |
-| `project-manager`         | `/rule-persona project-manager <request>`         |
 | `qa`                      | `/rule-persona qa <request>`                      |
 | `reviewer`                | `/rule-persona reviewer <request>`                |
 | `sales`                   | `/rule-persona sales <request>`                   |
 | `security`                | `/rule-persona security <request>`                |
-| `team-lead`               | `/rule-persona team-lead <request>`               |
 
 ## Related pages
 

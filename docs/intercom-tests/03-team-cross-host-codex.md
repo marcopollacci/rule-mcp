@@ -66,7 +66,7 @@ rule-mcp team spawn  --team <teamId> --dir . --dry-run
 ```sh
 # terminal 1 - the lead
 cd ~/Projects/<repo>
-claude -n team-lead --session-id "$(uuidgen)"
+claude -n lead --session-id "$(uuidgen)"
 
 # terminal 2 - the Codex member, in its own worktree
 git worktree add ../wt-codex -b feat/codex

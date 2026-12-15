@@ -31,7 +31,7 @@ Any taxonomy leaves two things unanswered. First, which of those roles makes a r
 - **Security, identity, privacy and vulnerability research** map to `security`.
 - **Test and SDET** map to `qa` and `reviewer`.
 - **Performance** maps to `qa`.
-- **Program management, engineering management and integration** map to `team-lead`.
+- **Program management, engineering management and integration** map to `lead`.
 - **Fellow and staff IC** map to `simplicity`.
 - **Product management** maps to `product`.
 - **Product design, UX and accessibility** map to `design`.
@@ -54,14 +54,14 @@ Active roles, with their lens count.
 
 - `ai` 6, `architect` 5, `data` 6, `docs` 7, `i18n` 5, `product` 6, `reviewer` 6, `simplicity` 5.
 - `backend` 11, `frontend` 11, `qa` 11, `oss` 13, `devops` 15, `security` 15.
-- `team-lead` 18, `design` 22.
+- `lead` 18, `design` 22.
 
 No deprecated entry ships. Each merged role was deleted after its lenses, evidence skills and aliases landed in the survivor, and its id no longer resolves.
 
 - `ui` and `a11y` went to `design`, and `auth` to `security`.
 - `devx` went to `devops`, and `supply-chain` to `oss`.
 - `privacy` went to `security`, and `performance` to `qa`.
-- `integrator` and `session-ops` went to `team-lead`.
+- `integrator` and `session-ops` went to `lead`.
 - `frontend-architect` went to `frontend`, and `backend-architect` to `backend`.
 
 Deletion leaves two dangling references. ADR 110 and ADR 111 name the `ui` persona, and two handoff notes name it too. The persona module header allowed keeping an entry for that reason, and the owner chose deletion instead. A later reader should treat those ADRs as history, not as a route to a role.
@@ -72,12 +72,12 @@ The committed catalog carries nineteen persona files (`git ls-tree --name-only H
 
 Arithmetic first. 162 lenses must survive. A role with more than about 15 lenses stops being a role and becomes a checklist. So the count is bounded below by `162 / 15`, which is 11.
 
-A second constraint narrows that. Some lenses oppose each other and cannot share a role. `reviewer` refutes what an authoring role produces, so it cannot sit with `team-lead`. `simplicity` deletes abstractions that `architect` designs. `security` hardens what `devops` ships. `docs` explains rather than does.
+A second constraint narrows that. Some lenses oppose each other and cannot share a role. `reviewer` refutes what an authoring role produces, so it cannot sit with `lead`. `simplicity` deletes abstractions that `architect` designs. `security` hardens what `devops` ships. `docs` explains rather than does.
 
 Four counts were compared.
 
 - **19 roles, the committed baseline.** Every role at 12 lenses or less, and no role above 12.
-- **16 roles, chosen.** Four roles at 15 or more: `design` 22, `team-lead` 18, `devops` 15, `security` 15.
+- **16 roles, chosen.** Four roles at 15 or more: `design` 22, `lead` 18, `devops` 15, `security` 15.
 - **14 roles, rejected for now.** It adds `data` into `backend` at 17 lenses and `i18n` into `design` at 27.
 - **12 roles, rejected.** It needs `oss` inside `devops` at 33 lenses and `simplicity` inside `architect`, which opposes the two axes.
 
@@ -90,13 +90,13 @@ A fold moves three things: the lenses, the evidence skills and the aliases. Lens
 Aliases are the part a caller meets. They survive in the survivor, and `allRoles()` shows them today.
 
 - `design` answers to 16 names, `ui` and `a11y` among them.
-- `team-lead` answers to 12 names, `integrator` and `session ops` among them.
+- `lead` answers to 12 names, `integrator` and `session ops` among them.
 - `oss` answers to 12 names, `supply chain engineer` among them.
 - `security` answers to 7, `qa` to 7, `frontend` to 7 and `backend` to 7, each set carrying the folded role's names.
 
 Routing is tested by the corpus. It resolves `accessibility expert` to `design`, `privacy and compliance engineer` to `security` and `performance engineer` to `qa`. It also asserts that no subject phrase becomes a persona.
 
-One judgment call deserves a name. `reviewer` did not absorb `integrator`, even though the team plan pairs review and integration in one workstream. The reason is the invariant: a reviewer that also closes the merge is the author of the closure. `integrator` went to `team-lead`, which assigns and reassigns, and `reviewer` kept independence alone.
+One judgment call deserves a name. `reviewer` did not absorb `integrator`, even though the team plan pairs review and integration in one workstream. The reason is the invariant: a reviewer that also closes the merge is the author of the closure. `integrator` went to `lead`, which assigns and reassigns, and `reviewer` kept independence alone.
 
 ## 7. The guardrails that protect the catalog
 
@@ -128,6 +128,6 @@ That command answers `16` and `16` on this branch: sixteen entries, sixteen acti
 
 ## 10. Open decisions for the owner
 
-1. **The four long roles.** `design` 22, `team-lead` 18, `devops` 15, `security` 15. Split by medium or by phase if any of them proves unreadable.
+1. **The four long roles.** `design` 22, `lead` 18, `devops` 15, `security` 15. Split by medium or by phase if any of them proves unreadable.
 2. **The 14-role step.** Take it if a 27-lens `design` is acceptable. It removes `data` and `i18n` as separate ids.
 3. **The mobile skill.** Without one, the mobile lens cites nothing. That is a skills question, not a personas question.

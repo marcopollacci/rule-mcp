@@ -140,7 +140,7 @@ test("a record written as none, or with no role, reads as no persona", async () 
 
   const oldProjectFile = join(home, "state", "persona", `${projectKey(project)}.json`);
 
-  writeFileSync(oldProjectFile, JSON.stringify({ role: "team-lead" }), "utf8");
+  writeFileSync(oldProjectFile, JSON.stringify({ role: "lead" }), "utf8");
   assert.equal(readSessionPersona(project, "sess-shape"), "", "a legacy project record never reaches a session");
   assert.equal(readSessionPersona(project), "", "and no session-less caller reads it either");
 });

@@ -132,7 +132,7 @@ git worktree add ../wt-docs -b feat/docs
 ```sh
 # terminal 1 - the lead
 cd ~/Projects/<repo>
-claude -n team-lead --session-id "$(uuidgen)"
+claude -n lead --session-id "$(uuidgen)"
 ```
 
 The two pi workers can be started by hand in their worktrees, or by the spawner:

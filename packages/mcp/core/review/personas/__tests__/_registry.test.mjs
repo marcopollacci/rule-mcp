@@ -30,7 +30,7 @@ test("the catalog ships the agreed active set", () => {
     "data",
     "design",
     "devops",
-    "devrel-manager",
+    "devrel",
     "docs",
     "engineer",
     "frontend",
@@ -44,16 +44,15 @@ test("the catalog ships the agreed active set", () => {
     "game-technical-artist",
     "game-tester",
     "i18n",
+    "lead",
     "legal",
     "oss",
     "privacy",
     "product",
-    "project-manager",
     "qa",
     "reviewer",
     "sales",
     "security",
-    "team-lead",
   ]);
   assert.equal(allRoles().length, EMBEDDED_ROLES.length, "the catalog is exactly the adopted original set - nothing else rides along");
 });

@@ -79,7 +79,7 @@ export RULE_MCP_OPENCODE_URL=http://127.0.0.1:<port>
 
 # terminal 1 - the lead
 cd ~/Projects/<repo>
-claude -n team-lead --session-id "$(uuidgen)"
+claude -n lead --session-id "$(uuidgen)"
 
 # terminal 2 - the OpenCode member, in its worktree, on a private server
 git worktree add ../wt-open -b feat/open

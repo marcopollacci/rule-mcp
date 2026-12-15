@@ -2,7 +2,7 @@
 
 - Verdict: **PASS** (round 3, 2026-12-14)
 - Batch: commits `5757b8a9..69fe172d` on main (team setup, codex target, directive, cli split, format, docs, skills, deps, two fixes).
-- Judge: sidecar session, persona team-lead, lenses reviewer + security.
+- Judge: sidecar session, persona lead, lenses reviewer + security.
 - Date: 2026-12-14
 
 ## Blockers caused by this batch

@@ -1,9 +1,9 @@
 ---
-id: "devrel-manager"
+id: "devrel"
 role: "Developer Relations Manager"
 yearsOfExperience: 15
 status: "active"
-version: 1
+version: 2
 skills:
   - "developer advocacy"
   - "community programs"
