@@ -25,6 +25,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: mark group A closeout refresh covered by release (`32ac9c8`)
 - **adr**: record the registry and TokenSave contracts (`04832e0`)
 - **contributing**: state fork approval and Windows test limits (`e393b04`)
 - **plans**: re-plan the rollout order and release groups (`9f7b669`)
