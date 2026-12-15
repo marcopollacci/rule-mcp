@@ -49,19 +49,6 @@ export function asciify(line) {
   return [...work].map((character) => CHARACTER_MAP.get(character) ?? character).join("");
 }
 
-/**
- * Clean one prose line, protecting inline code and URLs from every rule.
- *
- * `spellingOnly` keeps the spelling rules and drops the character map. It is
- * for files whose strings are drawn on a terminal rather than read as prose: an
- * installer's arrow and bullet are deliberate interface, and rewriting them to
- * `->` and `-` degrades the thing they were chosen for. British spelling in the
- * same file is still British spelling.
- *
- * @param {string} line
- * @param {boolean} [spellingOnly]
- * @returns {string}
- */
 function inlineCodeEnd(line, start) {
   let i = start + 1;
   let expressionDepth = 0;
@@ -84,38 +71,51 @@ function inlineCodeEnd(line, start) {
         i += 2;
         continue;
       }
-    } else if (character === "`") {
-      const nestedEnd = inlineCodeEnd(line, i);
+    } else {
+      switch (character) {
+        case "`": {
+          const nestedEnd = inlineCodeEnd(line, i);
 
-      if (nestedEnd === -1) {
-        return -1;
-      }
+          if (nestedEnd === -1) {
+            return -1;
+          }
 
-      i = nestedEnd + 1;
-      continue;
-    } else if (character === '"' || character === "'") {
-      const quote = character;
-
-      i++;
-      while (i < line.length) {
-        if (line[i] === "\\") {
-          i += 2;
+          i = nestedEnd + 1;
           continue;
         }
+        case '"':
+        case "'": {
+          const quote = character;
 
-        if (line[i] === quote) {
           i++;
+          while (i < line.length) {
+            if (line[i] === "\\") {
+              i += 2;
+              continue;
+            }
+
+            if (line[i] === quote) {
+              i++;
+              break;
+            }
+
+            i++;
+          }
+
+          continue;
+        }
+        case "{": {
+          expressionDepth++;
           break;
         }
-
-        i++;
+        case "}": {
+          expressionDepth--;
+          break;
+        }
+        default: {
+          break;
+        }
       }
-
-      continue;
-    } else if (character === "{") {
-      expressionDepth++;
-    } else if (character === "}") {
-      expressionDepth--;
     }
 
     i++;
