@@ -58,11 +58,11 @@ test("a client name names a host, and an unknown one names nothing", () => {
   assert.equal(hostFromClient(), undefined);
 });
 
-test("the screen prints the proof, the batch, the commit and the host instructions", () => {
+test("the screen prints the proof, the batch, the commit and the host instructions", async () => {
   claudeSession("/projects/screen", "sess-screen", "video engine");
   recordTurn("prompt-submit", { session_id: "sess-screen", cwd: "/projects/screen", prompt_id: "prompt-11" });
 
-  const screen = peerScreen("video engine", { home, host: "claude", projectDir: "/projects/screen" });
+  const screen = await peerScreen("video engine", { home, host: "claude", projectDir: "/projects/screen" });
 
   assert.match(screen, /host: `claude`/u);
   assert.match(screen, /state: `working` \(proof: `hook`\)/u, "the ledger proves the state, and says so");
@@ -71,24 +71,43 @@ test("the screen prints the proof, the batch, the commit and the host instructio
   assert.match(screen, /wake: Send `SendMessage` with `notify_when_idle`/u);
 });
 
-test("a host with a citation row and no adapter says so and points at the outbox", () => {
-  const screen = peerScreen("worker", { host: "devin" });
+test("an async adapter is awaited before the screen reads its answer", async () => {
+  const registry = {
+    get: (host) =>
+      host === "opencode"
+        ? {
+            host: "opencode",
+            discover: async () => ({ status: "found", session: { sessionId: "ses_async", name: "opencode worker" } }),
+            observe: async () => ({ state: "idle", proof: "hook", lastTurn: null }),
+            capabilities: () => ({ deliver: { executor: "server" } }),
+            wake: () => ({ instruction: "Wait for the peer's own run" }),
+          }
+        : null,
+  };
+  const screen = await peerScreen("opencode worker", { host: "opencode", registry });
+
+  assert.match(screen, /state: `idle` \(proof: `hook`\)/u, "the awaited proof reaches the screen");
+  assert.match(screen, /deliver: the server sends it/u);
+});
+
+test("a host with a citation row and no adapter says so and points at the outbox", async () => {
+  const screen = await peerScreen("worker", { host: "devin" });
 
   assert.match(screen, /state: `unsupported`/u);
   assert.match(screen, /not exercised/u, "the row is a citation, not a channel that ran");
   assert.match(screen, /docs\/sidecar\/outbox\.md/u, "the fallback is named");
 });
 
-test("the state tool reaches the same screen with the host it was given", () => {
+test("the state tool reaches the same screen with the host it was given", async () => {
   claudeSession("/projects/tool", "sess-tool", "api worker");
 
-  const screen = projectState("/projects/tool", { peer: "api worker", home, host: "claude" });
+  const screen = await projectState("/projects/tool", { peer: "api worker", home, host: "claude" });
 
   assert.match(screen, /# Peer: api worker/u);
   assert.match(screen, /host: `claude`/u);
 });
 
-test("a host the server delivers through says so, and reading the screen sends nothing", () => {
+test("a host the server delivers through says so, and reading the screen sends nothing", async () => {
   const project = "/projects/server-deliver";
   const dir = join(home, ".pi", "agent", "sessions", "--projects-server-deliver--");
 
@@ -102,7 +121,7 @@ test("a host the server delivers through says so, and reading the screen sends n
     "utf8",
   );
 
-  const screen = peerScreen("verdict peer", { home, host: "pi", projectDir: project });
+  const screen = await peerScreen("verdict peer", { home, host: "pi", projectDir: project });
 
   assert.match(screen, /deliver: the server sends it through `pi`/u, "a server executor is stated, never turned into an instruction");
   assert.match(screen, /reading this screen delivers nothing/u, "and the reader is told the screen is a report");

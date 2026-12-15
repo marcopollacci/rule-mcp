@@ -11,6 +11,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
 import { createOpencodeAdapter } from "../_opencode.js";
+import { createOpencodeApi } from "../_opencode-api.js";
 import { fakeRuntime } from "./_opencode.fixture.mjs";
 
 test("discovery finds a session by its claim, inside its directory, and skips the subagent", async () => {
@@ -116,4 +117,22 @@ test("a permission request is surfaced, and the adapter never answers it", async
   } finally {
     await runtime.close();
   }
+});
+
+test("a service password becomes Basic auth on every call", async () => {
+  const calls = [];
+  const passwordValue = "test-service-credential";
+  const api = createOpencodeApi({
+    baseUrl: "http://127.0.0.1:1",
+    password: passwordValue,
+    fetch: async (_url, options) => {
+      calls.push(options);
+
+      return { status: 200, ok: true, json: async () => ({}) };
+    },
+  });
+
+  await api.sessions();
+
+  assert.equal(calls[0].headers.authorization, `Basic ${Buffer.from(`opencode:${passwordValue}`).toString("base64")}`, "the service password authenticates the call");
 });

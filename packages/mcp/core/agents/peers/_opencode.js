@@ -53,11 +53,11 @@ const CAPABILITIES = capabilityRows({
 /**
  * The OpenCode adapter.
  *
- * @param {{ baseUrl: string, api?: object }} options
+ * @param {{ baseUrl: string, password?: string, api?: object }} options
  * @returns {object} an adapter that satisfies the contract
  */
 
-export function createOpencodeAdapter({ baseUrl, api = baseUrl === undefined ? null : createOpencodeApi({ baseUrl }) } = {}) {
+export function createOpencodeAdapter({ baseUrl, password, api = baseUrl === undefined ? null : createOpencodeApi({ baseUrl, password }) } = {}) {
   if (api === null) {
     throw new Error("the OpenCode adapter needs the server URL the runtime reports, because no default exists");
   }
@@ -97,7 +97,7 @@ export function createOpencodeAdapter({ baseUrl, api = baseUrl === undefined ? n
 
       const session = sessionOf(answer.data?.data ?? answer.data ?? {});
 
-      return observed(session.busy ? "working" : "idle", "hook", { lastTurn: null, ...(session.outcome && { batchId: session.outcome }) });
+      return observed(session.busy ? "working" : "idle", "hook", { lastTurn: null });
     },
     deliver(session, item) {
       const run = api.prompt({ sessionId: session?.sessionId, id: item?.id, text: item?.text, delivery: "queue", resume: false });

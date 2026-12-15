@@ -119,7 +119,7 @@ export function registerHandonCommand(program) {
     .action(async (options) => {
       const { projectState } = await import("../tools/state/index.js");
 
-      process.stdout.write(`${projectState(options.dir)}\n`);
+      process.stdout.write(`${await projectState(options.dir)}\n`);
     })
     .command("resume")
     .description("Print the block a resumed session injects, or nothing when there is no handoff")

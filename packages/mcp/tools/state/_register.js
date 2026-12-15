@@ -25,7 +25,7 @@ export function registerStateTool() {
       content: [
         {
           type: "text",
-          text: projectState(arguments_.projectDir || ".", {
+          text: await projectState(arguments_.projectDir || ".", {
             peer: arguments_.peer,
             team: arguments_.team,
             host: arguments_.host ?? hostFromClient(clientInfo()),

@@ -60,18 +60,18 @@ function unsupportedScreen(name, host) {
  * The screen for one peer session.
  *
  * @param {string} name
- * @param {string|{ home?: string, host?: string, projectDir?: string }} [options] - a string is the legacy home, which means pi
- * @returns {string} Markdown
+ * @param {string|{ home?: string, host?: string, projectDir?: string, registry?: object }} [options] - a string is the legacy home, which means pi
+ * @returns {Promise<string>} Markdown
  */
-export function peerScreen(name, options = {}) {
-  const { home, host = "pi", projectDir } = typeof options === "string" ? { home: options } : options;
-  const adapter = adapterFor(defaultAdapterRegistry({ ...(home && { home }) }), host);
+export async function peerScreen(name, options = {}) {
+  const { home, host = "pi", projectDir, registry } = typeof options === "string" ? { home: options } : options;
+  const adapter = adapterFor(registry ?? defaultAdapterRegistry({ ...(home && { home }) }), host);
 
   if (!adapter) {
     return unsupportedScreen(name, host);
   }
 
-  const found = adapter.discover({ name, ...(projectDir && { projectDir }) });
+  const found = await adapter.discover({ name, ...(projectDir && { projectDir }) });
 
   if (found.status === "none") {
     return [
@@ -90,7 +90,7 @@ export function peerScreen(name, options = {}) {
   }
 
   const session = found.session;
-  const state = adapter.observe({ projectDir, sessionId: session.sessionId, ...(session.file && { file: session.file }) });
+  const state = await adapter.observe({ projectDir, sessionId: session.sessionId, ...(session.file && { file: session.file }) });
   const record = projectDir === undefined ? null : readTurn(projectDir, session.sessionId);
   const prompt = session.prompts?.at(-1) ?? session.lastTurn?.prompt ?? "none";
   const turn = session.lastText ?? session.lastTurn?.answer ?? "none";
@@ -106,6 +106,6 @@ export function peerScreen(name, options = {}) {
     `- last turn: ${turn === "none" ? "none" : `\`${turn.split("\n", 1)[0].slice(0, 120)}\``}`,
     `- deliver: ${deliveryLine(adapter, session)}`,
     `- wake: ${adapter.wake().instruction ?? "unsupported on this host"}`,
-    `- transcript: \`${String(session.file).replace(process.env.HOME ?? "", "~")}\``,
+    `- transcript: ${session.file ? `\`${String(session.file).replace(process.env.HOME ?? "", "~")}\`` : "none"}`,
   ].join("\n");
 }

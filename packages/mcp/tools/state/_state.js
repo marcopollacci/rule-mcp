@@ -103,7 +103,7 @@ export const lastCi = (run) => {
  * @param {{ run?: (file: string, arguments_: string[]) => string, peer?: string, team?: string, home?: string, host?: string }} [options]
  * @returns {string} Markdown
  */
-export function projectState(projectDir, { run = quiet, peer, team, home, host } = {}) {
+export async function projectState(projectDir, { run = quiet, peer, team, home, host } = {}) {
   const version = manifestVersion(projectDir);
   const plans = planState(projectDir);
   const dirty = dirtyTree(run);

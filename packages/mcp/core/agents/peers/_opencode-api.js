@@ -28,10 +28,11 @@ async function jsonOrNull(response) {
 }
 
 /** One request, decoded, with the status kept so a caller can read a 409. */
-async function call(fetchImpl, baseUrl, path, { method = "GET", body } = {}) {
+async function call(fetchImpl, baseUrl, path, { method = "GET", body, headers } = {}) {
   const response = await fetchImpl(`${baseUrl}${path}`, {
     method,
-    ...(body !== undefined && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+    ...(headers !== undefined && { headers }),
+    ...(body !== undefined && { body: JSON.stringify(body) }),
   });
 
   return { status: response.status, ok: response.ok, data: await jsonOrNull(response) };
@@ -64,8 +65,10 @@ function listing({ directory, search, limit } = {}) {
  * @param {{ baseUrl: string, fetch?: typeof fetch }} options
  * @returns {object} the calls the adapter needs
  */
-export function createOpencodeApi({ baseUrl, fetch: fetchImpl = fetch } = {}) {
-  const request = (path, options) => call(fetchImpl, baseUrl, path, options);
+export function createOpencodeApi({ baseUrl, password, fetch: fetchImpl = fetch } = {}) {
+  const auth = password ? { authorization: `Basic ${Buffer.from(`opencode:${password}`).toString("base64")}` } : {};
+  const request = (path, options = {}) =>
+    call(fetchImpl, baseUrl, path, { ...options, headers: { ...auth, ...(options.body !== undefined && { "content-type": "application/json" }) } });
 
   return {
     sessions: (query) => request(listing(query)),

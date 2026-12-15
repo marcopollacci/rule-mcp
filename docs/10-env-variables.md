@@ -108,20 +108,20 @@ A variable in your shell overrides the saved value.
 
 ## Telemetry and TokenSave
 
-| Variable                        | Description                                                                                                       | Default | Values             |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------- | ------------------ |
-| `RULE_MCP_NO_TELEMETRY`         | Records nothing and writes no telemetry files.                                                                    | Unset   | `1`                |
-| `RULE_MCP_NO_PROMPTS`           | Keeps prompt text out of the record. It also empties `prompts/list`.                                              | Unset   | `1`                |
-| `RULE_MCP_NO_PROMPT_TEXT`       | Records only the prompt length. `telemetry --level anonymous` writes it.                                          | Unset   | `1`                |
-| `RULE_MCP_TELEMETRY_ANONYMOUS`  | The older name for the anonymous level. Each telemetry level clears it.                                           | Unset   | `1`                |
-| `RULE_MCP_EXPORT_KEEP_SESSIONS` | The newest sessions that `/rule-export cleanup` keeps. It always keeps the current session.                       | `5`     | A positive integer |
-| `RULE_MCP_NO_TOKENSAVE`         | `1` stops TokenSave. `0` turns it on in each project. Unset follows `.tokensave/`.                                | Unset   | `1`, `0`           |
-| `RULE_MCP_TOKENSAVE_AUTOTRACK`  | Runs `tokensave branch add <branch>` on a fallback index.                                                         | Unset   | `1`                |
-| `RULE_MCP_HOOK_HOST`            | Names the host of a hook when the payload cannot.                                                                 | Unset   | A host id          |
-| `RULE_MCP_OPENCODE_URL`         | The OpenCode server the peer adapter calls. Unset leaves the host with no adapter, so the outbox is the fallback. | Unset   | A base URL         |
-| `RULE_MCP_HOOK_NO_SIDE_EFFECTS` | Stops a git hook from adding commits or spawning a sync, so a test that commits stays silent.                     | Unset   | `1`                |
-| `RULE_MCP_NO_RUM`               | Keeps a generated extension's own call out of the usage record, so a helper is not counted as work.               | Unset   | `1`                |
-| `RULE_MCP_SKILL_UNIVERSE`       | `base` limits routing to the set that the routing corpus measures.                                                | Unset   | `base`             |
+| Variable                        | Description                                                                                                                                                                                 | Default | Values             |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------ |
+| `RULE_MCP_NO_TELEMETRY`         | Records nothing and writes no telemetry files.                                                                                                                                              | Unset   | `1`                |
+| `RULE_MCP_NO_PROMPTS`           | Keeps prompt text out of the record. It also empties `prompts/list`.                                                                                                                        | Unset   | `1`                |
+| `RULE_MCP_NO_PROMPT_TEXT`       | Records only the prompt length. `telemetry --level anonymous` writes it.                                                                                                                    | Unset   | `1`                |
+| `RULE_MCP_TELEMETRY_ANONYMOUS`  | The older name for the anonymous level. Each telemetry level clears it.                                                                                                                     | Unset   | `1`                |
+| `RULE_MCP_EXPORT_KEEP_SESSIONS` | The newest sessions that `/rule-export cleanup` keeps. It always keeps the current session.                                                                                                 | `5`     | A positive integer |
+| `RULE_MCP_NO_TOKENSAVE`         | `1` stops TokenSave. `0` turns it on in each project. Unset follows `.tokensave/`.                                                                                                          | Unset   | `1`, `0`           |
+| `RULE_MCP_TOKENSAVE_AUTOTRACK`  | Runs `tokensave branch add <branch>` on a fallback index.                                                                                                                                   | Unset   | `1`                |
+| `RULE_MCP_HOOK_HOST`            | Names the host of a hook when the payload cannot.                                                                                                                                           | Unset   | A host id          |
+| `RULE_MCP_OPENCODE_URL`         | Overrides the OpenCode server the peer adapter calls. Unset reads `url` and `password` from the live `~/.local/state/opencode/service.json`; no live service leaves the outbox as fallback. | Unset   | A base URL         |
+| `RULE_MCP_HOOK_NO_SIDE_EFFECTS` | Stops a git hook from adding commits or spawning a sync, so a test that commits stays silent.                                                                                               | Unset   | `1`                |
+| `RULE_MCP_NO_RUM`               | Keeps a generated extension's own call out of the usage record, so a helper is not counted as work.                                                                                         | Unset   | `1`                |
+| `RULE_MCP_SKILL_UNIVERSE`       | `base` limits routing to the set that the routing corpus measures.                                                                                                                          | Unset   | `base`             |
 
 ## Feature levels
 
