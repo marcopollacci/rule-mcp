@@ -233,13 +233,13 @@ This section extends rule-frontend-angular with a structured performance review 
 - Refactor component state and change detection strategy
 - Explain unexpected re-renders or unnecessary change detection cycles
 - Improve slow forms, lists, modals, dashboards, or large components
-- Decide between Signals, async pipe, `OnPush`, or classic `ChangeDetectionStrategy.Default`
+- Decide between Signals, async pipe, `OnPush`, or eager checking (`ChangeDetectionStrategy.Eager` on v22+, `ChangeDetectionStrategy.Default` up to v21)
 - Write PR feedback about Angular code quality
 - Split a large Angular component into smaller pieces
 
 ### Operating principles
 
-1. **Change detection is the key lever.** With Zone.js and the `Default` strategy, every async event checks every component. `OnPush` checks only when inputs change, template events fire, async pipes emit, or a signal read in the template changes. Zoneless apps drop Zone.js and schedule checks only from those notifications.
+1. **Change detection is the key lever.** With Zone.js and eager change detection (`Eager` on v22+, `Default` up to v21), every async event checks every component. `OnPush` checks only when inputs change, template events fire, async pipes emit, or a signal read in the template changes. Zoneless apps drop Zone.js and schedule checks only from those notifications.
 
 2. **Signals (Angular 16+) are the future.** Prefer `signal()` / `computed()` / `effect()` over `BehaviorSubject` + `async` pipe for component state.
 
@@ -287,7 +287,7 @@ components that notify Angular through signals, inputs, template events, the
 CLI MCP server available, its `onpush_zoneless_migration` tool plans the
 migration file by file.
 
-Rule: _`OnPush` on every component (implicit on v22+). Use `Default` only with a stated reason. Stay zoneless._
+Rule: _`OnPush` on every component (implicit on v22+). Use `Eager` (`Default` up to v21) only with a stated reason. Stay zoneless._
 
 #### 2. Prefer Signals over `BehaviorSubject` + `async` pipe
 
@@ -488,17 +488,17 @@ Rule: _If you reach for `ngDoCheck`, you are fighting the framework. Use signals
 
 ### Decision matrix
 
-| Symptom                           | Check first               | Likely pattern                 | Fix                                |
-| --------------------------------- | ------------------------- | ------------------------------ | ---------------------------------- |
-| Slow typing / UI freezes          | Change detection strategy | `Default` instead of `OnPush`  | `OnPush` (implicit v22+), zoneless |
-| Too many change detection cycles  | State origin              | Service state used as local    | Move to component signal           |
-| List recreates all DOM on update  | Track identity            | `track $index` on mutable list | Add `track item.id`                |
-| Stale displayed value             | Derivation                | Derived in lifecycle hook      | Use `computed()`                   |
-| Memory leak on page switch        | Subscriptions             | Missing unsubscribe            | Add `takeUntilDestroyed`           |
-| Slow initial bundle               | Module structure          | Eager imports                  | Lazy-load routes                   |
-| Component too large               | Reasons to change         | Mixed responsibilities         | Extract service + view             |
-| Heavy chart blocks initial render | Defer strategy            | Eager heavy component          | Use `@defer (on viewport)`         |
-| Manual diff logic exists          | Lifecycle misuse          | `ngDoCheck`                    | Replace with `computed()`          |
+| Symptom                           | Check first               | Likely pattern                        | Fix                                |
+| --------------------------------- | ------------------------- | ------------------------------------- | ---------------------------------- |
+| Slow typing / UI freezes          | Change detection strategy | `Eager`/`Default` instead of `OnPush` | `OnPush` (implicit v22+), zoneless |
+| Too many change detection cycles  | State origin              | Service state used as local           | Move to component signal           |
+| List recreates all DOM on update  | Track identity            | `track $index` on mutable list        | Add `track item.id`                |
+| Stale displayed value             | Derivation                | Derived in lifecycle hook             | Use `computed()`                   |
+| Memory leak on page switch        | Subscriptions             | Missing unsubscribe                   | Add `takeUntilDestroyed`           |
+| Slow initial bundle               | Module structure          | Eager imports                         | Lazy-load routes                   |
+| Component too large               | Reasons to change         | Mixed responsibilities                | Extract service + view             |
+| Heavy chart blocks initial render | Defer strategy            | Eager heavy component                 | Use `@defer (on viewport)`         |
+| Manual diff logic exists          | Lifecycle misuse          | `ngDoCheck`                           | Replace with `computed()`          |
 
 ### Supporting resources
 

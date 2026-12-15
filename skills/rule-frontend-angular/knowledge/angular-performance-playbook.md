@@ -16,7 +16,7 @@ Key levers:
 
 ## Pattern 1 - OnPush by default (implicit on v22+)
 
-`ChangeDetectionStrategy.Default` checks every component in the tree on any async activity (timer, HTTP response, click, etc.). `OnPush` checks only when:
+`ChangeDetectionStrategy.Default` (deprecated in v22 in favor of `Eager`, which behaves the same) checks every component in the tree on any async activity (timer, HTTP response, click, etc.). `OnPush` checks only when:
 
 - Component inputs change (new reference)
 - An event fires inside the component
