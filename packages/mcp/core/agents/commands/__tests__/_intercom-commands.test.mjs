@@ -90,13 +90,33 @@ test("every persona command's help prints the persona table, and other commands 
 
   for (const name of ["rule-planning", "rule-persona", "rule-sidecar", "rule-lead", "rule-team"]) {
     const text = commandHelp(name);
+    const lines = text.split("\n");
 
-    assert.match(text, /\| Persona \| Role \|/u, `${name}: help shows the persona table`);
+    assert.ok(lines.includes("```"), `${name}: help wraps the table in a code fence`);
+    assert.ok(
+      lines.some((line) => line.startsWith("┌") && line.endsWith("┐")),
+      `${name}: the boxed table has a top border`,
+    );
+    assert.ok(
+      lines.some((line) => line.startsWith("├") && line.endsWith("┤")),
+      `${name}: the boxed table has a header rule`,
+    );
+    assert.ok(
+      lines.some((line) => line.startsWith("└") && line.endsWith("┘")),
+      `${name}: the boxed table has a bottom border`,
+    );
+    assert.ok(
+      lines.some((line) => line.startsWith("│") && line.includes("Persona") && line.includes("Role")),
+      `${name}: the boxed table names the columns`,
+    );
+    assert.ok(!text.includes("| ---"), `${name}: no markdown table separator`);
 
     for (const role of activeRoles()) {
-      assert.ok(text.includes(`| \`${role.id}\` | ${role.role} |`), `${name}: table lists ${role.id}`);
+      const row = lines.find((line) => line.startsWith(`│  ${role.id} `));
+
+      assert.ok(row?.includes(role.role), `${name}: table lists ${role.id} with its role`);
     }
   }
 
-  assert.doesNotMatch(commandHelp("rule-check"), /\| Persona \| Role \|/u, "a command with no persona argument prints no table");
+  assert.ok(!commandHelp("rule-check").includes("Persona"), "a command with no persona argument prints no table");
 });
