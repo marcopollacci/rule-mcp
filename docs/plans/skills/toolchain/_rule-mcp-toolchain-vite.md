@@ -1,7 +1,7 @@
 # rule-toolchain-vite - best-practice implementation plan
 
 Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: `docs/plans/skills/toolchain/_bundler-family.md` (Vite, Rspack, Parcel; webpack removed). This plan covers only what is Vite-specific.
+Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: [ADR 269](../../../adr/269-retire-the-bundler-family-plan-into-the-toolchain-record.md) (Vite, Rspack, Parcel; webpack removed). This plan covers only what is Vite-specific.
 
 Area: toolchain. Order: reverse alphabetical, third skill.
 
@@ -194,8 +194,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - [ ] Add good and bad fixtures and a unit test per rule.
 - [ ] Ship the config, env and upgrade templates.
 - [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the Vite 8 baseline and the bundler-family contract,
-      since the family ownership is a structural decision.
+- [ ] Write the ADR for the Vite 8 baseline; ADR 269 owns the bundler-family contract.
 
 ### Phase 3 - Verification
 
@@ -229,7 +228,7 @@ pnpm test
 
 ## Open notes
 
-- The family contract lives in `_bundler-family.md`; this skill must point at it
+- The family contract lives in ADR 269; this skill must point at it
   and not restate a row, per the no-duplication rule.
 - The `advancedChunks` shape will be confirmed against rolldown.rs during
   implementation; the plan does not freeze an object literal it cannot verify.

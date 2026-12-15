@@ -23,15 +23,14 @@ ADR 172 (one branch, and this file as the level-1 orchestrator of it).
 Measured on 2026-10-21 on this branch: **94 files** under `docs/plans` before this
 file existed, 95 after, 96 after the Stage 1 fold added `_decision-models.md`.
 
-| Kind                                                                                                      | Count | In the graph                                                                  |
-| --------------------------------------------------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------- |
-| Skill plans (`docs/plans/skills/<area>/_*.md`)                                                            | 84    | yes, one node each                                                            |
-| Cross-skill plan (`docs/plans/skills/toolchain/_bundler-family.md`)                                       | 1     | yes: a shared contract for Vite, Rspack and Parcel, owned by `rule-toolchain` |
-| Retired area plans and non-skill tracks (repository policy, execution, installer scope, host integration) | 10    | **no**: retired or tracked on their own, see section 9                        |
-| Decision-models plan (`docs/plans/_decision-models.md`)                                                   | 1     | **no**: outside the skills graph, see `DEPENDENCIES.md`                       |
-| `docs/plans/skills/README.md`                                                                             | 1     | no: it is the index table                                                     |
-| `docs/plans/skills/DEPENDENCIES.md`                                                                       | 1     | no: superseded by section 5, kept as history                                  |
-| `docs/plans/skills/_skills-plan.md`                                                                       | 1     | no: this file orchestrates, it is not work                                    |
+| Kind                                                                                                      | Count | In the graph                                            |
+| --------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------- |
+| Skill plans (`docs/plans/skills/<area>/_*.md`)                                                            | 84    | yes, one node each                                      |
+| Retired area plans and non-skill tracks (repository policy, execution, installer scope, host integration) | 10    | **no**: retired or tracked on their own, see section 9  |
+| Decision-models plan (`docs/plans/_decision-models.md`)                                                   | 1     | **no**: outside the skills graph, see `DEPENDENCIES.md` |
+| `docs/plans/skills/README.md`                                                                             | 1     | no: it is the index table                               |
+| `docs/plans/skills/DEPENDENCIES.md`                                                                       | 1     | no: superseded by section 5, kept as history            |
+| `docs/plans/skills/_skills-plan.md`                                                                       | 1     | no: this file orchestrates, it is not work              |
 
 **Graph nodes: 83.** Measured baseline for the retrofit: every plan file already
 has `- [ ]` checkboxes except two of the nine area plans; **no plan carries a
@@ -47,8 +46,7 @@ table in section 9 are the current count, this paragraph is the history.
 
 ## 2 - Vocabulary
 
-**Node** = one plan file. Its id is the skill name (`rule-data-sql`) or, for the
-cross-skill plan, `bundler-family`.
+**Node** = one plan file. Its id is the skill name (`rule-data-sql`).
 
 **Edge** - four kinds, each with different executor semantics:
 
@@ -130,18 +128,17 @@ from the stage rule, because what closes first is the phase, not the plan (ADR 1
 
 ### Stage 1 - ui, toolchain
 
-| Node                       | Kind  | Exits                    |
-| -------------------------- | ----- | ------------------------ |
-| `bundler-family`           | cross | the three bundler leaves |
-| `rule-toolchain-biome`     | leaf  | router of the area       |
-| `rule-toolchain-eslint`    | leaf  | router of the area       |
-| `rule-toolchain-husky`     | leaf  | router of the area       |
-| `rule-toolchain-parcel`    | leaf  | router of the area       |
-| `rule-toolchain-pnpm`      | leaf  | router of the area       |
-| `rule-toolchain-rspack`    | leaf  | router of the area       |
-| `rule-toolchain-turborepo` | leaf  | router of the area       |
-| `rule-toolchain-vite`      | leaf  | router of the area       |
-| `rule-ui-design-system`    | leaf  | router of the area       |
+| Node                       | Kind | Exits              |
+| -------------------------- | ---- | ------------------ |
+| `rule-toolchain-biome`     | leaf | router of the area |
+| `rule-toolchain-eslint`    | leaf | router of the area |
+| `rule-toolchain-husky`     | leaf | router of the area |
+| `rule-toolchain-parcel`    | leaf | router of the area |
+| `rule-toolchain-pnpm`      | leaf | router of the area |
+| `rule-toolchain-rspack`    | leaf | router of the area |
+| `rule-toolchain-turborepo` | leaf | router of the area |
+| `rule-toolchain-vite`      | leaf | router of the area |
+| `rule-ui-design-system`    | leaf | router of the area |
 
 ### Stage 2 - styleguide, process leaves
 
@@ -332,7 +329,6 @@ file, so a stale row fails rather than misleads.
 | ------------------------------- | ------ | ----------- | ----- | ----- |
 | `rule-process-adr`              | leaf   | retired     | 22/22 | 0     |
 | `rule-process-ai`               | leaf   | retired     | 23/23 | 0     |
-| `bundler-family`                | cross  | done        | 6/6   | 1     |
 | `rule-toolchain-biome`          | leaf   | in-progress | 4/18  | 1     |
 | `rule-toolchain-eslint`         | leaf   | in-progress | 4/19  | 1     |
 | `rule-toolchain-husky`          | leaf   | in-progress | 4/19  | 1     |

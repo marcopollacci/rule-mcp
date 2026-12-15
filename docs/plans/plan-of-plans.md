@@ -20,38 +20,38 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 
 ## 1 - Snapshot (2026-11-05)
 
-| Group                           | Path                     | Status          | Open work                                                                            |
-| ------------------------------- | ------------------------ | --------------- | ------------------------------------------------------------------------------------ |
-| this index                      | `plan-of-plans.md`       | `in-progress`   | workstream ordering + owner merge gate                                               |
-| catalog orchestrator            | `skills/_skills-plan.md` | `in-progress`   | 3 release nodes done; remaining leaves per its stages                                |
-| host integration                | _(retired)_              | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                         |
-| launcher                        | _(retired)_              | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                        |
-| port / installer scope          | _(retired)_              | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                          |
-| export                          | _(retired)_              | done -> ADR 190 | Steps 0-8 complete 2026-10-31; review/audit -> ADR 193/203                           |
-| scripts layout                  | _(retired)_              | done -> ADR 196 | WS0-WS7 closed 2026-11-01; product ADR pending land                                  |
-| decision models                 | _(retired)_              | done -> ADR 200 | own graph                                                                            |
-| ASD-STE100 writing + plan shape | _(retired)_              | done -> ADR 195 | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100... |
-| plan-graph audit                | _(retired)_              | done -> ADR 204 | history (ADR 162)                                                                    |
-| Pi integration and catalog debt | _(retired)_              | done -> ADR 242 | WS1 installed-skill verification; WS2 catalog debt                                   |
-| OSS readiness and repo health   | _(retired)_              | done -> ADR 208 | WS1 records four decisions; serialize ADR writes with the surface audit              |
-| tool and skill surface audit    | _(retired)_              | done -> ADR 209 | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                   |
-| publication cutover             | _(retired)_              | done -> ADR 243 | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover  |
-| Deepseek audit runbook          | _(retired)_              | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                             |
-| Secrets guardrails              | _(retired)_              | done -> ADR 203 | closeout recorded                                                                    |
+| Group                                                                                | Path                               | Status          | Open work                                                                                     |
+| ------------------------------------------------------------------------------------ | ---------------------------------- | --------------- | --------------------------------------------------------------------------------------------- |
+| this index                                                                           | `plan-of-plans.md`                 | `in-progress`   | workstream ordering + owner merge gate                                                        |
+| catalog orchestrator                                                                 | `skills/_skills-plan.md`           | `in-progress`   | 3 release nodes done; remaining leaves per its stages                                         |
+| host integration                                                                     | _(retired)_                        | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                                  |
+| launcher                                                                             | _(retired)_                        | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                                 |
+| port / installer scope                                                               | _(retired)_                        | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                                   |
+| export                                                                               | _(retired)_                        | done -> ADR 190 | Steps 0-8 complete 2026-10-31; review/audit -> ADR 193/203                                    |
+| scripts layout                                                                       | _(retired)_                        | done -> ADR 196 | WS0-WS7 closed 2026-11-01; product ADR pending land                                           |
+| decision models                                                                      | _(retired)_                        | done -> ADR 200 | own graph                                                                                     |
+| ASD-STE100 writing + plan shape                                                      | _(retired)_                        | done -> ADR 195 | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100...          |
+| plan-graph audit                                                                     | _(retired)_                        | done -> ADR 204 | history (ADR 162)                                                                             |
+| Pi integration and catalog debt                                                      | _(retired)_                        | done -> ADR 242 | WS1 installed-skill verification; WS2 catalog debt                                            |
+| OSS readiness and repo health                                                        | _(retired)_                        | done -> ADR 208 | WS1 records four decisions; serialize ADR writes with the surface audit                       |
+| tool and skill surface audit                                                         | _(retired)_                        | done -> ADR 209 | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                            |
+| publication cutover                                                                  | _(retired)_                        | done -> ADR 243 | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover           |
+| Deepseek audit runbook                                                               | _(retired)_                        | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                                      |
+| Secrets guardrails                                                                   | _(retired)_                        | done -> ADR 203 | closeout recorded                                                                             |
+| Installer: remove the pnpm global link, fix the launcher deploy                      | _(retired)_                        | done -> ADR 207 | scaffold shape check                                                                          |
+| Remove the minimal surface, clarify the depth step, gate the skill writes            | _(retired)_                        | done -> ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes             |
+| Collapse the area and persona command families                                       | _(retired)_                        | done -> ADR 252 | WS1-T1..T7 open                                                                               |
+| Engineering plan from the prompt corpus                                              | _(retired)_                        | done -> ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3                        |
+| Distribute through Homebrew and the Windows channels                                 | `_package-manager-distribution.md` | `planned`       | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2                        |
+| GitHub backlog: a green main, three external PRs and the TokenSave hardening issue   | `_github-backlog.md`               | `in-progress`   | WS1-T1..T4, WS2-T1..T3, WS4-T1..T6, WS5-T1, WS5-T3, WS6-T1 (WS1-T1 BLOCKED on the #17 author) |
+| Uninstall completeness: no file rule-mcp wrote outlives it                           | `_uninstall-completeness.md`       | `planned`       | WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3                                    |
+| Dependency sweep closeout: the tail of the 2026-12-05 bump                           | `_dependency-sweep-closeout.md`    | `in-progress`   | WS4-T4 open (tag observation)                                                                 |
+| The sidecar: evidence for every channel, then a peer the command can trust           | `_intercom-sidecar.md`             | `in-progress`   | WS1-T3..T5, WS6-T1..T3                                                                        |
+| Intercom adapters: one contract per host, Claude first, pi moved onto it             | `_intercom-adapters.md`            | `in-progress`   | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10                     |
+| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull | `_intercom-team.md`                | `in-progress`   | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8    |
+| Guided team setup from lead commands and CLI                                         | _(retired)_                        | done -> ADR 268 | no open steps                                                                                 |
 
 Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 172; it is not re-executed. The remote `feat/*` refs carry no content this tree lacks.
-| Installer: remove the pnpm global link, fix the launcher deploy | _(retired)_ | done -> ADR 207 | scaffold shape check |
-| Remove the minimal surface, clarify the depth step, gate the skill writes | _(retired)_ | done -> ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes |
-| Collapse the area and persona command families | _(retired)_ | done -> ADR 252 | WS1-T1..T7 open |
-| Engineering plan from the prompt corpus | _(retired)_ | done -> ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3 |
-| Distribute through Homebrew and the Windows channels | `_package-manager-distribution.md` | `planned` | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2 |
-| GitHub backlog: a green main, three external PRs and the TokenSave hardening issue | `_github-backlog.md` | `in-progress` | WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1..T3 dependabot closed, WS4-T1..T6 TokenSave, WS5-T1..T2 closeout |
-| Uninstall completeness: no file rule-mcp wrote outlives it | `_uninstall-completeness.md` | `planned` | WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests |
-| Dependency sweep closeout: the tail of the 2026-12-05 bump | `_dependency-sweep-closeout.md` | `in-progress` | WS1-T1..T2 residues, WS2-T1..T3 plan truth, WS3-T1..T2 scanner pin, WS4-T1..T3/T5 local proof, WS5-T1..T2 ADRs; WS4-T4 open (tag observation) |
-| The sidecar: evidence for every channel, then a peer the command can trust | `_intercom-sidecar.md` | `in-progress` | WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs |
-| Intercom adapters: one contract per host, Claude first, pi moved onto it | `_intercom-adapters.md` | `in-progress` | WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance |
-| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull | `_intercom-team.md` | `in-progress` | WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates |
-| Guided team setup from lead commands and CLI | _(retired)_ | done -> ADR 268 | no open steps |
 
 ## 2 - What this file is not
 
@@ -78,13 +78,11 @@ Cross-branch kinds (`MERGE`, `REBASE`, `DIVERGENCE`, `SUPERSEDES`) are retired w
 
 ## 4 - Dependency graph (level 0)
 
-```
+```text
 main
 ├── plan-of-plans.md .................... this index (unprefixed)
 ├── WS-A  host closeout ................. done -> ADR 191 (HARD<- ADR 189)
 ├── WS-B  launcher Phase 4 .............. done -> ADR 192
-├── WS-C  skills catalog
-│   └── skills/_skills-plan.md ......... stages 0-10; 3 release nodes done
 ├── WS-D  single tracks and publication preparation
 │   ├── export ........................ done -> ADR 190
 │   ├── scripts layout ................ done -> ADR 196
@@ -93,11 +91,20 @@ main
 │   ├── OSS readiness ................. done -> ADR 208
 │   ├── tool and skill surface audit .. done -> ADR 209
 │   ├── publication cutover ........... done -> ADR 243
-│   └── Deepseek prompts .............. retired 2026-11-06, file deleted
+│   ├── Deepseek prompts .............. retired 2026-11-06, file deleted
+│   ├── _package-manager-distribution.md  `planned`; WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2
+│   ├── _github-backlog.md ............ `in-progress`; WS1-T1..T4, WS2-T1..T3, WS4-T1..T6, WS5-T1, WS5-T3, WS6-T1
+│   ├── _uninstall-completeness.md ..... `planned`; WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3
+│   ├── _dependency-sweep-closeout.md .. `in-progress`; WS4-T4
+│   └── _intercom-sidecar.md ........... `in-progress`; WS1-T3..T5, WS6-T1..T3
+│       └── _intercom-adapters.md ....... `in-progress`; CONFLICT; WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10
+│           └── _intercom-team.md ....... `in-progress`; HARD<- adapters, ORDER<- sidecar; WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8
 ├── WS-G  ASD-STE100 writing + plan shape
 │   └── _asd-ste100.md ................. done -> ADR 195
 ├── WS-E  superseded / historical ........ no execution
-└── WS-F  owner merge to main ........... human gate only
+├── WS-F  owner merge to main ........... human gate only
+└── WS-C  skills catalog ................ last and separate
+    └── skills/_skills-plan.md ......... stages 0-10; 3 release nodes done
 ```
 
 | From                             | To                                    | Kind                | Why                                                               |
@@ -105,6 +112,9 @@ main
 | installer-scope (ADR 189)        | `_mcp-host-integration-depth`         | `HARD`              | host path table consumed by host Phase 1+; **satisfied**          |
 | `skills/_skills-plan` catalog    | host / launcher                       | `ORDER`             | avoid re-testing install against a moving catalog                 |
 | WS-A, WS-B                       | WS-D tracks                           | _(none)_            | no shared-file conflict with the remaining active tracks          |
+| `_intercom-sidecar`              | `_intercom-adapters`                  | `CONFLICT`          | both edit the sidecar body and the channel table                  |
+| `_intercom-sidecar`              | `_intercom-team`                      | `ORDER`             | team reuses the verdict shape the sidecar plan defines            |
+| `_intercom-adapters`             | `_intercom-team`                      | `HARD`              | team uses the adapter contract, session key and turn ledger       |
 | WS-G (`_asd-ste100`)             | WS-D decision-models / scripts-layout | `ORDER`             | writing rules land before new prose-heavy plan work when possible |
 | `_pi-integration-and-debt`       | `_tool-and-skill-surface-audit`       | `ORDER`             | finish Pi WS2 before the audit edits the same catalog rows        |
 | `_oss-readiness-and-repo-health` | `_tool-and-skill-surface-audit`       | `CONFLICT`          | both write ADR indexes and repository-level documentation         |
