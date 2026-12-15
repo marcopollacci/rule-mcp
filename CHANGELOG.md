@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **persona**: rename devrel and lead, merge project manager into lead (`6850c7a`)
 - **persona**: merge partnerships into sales and add privacy (`b21532c`)
 - **persona**: distill the catalog and merge overlapping roles (`7162b33`)
 - **help**: render the persona table as a boxed ascii block (`d61a6f9`)
