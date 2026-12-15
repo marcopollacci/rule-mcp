@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **help**: render the persona table as a boxed ascii block (`d61a6f9`)
 - **help**: list personas in every persona command help (`fe3e9d9`)
 - **persona**: add nine game industry personas (`d1bef8b`)
 - **persona**: add twelve operational personas (`c70ec0d`)
