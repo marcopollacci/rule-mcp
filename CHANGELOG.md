@@ -17,6 +17,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **skills**: update rule-frontend-angular forms and modern API guidance (`ce0f536`)
+- **skills**: make rule-frontend-angular change detection version-aware (`03b7ee4`)
+- **skills**: move rule-frontend-angular examples to signal-based APIs (`c2f4909`)
+- **skills**: add a version and official-guidance step to rule-frontend-angular (`52d3a09`)
 - **sidecar**: cite a page per channel and record what each host said (`330bd80`)
 - **sidecar**: reach the peer on the channel the harness actually has (`ca2ae11`)
 - **persona**: split the persona switch from planning and add the sidecar (`100dd8e`)
@@ -42,6 +46,8 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **skills**: name ChangeDetectionStrategy.Eager on v22+ in rule-frontend-angular (`7a8e46a`)
+- **skills**: correct broken Angular examples in rule-frontend-angular (`3908edf`)
 - **docs**: the preview answers the way the published site does (`79c78af`)
 - **sidecar**: drop the Devin row until its API is documented here (`407087c`)
 - **ci**: a hook that stages a generated file is not another group (`260a364`)
@@ -60,6 +66,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **skills**: make rule-frontend-angular examples pass the repo guardrails (`887346d`)
 - **project**: the command surface after the persona split (`82d0ae7`)
 - **adr**: record the ASCII, binary-safety and local-gate decisions (`f3fd275`)
 - **project**: document verify, commit-scopes and the placeholder rule (`2682168`)
