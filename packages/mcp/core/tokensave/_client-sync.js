@@ -11,7 +11,7 @@
 
 import { execFileSync } from "node:child_process";
 
-import { parseToolEnvelope, reasonOf } from "./_client.js";
+import { decodeToolResponse, transportFailure } from "./_client.js";
 
 /** Default wall clock for one synchronous TokenSave call. */
 export const DEFAULT_SYNC_TIMEOUT_MS = 30_000;
@@ -38,8 +38,8 @@ export function callToolSync(name, args = {}, { projectDir = process.cwd(), time
       stdio: ["ignore", "pipe", "pipe"],
     });
 
-    return { ok: true, value: parseToolEnvelope(JSON.parse(stdout)) };
+    return decodeToolResponse(stdout);
   } catch (error) {
-    return { ok: false, unavailable: true, error: reasonOf(error) };
+    return transportFailure(error);
   }
 }

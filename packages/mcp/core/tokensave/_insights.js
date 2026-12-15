@@ -9,19 +9,19 @@
  * TokenSave keeps its previous behavior with no extra prose in the output.
  *
  * @see module:core/tokensave/probe - the availability check
- * @see module:core/tokensave/client-sync - the synchronous CLI call
+ * @see module:core/tokensave/client - the async CLI call
  */
 
-import { callToolSync } from "./_client-sync.js";
+import { callTool } from "./_client.js";
 import { probeFilesystem } from "./_probe.js";
 
 /** Call one tool and return its payload, or null when it cannot answer. */
-function read(projectDir, tool, args, { probe = probeFilesystem, client = callToolSync } = {}) {
+async function read(projectDir, tool, args, { probe = probeFilesystem, client = callTool } = {}) {
   if (!probe(projectDir).available) {
     return null;
   }
 
-  const result = client(tool, args, { projectDir });
+  const result = await client(tool, args, { projectDir });
 
   return result.ok ? result.value : null;
 }
@@ -32,10 +32,10 @@ function read(projectDir, tool, args, { probe = probeFilesystem, client = callTo
  *
  * @param {string} [projectDir]
  * @param {{ probe?: Function, client?: Function }} [options]
- * @returns {{ nodes: number, edges: number, files: number, dbBytes: number, sourceBytes: number, lastUpdated: number|null, languages: object }|null}
+ * @returns {Promise<{ nodes: number, edges: number, files: number, dbBytes: number, sourceBytes: number, lastUpdated: number|null, languages: object }|null>}
  */
-export function graphStatus(projectDir = process.cwd(), options = {}) {
-  const value = read(projectDir, "status", {}, options);
+export async function graphStatus(projectDir = process.cwd(), options = {}) {
+  const value = await read(projectDir, "status", {}, options);
 
   if (!value || typeof value !== "object") {
     return null;
@@ -74,14 +74,14 @@ export function graphAgeSeconds(status, now = Date.now()) {
  * @param {string} [projectDir]
  * @param {string[]} [files] - Changed, project-relative paths
  * @param {{ probe?: Function, client?: Function }} [options]
- * @returns {{ files: string[], tests: string[] }|null}
+ * @returns {Promise<{ files: string[], tests: string[] }|null>}
  */
-export function affectedTests(projectDir = process.cwd(), files = [], options = {}) {
+export async function affectedTests(projectDir = process.cwd(), files = [], options = {}) {
   if (files.length === 0) {
     return null;
   }
 
-  const value = read(projectDir, "affected", { files }, options);
+  const value = await read(projectDir, "affected", { files }, options);
 
   if (!value || typeof value !== "object") {
     return null;
@@ -96,10 +96,10 @@ export function affectedTests(projectDir = process.cwd(), files = [], options = 
  *
  * @param {string} [projectDir]
  * @param {{ probe?: Function, client?: Function }} [options]
- * @returns {{ version: string, pid: number|null, rssBytes: number, cpuPercent: number, capturedAt: number|null }|null}
+ * @returns {Promise<{ version: string, pid: number|null, rssBytes: number, cpuPercent: number, capturedAt: number|null }|null>}
  */
-export function runtimeSnapshot(projectDir = process.cwd(), options = {}) {
-  const value = read(projectDir, "runtime", {}, options);
+export async function runtimeSnapshot(projectDir = process.cwd(), options = {}) {
+  const value = await read(projectDir, "runtime", {}, options);
 
   if (!value || typeof value !== "object") {
     return null;

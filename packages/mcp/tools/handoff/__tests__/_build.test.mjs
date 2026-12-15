@@ -66,8 +66,8 @@ test("readProjectIdentity degrades from package.json", () => {
   rmSync(bare, { recursive: true, force: true });
 });
 
-test("full build renders every section and stats the output", () => {
-  const { text, stats } = buildHandoff({
+test("full build renders every section and stats the output", async () => {
+  const { text, stats } = await buildHandoff({
     projectDir: project,
     includeContext: true,
     includeAdrs: true,

@@ -12,7 +12,7 @@
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { projectManifest, readManifest } from "../tokensave/_deps.js";
+import { readManifest } from "../tokensave/_deps.js";
 import { BUILD_TOOL_RULES, FRAMEWORK_RULES, FRAMEWORK_SKILL_MAP } from "./_rules.data.js";
 import { toolNameForSkill } from "../../tools/skill/_skill-tool.js";
 
@@ -114,19 +114,7 @@ export function detectProject(projectDir = ".") {
   return manifest ? detectFromManifest(manifest, projectDir) : emptyProfile(projectDir);
 }
 
-/**
- * Detection that prefers the TokenSave manifest provider and falls back to a
- * direct package.json read.
- *
- * @param {string} [projectDir]
- * @param {{ probe?: Function, client?: Function }} [options]
- * @returns {{ projectName: string, framework: string, typescript: boolean, buildTool: string, nodeVersion: string|null, tokensave: boolean }}
- */
-export function detectProjectGraph(projectDir = ".", options = {}) {
-  const manifest = projectManifest(projectDir, options);
-
-  return manifest ? detectFromManifest(manifest, projectDir) : emptyProfile(projectDir);
-}
+export { detectProject as detectProjectGraph };
 
 /**
  * Detect whether a project has a tokensave code graph (`.tokensave/`).

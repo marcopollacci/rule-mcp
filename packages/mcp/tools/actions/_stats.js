@@ -91,8 +91,9 @@ export function registerStatsTool() {
         ].join("\n");
       }
 
-      text = appendStatsExtras(text, scope);
-      const status = graphStatus(process.cwd());
+      const status = await graphStatus(process.cwd());
+
+      text = await appendStatsExtras(text, scope, status);
 
       return {
         content: [{ type: "text", text }],

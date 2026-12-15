@@ -57,6 +57,16 @@ rule-mcp init
 
 `rule-mcp init` creates the recorder directory, installs the `commit-msg` and `pre-push` git hooks, refreshes the rules block, and reports the dependency pins. It also installs the three TokenSave sync hooks (`post-commit`, `post-merge`, `post-rewrite`) and indexes the project with TokenSave. Use `--no-tokensave` to skip the index.
 
+## TokenSave compatibility
+
+Rule MCP checks each tool when it is called. A missing capability leaves the other tools available, regardless of the reported TokenSave version. Rule MCP uses JavaScript fallbacks where available and reports an edit error if it cannot confirm the write. Install the native TokenSave binary on `PATH`. Windows batch wrappers are outside the executable discovery contract.
+
+Integration CI tests the latest stable TokenSave release on Linux x64, macOS arm64 and Windows x64. It runs on pull requests that change the adapter and every week. It verifies each download against the SHA-256 that GitHub publishes for the release. A platform whose build is missing from the release is skipped with a warning.
+
+The local `.tokensave/` directory and the `TOKENSAVE_STATE_DIR` environment variable are hints for hot paths. Public TokenSave status supplies version, active branch and index freshness. If you use an external state directory without a local marker, set `TOKENSAVE_STATE_DIR` in the Rule MCP process. Use `RULE_MCP_NO_TOKENSAVE=1` to disable project graph integration.
+
+The adapter opens a subprocess per tool call. Main request paths await it asynchronously and keep the server responsive. The low-level async client accepts an abort signal and a configurable timeout, which defaults to 30 seconds. Index refreshes default to 120 seconds and coalesce per project within a Rule MCP process. If another process holds the sync lock, the apply result reports the refresh as in progress without changing the file-write result. Synchronous file-tree scanning, project guardrail checks, and decision recording still use the synchronous client.
+
 ## The main flows
 
 - **Route.** `rule_tool` names the skill and loads its evidence. For a broad request, it returns the area hub. A narrower call then selects the leaf skill.

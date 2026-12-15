@@ -44,17 +44,13 @@ test("listFiles produces the same paths with and without the graph", () => {
 test("projectManifest produces the same manifest with and without the graph", () => {
   const manifest = { name: "p", dependencies: { react: "1" }, devDependencies: { typescript: "5" }, engines: { node: ">=20" } };
   const dir = scratch((base) => writeFileSync(join(base, "package.json"), JSON.stringify(manifest)));
-  const client = (tool, args) => {
-    const values = { name: manifest.name, dependencies: manifest.dependencies, devDependencies: manifest.devDependencies, "engines.node": manifest.engines.node };
-
-    return { ok: true, value: { matches: [{ value: values[args.key] }] } };
-  };
 
   try {
-    const graph = projectManifest(dir, { probe: () => ({ available: true }), client });
+    const graph = projectManifest(dir, { probe: () => ({ available: true }) });
     const direct = projectManifest(dir, { probe: () => ({ available: false }) });
 
     assert.deepEqual(graph, direct);
+    assert.deepEqual(direct, manifest);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

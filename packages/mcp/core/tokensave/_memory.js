@@ -9,6 +9,7 @@
  * @see module:core/tokensave/probe - the availability check
  */
 
+import { callTool } from "./_client.js";
 import { callToolSync } from "./_client-sync.js";
 import { probeFilesystem } from "./_probe.js";
 
@@ -36,14 +37,14 @@ export function recordDecision(projectDir = process.cwd(), { text, reason, files
  * @param {string} [projectDir]
  * @param {{ query?: string, limit?: number, include_code_areas?: boolean }} [options]
  * @param {{ probe?: Function, client?: Function }} [inject]
- * @returns {object|null}
+ * @returns {Promise<object|null>}
  */
-export function sessionRecall(projectDir = process.cwd(), { query, limit = 10, include_code_areas } = {}, { probe = probeFilesystem, client = callToolSync } = {}) {
+export async function sessionRecall(projectDir = process.cwd(), { query, limit = 10, include_code_areas } = {}, { probe = probeFilesystem, client = callTool } = {}) {
   if (!probe(projectDir).available) {
     return null;
   }
 
-  const result = client("session_recall", { query, limit, include_code_areas }, { projectDir });
+  const result = await client("session_recall", { query, limit, include_code_areas }, { projectDir });
 
   return result.ok ? result.value : null;
 }

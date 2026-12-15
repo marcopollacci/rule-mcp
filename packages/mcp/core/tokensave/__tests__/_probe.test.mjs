@@ -22,7 +22,7 @@ function scratch(build) {
   return dir;
 }
 
-test("probeFilesystem reports available and the config version", () => {
+test("probeFilesystem uses the local directory as a graph hint", () => {
   const dir = scratch((base) => {
     mkdirSync(join(base, TOKENSAVE_DIR));
     writeFileSync(join(base, TOKENSAVE_DIR, "tokensave.db"), "");
@@ -33,7 +33,6 @@ test("probeFilesystem reports available and the config version", () => {
     const probe = probeFilesystem(dir);
 
     assert.equal(probe.available, true);
-    assert.equal(probe.version, "7.12.1");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -46,24 +45,6 @@ test("probeFilesystem reports unavailable without a graph", () => {
     const probe = probeFilesystem(dir);
 
     assert.equal(probe.available, false);
-    assert.equal(probe.version, null);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-test("probeFilesystem refuses a graph written by another major", () => {
-  const dir = scratch((base) => {
-    mkdirSync(join(base, TOKENSAVE_DIR));
-    writeFileSync(join(base, TOKENSAVE_DIR, "tokensave.db"), "");
-    writeFileSync(join(base, TOKENSAVE_DIR, "config.json"), JSON.stringify({ last_indexed_version: "8.0.0" }));
-  });
-
-  try {
-    const probe = probeFilesystem(dir);
-
-    assert.equal(probe.available, false, "a major this adapter does not know is refused");
-    assert.equal(probe.supported, false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -90,16 +71,16 @@ test("probeTokensave enriches the probe with status", async () => {
   }
 });
 
-test("probeTokensave keeps staleSeconds null without a status function", async () => {
+test("probeTokensave keeps freshness unknown for an unexpected status response", async () => {
   const dir = scratch((base) => {
     mkdirSync(join(base, TOKENSAVE_DIR));
     writeFileSync(join(base, TOKENSAVE_DIR, "tokensave.db"), "");
   });
 
   try {
-    const probe = await probeTokensave(dir);
+    const probe = await probeTokensave(dir, { status: async () => "unexpected" });
 
-    assert.equal(probe.available, true);
+    assert.equal(probe.available, false);
     assert.equal(probe.staleSeconds, null);
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -12,7 +12,7 @@ export function registerHandoffTool() {
       "Close a session or generate a compressed handoff from ADRs and project context to resume work. Archive completed audit, review and plan records as ADRs and repair numbering first; pass closeout: false to diagnose without writing.",
     zodSchema: HandoffSchema,
     handler: async (arguments_) => {
-      const result = buildHandoff({
+      const result = await buildHandoff({
         projectDir: arguments_.projectDir || ".",
         mode: arguments_.mode || "handoff",
         closeout: arguments_.closeout,

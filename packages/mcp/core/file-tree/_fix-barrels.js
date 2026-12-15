@@ -32,7 +32,7 @@ function barrelHeader(folderName) {
  * @param {Array<{ path: string, error: string }>} errors - appended in place
  * @param {string|null} [projectDir] - project root, for the TokenSave edit path
  */
-export function createMissingBarrels(issues, isDryRun, fixed, errors, projectDir = null) {
+export async function createMissingBarrels(issues, isDryRun, fixed, errors, projectDir = null) {
   for (const issue of issues) {
     if (!(issue.type === "missing-barrel" && issue.fixable)) {
       continue;
@@ -79,7 +79,7 @@ export function createMissingBarrels(issues, isDryRun, fixed, errors, projectDir
       fixed.push({ path: barrelPath, action: `[DRY RUN] Create index.js` });
     } else {
       try {
-        applyEdit(projectDir, barrelPath, barrelContent);
+        await applyEdit(projectDir, barrelPath, barrelContent);
         fixed.push({ path: barrelPath, action: "Created index.js" });
       } catch (error) {
         errors.push({ path: barrelPath, error: `Cannot write: ${error.message}` });
@@ -97,7 +97,7 @@ export function createMissingBarrels(issues, isDryRun, fixed, errors, projectDir
  * @param {Array<{ path: string, error: string }>} errors - appended in place
  * @param {string|null} [projectDir] - project root, for the TokenSave edit path
  */
-export function populateEmptyBarrels(issues, isDryRun, fixed, errors, projectDir = null) {
+export async function populateEmptyBarrels(issues, isDryRun, fixed, errors, projectDir = null) {
   for (const issue of issues) {
     if (!(issue.type === "empty-barrel" && issue.fixable)) {
       continue;
@@ -126,7 +126,7 @@ export function populateEmptyBarrels(issues, isDryRun, fixed, errors, projectDir
       fixed.push({ path: issue.path, action: "[DRY RUN] Populate barrel with exports" });
     } else {
       try {
-        applyEdit(projectDir, issue.path, `${barrelHeader(folderName)}${content}`);
+        await applyEdit(projectDir, issue.path, `${barrelHeader(folderName)}${content}`);
         fixed.push({ path: issue.path, action: "Populated barrel with exports" });
       } catch (error) {
         errors.push({ path: issue.path, error: error.message });

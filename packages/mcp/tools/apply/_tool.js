@@ -114,13 +114,15 @@ export async function registerApplyTool() {
         } else {
           try {
             mkdirSync(dirname(resolved), { recursive: true });
-            applyEdit(rootDir, resolved, file.content);
+            await applyEdit(rootDir, resolved, file.content);
             results.push({ path: file.path, status: "written", absPath: resolved });
           } catch (error) {
             results.push({ path: file.path, status: "error", error: error.message });
           }
         }
       }
+
+      let indexSync;
 
       // Post-process written files (Prettier + blank-line fixer)
       if (!dryRun) {
@@ -133,11 +135,11 @@ export async function registerApplyTool() {
         // The graph is the read path every later call trusts; a write it did
         // not see is a stale answer waiting to happen.
         if (results.some((entry) => entry.status === "written")) {
-          syncIndex(rootDir);
+          indexSync = await syncIndex(rootDir);
         }
       }
 
-      return renderApplyResult({ dryRun, receiptCheck, rootDir, results });
+      return renderApplyResult({ dryRun, receiptCheck, rootDir, results, indexSync });
     },
   });
 }

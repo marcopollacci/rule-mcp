@@ -71,11 +71,11 @@ test("autoRenumber applies the plan", () => {
   }
 });
 
-test("a close-session handoff renumbers before it writes the ADR log", () => {
+test("a close-session handoff renumbers before it writes the ADR log", async () => {
   const root = seedRepo();
 
   try {
-    const closed = buildHandoff({ projectDir: root, mode: "close-session", maxTokens: 0, format: "full" });
+    const closed = await buildHandoff({ projectDir: root, mode: "close-session", maxTokens: 0, format: "full" });
 
     assert.match(closed.text, /### Renumber/);
     assert.match(closed.text, /Renumbered \d+ document/);
@@ -85,11 +85,11 @@ test("a close-session handoff renumbers before it writes the ADR log", () => {
   }
 });
 
-test("a plain handoff renumbers too, because it archives too", () => {
+test("a plain handoff renumbers too, because it archives too", async () => {
   const root = seedRepo();
 
   try {
-    const plain = buildHandoff({ projectDir: root, mode: "handoff", maxTokens: 0, format: "full" });
+    const plain = await buildHandoff({ projectDir: root, mode: "handoff", maxTokens: 0, format: "full" });
 
     assert.match(plain.text, /Renumbered \d+ document/);
     assert.equal(existsSync(join(root, "docs/adr/069-personas.md")), false, "the repair ran");
@@ -98,11 +98,11 @@ test("a plain handoff renumbers too, because it archives too", () => {
   }
 });
 
-test("closeout false leaves the numbering alone", () => {
+test("closeout false leaves the numbering alone", async () => {
   const root = seedRepo();
 
   try {
-    const readOnly = buildHandoff({ projectDir: root, mode: "close-session", closeout: false, maxTokens: 0, format: "full" });
+    const readOnly = await buildHandoff({ projectDir: root, mode: "close-session", closeout: false, maxTokens: 0, format: "full" });
 
     assert.doesNotMatch(readOnly.text, /Renumbered/, "nothing was renumbered");
     assert.ok(existsSync(join(root, "docs/adr/069-personas.md")), "the collision is still there for the doctor to report");

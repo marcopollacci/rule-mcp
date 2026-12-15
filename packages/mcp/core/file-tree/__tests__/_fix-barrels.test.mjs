@@ -13,11 +13,11 @@ import { createMissingBarrels, populateEmptyBarrels } from "../_fix-barrels.js";
 
 const box = () => mkdtempSync(join(tmpdir(), "rule-mcp-barrels-"));
 
-test("createMissingBarrels ignores issues of another type or marked unfixable", () => {
+test("createMissingBarrels ignores issues of another type or marked unfixable", async () => {
   const fixed = [];
   const errors = [];
 
-  createMissingBarrels(
+  await createMissingBarrels(
     [
       { type: "wrong-prefix", path: "/nope", fixable: true },
       { type: "missing-barrel", path: "/nope", fixable: false },
@@ -31,25 +31,25 @@ test("createMissingBarrels ignores issues of another type or marked unfixable", 
   assert.deepEqual(errors, [], "and nothing is an error");
 });
 
-test("createMissingBarrels reports a directory it cannot read", () => {
+test("createMissingBarrels reports a directory it cannot read", async () => {
   const fixed = [];
   const errors = [];
 
-  createMissingBarrels([{ type: "missing-barrel", path: join(box(), "gone"), fixable: true }], false, fixed, errors);
+  await createMissingBarrels([{ type: "missing-barrel", path: join(box(), "gone"), fixable: true }], false, fixed, errors);
 
   assert.equal(errors.length, 1, "the unreadable directory is reported");
   assert.match(errors[0].error, /Cannot read directory/);
   assert.deepEqual(fixed, [], "and nothing is claimed as fixed");
 });
 
-test("createMissingBarrels writes a header-only barrel when there is nothing to export", () => {
+test("createMissingBarrels writes a header-only barrel when there is nothing to export", async () => {
   const root = box();
   const folder = join(root, "Button");
   mkdirSync(folder);
   writeFileSync(join(folder, "notes.md"), "no components here\n");
 
   const fixed = [];
-  createMissingBarrels([{ type: "missing-barrel", path: folder, fixable: true }], false, fixed, []);
+  await createMissingBarrels([{ type: "missing-barrel", path: folder, fixable: true }], false, fixed, []);
 
   const barrel = readFileSync(join(folder, "index.js"), "utf8");
   assert.match(barrel, /@module Button/, "the header is written");
@@ -63,7 +63,7 @@ test("createMissingBarrels writes a header-only barrel when there is nothing to 
   rmSync(root, { recursive: true, force: true });
 });
 
-test("createMissingBarrels reports a barrel it cannot write", () => {
+test("createMissingBarrels reports a barrel it cannot write", async () => {
   const root = box();
   const folder = join(root, "Button");
   mkdirSync(folder);
@@ -74,7 +74,7 @@ test("createMissingBarrels reports a barrel it cannot write", () => {
   const errors = [];
 
   try {
-    createMissingBarrels([{ type: "missing-barrel", path: folder, fixable: true }], false, fixed, errors);
+    await createMissingBarrels([{ type: "missing-barrel", path: folder, fixable: true }], false, fixed, errors);
 
     assert.equal(errors.length, 1, "a read-only folder is an error, not a silent skip");
     assert.match(errors[0].error, /Cannot write/);
@@ -84,7 +84,7 @@ test("createMissingBarrels reports a barrel it cannot write", () => {
   }
 });
 
-test("populateEmptyBarrels skips other types, missing folders and folders with nothing to export", () => {
+test("populateEmptyBarrels skips other types, missing folders and folders with nothing to export", async () => {
   const root = box();
   const folder = join(root, "Button");
   mkdirSync(folder);
@@ -93,7 +93,7 @@ test("populateEmptyBarrels skips other types, missing folders and folders with n
   const fixed = [];
   const errors = [];
 
-  populateEmptyBarrels(
+  await populateEmptyBarrels(
     [
       { type: "missing-barrel", path: join(folder, "index.js"), fixable: true },
       { type: "empty-barrel", path: join(folder, "index.js"), fixable: false },
@@ -111,7 +111,7 @@ test("populateEmptyBarrels skips other types, missing folders and folders with n
   rmSync(root, { recursive: true, force: true });
 });
 
-test("populateEmptyBarrels reports a barrel it cannot write", () => {
+test("populateEmptyBarrels reports a barrel it cannot write", async () => {
   const root = box();
   const folder = join(root, "Button");
   mkdirSync(folder);
@@ -122,7 +122,7 @@ test("populateEmptyBarrels reports a barrel it cannot write", () => {
   const errors = [];
 
   try {
-    populateEmptyBarrels([{ type: "empty-barrel", path: join(folder, "index.js"), fixable: true }], false, [], errors);
+    await populateEmptyBarrels([{ type: "empty-barrel", path: join(folder, "index.js"), fixable: true }], false, [], errors);
 
     assert.equal(errors.length, 1, "a read-only barrel is reported");
     assert.equal(errors[0].path, join(folder, "index.js"));
@@ -132,7 +132,7 @@ test("populateEmptyBarrels reports a barrel it cannot write", () => {
   }
 });
 
-test("a dry run of either writer changes nothing on disk", () => {
+test("a dry run of either writer changes nothing on disk", async () => {
   const root = box();
   const folder = join(root, "Button");
   mkdirSync(folder);
@@ -140,7 +140,7 @@ test("a dry run of either writer changes nothing on disk", () => {
   writeFileSync(join(folder, "_Button.jsx"), "export function Button() {}\n");
 
   const fixed = [];
-  populateEmptyBarrels([{ type: "empty-barrel", path: join(folder, "index.js"), fixable: true }], true, fixed, []);
+  await populateEmptyBarrels([{ type: "empty-barrel", path: join(folder, "index.js"), fixable: true }], true, fixed, []);
 
   assert.match(fixed[0].action, /^\[DRY RUN\]/, "the action is marked as a preview");
   assert.equal(readFileSync(join(folder, "index.js"), "utf8"), "", "the barrel is still empty");

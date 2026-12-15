@@ -35,9 +35,9 @@ test("recordDecision mirrors the decision when the graph answers", () => {
   assert.equal(calls[0].args.text, "use JWT");
 });
 
-test("sessionRecall returns the payload or null", () => {
-  const recalled = sessionRecall("/tmp/p", { query: "auth" }, { probe: () => ({ available: true }), client: () => ({ ok: true, value: { decisions: [] } }) });
+test("sessionRecall returns the payload or null", async () => {
+  const recalled = await sessionRecall("/tmp/p", { query: "auth" }, { probe: () => ({ available: true }), client: () => ({ ok: true, value: { decisions: [] } }) });
 
   assert.deepEqual(recalled, { decisions: [] });
-  assert.equal(sessionRecall("/tmp/none", {}, { probe: () => ({ available: false }) }), null);
+  assert.equal(await sessionRecall("/tmp/none", {}, { probe: () => ({ available: false }) }), null);
 });

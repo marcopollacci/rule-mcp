@@ -99,7 +99,7 @@ export function registerFixTool() {
       // The graph answered the checks that produced these fixes; a write it does
       // not see makes every later answer older than the code it describes.
       if (write && touched > 0) {
-        syncIndex(arguments_.path ?? process.cwd());
+        await syncIndex(arguments_.path ?? process.cwd());
       }
 
       return {

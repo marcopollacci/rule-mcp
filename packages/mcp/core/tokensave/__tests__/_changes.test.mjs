@@ -10,18 +10,18 @@ import { test } from "node:test";
 
 import { graphChanges } from "../_changes.js";
 
-test("graphChanges returns null without a graph", () => {
-  assert.equal(graphChanges("/tmp/none", { probe: () => ({ available: false }) }), null);
+test("graphChanges returns null without a graph", async () => {
+  assert.equal(await graphChanges("/tmp/none", { probe: () => ({ available: false }) }), null);
 });
 
-test("graphChanges returns null when the tools report nothing", () => {
+test("graphChanges returns null when the tools report nothing", async () => {
   const client = (tool) =>
     tool === "commit_context" ? { ok: true, value: { message: "No changes detected." } } : { ok: true, value: { changed_files: [], modified_symbols: [] } };
 
-  assert.equal(graphChanges("/tmp/p", { files: ["src/a.js"], probe: () => ({ available: true }), client }), null);
+  assert.equal(await graphChanges("/tmp/p", { files: ["src/a.js"], probe: () => ({ available: true }), client }), null);
 });
 
-test("graphChanges returns the commit and diff payloads", () => {
+test("graphChanges returns the commit and diff payloads", async () => {
   const client = (tool) => {
     if (tool === "commit_context") {
       return { ok: true, value: { message: "add the graph provider", changed_symbols: ["handoffGraph"] } };
@@ -33,7 +33,7 @@ test("graphChanges returns the commit and diff payloads", () => {
 
     return { ok: true, value: { changed_files: ["src/a.js"], modified_symbols: [{ name: "a", kind: "function" }], impacted_symbols_count: 2, affected_tests: ["t.js"] } };
   };
-  const result = graphChanges("/tmp/p", { files: ["src/a.js"], probe: () => ({ available: true }), client });
+  const result = await graphChanges("/tmp/p", { files: ["src/a.js"], probe: () => ({ available: true }), client });
 
   assert.ok(result.commit);
   assert.ok(result.diff);

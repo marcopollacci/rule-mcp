@@ -23,31 +23,6 @@ test("an unreadable path that is not a missing file is rethrown", () => {
   assert.throws(() => readManifest(root), /EISDIR|illegal operation/u);
 });
 
-test("TokenSave config answers each key and defaults the missing ones", () => {
-  const root = mkdtempSync(join(tmpdir(), "rule-mcp-deps-branches-"));
-  const values = { name: "app", dependencies: { a: "1" }, devDependencies: null, "engines.node": null };
-
-  const manifest = projectManifest(root, {
-    probe: () => ({ available: true }),
-    client: (_tool, { key }) => (values[key] === null ? { ok: true, value: {} } : { ok: true, value: { matches: [{ value: values[key] }] } }),
-  });
-
-  assert.deepEqual(manifest, { name: "app", dependencies: { a: "1" }, devDependencies: {}, engines: {} });
-});
-
-test("four null answers fall back to package.json", () => {
-  const root = mkdtempSync(join(tmpdir(), "rule-mcp-deps-branches-"));
-
-  writeFileSync(join(root, "package.json"), JSON.stringify({ name: "from-file" }));
-
-  const manifest = projectManifest(root, {
-    probe: () => ({ available: true }),
-    client: () => ({ ok: false }),
-  });
-
-  assert.equal(manifest.name, "from-file");
-});
-
 test("no graph reads package.json directly", () => {
   const root = mkdtempSync(join(tmpdir(), "rule-mcp-deps-branches-"));
 
@@ -56,4 +31,24 @@ test("no graph reads package.json directly", () => {
   const manifest = projectManifest(root, { probe: () => ({ available: false }) });
 
   assert.deepEqual(manifest, { name: "direct", dependencies: { b: "2" } });
+});
+
+test("an indexed project returns package.json as written, without defaulting missing keys", () => {
+  const root = mkdtempSync(join(tmpdir(), "rule-mcp-deps-branches-"));
+
+  writeFileSync(join(root, "package.json"), JSON.stringify({ name: "app", dependencies: { a: "1" } }));
+
+  const manifest = projectManifest(root, { probe: () => ({ available: true }), client: () => assert.fail("the manifest is read directly") });
+
+  assert.deepEqual(manifest, { name: "app", dependencies: { a: "1" } });
+});
+
+test("a failing TokenSave client still reads package.json", () => {
+  const root = mkdtempSync(join(tmpdir(), "rule-mcp-deps-branches-"));
+
+  writeFileSync(join(root, "package.json"), JSON.stringify({ name: "from-file" }));
+
+  const manifest = projectManifest(root, { probe: () => ({ available: true }), client: () => ({ ok: false }) });
+
+  assert.equal(manifest.name, "from-file");
 });

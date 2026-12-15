@@ -6,11 +6,11 @@ import { autoFixFileTree } from "../../core/file-tree/index.js";
  * Handle mode=fix.
  *
  * @param {object} arguments_
- * @returns {object} an MCP tool result
+ * @returns {Promise<object>} an MCP tool result
  */
-export function fixMode(arguments_) {
+export async function fixMode(arguments_) {
   const isDryRun = arguments_.dryRun !== false;
-  const result = autoFixFileTree(arguments_.path || ".", {
+  const result = await autoFixFileTree(arguments_.path || ".", {
     srcDir: arguments_.srcDir || "src",
     dryRun: isDryRun,
   });

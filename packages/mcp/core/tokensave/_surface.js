@@ -20,10 +20,10 @@
 export const TOKENSAVE_SURFACE = {
   "core/tokensave/_files.js": ["files"],
   "core/tokensave/_routing.js": ["search"],
-  "core/tokensave/_deps.js": ["config"],
   "core/tokensave/_changes.js": ["commit_context", "diff_context", "log"],
   "core/tokensave/_edit.js": ["str_replace"],
   "core/tokensave/_memory.js": ["record_decision", "session_recall"],
+  "core/tokensave/_probe.js": ["status"],
   "core/tokensave/_insights.js": ["status", "affected", "runtime"],
   "core/guardrails/project/_checks.js": ["circular", "health", "dead_code", "unsafe_patterns", "unused_imports", "redundancy", "diagnostics"],
 };

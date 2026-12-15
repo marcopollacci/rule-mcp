@@ -75,3 +75,48 @@ test("TokensaveUnavailableError carries the reason", () => {
   assert.equal(error.name, "TokensaveUnavailableError");
   assert.equal(error.message, "no binary");
 });
+
+test("callTool distinguishes MCP errors from malformed output", async () => {
+  const request = (stdout) => callTool("status", {}, { exec: async () => ({ stdout }) });
+  const denied = await request(JSON.stringify({ isError: true, content: [{ type: "text", text: "denied" }] }));
+  assert.equal(denied.ok, false);
+  assert.equal(denied.kind, "tool");
+  assert.equal(denied.error, "denied");
+  assert.equal((await request('{"content":{}}')).kind, "malformed");
+  assert.equal((await request("invalid JSON")).kind, "malformed");
+});
+
+test("callTool passes cancellation and the configured timeout to the subprocess", async () => {
+  const { signal } = new AbortController();
+  const result = await callTool(
+    "status",
+    {},
+    {
+      signal,
+      timeoutMs: 42,
+      exec: async (file, argv, options) => {
+        assert.equal(options.signal, signal);
+        assert.equal(options.timeout, 42);
+        return { stdout: '{"content":[{"type":"text","text":"ok"}]}' };
+      },
+    },
+  );
+  assert.equal(result.ok, true);
+});
+
+test("callTool reports the negative tool payload used by str_replace", async () => {
+  const result = await callTool(
+    "str_replace",
+    {},
+    {
+      exec: async () => ({
+        stdout: JSON.stringify({
+          content: [{ type: "text", text: '{"ok":false,"message":"old_str not found"}' }],
+        }),
+      }),
+    },
+  );
+
+  assert.equal(result.kind, "tool");
+  assert.equal(result.error, "old_str not found");
+});

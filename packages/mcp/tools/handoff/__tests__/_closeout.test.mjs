@@ -48,10 +48,10 @@ test("a non-English doc is skipped and kept on disk", () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-test("every mode archives and names the ADR", () => {
-  const roots = ["close-session", "handoff"].map((mode) => {
+test("every mode archives and names the ADR", async () => {
+  for (const mode of ["close-session", "handoff"]) {
     const root = seed();
-    const built = buildHandoff({ projectDir: root, mode, maxTokens: 0, format: "full" });
+    const built = await buildHandoff({ projectDir: root, mode, maxTokens: 0, format: "full" });
 
     assert.match(built.text, /### Closeout/, `${mode} carries the section`);
     assert.match(built.text, /docs\/plans\/done\.md.*ADR 00\d/, `${mode} links doc to ADR`);
@@ -59,10 +59,6 @@ test("every mode archives and names the ADR", () => {
     assert.equal(existsSync(join(root, "docs/plans/done.md")), false, `${mode} deletes the sources`);
     assert.equal(existsSync(join(root, "docs/plans/open.md")), true, `${mode} keeps open work`);
 
-    return root;
-  });
-
-  for (const root of roots) {
     rmSync(root, { recursive: true, force: true });
   }
 });

@@ -16,14 +16,14 @@ import { applyEdit } from "../_edit.js";
 /** A scratch directory. */
 const scratch = () => mkdtempSync(join(tmpdir(), "rule-mcp-edit-"));
 
-test("applyEdit falls back when there is no graph", () => {
+test("applyEdit falls back when there is no graph", async () => {
   const root = scratch();
   const file = join(root, "a.js");
 
   writeFileSync(file, "old");
 
   try {
-    const result = applyEdit(root, file, "new", { probe: () => ({ available: false }) });
+    const result = await applyEdit(root, file, "new", { probe: () => ({ available: false }) });
 
     assert.equal(result.source, "javascript");
     assert.equal(readFileSync(file, "utf8"), "new");
@@ -32,12 +32,12 @@ test("applyEdit falls back when there is no graph", () => {
   }
 });
 
-test("applyEdit writes a new file directly", () => {
+test("applyEdit writes a new file directly", async () => {
   const root = scratch();
   const file = join(root, "new.js");
 
   try {
-    const result = applyEdit(root, file, "content", { probe: () => ({ available: true }) });
+    const result = await applyEdit(root, file, "content", { probe: () => ({ available: true }) });
 
     assert.equal(result.source, "javascript");
     assert.equal(readFileSync(file, "utf8"), "content");
@@ -46,7 +46,7 @@ test("applyEdit writes a new file directly", () => {
   }
 });
 
-test("applyEdit uses str_replace when the graph is available", () => {
+test("applyEdit uses str_replace when the graph is available", async () => {
   const root = scratch();
   const file = join(root, "a.js");
   const calls = [];
@@ -54,12 +54,13 @@ test("applyEdit uses str_replace when the graph is available", () => {
   writeFileSync(file, "old");
 
   try {
-    const result = applyEdit(root, file, "new", {
+    const result = await applyEdit(root, file, "new", {
       probe: () => ({ available: true }),
       client: (tool, args) => {
         calls.push({ tool, args });
+        writeFileSync(file, args.new_str);
 
-        return { ok: true, value: {} };
+        return { ok: true, value: { ok: true } };
       },
     });
 
@@ -67,29 +68,36 @@ test("applyEdit uses str_replace when the graph is available", () => {
     assert.equal(calls[0].tool, "str_replace");
     assert.equal(calls[0].args.old_str, "old");
     assert.equal(calls[0].args.new_str, "new");
-    assert.equal(readFileSync(file, "utf8"), "old", "the adapter does not write when TokenSave answers");
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("applyEdit falls back when the client fails", () => {
-  const root = scratch();
-  const file = join(root, "a.js");
-
-  writeFileSync(file, "old");
-
-  try {
-    const result = applyEdit(root, file, "new", { probe: () => ({ available: true }), client: () => ({ ok: false, unavailable: true, error: "boom" }) });
-
-    assert.equal(result.source, "javascript");
     assert.equal(readFileSync(file, "utf8"), "new");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-test("applyEdit reports no change when the content is identical", () => {
+test("applyEdit refuses ambiguous results without overwriting the file", async () => {
+  const root = scratch();
+  const file = join(root, "a.js");
+  writeFileSync(file, "old");
+
+  try {
+    for (const result of [
+      { ok: false, error: "timeout" },
+      { ok: true, value: {} },
+    ]) {
+      await assert.rejects(
+        applyEdit(root, file, "new", {
+          probe: () => ({ available: true }),
+          client: () => result,
+        }),
+      );
+      assert.equal(readFileSync(file, "utf8"), "old");
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("applyEdit reports no change when the content is identical", async () => {
   const root = scratch();
   const file = join(root, "a.js");
   const calls = [];
@@ -97,7 +105,7 @@ test("applyEdit reports no change when the content is identical", () => {
   writeFileSync(file, "same");
 
   try {
-    const result = applyEdit(root, file, "same", {
+    const result = await applyEdit(root, file, "same", {
       probe: () => ({ available: true }),
       client: () => {
         calls.push(1);

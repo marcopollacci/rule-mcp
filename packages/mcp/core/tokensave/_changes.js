@@ -8,10 +8,10 @@
  * It complements the raw `git diff` the handoff already prints; it never
  * replaces it, because the raw diff is the audit trail and this is the summary.
  *
- * @see module:core/tokensave/client-sync - the synchronous CLI call
+ * @see module:core/tokensave/client - the async CLI call
  */
 
-import { callToolSync } from "./_client-sync.js";
+import { callTool } from "./_client.js";
 import { probeFilesystem } from "./_probe.js";
 
 /** Most files one `diff_context` call covers. */
@@ -41,15 +41,17 @@ function hasDiff(value) {
  *
  * @param {string} [projectDir] - Project root
  * @param {{ files?: string[], probe?: Function, client?: Function }} [options]
- * @returns {{ commit: object|null, diff: object|null }|null}
+ * @returns {Promise<{ commit: object|null, diff: object|null }|null>}
  */
-export function graphChanges(projectDir = process.cwd(), { files = [], probe = probeFilesystem, client = callToolSync } = {}) {
+export async function graphChanges(projectDir = process.cwd(), { files = [], probe = probeFilesystem, client = callTool } = {}) {
   if (!probe(projectDir).available) {
     return null;
   }
 
-  const commit = client("commit_context", {}, { projectDir });
-  const diff = files.length > 0 ? client("diff_context", { files: files.slice(0, MAX_CONTEXT_FILES), depth: 2 }, { projectDir }) : null;
+  const [commit, diff] = await Promise.all([
+    client("commit_context", {}, { projectDir }),
+    files.length > 0 ? client("diff_context", { files: files.slice(0, MAX_CONTEXT_FILES), depth: 2 }, { projectDir }) : null,
+  ]);
 
   if (!commit.ok || !hasCommit(commit.value)) {
     return null;
@@ -60,7 +62,7 @@ export function graphChanges(projectDir = process.cwd(), { files = [], probe = p
   let history = null;
 
   if (symbol) {
-    const log = client("log", { symbol, limit: 5 }, { projectDir });
+    const log = await client("log", { symbol, limit: 5 }, { projectDir });
 
     if (log.ok && (log.value?.events?.length ?? 0) > 0) {
       history = { symbol, events: log.value.events.slice(0, 5) };

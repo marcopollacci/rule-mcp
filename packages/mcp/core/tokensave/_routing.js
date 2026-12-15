@@ -12,7 +12,7 @@
  * @see module:core/tokensave/probe - the availability check
  */
 
-import { callToolSync } from "./_client-sync.js";
+import { callTool } from "./_client.js";
 import { probeFilesystem } from "./_probe.js";
 
 /** The bonus one matched skill receives. Small enough not to outrank a BM25 hit. */
@@ -26,7 +26,7 @@ export const GRAPH_BONUS = 3;
  *
  * @param {unknown} file
  * @param {string[]} skills
- * @returns {string|null}
+ * @returns {Promise<string|null>}
  */
 export function skillOfFile(file, skills) {
   const match = /^skills\/([^/]+)\//.exec(String(file ?? ""));
@@ -40,14 +40,14 @@ export function skillOfFile(file, skills) {
  * @param {string} [projectDir]
  * @param {string} [prompt]
  * @param {{ skills?: string[], limit?: number, probe?: Function, client?: Function }} [options]
- * @returns {Map<string, number>}
+ * @returns {Promise<Map<string, number>>}
  */
-export function graphCandidates(projectDir = process.cwd(), prompt = "", { skills = [], limit = 20, probe = probeFilesystem, client = callToolSync } = {}) {
+export async function graphCandidates(projectDir = process.cwd(), prompt = "", { skills = [], limit = 20, probe = probeFilesystem, client = callTool } = {}) {
   if (!prompt || process.env.RULE_MCP_NO_TOKENSAVE === "1" || !probe(projectDir).available) {
     return new Map();
   }
 
-  const result = client("search", { query: prompt, path_include: ["skills"], limit }, { projectDir });
+  const result = await client("search", { query: prompt, path_include: ["skills"], limit }, { projectDir });
 
   if (!result.ok) {
     return new Map();

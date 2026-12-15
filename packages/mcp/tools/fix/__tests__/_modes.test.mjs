@@ -75,17 +75,17 @@ test("lint honors srcDir and defaults the path to the working directory", () => 
   }
 });
 
-test("fix previews by default and applies when told to", () => {
+test("fix previews by default and applies when told to", async () => {
   const root = project({ "src/Button/Button.jsx": "export function Button() {}\n" });
 
   try {
-    const preview = text(fixMode({ path: root }));
+    const preview = text(await fixMode({ path: root }));
     assert.match(preview, /File Tree Auto-Fix: DRY RUN/);
     assert.match(preview, /Run with `dryRun=false` to apply fixes/);
     assert.match(preview, /## Fixed \(\d+\)/, "it lists what it would do");
     assert.deepEqual(readdirSync(join(root, "src", "Button")), ["Button.jsx"], "and changes nothing");
 
-    const applied = text(fixMode({ path: root, dryRun: false }));
+    const applied = text(await fixMode({ path: root, dryRun: false }));
     assert.match(applied, /File Tree Auto-Fix: COMPLETE/);
     assert.deepEqual(readdirSync(join(root, "src", "Button")).sort(), ["_Button.jsx", "index.js"], "the fix lands");
   } finally {
@@ -93,13 +93,13 @@ test("fix previews by default and applies when told to", () => {
   }
 });
 
-test("fix reports the issues it cannot handle, and says so when there is nothing to do", () => {
+test("fix reports the issues it cannot handle, and says so when there is nothing to do", async () => {
   const withOrphan = project({ "src/Card/_Orphan.css": "article { color: red; }\n" });
   const clean = project({ "src/use-theme.js": "export function useTheme() {}\n" });
 
   try {
-    assert.match(text(fixMode({ path: withOrphan, dryRun: false })), /## Remaining Issues \(1\)/, "an orphan stylesheet is handed back");
-    assert.match(text(fixMode({ path: clean })), /No issues found\. File tree is clean\./);
+    assert.match(text(await fixMode({ path: withOrphan, dryRun: false })), /## Remaining Issues \(1\)/, "an orphan stylesheet is handed back");
+    assert.match(text(await fixMode({ path: clean })), /No issues found\. File tree is clean\./);
   } finally {
     rmSync(withOrphan, { recursive: true, force: true });
     rmSync(clean, { recursive: true, force: true });

@@ -14,23 +14,23 @@ const absent = () => ({ available: false });
 const answering = (value) => () => ({ ok: true, value });
 const refusing = () => ({ ok: false, unavailable: true, error: "no" });
 
-test("without a graph every read is null and nothing is spawned", () => {
+test("without a graph every read is null and nothing is spawned", async () => {
   let called = false;
   const client = () => (called = true);
 
-  assert.equal(graphStatus("/tmp/x", { probe: absent, client }), null);
-  assert.equal(affectedTests("/tmp/x", ["a.js"], { probe: absent, client }), null);
-  assert.equal(runtimeSnapshot("/tmp/x", { probe: absent, client }), null);
+  assert.equal(await graphStatus("/tmp/x", { probe: absent, client }), null);
+  assert.equal(await affectedTests("/tmp/x", ["a.js"], { probe: absent, client }), null);
+  assert.equal(await runtimeSnapshot("/tmp/x", { probe: absent, client }), null);
   assert.equal(called, false, "a project without a graph must not pay for four subprocesses");
 });
 
-test("a refusing tool is reported as absent, not thrown", () => {
-  assert.equal(graphStatus("/tmp/x", { probe: available, client: refusing }), null);
-  assert.equal(runtimeSnapshot("/tmp/x", { probe: available, client: refusing }), null);
+test("a refusing tool is reported as absent, not thrown", async () => {
+  assert.equal(await graphStatus("/tmp/x", { probe: available, client: refusing }), null);
+  assert.equal(await runtimeSnapshot("/tmp/x", { probe: available, client: refusing }), null);
 });
 
-test("status normalizes the graph's own counts", () => {
-  const status = graphStatus("/tmp/x", {
+test("status normalizes the graph's own counts", async () => {
+  const status = await graphStatus("/tmp/x", {
     probe: available,
     client: answering({ node_count: 12, edge_count: 5, file_count: 3, db_size_bytes: 2048, total_source_bytes: 4096, last_updated: 1000 }),
   });
@@ -40,15 +40,15 @@ test("status normalizes the graph's own counts", () => {
   assert.equal(graphAgeSeconds({ lastUpdated: null }), null);
 });
 
-test("an empty change set asks nothing of the graph", () => {
+test("an empty change set asks nothing of the graph", async () => {
   let called = false;
 
-  assert.equal(affectedTests("/tmp/x", [], { probe: available, client: () => (called = true) }), null);
+  assert.equal(await affectedTests("/tmp/x", [], { probe: available, client: () => (called = true) }), null);
   assert.equal(called, false);
 });
 
-test("runtime normalizes the server snapshot", () => {
-  const runtime = runtimeSnapshot("/tmp/x", {
+test("runtime normalizes the server snapshot", async () => {
+  const runtime = await runtimeSnapshot("/tmp/x", {
     probe: available,
     client: answering({ tokensave_version: "7.15.0", captured_at: 42, process: { pid: 7, rss_bytes: 1024, cpu_percent: 1.5 } }),
   });

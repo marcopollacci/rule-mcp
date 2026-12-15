@@ -64,11 +64,11 @@ test("preview lists the closeout and writes nothing", () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-test("closeout preview through the builder writes nothing either", () => {
+test("closeout preview through the builder writes nothing either", async () => {
   const root = seed();
 
   try {
-    const built = buildHandoff({ projectDir: root, closeout: "preview", maxTokens: 0, format: "full" });
+    const built = await buildHandoff({ projectDir: root, closeout: "preview", maxTokens: 0, format: "full" });
 
     assert.match(built.text, /### Closeout \(preview\)/, "the section is labeled a preview");
     assert.match(built.text, /Would archive `docs\/plans\/done\.md`/, "the plan is named");
@@ -81,10 +81,10 @@ test("closeout preview through the builder writes nothing either", () => {
   }
 });
 
-test("closeout false is a read-only diagnosis in every mode", () => {
+test("closeout false is a read-only diagnosis in every mode", async () => {
   for (const mode of ["close-session", "handoff"]) {
     const root = seed();
-    const built = buildHandoff({ projectDir: root, mode, closeout: false, maxTokens: 0, format: "full" });
+    const built = await buildHandoff({ projectDir: root, mode, closeout: false, maxTokens: 0, format: "full" });
 
     assert.doesNotMatch(built.text, /### Closeout/, `${mode} renders no closeout section`);
     assert.equal(built.stats.archived, 0, `${mode} archives nothing`);
@@ -121,9 +121,9 @@ test("preview names the per-plan handoff and writes none", () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-test("the handoff carries the plan graph", () => {
+test("the handoff carries the plan graph", async () => {
   const dir = seed();
-  const result = buildHandoff({ projectDir: dir, closeout: false });
+  const result = await buildHandoff({ projectDir: dir, closeout: false });
 
   assert.match(result.text, /### Plan graph/, "the section renders on every handoff");
   assert.match(result.text, /- ready: \d+/, "the cascade is counted");

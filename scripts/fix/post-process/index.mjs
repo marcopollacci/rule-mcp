@@ -48,7 +48,7 @@ if (HELP) {
 
 async function main() {
   if (FIX_MODE) {
-    const result = autoFixFileTree(ROOT_DIR, { srcDir: SRC_DIR, dryRun: DRY_RUN });
+    const result = await autoFixFileTree(ROOT_DIR, { srcDir: SRC_DIR, dryRun: DRY_RUN });
 
     if (JSON_OUTPUT) {
       console.log(JSON.stringify(result, null, 2));
@@ -87,50 +87,52 @@ async function main() {
 
     console.log("");
     process.exit(result.errors.length > 0 ? 1 : 0);
-  } else {
-    // Lint mode
-    const report = scanFileTree(ROOT_DIR, { srcDir: SRC_DIR });
+  }
 
-    if (JSON_OUTPUT) {
-      console.log(JSON.stringify(report, null, 2));
-      process.exit(report.pass ? 0 : 1);
-    }
+  // Lint mode
+  const report = scanFileTree(ROOT_DIR, { srcDir: SRC_DIR });
 
-    console.log(`\n# File Tree Lint`);
-    console.log(`  Project: ${ROOT_DIR}`);
-    console.log(`  Source:  ${SRC_DIR}`);
-    console.log(`  Files:   ${report.stats.totalFiles}`);
-    console.log(`  Dirs:    ${report.stats.totalDirs}`);
-    console.log("");
-
-    if (report.pass) {
-      console.log("  ✅ No issues found.");
-      console.log("");
-      process.exit(0);
-    }
-
-    console.log(`  ❌ ${report.issues.length} issue(s) found:\n`);
-
-    for (const issue of report.issues) {
-      const icon = issue.fixable ? "🔧" : "⚠️";
-      console.log(`  ${icon} [${issue.type}]`);
-      console.log(`     ${issue.path}`);
-      console.log(`     ${issue.message}`);
-      if (issue.fixAction) {
-        console.log(`     -> ${issue.fixAction}`);
-      }
-      console.log("");
-    }
-
-    console.log(`  Summary: ${report.stats.missingBarrel} missing barrels, ${report.stats.wrongPrefix} wrong prefixes, ${report.stats.bareFiles} bare files`);
-    console.log(`  Fixable: ${report.stats.fixable}/${report.issues.length}`);
-    console.log(`  Run with --fix --no-dry-run to auto-fix.`);
-    console.log("");
+  if (JSON_OUTPUT) {
+    console.log(JSON.stringify(report, null, 2));
     process.exit(report.pass ? 0 : 1);
   }
+
+  console.log(`\n# File Tree Lint`);
+  console.log(`  Project: ${ROOT_DIR}`);
+  console.log(`  Source:  ${SRC_DIR}`);
+  console.log(`  Files:   ${report.stats.totalFiles}`);
+  console.log(`  Dirs:    ${report.stats.totalDirs}`);
+  console.log("");
+
+  if (report.pass) {
+    console.log("  ✅ No issues found.");
+    console.log("");
+    process.exit(0);
+  }
+
+  console.log(`  ❌ ${report.issues.length} issue(s) found:\n`);
+
+  for (const issue of report.issues) {
+    const icon = issue.fixable ? "🔧" : "⚠️";
+    console.log(`  ${icon} [${issue.type}]`);
+    console.log(`     ${issue.path}`);
+    console.log(`     ${issue.message}`);
+    if (issue.fixAction) {
+      console.log(`     → ${issue.fixAction}`);
+    }
+    console.log("");
+  }
+
+  console.log(`  Summary: ${report.stats.missingBarrel} missing barrels, ${report.stats.wrongPrefix} wrong prefixes, ${report.stats.bareFiles} bare files`);
+  console.log(`  Fixable: ${report.stats.fixable}/${report.issues.length}`);
+  console.log(`  Run with --fix --no-dry-run to auto-fix.`);
+  console.log("");
+  process.exit(report.pass ? 0 : 1);
 }
 
-main().catch((error) => {
+try {
+  await main();
+} catch (error) {
   console.error(`FATAL: ${error.message}`);
   process.exit(1);
-});
+}

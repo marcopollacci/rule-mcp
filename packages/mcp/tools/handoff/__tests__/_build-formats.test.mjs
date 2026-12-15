@@ -24,8 +24,8 @@ test.before(() => {
 });
 
 test.after(() => rmSync(project, { recursive: true, force: true }));
-test("brief and minimal formats trim the sections", () => {
-  const brief = buildHandoff({
+test("brief and minimal formats trim the sections", async () => {
+  const brief = await buildHandoff({
     projectDir: project,
     includeContext: true,
     includeAdrs: true,
@@ -43,7 +43,7 @@ test("brief and minimal formats trim the sections", () => {
   assert.match(brief.text, /ADRs \(2\):/, "the brief adr list renders");
   assert.equal(brief.stats.format, "brief", "the format is reported");
 
-  const minimal = buildHandoff({
+  const minimal = await buildHandoff({
     projectDir: project,
     includeContext: true,
     includeAdrs: true,
@@ -61,8 +61,8 @@ test("brief and minimal formats trim the sections", () => {
   assert.equal(minimal.stats.format, "minimal", "the format is reported");
 });
 
-test("a close-session build adds the recovery banner", () => {
-  const { text } = buildHandoff({
+test("a close-session build adds the recovery banner", async () => {
+  const { text } = await buildHandoff({
     projectDir: project,
     includeContext: false,
     includeAdrs: false,
@@ -79,8 +79,8 @@ test("a close-session build adds the recovery banner", () => {
   assert.match(text, /### Next Session Recovery/, "the recovery steps render");
 });
 
-test("an over-budget build degrades format to its most minimal fit", () => {
-  const { stats, text } = buildHandoff({
+test("an over-budget build degrades format to its most minimal fit", async () => {
+  const { stats, text } = await buildHandoff({
     projectDir: project,
     includeContext: true,
     includeAdrs: true,

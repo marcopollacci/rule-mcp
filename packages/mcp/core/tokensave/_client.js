@@ -10,9 +10,8 @@
  *
  *     tokensave tool <name> --json --args <json> --project <path>
  *
- * The result is always an object with `ok`; a missing binary, a non-zero exit
- * and a malformed envelope all become `{ ok: false, unavailable: true }`, so
- * callers branch on one shape instead of catching.
+ * Failures carry a kind so callers can distinguish command failures, missing
+ * capabilities, tool errors, and malformed envelopes.
  *
  * @see module:core/tokensave/fallback - the branching helper
  */
@@ -58,7 +57,8 @@ export function isUnavailable(result) {
  * @returns {unknown} the parsed payload, the raw text, or `null`
  */
 export function parseToolEnvelope(envelope) {
-  const item = envelope?.content?.find((entry) => entry?.type === "text" && typeof entry.text === "string");
+  const content = Array.isArray(envelope?.content) ? envelope.content : [];
+  const item = content.find((entry) => entry?.type === "text" && typeof entry.text === "string");
 
   if (!item) {
     return null;
@@ -71,6 +71,49 @@ export function parseToolEnvelope(envelope) {
   }
 }
 
+/** Decode and classify the CLI's MCP tool response. */
+export function decodeToolResponse(stdout) {
+  try {
+    const envelope = JSON.parse(stdout);
+
+    if (!Array.isArray(envelope?.content) || (envelope.isError !== undefined && typeof envelope.isError !== "boolean")) {
+      throw new Error("Invalid TokenSave tool envelope");
+    }
+
+    const text = parseToolEnvelope(envelope);
+    const value = envelope.structuredContent ?? text;
+
+    if (envelope.isError) {
+      return {
+        ok: false,
+        unavailable: true,
+        kind: "tool",
+        error: typeof text === "string" ? text : JSON.stringify(text ?? envelope.structuredContent) || "TokenSave tool reported an error",
+      };
+    }
+
+    if (value?.ok === false) {
+      return { ok: false, unavailable: true, kind: "tool", error: value.message || "TokenSave tool reported an error" };
+    }
+
+    if (value === null && envelope.content.every((entry) => entry?.type !== "text" || entry.text?.trim?.() !== "null")) {
+      throw new Error("Missing TokenSave tool response payload");
+    }
+
+    return { ok: true, value };
+  } catch (error) {
+    return { ok: false, unavailable: true, kind: "malformed", error: reasonOf(error) };
+  }
+}
+
+/** Classify subprocess failures separately from replies the tool returned. */
+export function transportFailure(error) {
+  const reason = reasonOf(error);
+  const kind = /^(?:Error: )?config error: unknown tool:/im.test(reason) ? "unsupported" : "transport";
+
+  return { ok: false, unavailable: true, kind, code: error?.code, error: reason };
+}
+
 /** A one-line reason from a child-process failure. */
 export function reasonOf(error) {
   return String(error?.stderr || error?.message || error).trim();
@@ -81,17 +124,17 @@ export function reasonOf(error) {
  *
  * @param {string} name - Tool name, without the `tokensave_` prefix
  * @param {object} [args] - Tool parameters, serialized as `--args <json>`
- * @param {{ projectDir?: string, timeoutMs?: number, exec?: Function }} [options]
+ * @param {{ projectDir?: string, timeoutMs?: number, signal?: AbortSignal, exec?: Function }} [options]
  * @returns {Promise<{ ok: true, value: unknown } | { ok: false, unavailable: true, error: string }>}
  */
-export async function callTool(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_TIMEOUT_MS, exec = execFileAsync } = {}) {
+export async function callTool(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_TIMEOUT_MS, signal, exec = execFileAsync } = {}) {
   const argv = ["tool", name, "--json", "--args", JSON.stringify(args), "--project", projectDir];
 
   try {
-    const { stdout } = await exec("tokensave", argv, { timeout: timeoutMs, maxBuffer: MAX_BUFFER });
+    const { stdout } = await exec("tokensave", argv, { timeout: timeoutMs, maxBuffer: MAX_BUFFER, signal });
 
-    return { ok: true, value: parseToolEnvelope(JSON.parse(stdout)) };
+    return decodeToolResponse(stdout);
   } catch (error) {
-    return { ok: false, unavailable: true, error: reasonOf(error) };
+    return transportFailure(error);
   }
 }

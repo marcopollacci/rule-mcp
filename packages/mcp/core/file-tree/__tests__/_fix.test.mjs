@@ -20,11 +20,11 @@ function project(files) {
   return root;
 }
 
-test("a dry run reports what it would do and touches nothing", () => {
+test("a dry run reports what it would do and touches nothing", async () => {
   const root = project({ "src/Button/Button.jsx": "export function Button() {}\n" });
 
   try {
-    const result = autoFixFileTree(root);
+    const result = await autoFixFileTree(root);
 
     assert.equal(result.dryRun, true, "dry run is the default, so a fix is never a surprise");
     assert.ok(result.fixed.length > 0, "it still says what it would have done");
@@ -38,11 +38,11 @@ test("a dry run reports what it would do and touches nothing", () => {
   }
 });
 
-test("a real run renames the component and writes the barrel that re-exports it", () => {
+test("a real run renames the component and writes the barrel that re-exports it", async () => {
   const root = project({ "src/Button/Button.jsx": "export function Button() {}\n" });
 
   try {
-    const result = autoFixFileTree(root, { dryRun: false });
+    const result = await autoFixFileTree(root, { dryRun: false });
 
     assert.equal(result.ok, true, `the fix must not error: ${JSON.stringify(result.errors)}`);
     assert.deepEqual(readdirSync(join(root, "src", "Button")).sort(), ["_Button.jsx", "index.js"], "renamed and barrelled");
@@ -51,13 +51,13 @@ test("a real run renames the component and writes the barrel that re-exports it"
     assert.match(barrel, /@module Button/, "the barrel carries a module header");
     assert.match(barrel, /export \{ Button \} from '\.\/_Button'/, "the barrel re-exports the renamed component");
 
-    assert.equal(autoFixFileTree(root, { dryRun: false }).fixed.length, 0, "a second run has nothing left to do");
+    assert.equal((await autoFixFileTree(root, { dryRun: false })).fixed.length, 0, "a second run has nothing left to do");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-test("an empty barrel is populated from the components beside it", () => {
+test("an empty barrel is populated from the components beside it", async () => {
   const root = project({
     "src/Button/index.js": "",
     "src/Button/_Button.jsx": "export function Button() {}\n",
@@ -65,7 +65,7 @@ test("an empty barrel is populated from the components beside it", () => {
   });
 
   try {
-    const result = autoFixFileTree(root, { dryRun: false });
+    const result = await autoFixFileTree(root, { dryRun: false });
 
     const barrel = readFileSync(join(root, "src", "Button", "index.js"), "utf8");
     assert.match(barrel, /export \{ Button \} from '\.\/_Button'/, "every sibling component is exported");
@@ -79,11 +79,11 @@ test("an empty barrel is populated from the components beside it", () => {
   }
 });
 
-test("a folder with only unprefixed sources gets a barrel named after the first one", () => {
+test("a folder with only unprefixed sources gets a barrel named after the first one", async () => {
   const root = project({ "src/Button/helpers.js": "export function helpers() {}\n" });
 
   try {
-    autoFixFileTree(root, { dryRun: false });
+    await autoFixFileTree(root, { dryRun: false });
 
     const barrel = readFileSync(join(root, "src", "Button", "index.js"), "utf8");
     assert.match(barrel, /@module Button/, "the header is written");
@@ -93,14 +93,14 @@ test("a folder with only unprefixed sources gets a barrel named after the first 
   }
 });
 
-test("issues the fixer cannot handle are handed back as remaining", () => {
+test("issues the fixer cannot handle are handed back as remaining", async () => {
   const root = project({
     "src/Button/index.js": "export {};\n",
     "src/Button/_Orphan.css": "article { color: red; }\n",
   });
 
   try {
-    const result = autoFixFileTree(root, { dryRun: false });
+    const result = await autoFixFileTree(root, { dryRun: false });
 
     assert.deepEqual(
       result.remaining.map((issue) => issue.type),

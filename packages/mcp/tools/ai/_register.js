@@ -64,7 +64,7 @@ export function registerAiTool() {
       }
 
       const ranked = new Map(searchSkills(prompt).map((hit) => [hit.skill, hit]));
-      const graph = graphCandidates(process.cwd(), prompt, { skills });
+      const graph = await graphCandidates(process.cwd(), prompt, { skills });
       const isReduction = Boolean(reductionSignal(promptLower));
 
       const skillScores = rankSkills({

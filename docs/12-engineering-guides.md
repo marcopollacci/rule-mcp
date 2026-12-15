@@ -75,3 +75,17 @@ The site adds its structure in `packages/docs/_decorate.mjs`. It reads the shape
 - **Compression.** `packages/mcp/core/text/` shortens what the server sends to a model.
 - **TokenSave adapter.** `packages/mcp/core/tokensave/` reads the code graph when it is installed.
 - **ADRs.** `docs/adr/` records each structural decision. To reverse a decision, write a new ADR that supersedes the old one.
+
+## TokenSave adapter timings
+
+A Linux run with TokenSave 7.18.1 measured 20 sequential calls per path against a scratch project. The timer column measures how long a zero-delay timer scheduled just before the call took to fire.
+
+| Path                        | Median call (ms) | Median timer (ms) |
+| --------------------------- | ---------------: | ----------------: |
+| Four CLI config calls       |            98.92 |             98.99 |
+| Direct manifest read        |             0.06 |              1.16 |
+| Synchronous status          |            24.52 |             24.57 |
+| Asynchronous status         |            24.22 |              2.04 |
+| Persistent stdio MCP status |            21.68 |              1.19 |
+
+The persistent transport took 70 ms to initialize in this run and saved about 2.5 ms per status call. Rule MCP retains the subprocess transport while the persistent process lifecycle, restart behavior and handling of multiple projects remain unimplemented.

@@ -1,83 +1,67 @@
-/**
- * @module test/tokensave/probe-branches
- *
- * The platform-independent arms of `activeFromBranchMeta`: missing metadata,
- * metadata without a branches object, an empty branches map, and a populated
- * one. These branches are not reached by the existing suite because every
- * current fixture either omits `branch-meta.json` or gives it a single entry.
- */
 import { strict as assert } from "node:assert";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { probeFilesystem, TOKENSAVE_DIR } from "../_probe.js";
+import { probeTokensave, TOKENSAVE_DIR } from "../_probe.js";
 
-/** Build a scratch project that looks like an indexed TokenSave project. */
-function indexed(base, branches) {
-  mkdirSync(join(base, TOKENSAVE_DIR));
-  writeFileSync(join(base, TOKENSAVE_DIR, "tokensave.db"), "");
-  writeFileSync(join(base, TOKENSAVE_DIR, "config.json"), JSON.stringify({ last_indexed_version: "7.17.3" }));
+test("uses the active branch reported by the public status tool", async (t) => {
+  const root = mkdtempSync(join(tmpdir(), "rule-mcp-probe-branches-"));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  mkdirSync(join(root, TOKENSAVE_DIR));
+  writeFileSync(
+    join(root, TOKENSAVE_DIR, "branch-meta.json"),
+    JSON.stringify({
+      branches: { other: { last_synced_at: 3000 }, main: { last_synced_at: 1000 } },
+    }),
+  );
+  const probe = await probeTokensave(root, { status: async () => ({ active_branch: "main", version: "8.0.0" }) });
+  assert.equal(probe.available, true);
+  assert.equal(probe.branch, "main");
+});
+
+/** A scratch project with a local marker and, optionally, legacy branch metadata on disk. */
+function indexed(t, branches) {
+  const root = mkdtempSync(join(tmpdir(), "rule-mcp-probe-branches-"));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  mkdirSync(join(root, TOKENSAVE_DIR));
   if (branches !== undefined) {
-    writeFileSync(join(base, TOKENSAVE_DIR, "branch-meta.json"), JSON.stringify({ branches }));
+    writeFileSync(join(root, TOKENSAVE_DIR, "branch-meta.json"), JSON.stringify({ branches }));
   }
-  return base;
+  return root;
 }
 
-test("active branch is null without branch metadata", () => {
-  const dir = indexed(mkdtempSync(join(tmpdir(), "rule-mcp-probe-branches-")));
+test("active branch is null without branch metadata", async (t) => {
+  const probe = await probeTokensave(indexed(t), { status: async () => ({ version: "7.19.1" }) });
 
-  try {
-    const probe = probeFilesystem(dir);
-
-    assert.equal(probe.branch, null);
-    assert.equal(probe.parentBranch, null);
-    assert.equal(probe.available, true);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  assert.equal(probe.available, true);
+  assert.equal(probe.branch, null);
+  assert.equal(probe.parentBranch, null);
 });
 
-test("active branch is null when branches is not an object", () => {
-  const dir = indexed(mkdtempSync(join(tmpdir(), "rule-mcp-probe-branches-")), "not-an-object");
+test("active branch is null when branches is not an object", async (t) => {
+  const probe = await probeTokensave(indexed(t, "not-an-object"), { status: async () => ({ active_branch: null, parent_branch: null }) });
 
-  try {
-    const probe = probeFilesystem(dir);
-
-    assert.equal(probe.branch, null);
-    assert.equal(probe.parentBranch, null);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  assert.equal(probe.branch, null);
+  assert.equal(probe.parentBranch, null);
 });
 
-test("active branch is null for an empty branches map", () => {
-  const dir = indexed(mkdtempSync(join(tmpdir(), "rule-mcp-probe-branches-")), {});
+test("active branch is null for an empty branches map", async (t) => {
+  const probe = await probeTokensave(indexed(t, {}), { status: async () => ({}) });
 
-  try {
-    const probe = probeFilesystem(dir);
-
-    assert.equal(probe.branch, null);
-    assert.equal(probe.parentBranch, null);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  assert.equal(probe.branch, null);
+  assert.equal(probe.parentBranch, null);
 });
 
-test("active branch picks the most recently synced branch", () => {
-  const dir = indexed(mkdtempSync(join(tmpdir(), "rule-mcp-probe-branches-")), {
+test("active branch picks the branch status reports, not the most recently synced one on disk", async (t) => {
+  const root = indexed(t, {
     stable: { parent: "main", last_synced_at: 1000 },
     main: { parent: null, last_synced_at: 2000 },
     stale: { parent: "main", last_synced_at: 500 },
   });
+  const probe = await probeTokensave(root, { status: async () => ({ active_branch: "stable", parent_branch: "main" }) });
 
-  try {
-    const probe = probeFilesystem(dir);
-
-    assert.equal(probe.branch, "main");
-    assert.equal(probe.parentBranch, null);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  assert.equal(probe.branch, "stable");
+  assert.equal(probe.parentBranch, "main");
 });

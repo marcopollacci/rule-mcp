@@ -7,10 +7,10 @@ import { affectedTests, formatBytes, graphAgeSeconds, graphStatus, runtimeSnapsh
 const available = () => ({ available: true });
 const answering = (value) => () => ({ ok: true, value });
 
-test("graphStatus keeps the non-object and missing-field branches", () => {
-  assert.equal(graphStatus("/tmp/x", { probe: available, client: answering("nope") }), null);
-  assert.equal(graphStatus("/tmp/x", { probe: available, client: answering(null) }), null);
-  assert.deepEqual(graphStatus("/tmp/x", { probe: available, client: answering({}) }), {
+test("graphStatus keeps the non-object and missing-field branches", async () => {
+  assert.equal(await graphStatus("/tmp/x", { probe: available, client: answering("nope") }), null);
+  assert.equal(await graphStatus("/tmp/x", { probe: available, client: answering(null) }), null);
+  assert.deepEqual(await graphStatus("/tmp/x", { probe: available, client: answering({}) }), {
     nodes: 0,
     edges: 0,
     files: 0,
@@ -30,21 +30,21 @@ test("graphAgeSeconds covers missing, zero and future timestamps", () => {
   assert.equal(graphAgeSeconds({ lastUpdated: 1000 }, 500), 0);
 });
 
-test("affectedTests keeps the empty and fallback branches", () => {
-  assert.equal(affectedTests("/tmp/x", []), null);
-  assert.equal(affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering("nope") }), null);
-  assert.equal(affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering(null) }), null);
-  assert.deepEqual(affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering({}) }), { files: ["a.js"], tests: [] });
-  assert.deepEqual(affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering({ changed_files: ["b.js"] }) }), {
+test("affectedTests keeps the empty and fallback branches", async () => {
+  assert.equal(await affectedTests("/tmp/x", []), null);
+  assert.equal(await affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering("nope") }), null);
+  assert.equal(await affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering(null) }), null);
+  assert.deepEqual(await affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering({}) }), { files: ["a.js"], tests: [] });
+  assert.deepEqual(await affectedTests("/tmp/x", ["a.js"], { probe: available, client: answering({ changed_files: ["b.js"] }) }), {
     files: ["b.js"],
     tests: [],
   });
 });
 
-test("runtimeSnapshot keeps the non-object and missing-field branches", () => {
-  assert.equal(runtimeSnapshot("/tmp/x", { probe: available, client: answering("nope") }), null);
-  assert.equal(runtimeSnapshot("/tmp/x", { probe: available, client: answering(null) }), null);
-  assert.deepEqual(runtimeSnapshot("/tmp/x", { probe: available, client: answering({}) }), {
+test("runtimeSnapshot keeps the non-object and missing-field branches", async () => {
+  assert.equal(await runtimeSnapshot("/tmp/x", { probe: available, client: answering("nope") }), null);
+  assert.equal(await runtimeSnapshot("/tmp/x", { probe: available, client: answering(null) }), null);
+  assert.deepEqual(await runtimeSnapshot("/tmp/x", { probe: available, client: answering({}) }), {
     version: "unknown",
     pid: null,
     rssBytes: 0,

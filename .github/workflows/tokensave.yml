@@ -1,0 +1,94 @@
+name: TokenSave compatibility
+
+on:
+  pull_request:
+    paths:
+      - "packages/mcp/**"
+      - ".github/workflows/tokensave.yml"
+  schedule:
+    # Weekly, so a new TokenSave release is tested even when no PR is open.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            suffix: x86_64-linux.tar.gz
+          - os: macos-15
+            suffix: aarch64-macos.tar.gz
+          - os: windows-latest
+            suffix: x86_64-windows.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "26"
+      # Resolve the newest stable release (releases/latest excludes drafts and
+      # pre-releases) and verify the archive against the SHA-256 GitHub records
+      # for the asset, falling back to the release's SHA256SUMS file.
+      - name: Install latest TokenSave release
+        id: install
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUFFIX: ${{ matrix.suffix }}
+        run: |
+          $repo = 'tokensave-dev/tokensave-cli'
+          $release = gh api "repos/$repo/releases/latest" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the latest TokenSave release' }
+          $tag = $release.tag_name
+          $name = "tokensave-$tag-$env:SUFFIX"
+          $asset = $release.assets | Where-Object name -eq $name | Select-Object -First 1
+          if (!$asset) {
+            # A platform build can be missing from a release (for example while
+            # Windows signing is unavailable). Warn and skip instead of failing.
+            "::warning title=TokenSave $tag::$name is not published; skipping the integration tests on this platform."
+            "available=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            exit 0
+          }
+
+          $expected = if ($asset.digest -match '^sha256:([0-9a-f]{64})$') { $Matches[1] }
+          $sumsAsset = $release.assets | Where-Object name -eq 'SHA256SUMS' | Select-Object -First 1
+          if (!$expected -and $sumsAsset) {
+            $sums = gh api "repos/$repo/releases/assets/$($sumsAsset.id)" -H 'Accept: application/octet-stream'
+            foreach ($line in $sums) {
+              $hash, $file = $line.Trim() -split '\s+', 2
+              if ($file -and $file.TrimStart('*') -eq $name -and $hash -match '^[0-9a-f]{64}$') { $expected = $hash; break }
+            }
+          }
+          if (!$expected) { throw "No published SHA-256 for $name" }
+
+          $archive = Join-Path $env:RUNNER_TEMP $name
+          $installDir = Join-Path $env:RUNNER_TEMP 'tokensave integration'
+          New-Item -ItemType Directory -Path $installDir | Out-Null
+          Invoke-WebRequest $asset.browser_download_url -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) {
+            throw 'TokenSave release checksum mismatch'
+          }
+          if ($IsWindows) {
+            Expand-Archive $archive $installDir
+          } else {
+            tar -xzf $archive -C $installDir
+            if ($LASTEXITCODE -ne 0) { throw 'TokenSave extraction failed' }
+          }
+          $binaryName = if ($IsWindows) { 'tokensave.exe' } else { 'tokensave' }
+          $binary = Get-ChildItem $installDir -Recurse -File -Filter $binaryName | Select-Object -First 1
+          if (!$binary) { throw 'TokenSave executable missing from archive' }
+          $binary.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "available=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "Tested TokenSave **$tag** (``$name``) on ${{ matrix.os }}." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+      - name: Run TokenSave integration tests
+        if: steps.install.outputs.available == 'true'
+        env:
+          RULE_MCP_TEST_TOKENSAVE: "1"
+        run: node --test packages/mcp/core/tokensave/__tests__/_live.test.mjs packages/mcp/cli/__tests__/_init-tokensave-discovery.test.mjs
