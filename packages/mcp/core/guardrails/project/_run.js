@@ -9,7 +9,7 @@
  * render either.
  */
 
-import { callToolSync } from "../../tokensave/_client-sync.js";
+import { callTool } from "../../tokensave/_client.js";
 import { probeFilesystem } from "../../tokensave/_probe.js";
 import { PROJECT_CHECKS } from "./_checks.js";
 
@@ -32,9 +32,9 @@ import { PROJECT_CHECKS } from "./_checks.js";
  *
  * @param {string} [projectDir] - Project root
  * @param {{ skill?: string, diagnostics?: boolean, probe?: Function, client?: Function }} [options]
- * @returns {ProjectCheckResult}
+ * @returns {Promise<ProjectCheckResult>}
  */
-export function checkProjectGuarded(projectDir = process.cwd(), { skill = "rule-process-ai", diagnostics = false, probe = probeFilesystem, client = callToolSync } = {}) {
+export async function checkProjectGuarded(projectDir = process.cwd(), { skill = "rule-process-ai", diagnostics = false, probe = probeFilesystem, client = callTool } = {}) {
   const available = probe(projectDir).available;
   const passed = [];
   const failed = [];
@@ -52,7 +52,7 @@ export function checkProjectGuarded(projectDir = process.cwd(), { skill = "rule-
       continue;
     }
 
-    const result = client(check.tool, check.args ?? {}, { projectDir });
+    const result = await client(check.tool, check.args ?? {}, { projectDir });
 
     if (!result.ok) {
       skipped.push({ id: check.id, label: check.label, reason: result.error ?? "tool unavailable" });

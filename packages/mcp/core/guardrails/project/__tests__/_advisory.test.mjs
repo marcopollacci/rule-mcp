@@ -29,8 +29,8 @@ test.after(() => rmSync(project, { recursive: true, force: true }));
 /** A client that answers each tool with the payload the test wants. */
 const clientFor = (payloads) => (tool) => ({ ok: true, value: payloads[tool] ?? {} });
 
-test("an advisory finding is reported without failing the run", () => {
-  const result = checkProjectGuarded(project, {
+test("an advisory finding is reported without failing the run", async () => {
+  const result = await checkProjectGuarded(project, {
     probe: available,
     client: clientFor({
       circular: { cycles: [] },
@@ -49,8 +49,8 @@ test("an advisory finding is reported without failing the run", () => {
   assert.match(result.summary, /advisory/i, "the summary says the findings are advisory");
 });
 
-test("an advisory check that passes is counted as a pass", () => {
-  const result = checkProjectGuarded(project, {
+test("an advisory check that passes is counted as a pass", async () => {
+  const result = await checkProjectGuarded(project, {
     probe: available,
     client: clientFor({
       circular: { cycles: [] },
@@ -66,8 +66,8 @@ test("an advisory check that passes is counted as a pass", () => {
   assert.ok(result.passed.some((entry) => entry.id === "project-unused-imports"));
 });
 
-test("a blocking check still fails the run beside an advisory", () => {
-  const result = checkProjectGuarded(project, {
+test("a blocking check still fails the run beside an advisory", async () => {
+  const result = await checkProjectGuarded(project, {
     probe: available,
     client: clientFor({
       circular: { cycles: [["src/a.js", "src/b.js"]] },
@@ -84,8 +84,8 @@ test("a blocking check still fails the run beside an advisory", () => {
   assert.equal(result.advisoryCount, 1);
 });
 
-test("two identical bodies are an advisory, named with both sites", () => {
-  const result = checkProjectGuarded(project, {
+test("two identical bodies are an advisory, named with both sites", async () => {
+  const result = await checkProjectGuarded(project, {
     probe: available,
     client: clientFor({
       circular: { cycles: [] },

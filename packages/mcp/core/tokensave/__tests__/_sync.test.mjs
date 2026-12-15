@@ -71,10 +71,10 @@ test("the env switch disables the call entirely", async () => {
   }
 });
 
-test("the automatic sync is capped at five minutes", () => {
+test("the automatic sync is capped at five minutes", async () => {
   const calls = [];
 
-  syncIndex("/tmp/x", { probe: available, exec: (file, args, options) => calls.push(options) });
+  await syncIndex("/tmp/x", { probe: available, exec: (file, args, options) => calls.push(options) });
 
   assert.equal(DEFAULT_SYNC_TIMEOUT_MS, 300_000, "a first sync builds the whole graph, and 120s cut it mid-write");
   assert.equal(calls[0].timeout, 300_000, "the cap reaches the child process");

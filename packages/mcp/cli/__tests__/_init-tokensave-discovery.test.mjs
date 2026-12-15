@@ -23,3 +23,11 @@ test("discovers an executable on POSIX PATH", { skip: process.platform === "win3
   chmodSync(executable, 0o755);
   assert.equal(findTokensave({ platform: "linux", path: root }), executable);
 });
+
+test("discovers a Windows .cmd shim and prefers PATH extension order", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "tokensave discovery "));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  const shim = join(root, "tokensave.CMD");
+  writeFileSync(shim, "@echo off");
+  assert.equal(findTokensave({ platform: "win32", path: root, pathExt: ".CMD;.EXE" }), shim);
+});

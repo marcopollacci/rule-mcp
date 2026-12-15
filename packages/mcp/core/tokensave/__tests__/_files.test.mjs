@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { listFiles, parseFlatFileList, walkFiles } from "../_files.js";
+import { listFiles, listFilesAsync, parseFlatFileList, walkFiles } from "../_files.js";
 
 /** Create a scratch project, run `build` on it, and keep it for the test. */
 function scratch(build) {
@@ -108,6 +108,26 @@ test("listFiles unions the index with a live walk when asked", () => {
 
     assert.deepEqual(result.files, ["docs/adr/001-old.md", "docs/adr/002-new.md"]);
     assert.equal(result.source, "tokensave");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("listFilesAsync awaits TokenSave and falls back on failure", async () => {
+  const listed = await listFilesAsync("/tmp/project", {
+    path: "docs/adr",
+    probe: () => ({ available: true }),
+    client: async () => ({ ok: true, value: "docs/adr/001-a.md (10 symbols, 100 bytes)" }),
+  });
+  assert.deepEqual(listed, { files: ["docs/adr/001-a.md"], source: "tokensave" });
+
+  const dir = scratch(() => {});
+  try {
+    const fallback = await listFilesAsync(dir, {
+      probe: () => ({ available: true }),
+      client: async () => ({ ok: false, unavailable: true, error: "boom" }),
+    });
+    assert.deepEqual(fallback, { files: [], source: "javascript" });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

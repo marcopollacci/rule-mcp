@@ -1,15 +1,15 @@
 /** @module tools/fix/lint - mode=lint: scan and report */
 
-import { scanFileTree } from "../../core/file-tree/index.js";
+import { scanFileTreeAsync } from "../../core/file-tree/index.js";
 
 /**
  * Handle mode=lint.
  *
  * @param {object} arguments_
- * @returns {object} an MCP tool result
+ * @returns {Promise<object>} an MCP tool result
  */
-export function lintMode(arguments_) {
-  const report = scanFileTree(arguments_.path || ".", { srcDir: arguments_.srcDir || "src" });
+export async function lintMode(arguments_) {
+  const report = await scanFileTreeAsync(arguments_.path || ".", { srcDir: arguments_.srcDir || "src" });
 
   if (report.pass) {
     return {

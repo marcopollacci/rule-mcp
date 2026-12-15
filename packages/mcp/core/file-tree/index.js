@@ -7,6 +7,7 @@
 
 export * from "./_conventions.js";
 export * from "./_scan.js";
+export * from "./_scan-async.js";
 export * from "./_fix.js";
 export * from "./_checks.js";
 export * from "./_generate.js";

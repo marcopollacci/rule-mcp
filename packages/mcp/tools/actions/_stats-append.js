@@ -5,7 +5,7 @@
  */
 
 import { formatBytes, graphAgeSeconds, runtimeSnapshot } from "../../core/tokensave/_insights.js";
-import { tokensaveGain } from "../../core/tokensave/_ledger.js";
+import { tokensaveGainAsync } from "../../core/tokensave/_ledger.js";
 import { readRollups } from "../../core/telemetry/store/index.js";
 
 /**
@@ -42,7 +42,7 @@ export async function appendStatsExtras(text, scope, status) {
     }
   }
 
-  const gain = tokensaveGain(process.cwd());
+  const gain = await tokensaveGainAsync(process.cwd());
 
   if (gain) {
     out += [

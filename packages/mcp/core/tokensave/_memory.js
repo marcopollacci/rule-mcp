@@ -32,6 +32,24 @@ export function recordDecision(projectDir = process.cwd(), { text, reason, files
 }
 
 /**
+ * Persist a decision without blocking the event loop.
+ *
+ * @param {string} [projectDir]
+ * @param {{ text: string, reason?: string, files?: string[], tags?: string[] }} decision
+ * @param {{ probe?: Function, client?: Function }} [options]
+ * @returns {Promise<{ ok: boolean, unavailable?: boolean, error?: string }>}
+ */
+export async function recordDecisionAsync(projectDir = process.cwd(), { text, reason, files = [], tags = [] } = {}, { probe = probeFilesystem, client = callTool } = {}) {
+  if (!text || !probe(projectDir).available) {
+    return { ok: false, unavailable: true };
+  }
+
+  const result = await client("record_decision", { text, reason, files, tags }, { projectDir });
+
+  return result.ok ? { ok: true } : { ok: false, unavailable: true, error: result.error };
+}
+
+/**
  * Recall persisted decisions, or null when the graph cannot answer.
  *
  * @param {string} [projectDir]

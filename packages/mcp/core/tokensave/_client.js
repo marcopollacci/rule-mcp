@@ -19,6 +19,8 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
+import { tokensaveCommand } from "./_bin.js";
+
 const execFileAsync = promisify(execFile);
 
 /** Default wall clock for one TokenSave call. */
@@ -127,11 +129,12 @@ export function reasonOf(error) {
  * @param {{ projectDir?: string, timeoutMs?: number, signal?: AbortSignal, exec?: Function }} [options]
  * @returns {Promise<{ ok: true, value: unknown } | { ok: false, unavailable: true, error: string }>}
  */
-export async function callTool(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_TIMEOUT_MS, signal, exec = execFileAsync } = {}) {
+export async function callTool(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_TIMEOUT_MS, signal, exec = execFileAsync, find, platform } = {}) {
   const argv = ["tool", name, "--json", "--args", JSON.stringify(args), "--project", projectDir];
+  const command = tokensaveCommand(argv, { find, platform });
 
   try {
-    const { stdout } = await exec("tokensave", argv, { timeout: timeoutMs, maxBuffer: MAX_BUFFER, signal });
+    const { stdout } = await exec(command.file, command.args, { timeout: timeoutMs, maxBuffer: MAX_BUFFER, signal, ...(command.shell && { shell: true }) });
 
     return decodeToolResponse(stdout);
   } catch (error) {

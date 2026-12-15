@@ -7,7 +7,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { tokensaveGain } from "../_ledger.js";
+import { tokensaveGain, tokensaveGainAsync } from "../_ledger.js";
 
 test("tokensaveGain parses the ledger", () => {
   const exec = () => JSON.stringify({ saved_tokens: 10, calls: 2, usd: 0.01 });
@@ -23,4 +23,16 @@ test("tokensaveGain returns null when the command fails", () => {
   };
 
   assert.equal(tokensaveGain("/tmp/p", { exec }), null);
+});
+
+test("tokensaveGainAsync parses the ledger and returns null on failure", async () => {
+  assert.equal((await tokensaveGainAsync("/tmp/p", { exec: async () => JSON.stringify({ calls: 3 }) })).calls, 3);
+  assert.equal(
+    await tokensaveGainAsync("/tmp/p", {
+      exec: async () => {
+        throw new Error("boom");
+      },
+    }),
+    null,
+  );
 });

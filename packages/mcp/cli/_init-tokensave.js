@@ -2,9 +2,7 @@
 
 import { execFileSync } from "node:child_process";
 
-import { accessSync, constants, statSync } from "node:fs";
-import { resolve } from "node:path";
-
+import { findExecutable } from "../core/tokensave/_bin.js";
 import { probeFilesystem } from "../core/tokensave/index.js";
 
 /** Why a command failed, as one line. */
@@ -15,32 +13,8 @@ const reasonOf = (error) => String(error?.stderr ?? error?.message ?? error);
  *
  * @returns {string|undefined}
  */
-export function findTokensave({ platform = process.platform, path = process.env.PATH, pathExt = process.env.PATHEXT } = {}) {
-  const windows = platform === "win32";
-  // execFile can launch native binaries directly. Batch wrappers require a shell.
-  const extensions = windows ? (pathExt || ".EXE;.COM").split(";").filter((ext) => [".exe", ".com"].includes(ext.toLowerCase())) : [""];
-
-  for (const directory of (path ?? "").split(windows ? ";" : ":")) {
-    if (!directory) {
-      continue;
-    }
-
-    for (const extension of extensions) {
-      const candidate = resolve(directory.replace(/^"(.*)"$/, "$1"), `tokensave${extension}`);
-
-      try {
-        if (statSync(candidate).isFile()) {
-          accessSync(candidate, windows ? constants.F_OK : constants.X_OK);
-
-          return candidate;
-        }
-      } catch {
-        // Keep checking PATH entries.
-      }
-    }
-  }
-
-  return;
+export function findTokensave({ platform = process.platform, path = process.env.PATH ?? process.env.Path, pathExt = process.env.PATHEXT ?? process.env.PathExt } = {}) {
+  return findExecutable("tokensave", { platform, path, pathExt });
 }
 
 /**
@@ -57,7 +31,14 @@ export function initTokensave(projectDir, options = {}) {
     return "not installed";
   }
 
-  const run = options.run ?? ((command, args, runOptions) => execFileSync(command, args, { ...runOptions, stdio: ["ignore", "pipe", "pipe"] }));
+  const run =
+    options.run ??
+    ((command, args, runOptions) =>
+      execFileSync(command, args, {
+        ...runOptions,
+        stdio: ["ignore", "pipe", "pipe"],
+        ...(process.platform === "win32" && /\.(?:cmd|bat)$/i.test(command) && { shell: true }),
+      }));
   const probe = options.probe ?? probeFilesystem;
 
   if (probe(projectDir).available) {

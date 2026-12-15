@@ -16,6 +16,7 @@
 import { readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
+import { callTool } from "./_client.js";
 import { callToolSync } from "./_client-sync.js";
 import { probeFilesystem } from "./_probe.js";
 
@@ -89,6 +90,29 @@ export function walkFiles(projectDir, path = ".") {
 export function listFiles(projectDir, { path, pattern, kind, union = false, probe = probeFilesystem, client = callToolSync } = {}) {
   if (probe(projectDir).available) {
     const result = client("files", { path, pattern, kind, format: "flat" }, { projectDir });
+
+    if (result.ok && typeof result.value === "string") {
+      const files = parseFlatFileList(result.value);
+
+      if (files.length > 0) {
+        return { files: union ? [...new Set([...files, ...walkFiles(projectDir, path ?? ".")])] : files, source: "tokensave" };
+      }
+    }
+  }
+
+  return { files: walkFiles(projectDir, path ?? "."), source: "javascript" };
+}
+
+/**
+ * List the files under `path`, awaiting the TokenSave CLI instead of blocking.
+ *
+ * @param {string} projectDir - Project root
+ * @param {{ path?: string, pattern?: string, kind?: string, union?: boolean, probe?: Function, client?: Function }} [options]
+ * @returns {Promise<{ files: string[], source: "tokensave" | "javascript" }>}
+ */
+export async function listFilesAsync(projectDir, { path, pattern, kind, union = false, probe = probeFilesystem, client = callTool } = {}) {
+  if (probe(projectDir).available) {
+    const result = await client("files", { path, pattern, kind, format: "flat" }, { projectDir });
 
     if (result.ok && typeof result.value === "string") {
       const files = parseFlatFileList(result.value);

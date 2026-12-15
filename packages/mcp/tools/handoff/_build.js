@@ -1,5 +1,6 @@
 /** Assemble the handoff document from its sections, degrading format to fit the token budget. */
-import { readAdrs, readContextValues, readProjectIdentity } from "./_sources.js";
+import { ADR_DIR, CONTEXT_DIR, readAdrs, readContextValues, readProjectIdentity } from "./_sources.js";
+import { listFilesAsync } from "../../core/tokensave/_files.js";
 import { getGitDiff, getGitLog } from "./_git.js";
 import { featureSummary } from "./_feature.js";
 import { graphChanges } from "../../core/tokensave/_changes.js";
@@ -54,11 +55,14 @@ export async function buildHandoff({
       settleDuplicateAdrs(projectDir);
     }
   }
-
   const renumber = _renumber === undefined && writePapers ? autoRenumber(projectDir, { apply: true }) : _renumber;
   const identity = includeIdentity ? readProjectIdentity(projectDir) : {};
-  const adrs = includeAdrs ? readAdrs(projectDir) : [];
-  const contextValues = includeContext ? readContextValues(projectDir) : {};
+  const [adrFiles, contextFiles] = await Promise.all([
+    includeAdrs ? listFilesAsync(projectDir, { path: ADR_DIR, union: true }) : null,
+    includeContext ? listFilesAsync(projectDir, { path: CONTEXT_DIR, union: true }) : null,
+  ]);
+  const adrs = includeAdrs ? readAdrs(projectDir, { files: adrFiles.files }) : [];
+  const contextValues = includeContext ? readContextValues(projectDir, { files: contextFiles.files }) : {};
   const gitDiff = includeGitDiff === false ? null : getGitDiff(projectDir);
   const [changes, decisions, affected] =
     _graph ??
@@ -68,7 +72,6 @@ export async function buildHandoff({
   const gitLog = includeGitLog === false ? null : getGitLog(projectDir);
   const docsScan = includeRoadmap === false ? null : scanProjectDocs(projectDir);
   const feature = featureSummary(projectDir);
-
   const projectName = identity.name || (projectDir === "." ? process.cwd().split("/").pop() : projectDir.split("/").pop());
   const shape = {
     projectName,
@@ -81,7 +84,6 @@ export async function buildHandoff({
   // The renumber runs before the archive reads the ADR log, so the handoff
   // quotes the numbers that exist after the repair.
   const closeoutResult = _closeout === undefined && shouldArchive ? archiveCompletedDocs(projectDir, { apply: applyCloseout }) : _closeout;
-
   const lines = [
     ...headerLines(shape),
     ...identityLines(identity, shape),

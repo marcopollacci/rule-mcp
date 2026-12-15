@@ -45,23 +45,23 @@ const cleanClient = (tool) => {
   return { ok: true, value: { match_count: 0, matches: [] } };
 };
 
-test("a clean graph passes every project check", () => {
-  const result = checkProjectGuarded(project, { probe: () => ({ available: true }), client: cleanClient, diagnostics: true });
+test("a clean graph passes every project check", async () => {
+  const result = await checkProjectGuarded(project, { probe: () => ({ available: true }), client: cleanClient, diagnostics: true });
 
   assert.equal(result.allPass, true);
   assert.equal(result.failCount, 0);
   assert.equal(result.skippedCount, 0);
 });
 
-test("the optional diagnostics check is skipped unless asked", () => {
-  const result = checkProjectGuarded(project, { probe: () => ({ available: true }), client: cleanClient });
+test("the optional diagnostics check is skipped unless asked", async () => {
+  const result = await checkProjectGuarded(project, { probe: () => ({ available: true }), client: cleanClient });
 
   assert.equal(result.allPass, true);
   assert.equal(result.skippedCount, 1);
   assert.equal(result.skipped[0].id, "project-diagnostics");
 });
 
-test("a cycle, a low health score, dead code and an unsafe pattern each fail", () => {
+test("a cycle, a low health score, dead code and an unsafe pattern each fail", async () => {
   const client = (tool) => {
     if (tool === "circular") {
       return { ok: true, value: { cycle_count: 2, cycles: [["src/a.js", "src/b.js"]] } };
@@ -79,24 +79,24 @@ test("a cycle, a low health score, dead code and an unsafe pattern each fail", (
 
     return { ok: true, value: { match_count: 1, matches: [], by_kind: { expect: 1 } } };
   };
-  const result = checkProjectGuarded(project, { probe: () => ({ available: true }), client });
+  const result = await checkProjectGuarded(project, { probe: () => ({ available: true }), client });
   const ids = result.failed.map((entry) => entry.id);
 
   assert.equal(result.allPass, false);
   assert.deepEqual(ids, ["project-circular", "project-health", "project-dead-code", "project-unsafe-patterns"]);
 });
 
-test("a missing graph skips every check instead of failing", () => {
-  const result = checkProjectGuarded(project, { probe: () => ({ available: false }) });
+test("a missing graph skips every check instead of failing", async () => {
+  const result = await checkProjectGuarded(project, { probe: () => ({ available: false }) });
 
   assert.equal(result.allPass, true);
   assert.equal(result.failCount, 0);
   assert.equal(result.skippedCount, result.total);
 });
 
-test("a failing tool call skips its check", () => {
+test("a failing tool call skips its check", async () => {
   const client = () => ({ ok: false, unavailable: true, error: "boom" });
-  const result = checkProjectGuarded(project, { probe: () => ({ available: true }), client });
+  const result = await checkProjectGuarded(project, { probe: () => ({ available: true }), client });
 
   assert.equal(result.allPass, true);
   assert.equal(result.skippedCount, result.total);

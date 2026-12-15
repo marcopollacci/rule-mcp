@@ -29,7 +29,7 @@ export function registerCheckTool() {
       const { skill, code, fileName, isComponent, framework, mode, allowedDependencies, projectDir = "." } = arguments_;
 
       if (mode === "project") {
-        const project = checkProjectGuarded(projectDir, { skill, diagnostics: arguments_.diagnostics === true });
+        const project = await checkProjectGuarded(projectDir, { skill, diagnostics: arguments_.diagnostics === true });
 
         return { isError: !project.allPass, content: [{ type: "text", text: renderProject(project) }], _meta: { ruleProjectGuardrails: project } };
       }

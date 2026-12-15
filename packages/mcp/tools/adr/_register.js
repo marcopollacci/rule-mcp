@@ -1,7 +1,7 @@
 /** Register the rule_tool_process_adr MCP tool. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { recordDecision } from "../../core/tokensave/_memory.js";
+import { recordDecisionAsync } from "../../core/tokensave/_memory.js";
 import { onTrunk } from "../../core/docs/adr-pending/_trunk.js";
 import { registerTool } from "../router/index.js";
 import { ADR_DIR, ADR_PENDING_DIR, nextAdrNumber, adrFilename, listExistingAdrs, slugify } from "./_files.js";
@@ -112,7 +112,7 @@ export function registerProcessAdrTool() {
 
       // The ADR file is the source of truth; the graph keeps a recall index
       // beside it. A missing graph is a no-op, never a failure.
-      recordDecision(projectDir, {
+      await recordDecisionAsync(projectDir, {
         text: arguments_.title,
         reason: arguments_.decision || arguments_.context || "",
         files: [filePath],

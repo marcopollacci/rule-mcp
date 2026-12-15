@@ -1,4 +1,4 @@
-import { scanFileTree } from "./_scan.js";
+import { scanFileTreeAsync } from "./_scan-async.js";
 import { renameUnprefixedFiles } from "./_fix-rename.js";
 import { createMissingBarrels, populateEmptyBarrels } from "./_fix-barrels.js";
 
@@ -22,7 +22,7 @@ import { createMissingBarrels, populateEmptyBarrels } from "./_fix-barrels.js";
  */
 export async function autoFixFileTree(rootDir, options = {}) {
   const isDryRun = options.dryRun !== false;
-  const report = scanFileTree(rootDir, options);
+  const report = await scanFileTreeAsync(rootDir, options);
   const fixed = [];
   const errors = [];
 

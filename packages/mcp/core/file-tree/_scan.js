@@ -20,7 +20,7 @@ import { buildStats, scanFlat } from "./_scan-flat.js";
  */
 
 /** The empty report a missing source directory produces. */
-function emptyReport() {
+export function emptyReport() {
   return {
     pass: true,
     issues: [],
@@ -34,7 +34,7 @@ function emptyReport() {
  * @param {string} target - The source directory to walk
  * @returns {FileTreeReport}
  */
-function scanRecursive(target, { projectDir, srcDir } = {}) {
+export function scanRecursive(target, { projectDir, srcDir } = {}) {
   const issues = [];
   let totalFiles = 0;
   let totalDirectories = 0;

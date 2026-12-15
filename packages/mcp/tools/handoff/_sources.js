@@ -14,7 +14,7 @@ export const CONTEXT_DIR = ".context";
 /**
  * Read all ADR files and return compressed summaries.
  */
-export function readAdrs(projectDir) {
+export function readAdrs(projectDir, { files } = {}) {
   const adrDir = join(projectDir, ADR_DIR);
 
   if (!existsSync(adrDir)) {
@@ -22,10 +22,10 @@ export function readAdrs(projectDir) {
   }
 
   try {
-    const { files } = listFiles(projectDir, { path: ADR_DIR, union: true });
+    const listed = files ?? listFiles(projectDir, { path: ADR_DIR, union: true }).files;
     const adrs = [];
 
-    for (const file of files) {
+    for (const file of listed) {
       const f = basename(file);
       const m = f.match(/^(\d{3,4})-(.+)\.md$/);
 
@@ -72,7 +72,7 @@ export function readAdrs(projectDir) {
 /**
  * Read all .context/ files and return key-value pairs.
  */
-export function readContextValues(projectDir) {
+export function readContextValues(projectDir, { files } = {}) {
   const ctxDir = join(projectDir, CONTEXT_DIR);
 
   if (!existsSync(ctxDir)) {
@@ -81,9 +81,9 @@ export function readContextValues(projectDir) {
 
   const values = {};
   try {
-    const { files } = listFiles(projectDir, { path: CONTEXT_DIR, union: true });
+    const listed = files ?? listFiles(projectDir, { path: CONTEXT_DIR, union: true }).files;
 
-    for (const file of files) {
+    for (const file of listed) {
       if (!file.endsWith(".md")) {
         continue;
       }

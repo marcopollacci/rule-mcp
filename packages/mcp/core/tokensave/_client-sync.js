@@ -11,6 +11,7 @@
 
 import { execFileSync } from "node:child_process";
 
+import { tokensaveCommand } from "./_bin.js";
 import { decodeToolResponse, transportFailure } from "./_client.js";
 
 /** Default wall clock for one synchronous TokenSave call. */
@@ -27,15 +28,17 @@ const MAX_BUFFER = 10 * 1024 * 1024;
  * @param {{ projectDir?: string, timeoutMs?: number }} [options]
  * @returns {{ ok: true, value: unknown } | { ok: false, unavailable: true, error: string }}
  */
-export function callToolSync(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_SYNC_TIMEOUT_MS } = {}) {
+export function callToolSync(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_SYNC_TIMEOUT_MS, find, platform } = {}) {
   const argv = ["tool", name, "--json", "--args", JSON.stringify(args), "--project", projectDir];
+  const command = tokensaveCommand(argv, { find, platform });
 
   try {
-    const stdout = execFileSync("tokensave", argv, {
+    const stdout = execFileSync(command.file, command.args, {
       timeout: timeoutMs,
       maxBuffer: MAX_BUFFER,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
+      ...(command.shell && { shell: true }),
     });
 
     return decodeToolResponse(stdout);
