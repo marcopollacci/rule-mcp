@@ -68,6 +68,26 @@ licensed under the MIT License (`inbound = outbound MIT`, matching `LICENSE`
 and `REUSE.toml`): by opening a pull request you agree that your contribution
 is provided under that license.
 
+## Pull requests from forks
+
+A pull request from a fork needs a maintainer to approve its first workflow
+run. The maintainer on triage is listed in `MAINTAINERS.md` (today
+`pixu1980`). After that approval, later pushes to the same pull request run
+without another click.
+
+## Running the suite on Windows
+
+`pnpm test:all` passes every test file on one command line, which overruns
+the Windows command-line limit. Use the sharded runner instead:
+
+```bash
+node scripts/ci/run-tests/index.mjs all --shard=1/8
+```
+
+Change the shard index from 1 to 8. One shard can take over 40 minutes
+because `_serve-sse-config.test.mjs` dominates its slice; this is a known
+Windows limit, not a hang.
+
 ## Response times
 
 Issues are triaged within 2 business days; pull requests are reviewed within
