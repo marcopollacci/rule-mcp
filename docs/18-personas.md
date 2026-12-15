@@ -33,14 +33,14 @@ answer says which of the two it wrote.
 | `game-technical-artist`   | Technical Artist                          | 15    | 7      | active | `rule-ui-design-system`, `rule-styleguide-css`, `rule-frontend-workers`, `rule-devops-observability`, `rule-process-tdd`                                                                                                                                                                          |
 | `game-tester`             | Game Tester                               | 15    | 8      | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`, `rule-styleguide-a11y`                                                                                                                                                     |
 | `i18n`                    | Localization Engineer                     | 15    | 5      | active | `rule-styleguide-i18n`, `rule-data-validation`                                                                                                                                                                                                                                                    |
-| `legal-compliance`        | Legal and Compliance Counsel              | 20    | 7      | active | `rule-process-adr`, `rule-styleguide-configuration`, `rule-backend-security`, `rule-platform-auth`, `rule-styleguide-i18n`                                                                                                                                                                        |
+| `legal`                   | Legal and Compliance Counsel              | 20    | 7      | active | `rule-process-adr`, `rule-styleguide-configuration`, `rule-backend-security`, `rule-platform-auth`, `rule-styleguide-i18n`                                                                                                                                                                        |
 | `oss`                     | Open Source Steward                       | 25    | 13     | active | `rule-process-adr`, `rule-process-changelog`, `rule-process-npm-release`, `rule-process-readme`, `rule-toolchain-pnpm`, `rule-devops-docker`                                                                                                                                                      |
-| `partnerships-manager`    | Partnerships Manager                      | 15    | 7      | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-process-adr`                                                                                                                                                                                                        |
+| `privacy`                 | Privacy Engineer                          | 20    | 7      | active | `rule-platform-auth`, `rule-backend-security`, `rule-data-validation`, `rule-styleguide-i18n`, `rule-process-adr`                                                                                                                                                                                 |
 | `product`                 | Product and Requirements Engineer         | 20    | 20     | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-process-adr`, `rule-data`, `rule-styleguide-i18n`, `rule-ai-prompting`                                                                                                                           |
 | `project-manager`         | Project Manager                           | 25    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-process-changelog`, `rule-process-adr`                                                                                                                                                                                  |
 | `qa`                      | QA and Test Engineer                      | 25    | 11     | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`                                                                                                                                                                             |
 | `reviewer`                | Independent Reviewer                      | 20    | 6      | active | `rule-process-code-review`, `rule-devops-testing`, `rule-process-ai`, `rule-styleguide-git`                                                                                                                                                                                                       |
-| `sales-manager`           | Sales Manager                             | 25    | 23     | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-process-adr`                                                                                           |
+| `sales`                   | Sales and Partnerships Manager            | 25    | 30     | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-process-adr`                                                                                           |
 | `security`                | Security Engineer                         | 25    | 15     | active | `rule-backend-security`, `rule-data-validation`, `rule-devops-observability`                                                                                                                                                                                                                      |
 | `team-lead`               | Team Lead for Intercom Delivery           | 25    | 26     | active | `rule-process-ai`, `rule-process-bmad`, `rule-process-code-review`, `rule-styleguide-git`, `rule-styleguide-markdown`, `rule-devops-testing`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-ai-agent-architecture`, `rule-ai-context-engineering`, `rule-devops-observability` |
 
@@ -333,7 +333,7 @@ can use to reach the role.
   - `translations that break markup across languages`
 - **Aliases**: `localization-engineer`, `localization engineer`, `internazionalizzazione`, `esperto di localizzazione`
 
-### Legal and Compliance Counsel (`legal-compliance`)
+### Legal and Compliance Counsel (`legal`)
 
 - **Lenses**:
   - `an obligation accepted in a contract that no team can operate`
@@ -343,7 +343,7 @@ can use to reach the role.
   - `a compliance policy with no owner and no evidence`
   - `a transfer or subprocessor that the agreement never named`
   - `a risk accepted verbally and recorded nowhere`
-- **Aliases**: `legal`, `compliance`, `legal counsel`, `compliance officer`, `consulente legale`, `responsabile compliance`, `dpo`
+- **Aliases**: `legal`, `compliance`, `legal counsel`, `compliance officer`, `consulente legale`, `responsabile compliance`
 
 ### Open Source Steward (`oss`)
 
@@ -363,17 +363,17 @@ can use to reach the role.
   - `code copied in without a trail`
 - **Aliases**: `oss`, `open source steward`, `open source maintainer`, `oss maintainer`, `open source program office`, `ospo`, `esperto open source`, `esperto di open source`, `oss-compliance`, `open source compliance officer`, `supply chain engineer`, `esperto di licenze`
 
-### Partnerships Manager (`partnerships-manager`)
+### Privacy Engineer (`privacy`)
 
 - **Lenses**:
-  - `a partnership with no shared customer and no shared metric`
-  - `a co-sell motion that depends on a partner who is not incentivized`
-  - `a channel program with no enablement or deal registration`
-  - `a joint announcement before the integration works`
-  - `a revenue split that nobody can explain to finance`
-  - `a partner relationship held by one person with no handover`
-  - `an alliance that competes with the product roadmap`
-- **Aliases**: `partner manager`, `partnerships`, `alliances manager`, `channel manager`, `responsabile partnership`, `partner`
+  - `a data field collected without a purpose, a retention rule or an owner`
+  - `consent that the user cannot refuse without losing the core task`
+  - `a transfer or subprocessor the architecture never names`
+  - `a DPIA that lists risks without one mitigation that ships`
+  - `a log or event that copies personal data into a second system`
+  - `a deletion request with no path through backups and caches`
+  - `a privacy control that exists only in the policy document`
+- **Aliases**: `privacy`, `privacy engineer`, `data protection engineer`, `privacy officer`, `privacy and compliance engineer`, `dpo`, `esperto di privacy`
 
 ### Product and Requirements Engineer (`product`)
 
@@ -439,7 +439,7 @@ can use to reach the role.
   - `a review that restates the author's summary instead of testing it`
 - **Aliases**: `peer reviewer`, `independent reviewer`, `code reviewer`, `revisore`
 
-### Sales Manager (`sales-manager`)
+### Sales and Partnerships Manager (`sales`)
 
 - **Lenses**:
   - `a deal with no named economic buyer or decision process`
@@ -465,7 +465,14 @@ can use to reach the role.
   - `a variance explained by last month's story`
   - `a pricing change with no margin and churn check`
   - `a cost measured once and quoted as recurring truth`
-- **Aliases**: `sales`, `sales manager`, `responsabile vendite`, `direttore commerciale`, `account executive`, `pre-sales`
+  - `a partnership with no shared customer and no shared metric`
+  - `a co-sell motion that depends on a partner who is not incentivized`
+  - `a channel program with no enablement or deal registration`
+  - `a joint announcement before the integration works`
+  - `a revenue split that nobody can explain to finance`
+  - `a partner relationship held by one person with no handover`
+  - `an alliance that competes with the product roadmap`
+- **Aliases**: `sales`, `sales manager`, `responsabile vendite`, `direttore commerciale`, `account executive`, `pre-sales`, `partner manager`, `partnerships`, `alliances manager`, `channel manager`, `responsabile partnership`, `partner`
 
 ### Security Engineer (`security`)
 
@@ -485,7 +492,7 @@ can use to reach the role.
   - `what leaves the machine, and what a shared artifact carries`
   - `personal data hiding in prompts and paths`
   - `how this system classifies under the EU AI Act, and what it owes the user`
-- **Aliases**: `security engineer`, `ingegnere della sicurezza`, `esperto di sicurezza`, `privacy engineer`, `compliance engineer`, `esperto di privacy`, `esperto di compliance`
+- **Aliases**: `security engineer`, `ingegnere della sicurezza`, `esperto di sicurezza`, `compliance engineer`, `esperto di compliance`
 
 ### Team Lead for Intercom Delivery (`team-lead`)
 

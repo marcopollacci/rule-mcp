@@ -59,14 +59,14 @@ The rest of the request is the optional free-text `topic`, which sets the focus 
 | `game-technical-artist`   | `/rule-persona game-technical-artist <request>`   |
 | `game-tester`             | `/rule-persona game-tester <request>`             |
 | `i18n`                    | `/rule-persona i18n <request>`                    |
-| `legal-compliance`        | `/rule-persona legal-compliance <request>`        |
+| `legal`                   | `/rule-persona legal <request>`                   |
 | `oss`                     | `/rule-persona oss <request>`                     |
-| `partnerships-manager`    | `/rule-persona partnerships-manager <request>`    |
+| `privacy`                 | `/rule-persona privacy <request>`                 |
 | `product`                 | `/rule-persona product <request>`                 |
 | `project-manager`         | `/rule-persona project-manager <request>`         |
 | `qa`                      | `/rule-persona qa <request>`                      |
 | `reviewer`                | `/rule-persona reviewer <request>`                |
-| `sales-manager`           | `/rule-persona sales-manager <request>`           |
+| `sales`                   | `/rule-persona sales <request>`                   |
 | `security`                | `/rule-persona security <request>`                |
 | `team-lead`               | `/rule-persona team-lead <request>`               |
 

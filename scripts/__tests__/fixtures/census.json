@@ -11,7 +11,7 @@
     },
     {
       "file": "15-prompts.md",
-      "sha256": "78cfea85c6f69aeb23615428411f311d8da1e729f85b0cc37a2b990d6ef2f717"
+      "sha256": "b7438a926be8668c99addb7ad9a5f1f1051e856b6c8eea2d00f289f146953a8f"
     },
     {
       "file": "16-instructions.md",
@@ -23,7 +23,7 @@
     },
     {
       "file": "18-personas.md",
-      "sha256": "71f71f6918922c01586581203ac64f227fc727c56b5e8e0fba904ce7cf3a998b"
+      "sha256": "5155f78fe8470e2c82a79ffcf37accc7b6f91f00bb3b1ee49ec5063293cf64e8"
     },
     {
       "file": "19-guardrails.md",

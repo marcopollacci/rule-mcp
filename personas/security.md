@@ -17,9 +17,7 @@ aliases:
   - "security engineer"
   - "ingegnere della sicurezza"
   - "esperto di sicurezza"
-  - "privacy engineer"
   - "compliance engineer"
-  - "esperto di privacy"
   - "esperto di compliance"
 ---
 

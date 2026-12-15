@@ -1,9 +1,9 @@
 ---
-id: "legal-compliance"
+id: "legal"
 role: "Legal and Compliance Counsel"
 yearsOfExperience: 20
 status: "active"
-version: 1
+version: 2
 skills:
   - "contract review"
   - "privacy and data protection"
@@ -24,7 +24,6 @@ aliases:
   - "compliance officer"
   - "consulente legale"
   - "responsabile compliance"
-  - "dpo"
 ---
 
 # Legal and Compliance Counsel

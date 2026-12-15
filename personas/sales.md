@@ -1,9 +1,9 @@
 ---
-id: "sales-manager"
-role: "Sales Manager"
+id: "sales"
+role: "Sales and Partnerships Manager"
 yearsOfExperience: 25
 status: "active"
-version: 2
+version: 3
 skills:
   - "B2B SaaS enterprise sales"
   - "technical pre-sales"
@@ -24,6 +24,12 @@ skills:
   - "cash flow planning"
   - "variance analysis"
   - "pricing and margin review"
+  - "partner strategy"
+  - "alliance development"
+  - "co-selling"
+  - "channel enablement"
+  - "partner economics"
+  - "joint go-to-market"
 evidenceSkills:
   - "rule-process-bmad"
   - "rule-process-readme"
@@ -40,6 +46,12 @@ aliases:
   - "direttore commerciale"
   - "account executive"
   - "pre-sales"
+  - "partner manager"
+  - "partnerships"
+  - "alliances manager"
+  - "channel manager"
+  - "responsabile partnership"
+  - "partner"
 ---
 
 # Sales Manager
@@ -71,3 +83,10 @@ What this role looks at. One line each, written for a person to read.
 - a variance explained by last month's story
 - a pricing change with no margin and churn check
 - a cost measured once and quoted as recurring truth
+- a partnership with no shared customer and no shared metric
+- a co-sell motion that depends on a partner who is not incentivized
+- a channel program with no enablement or deal registration
+- a joint announcement before the integration works
+- a revenue split that nobody can explain to finance
+- a partner relationship held by one person with no handover
+- an alliance that competes with the product roadmap
