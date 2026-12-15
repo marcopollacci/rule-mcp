@@ -76,6 +76,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **cli**: split the help emitter and tests under the file-size cap (`53d4a00`)
 - **installer**: drop commit attribution and move Codex back to prompts (`2d8f400`)
 - **ci**: keep the commit-scopes helper under the line cap (`0286e4a`)
+- **tokensave**: simplify text entry lookup in parseToolEnvelope (`fe6bd6a`)
 
 ### Fixed
 
@@ -101,6 +102,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **commands**: keep the Pi hint separator out of the source as an escape (`4c99fb0`)
 - **ci**: pin the zizmor binary the workflow audit downloads (`6247cec`)
 - **personas**: align the observability evidence skill with its siblings (`226bea1`)
+- **tokensave**: harden CLI integration and index refreshes (`22c86e7`)
 - **release**: let the version script read a server.json without packages (`44db226`)
 - **release**: name the git clone and the tarball as the only install route (`3b95e07`)
 - **license**: keep LICENSE as the bare MIT text a detector reads (`a6d0218`)
