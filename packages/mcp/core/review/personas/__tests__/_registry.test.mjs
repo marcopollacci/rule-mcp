@@ -56,6 +56,22 @@ test("the catalog ships the agreed active set", () => {
   assert.equal(allRoles().length, EMBEDDED_ROLES.length, "the catalog is exactly the adopted original set - nothing else rides along");
 });
 
+test("the retired v0.2.1 ids stay as deprecated entries with a replacement", () => {
+  const retired = ["auth", "devx", "performance", "simplicity", "supply-chain"];
+
+  for (const id of retired) {
+    const role = roleById(id);
+
+    assert.equal(role?.status, "deprecated", `${id}: retired id is kept, not deleted`);
+    assert.ok(role.deprecatedBy && roleById(role.deprecatedBy)?.status === "active", `${id}: names an active replacement`);
+    assert.equal(
+      activeRoles().some((entry) => entry.id === id),
+      false,
+      `${id}: stays off the active surfaces`,
+    );
+  }
+});
+
 test("validateRole rejects what a surface cannot generate from", () => {
   assert.ok(validateRole({ id: "Bad Id", role: "x", yearsOfExperience: 1, skills: ["a"], status: "active", version: 1 }).some((p) => p.includes("kebab-case")));
   assert.ok(validateRole({ id: "ok", role: "", yearsOfExperience: 1, skills: ["a"], status: "active", version: 1 }).length > 0);
