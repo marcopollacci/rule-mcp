@@ -53,12 +53,15 @@ WS3 scanner pin -+--> WS2 plan truth --> WS4 release proof --> WS5 decisions
 - [x] WS4-T2 Run the verify job's steps: `sha256sum -c SHA256SUMS` reports OK, the tarball extracts into a scratch directory, `pnpm install --frozen-lockfile` succeeds from the packed workspace, `pnpm docs:build` writes 24 pages, `--version` prints 0.2.1 and `tools list` reports 109 registered tools.
 - [x] WS4-T3 Read the two actions at their pins: `upload-artifact v7.0.2` archives by default (`archive: 'true'`), so `path: dist/` still yields the zip the release job downloads; `download-artifact v8.0.2` keeps `name` and `path`, defaults `skip-decompress: false` and `digest-mismatch: error`, and resolves `@actions/artifact ^6.3.1`; `action-gh-release v3.0.5` still declares `body`, `files`, `prerelease` and `generate_release_notes` on `node24`.
 - [ ] WS4-T4 Observe one real tag run. The only tag that can pass the version sync step is `v<package.json version>`, and `v0.2.1` is already tagged and released, so this waits for the next release rather than for a rehearsal.
+  - files: `.github/workflows/release.yml`, `scripts/release/`, `docs/plans/_dependency-sweep-closeout.md`; failing test first: `scripts/__tests__/ci/workflow-pipeline.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/ci/workflow-pipeline.test.mjs`; commit: `docs(release): ws4-t4`
 - [x] WS4-T5 Report the judgment honestly: the two action binaries are never executed by this plan, and that is the recorded negative of [ADR 255](../adr/255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md).
 
 ## WS5 The decisions
 
 - [x] WS5-T1 [ADR 254](../adr/254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md): an exclusion is legitimate only while the tree resolves that version, and its publish date is its expiry.
 - [x] WS5-T2 [ADR 255](../adr/255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md): the release path is proven by running its steps locally, and a tag stays the only runner-level proof.
+
+Release group: none (verification only; WS4-T4 closes after group A release).
 
 ## Acceptance
 

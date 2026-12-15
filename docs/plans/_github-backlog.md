@@ -48,15 +48,25 @@ WS4 TokenSave hardening --> WS5 close the loop
 WS1-T1 is blocked, and it is the kind of block a timer does not clear. The review comment went up on 2026-11-27 (issuecomment-7221439279) and asked one question: move the backslash rewrite behind `process.platform === "win32"`, or keep it content-driven. The author answers on their own schedule, so this step waits days, not minutes, and the rest of WS1 does not wait with it: #18 and #19 have their own authors and their own findings, and WS0 is entirely inside this repository.
 
 - [ ] WS1-T1 Approve the workflow run for #17 and merge it. The bug reproduces on `main`: `node bin/rule-mcp.js serve guard prompt-submit` answers "too many arguments for 'serve'", and a project install writes exactly that line. The forward-slash quoting for Windows paths is the second half and stays as reviewed. BLOCKED 2026-11-27: waiting on the author's answer to the platform-guard question; merge when it lands, not before.
+  - files: `skills/rule-styleguide-a11y/references/guide-framework-mapping.md`, `scripts/__tests__/fixtures/guardrail-corpus.mjs`; failing test first: `packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; commit: `fix(skills): ws1-t1`
 - [ ] WS1-T2 Approve and merge #18. Its version claims match the Angular changelog: `OnPush` default and `@Service` and the Signal Forms public API all land in 22.0.0 (2026-06-03), zoneless by default in 21.0.0. One correction before merge: on v22+ the explicit opt-out is `ChangeDetectionStrategy.Eager`, and `Default` became its alias in a later patch, so the skill should name `Eager`.
+  - files: `skills/rule-styleguide-a11y/references/guide-framework-mapping.md`, `scripts/__tests__/fixtures/guardrail-corpus.mjs`; failing test first: `packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; commit: `fix(skills): ws1-t2`
 - [ ] WS1-T3 Approve #19, and fix two things in it first. `skills/rule-styleguide-a11y/references/guide-framework-mapping.md` keeps an orphan table header and two rows of the section the PR replaced. `a11y-role-button-focusable` accepts `tabindex="-1"` as reachable, and `a11y-button-name` flags a button named only by an `<svg><title>`, which is a name in the accessibility tree.
+  - files: `skills/rule-styleguide-a11y/references/guide-framework-mapping.md`, `scripts/__tests__/fixtures/guardrail-corpus.mjs`; failing test first: `packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; commit: `fix(skills): ws1-t3`
 - [ ] WS1-T4 Add a corpus pair for each of the two rule gaps, so the accuracy fixture fails before the fix.
+  - files: `skills/rule-styleguide-a11y/references/guide-framework-mapping.md`, `scripts/__tests__/fixtures/guardrail-corpus.mjs`; failing test first: `packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`; commit: `fix(skills): ws1-t4`
 
 ## WS2 Fork CI and the Windows story
 
 - [ ] WS2-T1 Give a fork pull request a check that runs without a maintainer click, or state in `CONTRIBUTING.md` that the first run needs approval and who gives it. Today the answer is neither, and three PRs sat unverified for two days.
+  - files: `CONTRIBUTING.md`, `.github/workflows/ci.yml`, `packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`; failing test first: `packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`; commit: `ci(workflow): ws2-t1`
 - [ ] WS2-T2 Make the Windows limits the contributor hit a known issue, not a discovery: `pnpm test:all` passes every test file on one command line and overruns the Windows limit, and `--shard=i/8` takes over 40 minutes on `_serve-sse-config.test.mjs`.
+  - files: `CONTRIBUTING.md`, `.github/workflows/ci.yml`, `packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`, `_serve-sse-config.test.mjs`; failing test first: `_serve-sse-config.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`; commit: `ci(workflow): ws2-t2`
 - [ ] WS2-T3 Fix the installer tests that isolate with `HOME` only. `os.homedir()` reads `USERPROFILE` on Windows, so those tests write into the real home of whoever runs them.
+  - files: `CONTRIBUTING.md`, `.github/workflows/ci.yml`, `packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`; failing test first: `packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/transport/__tests__/_serve-sse-config.test.mjs`; commit: `ci(workflow): ws2-t3`
+
+- [ ] WS2-T4 Fix the `packages/mcp/core/decision/__tests__/_client.test.mjs` 20 ms timeout race: the test cancels a 120 ms fake server with a 20 ms timer, so scheduler load can fail the run. Widen the timeout/delay margin or fake the timer so the assertion is deterministic under the parallel CI gate.
+  - files: `packages/mcp/core/decision/__tests__/_client.test.mjs`, `packages/mcp/core/decision/_client.js`; failing test first: `packages/mcp/core/decision/__tests__/_client.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/decision/__tests__/_client.test.mjs`; commit: `test(decision): stabilize the client timeout test`
 
 ## WS3 Dependabot
 
@@ -67,21 +77,35 @@ WS1-T1 is blocked, and it is the kind of block a timer does not clear. The revie
 ## WS4 TokenSave hardening, from issue #20
 
 - [ ] WS4-T1 Make the envelope honest. `parseToolEnvelope` returns `null` for any envelope without a text item and `callTool` reports that as `ok: true`, so `applyEdit` can answer `source: "tokensave"` for a write that never happened. Treat an absent text item and an `isError` envelope as unavailable, and let the filesystem fallback do the write.
+  - files: `packages/mcp/core/tokensave/`, `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; failing test first: `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/tokensave/__tests__/_client.test.mjs`; commit: `fix(tokensave): ws4-t1`
 - [ ] WS4-T2 Replace `findTokensave`'s `execFileSync("command", ..., { shell: "/bin/sh" })` with a platform-independent lookup, and resolve the `.cmd` shim the same way for every `callTool` call. The current probe reports "not installed" on a Windows box where `tokensave` is on `PATH`.
+  - files: `packages/mcp/core/tokensave/`, `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; failing test first: `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/tokensave/__tests__/_client.test.mjs`; commit: `fix(tokensave): ws4-t2`
 - [ ] WS4-T3 Drop the TokenSave `config` path in `_deps.js` instead of optimizing it. `readManifest` already reads the same `package.json` in one call, so four subprocess spawns buy nothing over one `readFileSync`.
+  - files: `packages/mcp/core/tokensave/`, `packages/mcp/core/tokensave/__tests__/_client.test.mjs`, `_deps.js`, `package.json`; failing test first: `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/tokensave/__tests__/_client.test.mjs`; commit: `fix(tokensave): ws4-t3`
 - [ ] WS4-T4 Move the blocking calls off the MCP handler paths only. `callToolSync` and the 120-second `syncIndex` block the event loop, and every tool call answers on that loop; the CLI paths that are synchronous today can stay synchronous.
+  - files: `packages/mcp/core/tokensave/`, `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; failing test first: `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/tokensave/__tests__/_client.test.mjs`; commit: `fix(tokensave): ws4-t4`
 - [ ] WS4-T5 Replace `SUPPORTED_MAJOR = 7` with capability detection, and read the active branch from authoritative metadata instead of the newest `last_synced_at`.
+  - files: `packages/mcp/core/tokensave/`, `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; failing test first: `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/tokensave/__tests__/_client.test.mjs`; commit: `fix(tokensave): ws4-t5`
 - [ ] WS4-T6 Add one end-to-end job against a pinned TokenSave release. Gate it on the cost decision: it is the only item here that needs a network install in CI.
+  - files: `packages/mcp/core/tokensave/`, `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; failing test first: `packages/mcp/core/tokensave/__tests__/_client.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/tokensave/__tests__/_client.test.mjs`; commit: `fix(tokensave): ws4-t6`
 
 ## WS6 The prose protector
 
 - [ ] WS6-T1 Fix `core/text/fingerprint/_rewrite-line.js:cleanLine`, which cannot protect a nested template literal: `` `web http://localhost:${ports.web}${ports.api ? `api ${ports.api}` : ""}` `` loses its tail, and the placeholder it emits survives into the output. `scripts/case-studies/index.mjs` is the file in this repository that reproduces it, and the prose pass now refuses to write a file whose result still carries a placeholder (ADR 257), so it is loud rather than silent. The fix is the protector, not another guard.
+  - files: `packages/mcp/core/text/fingerprint/_rewrite-line.js`, `scripts/case-studies/index.mjs`, `packages/mcp/core/text/fingerprint/__tests__/_fingerprint.test.mjs`; failing test first: `packages/mcp/core/text/fingerprint/__tests__/_fingerprint.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/text/fingerprint/__tests__/_fingerprint.test.mjs`; commit: `fix(prose): ws6-t1`
 
 ## WS5 Close the loop
 
 - [ ] WS5-T1 Record the two decisions this plan forces as ADRs: the `server.json` registry contract (WS0-T1) and the TokenSave envelope contract (WS4-T1).
+  - files: `docs/adr/`, `CHANGELOG.md`, `package.json`, `server.json`; failing test first: `scripts/__tests__/docs/changelog.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/changelog.test.mjs`; commit: `docs(decision): ws5-t1`
 - [x] WS5-T2 Add a local command that runs every CI job, so a red `main` is visible before the push rather than after it. DONE 2026-12-05: `pnpm verify` runs ten gates in about thirty-five seconds (version sync, census, prettier, eslint, quick suite, audit, next version, changelog check, box rectangles, zizmor) and `pnpm verify:full` adds the coverage gate. `scripts/__tests__/ci/verify.test.mjs` reads `.github/workflows/ci.yml` and fails when a job has neither a step nor a stated reason: `secrets` and `commit-lint` are the two named, both covered by their own git hook. It was opened because a stale CHANGELOG and a ragged box each cost a push in the same session; see ADR 257.
 - [ ] WS5-T3 Refresh the CHANGELOG and the version once `main` is green and the three PRs are in.
+  - files: `docs/adr/`, `CHANGELOG.md`, `package.json`; failing test first: `scripts/__tests__/docs/changelog.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/changelog.test.mjs`; commit: `docs(decision): ws5-t3`
+
+## WS7 Release the backlog group
+
+- [ ] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group A (github backlog, flaky decision client fix and TokenSave hardening). Record the tag, release commit and CI run ids, and stop before the next group.
+  - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
 

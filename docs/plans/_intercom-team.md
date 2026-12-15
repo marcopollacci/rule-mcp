@@ -120,6 +120,7 @@ Run the workstreams in number order, one session at a time. WS10, WS11, WS12 and
 
 - [x] WS0-T1 Write this file with the shape the scanner accepts, and register it in `plan-of-plans.md`. Done 2026-12-07.
 - [ ] WS0-T2 Wait for `intercom-adapters` to close. Then declare the task structural with `rule_tool_structural`.
+  - files: `docs/plans/_intercom-team.md`, `docs/adr/`; failing test first: `scripts/__tests__/plans/skills-plan.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/plans/skills-plan.test.mjs`; commit: `docs(team): ws0-t2`
 
 ## WS1 The team record and the team file
 
@@ -153,6 +154,7 @@ Run the workstreams in number order, one session at a time. WS10, WS11, WS12 and
 - [x] WS3-T5 The lead is asked when it writes inside a prefix that a worker holds. Done 2026-12-08: the reason names the member that holds the path, and the lead writes freely outside every prefix.
 - [x] WS3-T6 Read the member record by the `session_id` of the hook payload. A missing record means pass-through at the cost of one file check. Done 2026-12-08: `teamOfSession` reads the repository's team directory once and returns null; the guard then answers the structural question as before.
 - [ ] WS3-T7 Spike: record what `ask` does in a `--bg` worker and in a `-p` worker. Write the result in the ADR.
+  - files: `packages/mcp/cli/guard/`, `scripts/bench/hook-events.mjs`; failing test first: `packages/mcp/cli/guard/__tests__/_payload.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/cli/guard/__tests__/_payload.test.mjs`; commit: `feat(team): ws3-t7`
 - [x] WS3-T8 State the limit in the tool answer and in the docs: a shell command can write anywhere. Worktree isolation is the answer to that. Done 2026-12-08: the `create` answer says the perimeter reads a path and a shell can write anywhere, and `docs/19-guardrails.md` states it in its generated prose.
 - [x] WS3-T9 Claude Code is the first host. Another host gets the guard when its adapter exists and its hook can ask. Done 2026-12-09, once the payload and the installation were real: `filePathsOf` reads `tool_input.file_path` (Claude), `toolArgs.path` (Copilot), `input.path` (pi) and every `*** Update File:` line of an Apply Patch, and resolves a relative path against the session root - before this, a patch named no file and a relative path resolved against the guard's own working directory. The pi extension is now written by `installAgent({ agent: "pi" })` and removed by the uninstall, and it acts on the answer: a `deny` becomes `{ block: true, reason }`, an `ask` reaches a person through `ctx.ui.confirm`, and a host with no prompt passes through with a notice instead of hanging. Codex blocks with `decision:block`, Copilot denies at `preToolUse`; pi asks, which is the policy every guard here shares.
 
@@ -173,6 +175,7 @@ Run the workstreams in number order, one session at a time. WS10, WS11, WS12 and
 ## WS5 Spawn
 
 - [ ] WS5-T1 Spike on a scratch repository: start one Claude worker with `--bg`, `--name`, `--session-id` and `--worktree`. Record what works together.
+  - files: `packages/mcp/core/team/_spawn.js`; failing test first: `packages/mcp/core/team/__tests__/_spawn.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/team/__tests__/_spawn.test.mjs`; commit: `feat(team): ws5-t1`
 - [x] WS5-T2 Test first: the Claude adapter builds the expected argument list from a roster row, with no shell string. Done 2026-12-08: `spawnPlan` returns `{ command, args }` from a roster row; six cases cover the list, the flags and the refusals.
 - [x] WS5-T3 Each adapter states its `spawn` capability: a command for the CLI, an instruction for the lead, or `unsupported`. Done 2026-12-08: `SPAWN` names a binary for pi, Claude, Codex, Copilot and OpenCode; an unknown host is refused by name.
 - [x] WS5-T4 Reserve membership before spawn. Each adapter either supplies the native ID or binds the runtime-assigned ID during startup. Reject work before binding. Done 2026-12-08: `spawnPlan` refuses a member already bound to a session, and `createTeam` reserves members unbound.
@@ -192,6 +195,7 @@ Run the workstreams in number order, one session at a time. WS10, WS11, WS12 and
 - [x] WS6-T3 The record uses the verdict shape of the sidecar plan. If WS4-T1 of that plan is still open, do it first. WS4-T1 closed first. Done 2026-12-09: `recordVerdict` takes `next` - the one instruction the peer runs after this message - refuses a verdict without it, and stores `{ outcome, gate, batchId, next, revision, by, at }`, so the three facts the sidecar body writes once are the three the record keeps. The record calls the batch `batchId` because every adapter and screen already does, and `__tests__/_verdict-shape.test.mjs` holds the two vocabularies together against `VERDICT_FIELDS`, so a rename on either side fails there instead of drifting. A failed verdict hands the instruction to the worker inside the item it appends (`Next: ...`), so the text a worker pulls carries what to do and not only what went wrong. `rule_tool_team` gained the `next` argument and the branch moved to `tools/team/_verdict-answer.js`; the lead body now names the third fact when it hands a step to a reviewer. The census rewrote `docs/14-tools.md` for the new argument.
 - [x] WS6-T4 A fail returns the step to its worker as a new item. A pass makes the step ready for the lead. Done 2026-12-08: a fail appends a `verdict` item and sets the step back to `open`; a pass sets it to `ready`, and only the lead ticks it.
 - [ ] WS6-T5 In worktree mode the lead merges one worker branch at a time and runs the project gates after each merge.
+  - files: `packages/mcp/core/team/_spawn-review.js`, `_spawn.js`; failing test first: `packages/mcp/core/team/__tests__/_spawn.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/team/__tests__/_spawn.test.mjs`; commit: `feat(team): ws6-t5`
 - [x] WS6-T6 In perimeter mode only the lead commits. A worker submits changed paths and never stages or commits. Done 2026-12-08: `commitAsk` asks a member that runs `git commit`, naming the lead and the submission path; the lead and a session in no team are not asked. It asks rather than denies, which is the violation policy the owner chose.
 - [x] WS6-T7 The lead ticks the step with `rule_tool_next` and its evidence path, after the pass and the integration. Done 2026-12-08: `teamStepRefusal` is checked before the tick, and a step in any state other than `ready` is refused with the member and the state named.
 - [x] WS6-T8 Spike in this repository: two worker branches, one commit each, merged in turn. Record what conflicts in `CHANGELOG.md` and the census. Done 2026-12-08: run in a scratch repository; the first merge is clean and the second conflicts on both generated files, and the ADR records why a generated conflict carries nothing worth merging.
@@ -202,6 +206,7 @@ Run the workstreams in number order, one session at a time. WS10, WS11, WS12 and
 - [x] WS7-T1 Test first: the screen lists three members with state, proof, step and item age, from fixtures. Done 2026-12-08: `teamScreen` with a fixture of one active, one stale and one reserved member, plus an item 12 minutes old.
 - [x] WS7-T2 `rule_tool_state` gains `team`. Each row comes from the member's adapter `observe` and from the assignment record. Done 2026-12-08: the row prints the record's state and step, then `host says <state> (proof: <proof>)` from the adapter, or why there is none.
 - [ ] WS7-T3 Record `waiting` when the host fires a hook for a permission prompt. Spike which event carries it on Claude Code.
+  - files: `packages/mcp/cli/guard/_turns.js`, `packages/mcp/core/session/_turn-files.js`; failing test first: `packages/mcp/core/__tests__/_turns.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/__tests__/_turns.test.mjs`; commit: `feat(team): ws7-t3`
 - [x] WS7-T4 Show usage per member with the transcript readers that exist. A host with no reader shows its reason. Done 2026-12-09: `core/team/_team-usage.js` builds the row from `AGENT_TRANSCRIPTS` - pi, Claude, Codex, OpenCode have a reader, the others carry their published reason - and `teamScreen` appends it per member. The readers tally a project and not a session, so a host with two members says `project tally, shared by 2 members` instead of printing the same figure twice as if it were per-member; a readable host with no transcript says so instead of printing zero, and a member with no bound session says that. Five cases, one of them at the screen level.
 - [x] WS7-T5 A member whose record is stale reads as `unknown`, never as free. The screen says since when. Done 2026-12-08: a stale row reads `unknown, no event for 20 min`, and a case pins the wording.
 - [x] WS7-T6 `reassign` moves a step from a stale member once. A second `reassign` of that step is refused and tells the lead to ask the person. Done 2026-12-08: `reassignStep` is lead-only, moves once, and the refusal reads "already reassigned once; ask the person".
@@ -232,13 +237,21 @@ selected file-ledger paradigm remains base path. This extension follows first-ho
 Reference: [Codex CLI integration](../analysis/intercom.md#16-codex-cli-integration-with-the-selected-ledger-design-2026-12-07).
 
 - [ ] WS10-T1 Test pending membership before native identity is available. Bind startup identity before first protected action. Reject cross-project joins.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t1`
 - [ ] WS10-T2 Add Codex lifecycle handling through its own hook builder and output encoder. Use linked native contract, not copied Claude outputs.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t2`
 - [ ] WS10-T3 Test pull, acknowledgment, crash replay, and loop suppression. Non-members and empty inboxes remain pass-through.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t3`
 - [ ] WS10-T4 Build Codex worker argv from explicit roster settings. Pin startup identity fixtures. Refuse unverified flag combinations and user-selected native IDs.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t4`
 - [ ] WS10-T5 Keep shared-tree perimeter support unavailable until selected human-confirmation behavior is demonstrated. Do not equate current blocking encoder with that behavior.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t5`
 - [ ] WS10-T6 Test optional Codex nudge separately from base pull delivery. idle worker without activation remains pending. Other hosts gain no wake capability.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t6`
 - [ ] WS10-T7 Exercise Codex worker with another-host lead, then reverse roles. Include fresh reviewer, worktree binding, and verdict invalidated by changed paths.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t7`
 - [ ] WS10-T8 Publish exercised version and capability matrix. Record unsupported policy behavior and remaining owner acceptance actions in handoff.
+  - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t8`
 
 ## WS11 OpenCode CLI portability gates
 
@@ -247,12 +260,19 @@ The selected file-ledger paradigm remains the base path. This extension follows 
 Reference: [OpenCode CLI integration](../analysis/intercom.md#17-opencode-cli-integration-with-the-selected-ledger-design-2026-12-07).
 
 - [ ] WS11-T1 Reserve membership with a caller-chosen session id before the worker starts. Bind project and worktree explicitly. Reject cross-project joins.
+  - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t1`
 - [ ] WS11-T2 Deliver through the inbox: `resume: false` and `delivery: "queue"`. Test pull, acknowledgment, crash replay and loop suppression.
+  - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t2`
 - [ ] WS11-T3 Build worker argv from the roster: `opencode run --session <id> --title <t> --agent <a> --worktree`. Refuse `--auto` unless the owner chose it.
+  - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t3`
 - [ ] WS11-T4 Keep shared-tree perimeter support unavailable until a write gate is enforced. `POST /api/session/{id}/move` and a worktree switch must re-resolve identity.
+  - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t4`
 - [ ] WS11-T5 Test optional activation separately: `resume: true` or `delivery: "steer"`. An idle worker without activation stays pending, and other hosts gain no wake capability.
+  - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t5`
 - [ ] WS11-T6 Exercise an OpenCode worker with another-host lead, then reverse roles. Include a fresh reviewer and a verdict invalidated by changed paths.
+  - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t6`
 - [ ] WS11-T7 Publish the exercised version and the capability matrix. Record unsupported policy behavior in the handoff.
+  - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t7`
 
 ## WS12 Pi runtime gates
 
@@ -261,12 +281,19 @@ The selected file-ledger paradigm remains the base path. This extension follows 
 Reference: [pi and pi-intercom](../analysis/intercom.md#18-picodingagent-and-pi-intercom-under-the-selected-ledger-design-2026-12-07).
 
 - [ ] WS12-T1 Reserve membership with a caller-chosen `--session-id` before the worker starts, and bind the name with `--name` or `PI_INTERCOM_NAME`. Refuse a second live process with that id.
+  - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t1`
 - [ ] WS12-T2 Pull an item without a host hook: pi has an extension in the session, not a shell hook before a prompt. A member reads its ledger at the start of its own turn, and the record says what proves the read.
+  - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t2`
 - [ ] WS12-T3 Test acknowledgment separately from delivery. An ack `ok`, a `queued` hold and a reply at settle are three outcomes, and none of them is completion.
+  - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t3`
 - [ ] WS12-T4 Keep the record honest: a missing or stale registry record is `unknown` with its age, never `ended`, because pi publishes no end event.
+  - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t4`
 - [ ] WS12-T5 Exercise worktree isolation with `git worktree add` and the process directory, because pi has no worktree flag. Refuse shared-tree mode until a write gate exists.
+  - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t5`
 - [ ] WS12-T6 Exercise a pi worker with a lead on another host, then reverse the roles. Include a fresh reviewer and a verdict invalidated by changed paths.
+  - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t6`
 - [ ] WS12-T7 Publish the exercised pi and pi-intercom versions and the capability matrix, with the unsupported behaviors named.
+  - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t7`
 
 ## WS13 GitHub Copilot CLI portability gates
 
@@ -275,13 +302,26 @@ The selected file-ledger paradigm remains the base path. This extension follows 
 Reference: [Copilot CLI integration](../analysis/intercom.md#19-github-copilot-cli-integration-with-the-selected-ledger-design-2026-12-07).
 
 - [ ] WS13-T1 Reserve the UUID before spawn and refuse `--trust-folder` in the same call. Bind the member before its first write.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t1`
 - [ ] WS13-T2 Write the three hooks through a Copilot builder: `sessionStart`, `agentStop` and `preToolUse`. Use the native payloads, not the Claude shapes.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t2`
 - [ ] WS13-T3 Test pull at `sessionStart` and continuation at `agentStop`, with `stop_hook_active` and the eight-block guard.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t3`
 - [ ] WS13-T4 Make the perimeter a deny: `preToolUse` returns `deny` with a reason, and `permissionRequest` answers the rest. Never pass `--allow-all`.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t4`
 - [ ] WS13-T5 Deliver only by pull. There is no send, so an idle member stays `undelivered` on the team screen.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t5`
 - [ ] WS13-T6 Keep ACP `session/cancel` as the only stop, and only for a worker the lead started.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`, `session/cancel`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t6`
 - [ ] WS13-T7 Exercise a Copilot worker with another-host lead, then reverse the roles, including a fresh reviewer and a verdict invalidated by changed paths.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t7`
 - [ ] WS13-T8 Publish the exercised version and the capability matrix, with the missing channel named.
+  - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t8`
+
+## WS14 Release the team group
+
+- [ ] WS14-T1 Run `pnpm release --dry-run`, then `pnpm release` for group F (intercom team). Record the tag, release commit and CI run ids, and stop before the next group.
+  - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
 

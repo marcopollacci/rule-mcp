@@ -33,8 +33,11 @@ WS1 evidence --> WS2 peer discovery --> WS3 idle token --> WS4 prompts --> WS5 o
 - [x] WS1-T1 Five channels with a citation each, and a test that fails when a row has no URL.
 - [x] WS1-T2 Eighteen hosts recorded in `LOOKED_AT`, with the page opened and what it said, including the three that could not be reached and why.
 - [ ] WS1-T3 Get the canonical URL for Zed's ACP page, Cursor's docs and Antigravity's CLI docs from the owner, or from a network that can reach them, and replace the `unreachable` rows with a finding.
+  - files: `packages/mcp/core/agents/_intercom-hosts.js`, `packages/mcp/core/agents/_intercom.js`; failing test first: `packages/mcp/core/agents/__tests__/_intercom.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/__tests__/_intercom.test.mjs`; commit: `fix(intercom): ws1-t3`
 - [ ] WS1-T4 Verify ACP as a send channel. Devin documents a live endpoint; if a second host speaks it to an external client, it becomes one row that covers both, and the row states what was exercised.
+  - files: `packages/mcp/core/agents/_intercom-hosts.js`, `packages/mcp/core/agents/_intercom.js`; failing test first: `packages/mcp/core/agents/__tests__/_intercom.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/__tests__/_intercom.test.mjs`; commit: `fix(intercom): ws1-t4`
 - [ ] WS1-T5 Search the six that were not searched: `qwen`, `vibe`, `grok`, `kimi`, `kilo`, and `qwen` beyond its repository page. A host with no channel is a line in `LOOKED_AT`, not a silence.
+  - files: `packages/mcp/core/agents/_intercom-hosts.js`, `packages/mcp/core/agents/_intercom.js`; failing test first: `packages/mcp/core/agents/__tests__/_intercom.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/__tests__/_intercom.test.mjs`; commit: `fix(intercom): ws1-t5`
 
 ## WS2 Find the peer by the name the person gave it
 
@@ -65,8 +68,11 @@ Done 2026-12-06: `rule_tool_state peer=<name>` answers with the state the transc
 ## WS6 The record
 
 - [ ] WS6-T1 ADR: the channel table is a citation table. A row needs a page that loaded; a host with no page is a fallback row, never a guess.
+  - files: `docs/adr/`, `docs/18-personas.md`, `packages/mcp/core/agents/commands/_bodies-sidecar.js`; failing test first: `scripts/__tests__/docs/docs-accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/docs-accuracy.test.mjs`; commit: `docs(intercom): ws6-t1`
 - [ ] WS6-T2 `docs/18-personas.md` and the generated command pages: what the sidecar does, and what it deliberately does not do (it does not run the peer's next step).
+  - files: `docs/adr/`, `docs/18-personas.md`, `packages/mcp/core/agents/commands/_bodies-sidecar.js`; failing test first: `scripts/__tests__/docs/docs-accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/docs-accuracy.test.mjs`; commit: `docs(intercom): ws6-t2`
 - [ ] WS6-T3 Close the plan once WS1-T3..T5 have a finding each, or record the refusals in the ADR.
+  - files: `docs/adr/`, `docs/18-personas.md`, `packages/mcp/core/agents/commands/_bodies-sidecar.js`; failing test first: `scripts/__tests__/docs/docs-accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/docs-accuracy.test.mjs`; commit: `docs(intercom): ws6-t3`
 
 ## Codex CLI integration note (2026-12-07)
 
@@ -99,6 +105,11 @@ The `copilot` row in `LOOKED_AT` describes the cloud coding agent, which issues 
 [Analysis section 19](../analysis/intercom.md#19-github-copilot-cli-integration-with-the-selected-ledger-design-2026-12-07) records the hooks and the ACP server. [Adapters WS13](_intercom-adapters.md#ws13-github-copilot-cli-extension-after-first-host-acceptance) and [team WS13](_intercom-team.md#ws13-github-copilot-cli-portability-gates) hold its pending tasks.
 
 No Copilot compatibility box is checked by this documentation change.
+
+## WS7 Release the sidecar group
+
+- [ ] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group D (intercom sidecar evidence). Record the tag, release commit and CI run ids, and stop before the next group.
+  - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
 
