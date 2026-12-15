@@ -58,6 +58,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **help**: render the whole pi help block without a 24-line cap (`6bc3d42`)
 - **roles**: prefer multi-word persona names over single-word ids (`8669482`)
 - **persona**: key impersonation strictly by session id (`2618911`)
 - **team**: keep repository optional for assign and require it for setup and create (`37f13ec`)
