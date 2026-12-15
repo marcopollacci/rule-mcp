@@ -86,14 +86,6 @@ toggle.addEventListener("click", () => {
 
 Full authoring rules: [`guide-web-components.md`](./guide-web-components.md).
 
------------------ | :---------------------------------------------------------------------------------------- |
-| State binding | `.ariaExpanded=${this.isOpen}` or `aria-hidden=${String(this.isHidden)}` |
-| Shadow DOM caution | `aria-controls` / `aria-describedby` IDs do not cross Shadow DOM - use `ElementInternals` |
-
-```js
-html`<button .ariaPressed=${this.isActive} @click=${this.toggle}>Toggle</button>`;
-```
-
 ---
 
 ## Translation Example: Destructive Confirmation Modal

@@ -81,6 +81,10 @@ check("T7.22 a JSX arrow handler does not hide tabIndex", !failed(tsx('<div role
 check("T7.23 a link with href and role=button is already focusable", !failed(html('<a href="/save" role="button">Save</a>'), "a11y-role-button-focusable"));
 check("T7.24 an input with role=button is already focusable", !failed(html('<input type="button" role="button" value="Save">'), "a11y-role-button-focusable"));
 check("T7.25 a link without href and role=button still fails", Boolean(failed(html('<a role="button">Save</a>'), "a11y-role-button-focusable")));
+check("T7.26 an uppercase component with role=button is not a native tag", !failed(tsx('<Widget role="button" />'), "a11y-role-button-focusable"));
+check("T7.27 role=button with tabindex=-1 is not Tab reachable", Boolean(failed(html('<div role="button" tabindex="-1">Save</div>'), "a11y-role-button-focusable")));
+check("T7.28 a descendant aria-label does not name the button", Boolean(failed(html('<button><span aria-label="Close"></span></button>'), "a11y-button-name")));
+check("T7.29 a whitespace entity does not name the button", Boolean(failed(html("<button>&nbsp;</button>"), "a11y-button-name")));
 
 check(
   "T8 the rules do not fire on a JavaScript file",

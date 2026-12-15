@@ -2,7 +2,7 @@
 import { ANY_TAG, TAG_ATTRIBUTES, a11yRule } from "./_a11y-helpers.js";
 
 /** A button, self-closing (JSX) or with its content up to the closing tag. */
-const BUTTON = new RegExp(String.raw`<button\b(${TAG_ATTRIBUTES})(?:\/>|>([\s\S]*?)<\/button>)`, "gi");
+const BUTTON = new RegExp(String.raw`<button\b(${TAG_ATTRIBUTES})(?:\/>|>([\s\S]*?)<\/button>)`, "g");
 /**
  * A naming attribute and its value: a quoted string, a JSX string literal, or
  * any other JSX expression (unknown statically, so trusted).
@@ -25,11 +25,16 @@ export const a11yButtonName = a11yRule({
   find: (code) =>
     [...code.matchAll(BUTTON)]
       .filter(([, attributes, content = ""]) => {
-        if (hasName(attributes) || hasName(content) || NAMED_IMG.test(content)) {
+        if (hasName(attributes) || NAMED_IMG.test(content)) {
           return false;
         }
 
-        return content.replaceAll(ANY_TAG, "").trim() === "";
+        return (
+          content
+            .replaceAll(ANY_TAG, "")
+            .replace(/&(?:nbsp|ensp|emsp|thinsp|#0*(?:160|8194|8195|8201));/gi, " ")
+            .trim() === ""
+        );
       })
       .map((m) => m[0]),
 });
