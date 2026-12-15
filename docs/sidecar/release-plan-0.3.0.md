@@ -1,5 +1,23 @@
 # Sidecar release plan: v0.3.0
 
+## Round 2: R1-R3 closed, verdict PASS (2026-12-15)
+
+- State: `main` at `e60d9f45`, 102 commits ahead of `origin/main`, 0 behind, worktree clean, no `v0.3.0` tag.
+- Derived version: **0.3.0** (minor; 232 commits since `v0.2.1`).
+- R1 closed: `95c52e34 docs(analysis): record the third intercom weak-point review`.
+- R2 closed: `3a83699b fix(persona)` restores `auth`, `devx`, `performance`, `simplicity`, `supply-chain` as `status: deprecated` with `deprecatedBy` to an active role (`security`, `engineer`, `qa`, `architect`, `oss`); files match `v0.2.1` except `status`, `version`, `deprecatedBy`; a test pins the five ids.
+- R3 closed: `e60d9f45 test(transport)` raises the SSE startup timeout from 10 s to 30 s.
+
+```text
+pnpm -s census:check                      -> exit 0
+pnpm -s lint                              -> exit 0, 0 errors, 48 warnings
+node scripts/ci/run-tests/index.mjs all   -> exit 0, 3755 tests, 3752 pass, 0 fail
+```
+
+Next: `pnpm release --dry-run`, then `pnpm release`.
+
+## Round 1 record
+
 - State: `main` at `4c7577d2`, 93 commits ahead of `origin/main`, 0 behind.
 - Derived version: **0.3.0** (minor; 223 commits since `v0.2.1`; no `!` and no `BREAKING` marker).
 - Release route: `pnpm release --dry-run`, then `pnpm release` (`docs/08-release.md`). The command refuses a dirty tree, a branch other than `main`, `main` behind `origin`, or an existing tag. Then it runs `pnpm run ci`, commits `chore(release): v0.3.0`, tags, and pushes `main` and the tag atomically.
