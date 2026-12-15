@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **handoff**: keep the block-spacing blank line (`a7f7dcc`)
 - **prose**: isolate the inline scanner module (`1bebd47`)
 - **prose**: switch the inline scanner for the lint rule (`70494a2`)
 - **tokensave**: resolve shims and await remaining MCP graph calls (`a3aac3e`)
