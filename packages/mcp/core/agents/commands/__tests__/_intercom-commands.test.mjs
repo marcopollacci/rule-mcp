@@ -83,3 +83,20 @@ test("every persona command's help names the argument it takes", async () => {
   assert.match(commandHelp("rule-lead"), /Usage: \/rule-lead <persona>/u);
   assert.match(commandHelp("rule-persona"), /Usage: \/rule-persona/u, "the prompt path prints its own usage line");
 });
+
+test("every persona command's help prints the persona table, and other commands do not", async () => {
+  const { commandHelp } = await import("../index.js");
+  const { activeRoles } = await import("../../../review/roles/index.js");
+
+  for (const name of ["rule-planning", "rule-persona", "rule-sidecar", "rule-lead", "rule-team"]) {
+    const text = commandHelp(name);
+
+    assert.match(text, /\| Persona \| Role \|/u, `${name}: help shows the persona table`);
+
+    for (const role of activeRoles()) {
+      assert.ok(text.includes(`| \`${role.id}\` | ${role.role} |`), `${name}: table lists ${role.id}`);
+    }
+  }
+
+  assert.doesNotMatch(commandHelp("rule-check"), /\| Persona \| Role \|/u, "a command with no persona argument prints no table");
+});

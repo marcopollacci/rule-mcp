@@ -56,7 +56,7 @@ function rolePrompts() {
     {
       name: PERSONA_DISPATCH_NAME,
       description: `Impersonate a persona for the rest of the session: ${roles.join(", ")}`,
-      arguments: [{ name: "persona", description: `One of: ${roles.join(", ")}. Or none, to end the persona.`, required: true }],
+      arguments: [{ name: "persona", description: "One of the active personas in the table below. Or none, to end the persona.", required: true }],
     },
   ];
 }

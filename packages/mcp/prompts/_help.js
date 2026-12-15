@@ -1,6 +1,6 @@
 /** The generic `/rule-mcp-* help` machinery: trigger tokens, examples, the usage block. */
 import { PROMPT_EXAMPLES } from "./_defs.data.js";
-import { parsePersonaCommand } from "../core/review/roles/index.js";
+import { activeRoles, parsePersonaCommand } from "../core/review/roles/index.js";
 
 /** Tokens that trigger the generic per-prompt help message. */
 export const HELP_TOKENS = new Set(["help", "--help", "-h"]);
@@ -55,6 +55,10 @@ export function buildHelpMessage(name, def, examples = []) {
   const argumentList = def.arguments.map((a) => (a.required ? `<${a.name}>` : `[${a.name}]`)).join(" ");
   const usage = argumentList ? `Usage: /${name} ${argumentList}` : `Usage: /${name}`;
   const lines = [usage, "", def.description, "", ...def.arguments.map((a) => `  ${a.name}  ${a.description}`)];
+
+  if (def.arguments.some((argument) => argument.name === "persona")) {
+    lines.push("", "Personas:", "", "| Persona | Role |", "| --- | --- |", ...activeRoles().map((role) => `| \`${role.id}\` | ${role.role} |`));
+  }
 
   if (examples.length > 0) {
     lines.push("", "Examples:", ...examples.map((e) => `  ${e}`));
