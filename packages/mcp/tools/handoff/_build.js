@@ -45,7 +45,6 @@ export async function buildHandoff({
   // Preview reports the sweep without touching the tree, so it also skips the
   // two writes that precede it: landing pending ADRs and the renumber.
   const writePapers = shouldArchive && applyCloseout;
-
   // Number pending ADRs on trunk (or settle duplicates off trunk) before any
   // closeout write, so handoff quotes the numbers that exist after landing.
   if (writePapers) {
@@ -55,6 +54,7 @@ export async function buildHandoff({
       settleDuplicateAdrs(projectDir);
     }
   }
+
   const renumber = _renumber === undefined && writePapers ? autoRenumber(projectDir, { apply: true }) : _renumber;
   const identity = includeIdentity ? readProjectIdentity(projectDir) : {};
   const [adrFiles, contextFiles] = await Promise.all([
