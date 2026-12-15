@@ -72,3 +72,55 @@ rpc`, `claude -p` with stream-json and `--permission-prompt-tool`, and native AC
 - `code.claude.com/docs/en/agent-teams`, `cross-session-messaging`, `channels`
 - `agentclientprotocol.com/get-started/agents.md`, `/protocol/tool-calls`
 - `learn.chatgpt.com/docs/app-server`
+
+## Third review, 2026-12-15
+
+Read at `main` 5673c97d, after `feat/intercom` landed there, and rechecked at 359b5f60. Nothing here is implemented.
+
+### Status of the rows above
+
+| Row                                           | Status at 5673c97d                                                                                                                                              |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read-modify-write, one fixed tmp name         | open; `teamSetup` adds a fixed `.context/team.json.tmp`                                                                                                         |
+| One JSON file per team                        | open                                                                                                                                                            |
+| Ids sanitized by stripping                    | open; `cleanId` moved to `core/session/_turn-files.js`                                                                                                          |
+| An unreadable record reads as "no team"       | open, and wider (first new row below)                                                                                                                           |
+| `repository` defaults to `"."`                | partly: setup and create refuse; `_actions.js:24` and `tools/team/_join.js` still default join, assign, submit, spawn, verdict, reassign, acknowledge and close |
+| Lead-only actions trust a `caller` argument   | partly: OpenCode's caller comes from request `_meta`; every other host's is still written by the model                                                          |
+| Refusals print the lead's session id          | open (`leadRefusal`, `assignStep`)                                                                                                                              |
+| `createTeam` has no existence check           | partly: setup refuses an existing team; the create action still overwrites                                                                                      |
+| `join` binds any claimed id                   | partly: the reservation pins host and runtime, both self-reported; no join token                                                                                |
+| Stop loop guard is `stop_hook_active`         | open                                                                                                                                                            |
+| Perimeter sees file tools only                | open                                                                                                                                                            |
+| Same spawn flags for five hosts               | partly: Claude now starts with `--bg`; the other four still get `-n <name> -p`                                                                                  |
+| No deadline on the OpenCode HTTP call         | open; 359b5f60 adds service discovery and auth, not a signal                                                                                                    |
+| pi extension calls `spawnSync` and fails open | open                                                                                                                                                            |
+| Codex commands in `~/.codex/skills`           | closed on purpose by ADR 267                                                                                                                                    |
+| Setup scope defaults to the whole repository  | closed on purpose by ADR 266 and ADR 268                                                                                                                        |
+
+### New weak points
+
+| Weak point                                                       | Where                                                                                 | Effect                                                                                                                                                | Proposed fix                                                                                                                                                            |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A read falls back to the older key on any error                  | `readTeam` in `core/team/_team-store.js`, `readTurn` in `core/session/_turn-files.js` | A corrupt current record returns the record under the old key: stale state instead of a failure, and the next write replaces the corrupt file with it | Fall through only on ENOENT; any other error answers `ask` and names the file                                                                                           |
+| ADR 266 says every caller passes an explicit repository          | `tools/team/_actions.js:24`, `tools/team/_join.js`                                    | Eight actions still key by the server cwd under a daemon                                                                                              | Require it on every action, or take it from the session, and pass it in the lead command body (round 2's N2)                                                            |
+| The lead check takes OpenCode's `_meta` session id as the caller | `server/_tool-handlers.js`                                                            | Section 20.5 of `intercom.md` says to treat that id as opaque, never as authentication                                                                | Keep `_meta` as an identity hint; bind members with a one-time join token minted at reserve                                                                             |
+| Claude workers start with `--bg`                                 | `core/team/_spawn.js`                                                                 | A background session's permission prompt waits until a person runs `claude attach`, so an unattended worker stalls                                    | Drive unattended Claude workers through `-p` with stream-json, `--permission-prompts host` and `--permission-prompt-tool`; keep `--bg` for a worker a person will watch |
+| 39 `guard --daemon` processes alive since 2026-12-09             | the pre-existing list of `docs/sidecar/verdict-team-setup-and-codex-skills.md`        | Leaked processes                                                                                                                                      | A pid registry, reaping at start, and a test that nothing outlives stop                                                                                                 |
+
+### Worth considering
+
+- `claude agents --json` (Claude Code 2.1.332) lists interactive and background sessions with
+  `sessionId`, `name`, `cwd`, `pid`, `kind`, `status` (busy or idle) and `state` (blocked). It is a
+  runtime proof for the Claude adapter, and `blocked` shows a session waiting on a permission prompt
+  or a question.
+- The pi extension stamps `ctx.sessionManager.getSessionId()` into the persona tool only; the team
+  tool's caller and join could be stamped the same way.
+- OpenCode probes every MCP server for revision 2026-07-28 by default. `protocol: "legacy"` on the
+  installed entry avoids an extra process and a wait while the server speaks up to 2025-11-25.
+
+### Sources read
+
+- `claude --help` and `claude agents --json` (field names and status values only), Claude Code 2.1.332
+- `opencode.ai/docs/mcp-servers`
+- the keys of `~/.local/state/opencode/service.json`, OpenCode 2.5.1
