@@ -27,3 +27,9 @@ test("a CLI that cannot be spawned reports unavailable, never ok", (t) => {
   assert.equal(result.unavailable, true);
   assert.ok(result.error, "the reason is recorded");
 });
+
+test("a .cmd shim asks the subprocess for a shell", () => {
+  const result = callToolSync("status", {}, { find: () => "/tmp/missing-tokensave.CMD", platform: "win32" });
+  assert.equal(result.ok, false);
+  assert.equal(result.unavailable, true);
+});

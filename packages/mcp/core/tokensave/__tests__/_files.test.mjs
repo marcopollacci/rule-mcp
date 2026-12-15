@@ -132,3 +132,15 @@ test("listFilesAsync awaits TokenSave and falls back on failure", async () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("listFiles and listFilesAsync default the path when it is omitted", async () => {
+  const dir = scratch((base) => writeFileSync(join(base, "top.md"), "# top"));
+  try {
+    assert.deepEqual(listFiles(dir, { probe: () => ({ available: false }) }).files, ["top.md"]);
+    assert.deepEqual((await listFilesAsync(dir, { probe: () => ({ available: false }) })).files, ["top.md"]);
+    const union = await listFilesAsync(dir, { union: true, probe: () => ({ available: true }), client: async () => ({ ok: true, value: "top.md" }) });
+    assert.deepEqual(union.files, ["top.md"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

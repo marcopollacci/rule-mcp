@@ -36,3 +36,7 @@ test("tokensaveGainAsync parses the ledger and returns null on failure", async (
     null,
   );
 });
+
+test("tokensaveGainAsync returns null when the default subprocess cannot spawn", async () => {
+  assert.equal(await tokensaveGainAsync("/tmp/p", { find: () => "/tmp/missing-tokensave-gain" }), null);
+});

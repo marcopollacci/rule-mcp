@@ -68,3 +68,12 @@ test("recordDecisionAsync mirrors a decision and reports the unavailable arms", 
   );
   assert.equal(failed.error, "boom");
 });
+
+test("recordDecision and sessionRecall return the failed client arm", async () => {
+  assert.deepEqual(recordDecision("/tmp/p", { text: "x" }, { probe: () => ({ available: true }), client: () => ({ ok: false, error: "boom" }) }), {
+    ok: false,
+    unavailable: true,
+    error: "boom",
+  });
+  assert.equal(await sessionRecall("/tmp/p", {}, { probe: () => ({ available: true }), client: async () => ({ ok: false }) }), null);
+});
