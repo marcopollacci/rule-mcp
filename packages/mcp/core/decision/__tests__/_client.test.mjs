@@ -107,14 +107,14 @@ test("a non-2xx answer is refused with the status and the body", async () => {
 });
 
 test("the hard timeout aborts the call and the client does not retry", async () => {
-  const server = await startFakeServer(() => ({ delayMs: 120, body: { answers: {} } }));
+  const server = await startFakeServer(() => ({ delayMs: 700, body: { answers: {} } }));
 
   try {
-    const client = createDecisionClient({ baseUrl: server.url, timeoutMs: 20 });
+    const client = createDecisionClient({ baseUrl: server.url, timeoutMs: 250 });
 
-    await assert.rejects(client.ask("laya", "hello", QUESTIONS), (error) => error instanceof DecisionClientError && /timed out after 20 ms/u.test(error.message));
+    await assert.rejects(client.ask("laya", "hello", QUESTIONS), (error) => error instanceof DecisionClientError && /timed out after 250 ms/u.test(error.message));
 
-    await new Promise((resolve) => setTimeout(resolve, 180));
+    await new Promise((resolve) => setTimeout(resolve, 800));
 
     assert.equal(server.count, 1, "a timeout is not retried");
   } finally {
