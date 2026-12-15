@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **help**: list personas in every persona command help (`fe3e9d9`)
 - **persona**: add nine game industry personas (`d1bef8b`)
 - **persona**: add twelve operational personas (`c70ec0d`)
 - **codex**: write native command skills and sweep old shared copies (`714c104`)
