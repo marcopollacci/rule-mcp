@@ -37,37 +37,36 @@ word names the role from the table below. The request sets the depth of the run:
 
 The rest of the request is the optional free-text `topic`, which sets the focus of the run.
 
-| Role                      | Command                                           |
-| ------------------------- | ------------------------------------------------- |
-| `ai`                      | `/rule-persona ai <request>`                      |
-| `architect`               | `/rule-persona architect <request>`               |
-| `backend`                 | `/rule-persona backend <request>`                 |
-| `data`                    | `/rule-persona data <request>`                    |
-| `design`                  | `/rule-persona design <request>`                  |
-| `devops`                  | `/rule-persona devops <request>`                  |
-| `devrel`                  | `/rule-persona devrel <request>`                  |
-| `docs`                    | `/rule-persona docs <request>`                    |
-| `engineer`                | `/rule-persona engineer <request>`                |
-| `frontend`                | `/rule-persona frontend <request>`                |
-| `game-audio-designer`     | `/rule-persona game-audio-designer <request>`     |
-| `game-designer`           | `/rule-persona game-designer <request>`           |
-| `game-engineer`           | `/rule-persona game-engineer <request>`           |
-| `game-level-designer`     | `/rule-persona game-level-designer <request>`     |
-| `game-narrative-designer` | `/rule-persona game-narrative-designer <request>` |
-| `game-pixel-artist`       | `/rule-persona game-pixel-artist <request>`       |
-| `game-producer`           | `/rule-persona game-producer <request>`           |
-| `game-technical-artist`   | `/rule-persona game-technical-artist <request>`   |
-| `game-tester`             | `/rule-persona game-tester <request>`             |
-| `i18n`                    | `/rule-persona i18n <request>`                    |
-| `lead`                    | `/rule-persona lead <request>`                    |
-| `legal`                   | `/rule-persona legal <request>`                   |
-| `oss`                     | `/rule-persona oss <request>`                     |
-| `privacy`                 | `/rule-persona privacy <request>`                 |
-| `product`                 | `/rule-persona product <request>`                 |
-| `qa`                      | `/rule-persona qa <request>`                      |
-| `reviewer`                | `/rule-persona reviewer <request>`                |
-| `sales`                   | `/rule-persona sales <request>`                   |
-| `security`                | `/rule-persona security <request>`                |
+| Role                | Command                                     |
+| ------------------- | ------------------------------------------- |
+| `ai`                | `/rule-persona ai <request>`                |
+| `architect`         | `/rule-persona architect <request>`         |
+| `backend`           | `/rule-persona backend <request>`           |
+| `data`              | `/rule-persona data <request>`              |
+| `design`            | `/rule-persona design <request>`            |
+| `devops`            | `/rule-persona devops <request>`            |
+| `devrel`            | `/rule-persona devrel <request>`            |
+| `docs`              | `/rule-persona docs <request>`              |
+| `engineer`          | `/rule-persona engineer <request>`          |
+| `frontend`          | `/rule-persona frontend <request>`          |
+| `game-artist`       | `/rule-persona game-artist <request>`       |
+| `game-audio`        | `/rule-persona game-audio <request>`        |
+| `game-designer`     | `/rule-persona game-designer <request>`     |
+| `game-engineer`     | `/rule-persona game-engineer <request>`     |
+| `game-levels`       | `/rule-persona game-levels <request>`       |
+| `game-producer`     | `/rule-persona game-producer <request>`     |
+| `game-storytelling` | `/rule-persona game-storytelling <request>` |
+| `game-tester`       | `/rule-persona game-tester <request>`       |
+| `i18n`              | `/rule-persona i18n <request>`              |
+| `lead`              | `/rule-persona lead <request>`              |
+| `legal`             | `/rule-persona legal <request>`             |
+| `oss`               | `/rule-persona oss <request>`               |
+| `privacy`           | `/rule-persona privacy <request>`           |
+| `product`           | `/rule-persona product <request>`           |
+| `qa`                | `/rule-persona qa <request>`                |
+| `reviewer`          | `/rule-persona reviewer <request>`          |
+| `sales`             | `/rule-persona sales <request>`             |
+| `security`          | `/rule-persona security <request>`          |
 
 ## Related pages
 

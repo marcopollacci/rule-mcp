@@ -11,7 +11,7 @@
     },
     {
       "file": "15-prompts.md",
-      "sha256": "3ea05c195d264951fcb2b5849a238431e4e0d6535755c08ff0abf587fc78bcd3"
+      "sha256": "a282170e1f2fa5ec1e2108a1b70814a792351863dc48f03abe9a54e209647825"
     },
     {
       "file": "16-instructions.md",
@@ -23,7 +23,7 @@
     },
     {
       "file": "18-personas.md",
-      "sha256": "795479f73b333a9913631ab767cda014931fa857c6563d2952dae8c5c9949f86"
+      "sha256": "0b814aa457357bfb91f76a0378089ea7d8c3048b2c52ca66b18025f2c956013f"
     },
     {
       "file": "19-guardrails.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "5711d0c2cf492f6822ef2a356bfb8ecb2a268d89eb08431af081ed634e674da3"
+      "sha256": "ffaa068878754eebb77d476009a50e0cf5e63b58c097607a07e19a0925aee224"
     },
     {
       "file": "22-install-targets.md",

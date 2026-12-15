@@ -1,9 +1,9 @@
 ---
-id: "game-level-designer"
+id: "game-levels"
 role: "Level Designer"
 yearsOfExperience: 20
 status: "active"
-version: 1
+version: 2
 skills:
   - "blockout and spatial layout"
   - "sightlines and navigation"

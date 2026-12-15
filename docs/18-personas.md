@@ -11,37 +11,36 @@ A persona belongs to a session when the host names one: the record is keyed by
 that id. A caller that names no session id shares the project record, and the
 answer says which of the two it wrote.
 
-| Role                      | Title                                     | Years | Lenses | Status | Evidence skills                                                                                                                                                                                                                                                                                                       |
-| ------------------------- | ----------------------------------------- | ----- | ------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ai`                      | AI Engineer                               | 15    | 6      | active | `rule-ai-agent-architecture`, `rule-ai-evals`, `rule-ai-context-engineering`, `rule-ai-prompting`                                                                                                                                                                                                                     |
-| `architect`               | Software Architect                        | 30    | 10     | active | `rule-styleguide-naming`, `rule-styleguide-file-tree`, `rule-process-adr`, `rule-backend-node`, `rule-process-ai`, `rule-styleguide-html`, `rule-styleguide-css`, `rule-styleguide-javascript`, `rule-styleguide-a11y`                                                                                                |
-| `backend`                 | Backend and API Design Engineer           | 20    | 11     | active | `rule-backend-graphql`, `rule-data-validation`, `rule-backend-node`, `rule-backend-hono`, `rule-backend-nestjs`, `rule-data-postgresql`, `rule-devops-observability`, `rule-process-adr`                                                                                                                              |
-| `data`                    | Data Engineer                             | 25    | 6      | active | `rule-data-sql`, `rule-data-postgresql`, `rule-data-sqlite`, `rule-data-indexed-db`                                                                                                                                                                                                                                   |
-| `design`                  | Design Lead, UI/UX and Accessibility      | 20    | 29     | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-html`, `rule-styleguide-naming`, `rule-styleguide-a11y`, `rule-devops-testing`, `rule-frontend`, `rule-frontend-react`, `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-angular`, `rule-frontend-solidjs`                     |
-| `devops`                  | DevOps, Release and Distribution Engineer | 25    | 15     | active | `rule-devops-docker`, `rule-devops-observability`, `rule-process-npm-release`, `rule-process-changelog`, `rule-platform-desktop`                                                                                                                                                                                      |
-| `devrel`                  | Developer Relations Manager               | 15    | 7      | active | `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-process-changelog`                                                                                                                                                                                                                      |
-| `docs`                    | Senior Documentation Engineer             | 25    | 7      | active | `rule-styleguide-markdown`, `rule-process-readme`, `rule-process-adr`, `rule-styleguide-javascript`                                                                                                                                                                                                                   |
-| `engineer`                | Polyglot Staff Engineer                   | 30    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-process-code-review`, `rule-styleguide-naming`                                                                                                                                                 |
-| `frontend`                | Frontend Platform Engineer                | 20    | 11     | active | `rule-platform-web`, `rule-frontend-workers`, `rule-styleguide-baseline`, `rule-meta-next`, `rule-meta-nuxt`, `rule-meta-astro`, `rule-meta-remix`, `rule-toolchain-vite`, `rule-frontend`                                                                                                                            |
-| `game-audio-designer`     | Game Audio Designer                       | 15    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-styleguide-a11y`, `rule-process-readme`, `rule-process-adr`                                                                                                                                                                                                 |
-| `game-designer`           | Game Designer                             | 20    | 9      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-data-validation`                                                                                                                                                                                                                            |
-| `game-engineer`           | Game Engineer                             | 20    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-frontend-workers`, `rule-process-code-review`, `rule-devops-testing`                                                                                                                           |
-| `game-level-designer`     | Level Designer                            | 20    | 8      | active | `rule-ui`, `rule-styleguide-a11y`, `rule-process-bmad`, `rule-frontend`                                                                                                                                                                                                                                               |
-| `game-narrative-designer` | Narrative and Worldbuilding Designer      | 20    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-process-readme`, `rule-process-bmad`                                                                                                                                                                                                                        |
-| `game-pixel-artist`       | Pixel Artist                              | 15    | 8      | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-a11y`, `rule-styleguide-naming`, `rule-styleguide-file-tree`                                                                                                                                                                              |
-| `game-producer`           | Game Producer                             | 20    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-changelog`, `rule-devops-testing`, `rule-styleguide-markdown`                                                                                                                                                                                                   |
-| `game-technical-artist`   | Technical Artist                          | 15    | 7      | active | `rule-ui-design-system`, `rule-styleguide-css`, `rule-frontend-workers`, `rule-devops-observability`, `rule-process-tdd`                                                                                                                                                                                              |
-| `game-tester`             | Game Tester                               | 15    | 8      | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`, `rule-styleguide-a11y`                                                                                                                                                                         |
-| `i18n`                    | Localization Engineer                     | 15    | 5      | active | `rule-styleguide-i18n`, `rule-data-validation`                                                                                                                                                                                                                                                                        |
-| `lead`                    | Lead for Intercom Delivery                | 25    | 33     | active | `rule-process-ai`, `rule-process-bmad`, `rule-process-code-review`, `rule-styleguide-git`, `rule-styleguide-markdown`, `rule-devops-testing`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-ai-agent-architecture`, `rule-ai-context-engineering`, `rule-devops-observability`, `rule-process-adr` |
-| `legal`                   | Legal and Compliance Counsel              | 20    | 7      | active | `rule-process-adr`, `rule-styleguide-configuration`, `rule-backend-security`, `rule-platform-auth`, `rule-styleguide-i18n`                                                                                                                                                                                            |
-| `oss`                     | Open Source Steward                       | 25    | 13     | active | `rule-process-adr`, `rule-process-changelog`, `rule-process-npm-release`, `rule-process-readme`, `rule-toolchain-pnpm`, `rule-devops-docker`                                                                                                                                                                          |
-| `privacy`                 | Privacy Engineer                          | 20    | 7      | active | `rule-platform-auth`, `rule-backend-security`, `rule-data-validation`, `rule-styleguide-i18n`, `rule-process-adr`                                                                                                                                                                                                     |
-| `product`                 | Product and Requirements Engineer         | 20    | 20     | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-process-adr`, `rule-data`, `rule-styleguide-i18n`, `rule-ai-prompting`                                                                                                                                               |
-| `qa`                      | QA and Test Engineer                      | 25    | 11     | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`                                                                                                                                                                                                 |
-| `reviewer`                | Independent Reviewer                      | 20    | 6      | active | `rule-process-code-review`, `rule-devops-testing`, `rule-process-ai`, `rule-styleguide-git`                                                                                                                                                                                                                           |
-| `sales`                   | Sales and Partnerships Manager            | 25    | 30     | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-process-adr`                                                                                                               |
-| `security`                | Security Engineer                         | 25    | 15     | active | `rule-backend-security`, `rule-data-validation`, `rule-devops-observability`                                                                                                                                                                                                                                          |
+| Role                | Title                                     | Years | Lenses | Status | Evidence skills                                                                                                                                                                                                                                                                                                       |
+| ------------------- | ----------------------------------------- | ----- | ------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ai`                | AI Engineer                               | 15    | 6      | active | `rule-ai-agent-architecture`, `rule-ai-evals`, `rule-ai-context-engineering`, `rule-ai-prompting`                                                                                                                                                                                                                     |
+| `architect`         | Software Architect                        | 30    | 10     | active | `rule-styleguide-naming`, `rule-styleguide-file-tree`, `rule-process-adr`, `rule-backend-node`, `rule-process-ai`, `rule-styleguide-html`, `rule-styleguide-css`, `rule-styleguide-javascript`, `rule-styleguide-a11y`                                                                                                |
+| `backend`           | Backend and API Design Engineer           | 20    | 11     | active | `rule-backend-graphql`, `rule-data-validation`, `rule-backend-node`, `rule-backend-hono`, `rule-backend-nestjs`, `rule-data-postgresql`, `rule-devops-observability`, `rule-process-adr`                                                                                                                              |
+| `data`              | Data Engineer                             | 25    | 6      | active | `rule-data-sql`, `rule-data-postgresql`, `rule-data-sqlite`, `rule-data-indexed-db`                                                                                                                                                                                                                                   |
+| `design`            | Design Lead, UI/UX and Accessibility      | 20    | 29     | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-html`, `rule-styleguide-naming`, `rule-styleguide-a11y`, `rule-devops-testing`, `rule-frontend`, `rule-frontend-react`, `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-angular`, `rule-frontend-solidjs`                     |
+| `devops`            | DevOps, Release and Distribution Engineer | 25    | 15     | active | `rule-devops-docker`, `rule-devops-observability`, `rule-process-npm-release`, `rule-process-changelog`, `rule-platform-desktop`                                                                                                                                                                                      |
+| `devrel`            | Developer Relations Manager               | 15    | 7      | active | `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-process-changelog`                                                                                                                                                                                                                      |
+| `docs`              | Senior Documentation Engineer             | 25    | 7      | active | `rule-styleguide-markdown`, `rule-process-readme`, `rule-process-adr`, `rule-styleguide-javascript`                                                                                                                                                                                                                   |
+| `engineer`          | Polyglot Staff Engineer                   | 30    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-process-code-review`, `rule-styleguide-naming`                                                                                                                                                 |
+| `frontend`          | Frontend Platform Engineer                | 20    | 11     | active | `rule-platform-web`, `rule-frontend-workers`, `rule-styleguide-baseline`, `rule-meta-next`, `rule-meta-nuxt`, `rule-meta-astro`, `rule-meta-remix`, `rule-toolchain-vite`, `rule-frontend`                                                                                                                            |
+| `game-artist`       | Game Artist                               | 15    | 15     | active | `rule-ui`, `rule-ui-design-system`, `rule-styleguide-css`, `rule-styleguide-a11y`, `rule-styleguide-naming`, `rule-styleguide-file-tree`, `rule-frontend-workers`, `rule-devops-observability`, `rule-process-tdd`                                                                                                    |
+| `game-audio`        | Game Audio Designer                       | 15    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-styleguide-a11y`, `rule-process-readme`, `rule-process-adr`                                                                                                                                                                                                 |
+| `game-designer`     | Game Designer                             | 20    | 9      | active | `rule-process-bmad`, `rule-process-ai`, `rule-styleguide-markdown`, `rule-data-validation`                                                                                                                                                                                                                            |
+| `game-engineer`     | Game Engineer                             | 20    | 8      | active | `rule-process-tdd`, `rule-styleguide-javascript`, `rule-styleguide-typescript`, `rule-backend`, `rule-frontend`, `rule-frontend-workers`, `rule-process-code-review`, `rule-devops-testing`                                                                                                                           |
+| `game-levels`       | Level Designer                            | 20    | 8      | active | `rule-ui`, `rule-styleguide-a11y`, `rule-process-bmad`, `rule-frontend`                                                                                                                                                                                                                                               |
+| `game-producer`     | Game Producer                             | 20    | 7      | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-changelog`, `rule-devops-testing`, `rule-styleguide-markdown`                                                                                                                                                                                                   |
+| `game-storytelling` | Narrative and Worldbuilding Designer      | 20    | 7      | active | `rule-styleguide-markdown`, `rule-styleguide-i18n`, `rule-process-readme`, `rule-process-bmad`                                                                                                                                                                                                                        |
+| `game-tester`       | Game Tester                               | 15    | 8      | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`, `rule-styleguide-a11y`                                                                                                                                                                         |
+| `i18n`              | Localization Engineer                     | 15    | 5      | active | `rule-styleguide-i18n`, `rule-data-validation`                                                                                                                                                                                                                                                                        |
+| `lead`              | Lead for Intercom Delivery                | 25    | 33     | active | `rule-process-ai`, `rule-process-bmad`, `rule-process-code-review`, `rule-styleguide-git`, `rule-styleguide-markdown`, `rule-devops-testing`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-ai-agent-architecture`, `rule-ai-context-engineering`, `rule-devops-observability`, `rule-process-adr` |
+| `legal`             | Legal and Compliance Counsel              | 20    | 7      | active | `rule-process-adr`, `rule-styleguide-configuration`, `rule-backend-security`, `rule-platform-auth`, `rule-styleguide-i18n`                                                                                                                                                                                            |
+| `oss`               | Open Source Steward                       | 25    | 13     | active | `rule-process-adr`, `rule-process-changelog`, `rule-process-npm-release`, `rule-process-readme`, `rule-toolchain-pnpm`, `rule-devops-docker`                                                                                                                                                                          |
+| `privacy`           | Privacy Engineer                          | 20    | 7      | active | `rule-platform-auth`, `rule-backend-security`, `rule-data-validation`, `rule-styleguide-i18n`, `rule-process-adr`                                                                                                                                                                                                     |
+| `product`           | Product and Requirements Engineer         | 20    | 20     | active | `rule-process-bmad`, `rule-process-ai`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-process-adr`, `rule-data`, `rule-styleguide-i18n`, `rule-ai-prompting`                                                                                                                                               |
+| `qa`                | QA and Test Engineer                      | 25    | 11     | active | `rule-devops-testing`, `rule-data-validation`, `rule-backend-workers`, `rule-frontend-workers`, `rule-toolchain-vite`                                                                                                                                                                                                 |
+| `reviewer`          | Independent Reviewer                      | 20    | 6      | active | `rule-process-code-review`, `rule-devops-testing`, `rule-process-ai`, `rule-styleguide-git`                                                                                                                                                                                                                           |
+| `sales`             | Sales and Partnerships Manager            | 25    | 30     | active | `rule-process-bmad`, `rule-process-readme`, `rule-styleguide-markdown`, `rule-ai-prompting`, `rule-devops-observability`, `rule-process-changelog`, `rule-styleguide-configuration`, `rule-process-adr`                                                                                                               |
+| `security`          | Security Engineer                         | 25    | 15     | active | `rule-backend-security`, `rule-data-validation`, `rule-devops-observability`                                                                                                                                                                                                                                          |
 
 ## Lenses and aliases
 
@@ -208,7 +207,27 @@ can use to reach the role.
   - `the exit cost of the framework, stated before adoption and not after`
 - **Aliases**: `web-engineer`, `frontend-engineer`, `frontend platform engineer`, `ingegnere frontend`, `frontend architect`, `frontend architecture`, `architetto frontend`
 
-### Game Audio Designer (`game-audio-designer`)
+### Game Artist (`game-artist`)
+
+- **Lenses**:
+  - `a sprite that loses its silhouette at one pixel of contrast`
+  - `an animation that reads better in the timeline than at play speed`
+  - `a tileset that seams when the camera moves half a pixel`
+  - `a palette that breaks when a new state or effect is added`
+  - `an icon that reads as a different item at 16 pixels`
+  - `an asset file that no catalog, name, or palette entry can find`
+  - `a VFX frame that hides the hit it should clarify`
+  - `a high-resolution sprite that spends pixels without adding form`
+  - `an asset that looks right in the editor and costs too much at runtime`
+  - `a shader that no artist can tune without an engineer`
+  - `an import setting changed by hand on one machine and lost everywhere else`
+  - `an art pipeline that cannot reproduce a build from source assets`
+  - `a draw call budget spent on materials nobody sees`
+  - `a texture atlas that wastes memory or breaks at a new resolution`
+  - `a visual effect that fights the gameplay readability`
+- **Aliases**: `pixel artist`, `pixel art`, `sprite artist`, `artista pixel`, `artista di sprite`, `pixel painter`, `technical artist`, `tech artist`, `artista tecnico`
+
+### Game Audio Designer (`game-audio`)
 
 - **Lenses**:
   - `a sound cue that arrives after the action it confirms`
@@ -247,7 +266,7 @@ can use to reach the role.
   - `an input action bound in code and not in the mapping table`
 - **Aliases**: `game programmer`, `gameplay engineer`, `programmatore di videogiochi`, `ingegnere di gioco`
 
-### Level Designer (`game-level-designer`)
+### Level Designer (`game-levels`)
 
 - **Lenses**:
   - `a level that shows the answer before asking the question`
@@ -259,31 +278,6 @@ can use to reach the role.
   - `a tutorial room that cannot be failed safely`
   - `a return path the player cannot find`
 - **Aliases**: `level designer`, `designer di livelli`, `level design`, `progettista di livelli`
-
-### Narrative and Worldbuilding Designer (`game-narrative-designer`)
-
-- **Lenses**:
-  - `a lore entry that explains what the scene should show`
-  - `a quest whose failure state has no narrative consequence`
-  - `a character voice that changes between menu and dialogue`
-  - `a world rule the plot breaks for convenience`
-  - `a branch that converges without a visible cost`
-  - `a text that localizes badly because it assumes one grammar`
-  - `a secret that answers a question nobody asked`
-- **Aliases**: `narrative designer`, `game writer`, `scrittore di giochi`, `worldbuilder`, `world building`, `narratore`
-
-### Pixel Artist (`game-pixel-artist`)
-
-- **Lenses**:
-  - `a sprite that loses its silhouette at one pixel of contrast`
-  - `an animation that reads better in the timeline than at play speed`
-  - `a tileset that seams when the camera moves half a pixel`
-  - `a palette that breaks when a new state or effect is added`
-  - `an icon that reads as a different item at 16 pixels`
-  - `an asset file that no catalog, name, or palette entry can find`
-  - `a VFX frame that hides the hit it should clarify`
-  - `a high-resolution sprite that spends pixels without adding form`
-- **Aliases**: `pixel artist`, `pixel art`, `sprite artist`, `artista pixel`, `artista di sprite`, `pixel painter`
 
 ### Game Producer (`game-producer`)
 
@@ -297,17 +291,17 @@ can use to reach the role.
   - `a bug backlog with no severity or release rule`
 - **Aliases**: `game producer`, `produttore di videogiochi`, `videogame producer`, `produttore esecutivo`
 
-### Technical Artist (`game-technical-artist`)
+### Narrative and Worldbuilding Designer (`game-storytelling`)
 
 - **Lenses**:
-  - `an asset that looks right in the editor and costs too much at runtime`
-  - `a shader that no artist can tune without an engineer`
-  - `an import setting changed by hand on one machine and lost everywhere else`
-  - `an art pipeline that cannot reproduce a build from source assets`
-  - `a draw call budget spent on materials nobody sees`
-  - `a texture atlas that wastes memory or breaks at a new resolution`
-  - `a visual effect that fights the gameplay readability`
-- **Aliases**: `technical artist`, `tech artist`, `artista tecnico`
+  - `a lore entry that explains what the scene should show`
+  - `a quest whose failure state has no narrative consequence`
+  - `a character voice that changes between menu and dialogue`
+  - `a world rule the plot breaks for convenience`
+  - `a branch that converges without a visible cost`
+  - `a text that localizes badly because it assumes one grammar`
+  - `a secret that answers a question nobody asked`
+- **Aliases**: `narrative designer`, `game writer`, `scrittore di giochi`, `worldbuilder`, `world building`, `narratore`
 
 ### Game Tester (`game-tester`)
 

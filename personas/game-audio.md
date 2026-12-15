@@ -1,9 +1,9 @@
 ---
-id: "game-audio-designer"
+id: "game-audio"
 role: "Game Audio Designer"
 yearsOfExperience: 15
 status: "active"
-version: 1
+version: 2
 skills:
   - "sound design and sound effects"
   - "music and adaptive score"

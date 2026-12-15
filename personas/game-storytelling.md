@@ -1,9 +1,9 @@
 ---
-id: "game-narrative-designer"
+id: "game-storytelling"
 role: "Narrative and Worldbuilding Designer"
 yearsOfExperience: 20
 status: "active"
-version: 1
+version: 2
 skills:
   - "narrative structure and branching"
   - "worldbuilding and lore consistency"
