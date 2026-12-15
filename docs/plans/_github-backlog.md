@@ -104,7 +104,7 @@ WS1-T1 is blocked, and it is the kind of block a timer does not clear. The revie
 
 ## WS7 Release the backlog group
 
-- [ ] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group A (github backlog, flaky decision client fix and TokenSave hardening). Record the tag, release commit and CI run ids, and stop before the next group.
+- [x] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group A (github backlog, flaky decision client fix and TokenSave hardening). Record the tag, release commit and CI run ids, and stop before the next group. DONE 2026-12-15: first cut v0.3.1 at `efdb965e`; its Linux coverage gate fell to 91.97%, so the dead scanner copy and branch tests landed and v0.3.2 released at `eb03f8fa` (Release run 49629383544 success, ci run 49629383340 success, Scorecard 49629383245 success). Local gates: `pnpm census:check` current, `pnpm lint` 0 errors, `pnpm test:coverage` 92.17% branches (14752/16004), `node --import ./scripts/alias-hook.mjs scripts/ci/run-tests/index.mjs all` 3841 tests / 3837 pass / 4 skipped; group B not started.
   - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
