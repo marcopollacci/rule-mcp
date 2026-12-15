@@ -90,6 +90,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **sidecar**: plan the 0.3.0 release with R1-R3 blockers (`25cbd42`)
 - **analysis**: record the third intercom weak-point review (`95c52e3`)
 - **adr**: give ADR 265 a real end condition (`051d6c4`)
 - **handoff**: archive the team setup plan into ADR 268 (`e6074db`)
