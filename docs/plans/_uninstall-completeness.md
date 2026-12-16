@@ -93,7 +93,7 @@ Second finding the same day: `rule-mcp uninstall --agent all` never touched the 
 
 ## WS6 Release the uninstall group
 
-- [ ] WS6-T1 Run `pnpm release --dry-run`, then `pnpm release` for group B (uninstall completeness). Record the tag, release commit and CI run ids, and stop before the next group.
+- [x] WS6-T1 Run `pnpm release --dry-run`, then `pnpm release` for group B (uninstall completeness). Record the tag, release commit and CI run ids, and stop before the next group. DONE 2026-12-16: dry-run selected 0.3.2 -> 0.4.0 (minor, feat(uninstall)); v0.4.0 released at f7acfd5969419735d3435029cb7e78932fb914fa (ci run 49690329244 success, Release run 49690329171 success). Local gates: pnpm census:check current, pnpm lint 0 errors, pnpm verify 10/10, pnpm test:coverage 92.17% branches (14864/16125), node scripts/ci/run-tests/index.mjs all 3846 tests / 3842 pass / 4 skipped. Group C not started.
   - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
