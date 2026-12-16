@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **distribution**: ship Homebrew, Linux and Windows channel manifests (`5643107`)
+
 ### Documentation
 
 - **plans**: record the group B release (`aa9dda0`)
