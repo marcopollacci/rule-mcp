@@ -45,6 +45,12 @@ test("the renderer pins every manifest to one tarball and verify rejects drift",
     assert.ok(readFileSync(join(out, "pixu1980.rule-mcp.yaml"), "utf8").includes(`InstallerSha256: ${hash}`));
     assert.equal(JSON.parse(readFileSync(join(out, "rule-mcp.json"), "utf8")).architecture["64bit"].hash, hash);
     execFileSync(process.execPath, [render, "--dist", dist, "--version", "v9.9.9", "--verify", out], { encoding: "utf8" });
+    const same = join(dir, "same-dist");
+    const sameOut = join(dir, "same-out");
+    mkdirSync(same, { recursive: true });
+    writeFileSync(join(same, `rule-mcp-${version}.tgz`), bytes);
+    execFileSync(process.execPath, [render, "--dist", same, "--version", version, "--out", sameOut], { encoding: "utf8" });
+    execFileSync(process.execPath, [render, "--dist", same, "--version", version, "--verify", sameOut], { encoding: "utf8" });
     writeFileSync(join(out, "rule-mcp.rb"), "tampered");
     const rejected = spawnSync(process.execPath, [render, "--dist", dist, "--version", "v9.9.9", "--verify", out], { encoding: "utf8" });
     assert.notEqual(rejected.status, 0, "a stale manifest fails the verification");

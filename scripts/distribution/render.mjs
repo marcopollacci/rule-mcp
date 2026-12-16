@@ -22,13 +22,11 @@ export const TEMPLATES = {
 };
 
 const replaceField = (text, pattern, value, field) => {
-  const next = text.replace(pattern, value);
-
-  if (next === text) {
+  if (!pattern.test(text)) {
     throw new Error(`manifest template is missing ${field}`);
   }
 
-  return next;
+  return text.replace(pattern, value);
 };
 
 /**
