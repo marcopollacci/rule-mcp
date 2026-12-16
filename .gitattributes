@@ -1,3 +1,11 @@
 # Generated indexes: regenerate instead of merging (ADR pending landing).
 docs/adr/ADR.md merge=rule-mcp-index
 docs/handoff/HANDOFF.md merge=rule-mcp-index
+
+# Distribution manifests are rendered after the tarball exists; excluding them
+# from git archive keeps their update from changing the release tarball hash.
+.github/scoop export-ignore
+.github/winget export-ignore
+scripts/distribution/homebrew export-ignore
+scripts/distribution/winget export-ignore
+scripts/distribution/scoop export-ignore

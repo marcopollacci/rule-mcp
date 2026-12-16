@@ -6,7 +6,7 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -44,13 +44,27 @@ export function refreshManifests(root, version, oldPkg) {
         .join(`v${version}/`)
         .split(`-${oldPkg}.tgz`)
         .join(`-${version}.tgz`)
+        .split(`version "${oldPkg}"`)
+        .join(`version "${version}"`)
         .replace(/"hash": "[0-9a-f]{64}"/u, `"hash": "${digest}"`)
-        .replace(/InstallerSha256: [0-9a-f]{64}/u, `InstallerSha256: ${digest}`);
+        .replace(/InstallerSha256: [0-9a-f]{64}/u, `InstallerSha256: ${digest}`)
+        .replace(/sha256 "[0-9a-f]{64}"/u, `sha256 "${digest}"`);
       writeFileSync(file, text);
     };
 
-    bump(join(root, ".github", "scoop", "rule-mcp.json"));
-    bump(join(root, ".github", "winget", "pixu1980.rule-mcp.yaml"));
+    for (const file of [
+      ".github/scoop/rule-mcp.json",
+      ".github/winget/pixu1980.rule-mcp.yaml",
+      "scripts/distribution/scoop/rule-mcp.json",
+      "scripts/distribution/winget/pixu1980.rule-mcp.yaml",
+      "scripts/distribution/homebrew/rule-mcp.rb",
+    ]) {
+      const path = join(root, file);
+
+      if (existsSync(path)) {
+        bump(path);
+      }
+    }
     process.stdout.write(`version: manifest hashes refreshed (${digest.slice(0, 12)}...).\n`);
   } finally {
     rmSync(tmp, { recursive: true, force: true });

@@ -75,6 +75,24 @@ Uninstall removes its own entries and does not delete agent files. For example, 
 
 You can also use `./scripts/uninstall.sh`. The script calls `rule-mcp setup --uninstall`.
 
+## Package-manager channels
+
+Every channel runs Node 24 or newer. Below Node 24, `rule-mcp` prints one sentence and exits 1. The sentence is `rule-mcp needs Node 24.0.0 or newer; this is <version>.` The Homebrew formula depends on `node@24`, and the Linux installer checks the floor before it copies files.
+
+The release attaches the Homebrew formula `rule-mcp.rb`, the Winget manifest `pixu1980.rule-mcp.yaml` and the Scoop manifest `rule-mcp.json`. The Homebrew tap is `pixu1980/rule-mcp`; the release asset is the same formula.
+
+| OS      | Channel         | Command                                        | What it writes                                                                            | Remove                                                                                            |
+| ------- | --------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| macOS   | Homebrew        | `brew install --formula ./rule-mcp.rb`         | `libexec/rule-mcp` and `bin/rule-mcp`; agent config and `~/.rule-mcp/config/install.json` | `brew uninstall rule-mcp`                                                                         |
+| Linux   | Homebrew        | `brew install --formula ./rule-mcp.rb`         | Same Homebrew paths as macOS                                                              | `brew uninstall rule-mcp`                                                                         |
+| Linux   | Release tarball | `sudo ./scripts/distribution/linux/install.sh` | `/opt/rule-mcp`, `/usr/local/bin/rule-mcp` and `~/.rule-mcp/config/install.json`          | `sudo rm -rf /opt/rule-mcp /usr/local/bin/rule-mcp` then `rule-mcp uninstall --agent all --purge` |
+| Windows | Winget          | `winget install --id pixu1980.rule-mcp -e`     | Portable `rule-mcp` shim; agent config and `~/.rule-mcp/config/install.json`              | `winget uninstall pixu1980.rule-mcp`                                                              |
+| Windows | Scoop           | `scoop install ./rule-mcp.json`                | Portable `rule-mcp` shim; no service                                                      | `scoop uninstall rule-mcp`                                                                        |
+
+On Linux, `rule-mcp daemon install` writes the user unit `~/.config/systemd/user/rule-mcp.service`. It runs `systemctl --user daemon-reload`, enables the unit and starts it. Remove it with `rule-mcp daemon uninstall`.
+
+Windows has no guard daemon and no launchd equivalent. `rule-mcp daemon start` remains as a foreground process. `rule-mcp daemon install` writes the Windows service when you need one.
+
 ## Install into selected projects
 
 This command writes only into the projects that you name:

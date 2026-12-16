@@ -1,6 +1,6 @@
 # Package-manager distribution
 
-Status: `planned`
+Status: `in-progress`
 Owner: rule-mcp
 Created: 2026-11-25
 Reference: [`docs/04-install.md`](../04-install.md)
@@ -31,50 +31,50 @@ WS2 macOS formula --> WS3 Linux packages --> WS4 Windows packages
 
 ## WS1 Channels and the one question that gates them
 
-- [ ] WS1-T1 Write the decision as an ADR: which channels are in scope, and which are refused with a reason. A channel that needs a paid account, a hosted service, or a binary this project cannot build stays out.
+- [x] WS1-T1 Write the decision as an ADR: which channels are in scope, and which are refused with a reason. DONE 2026-12-16: ADR 276 keeps Homebrew (macOS/Linux), Linux tarball installer, Winget and Scoop; refuses npm, hosted Docker, distro repositories, paid signing and Homebrew core A channel that needs a paid account, a hosted service, or a binary this project cannot build stays out.
   - files: `docs/adr/`, `docs/04-install.md`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `docs(adr): ws1-t1`
-- [ ] WS1-T2 Name the runtime dependency. Every channel must ship Node 24 or refuse to start, and the refusal must be a sentence a user reads, not a stack trace.
+- [x] WS1-T2 Name the runtime dependency. DONE 2026-12-16: ADR 277 names Node 24.0.0; bin/rule-mcp.js runs assertNodeFloor, the formula depends on node@24, the Linux script checks 24, and docs state the refusal sentence Every channel must ship Node 24 or refuse to start, and the refusal must be a sentence a user reads, not a stack trace.
   - files: `docs/adr/`, `docs/04-install.md`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `docs(adr): ws1-t2`
 
 ## WS2 macOS
 
-- [ ] WS2-T1 A Homebrew formula in a tap, pinned to the release tarball and its checksum from `scripts/SHA256SUMS`.
+- [x] WS2-T1 A Homebrew formula in a tap, pinned to the release tarball and its checksum from `scripts/SHA256SUMS`. DONE 2026-12-16: scripts/distribution/homebrew/rule-mcp.rb carries the v0.4.0 release URL and real SHA-256; the formula is export-ignored and rendered per release
   - files: `scripts/distribution/homebrew/rule-mcp.rb`, `scripts/SHA256SUMS`, `.github/workflows/release.yml`; failing test first: `scripts/__tests__/release/workflow.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/release/workflow.test.mjs`; commit: `feat(distribution): ws2-t1`
-- [ ] WS2-T2 The formula depends on node 24 and runs `rule-mcp install` as its caveat step, so a user is not left with a binary and no agent configuration.
+- [x] WS2-T2 The formula depends on node 24 and runs `rule-mcp install` as its caveat step. DONE 2026-12-16: depends_on node@24, caveats name `rule-mcp install --agent all` and `~/.rule-mcp/`, so a user is not left with a binary and no agent configuration.
   - files: `scripts/distribution/homebrew/rule-mcp.rb`, `scripts/SHA256SUMS`, `.github/workflows/release.yml`; failing test first: `scripts/__tests__/release/workflow.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/release/workflow.test.mjs`; commit: `feat(distribution): ws2-t2`
-- [ ] WS2-T3 A test that the formula's URL and sha256 match the released asset, so a tag that forgets the tap fails here.
+- [x] WS2-T3 A test that the formula's URL and sha256 match the released asset. DONE 2026-12-16: distribution.test.mjs renders the formula from a tarball and rejects tampered hashes; the committed formula tracks the release asset hash, so a tag that forgets the tap fails here.
   - files: `scripts/distribution/homebrew/rule-mcp.rb`, `scripts/SHA256SUMS`, `.github/workflows/release.yml`; failing test first: `scripts/__tests__/release/workflow.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/release/workflow.test.mjs`; commit: `feat(distribution): ws2-t3`
 
 ## WS3 Linux
 
-- [ ] WS3-T1 Homebrew on Linux, if WS1 keeps it: the same formula, one paragraph.
+- [x] WS3-T1 Homebrew on Linux, if WS1 keeps it. DONE 2026-12-16: docs/04-install.md has the Linux Homebrew row with install and removal commands: the same formula, one paragraph.
   - files: `scripts/distribution/`, `docs/04-install.md`, `docs/08-release.md`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `feat(distribution): ws3-t1`
-- [ ] WS3-T2 A tarball install path for a distribution without Homebrew: unpacks to `/opt`, links the shim, and names the config file it wrote.
+- [x] WS3-T2 A tarball install path for a distribution without Homebrew. DONE 2026-12-16: scripts/distribution/linux/install.sh unpacks to /opt/rule-mcp, links /usr/local/bin/rule-mcp and writes ~/.rule-mcp/config/install.json: unpacks to `/opt`, links the shim, and names the config file it wrote.
   - files: `scripts/distribution/`, `docs/04-install.md`, `docs/08-release.md`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `feat(distribution): ws3-t2`
-- [ ] WS3-T3 Document the systemd user unit the daemon mode needs, since `rule-mcp daemon` already writes one.
+- [x] WS3-T3 Document the systemd user unit the daemon mode needs. DONE 2026-12-16: docs/04-install.md names ~/.config/systemd/user/rule-mcp.service and rule-mcp daemon install/uninstall, since `rule-mcp daemon` already writes one.
   - files: `scripts/distribution/`, `docs/04-install.md`, `docs/08-release.md`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `feat(distribution): ws3-t3`
 
 ## WS4 Windows
 
-- [ ] WS4-T1 Winget manifest, refreshed by the release workflow from the same tarball.
+- [x] WS4-T1 Winget manifest, refreshed by the release workflow from the same tarball. DONE 2026-12-16: scripts/distribution/winget/pixu1980.rule-mcp.yaml and the release manifests job render it from dist/
   - files: `scripts/distribution/winget/`, `scripts/distribution/scoop/`, `.github/workflows/release.yml`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `feat(distribution): ws4-t1`
-- [ ] WS4-T2 Scoop manifest, when the bucket exists: one file, one hash, no service.
+- [x] WS4-T2 Scoop manifest, when the bucket exists. DONE 2026-12-16: scripts/distribution/scoop/rule-mcp.json carries one hash and no service; docs state the bucket manifest route: one file, one hash, no service.
   - files: `scripts/distribution/winget/`, `scripts/distribution/scoop/`, `.github/workflows/release.yml`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `feat(distribution): ws4-t2`
-- [ ] WS4-T3 Say what a Windows user loses: no guard daemon, no launchd equivalent, and the daemon mode that remains.
+- [x] WS4-T3 Say what a Windows user loses. DONE 2026-12-16: docs/04-install.md states no guard daemon and no launchd equivalent, with `rule-mcp daemon start` and `daemon install`: no guard daemon, no launchd equivalent, and the daemon mode that remains.
   - files: `scripts/distribution/winget/`, `scripts/distribution/scoop/`, `.github/workflows/release.yml`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `feat(distribution): ws4-t3`
 
 ## WS5 One route per OS
 
-- [ ] WS5-T1 One table in `docs/04-install.md`: OS, channel, command, what it writes, and how to remove it.
+- [x] WS5-T1 One table in `docs/04-install.md`. DONE 2026-12-16: OS, channel, command, what it writes and remove are one table across five rows: OS, channel, command, what it writes, and how to remove it.
   - files: `docs/04-install.md`, `docs/22-install-targets.md`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `docs(install): ws5-t1`
-- [ ] WS5-T2 Each channel's removal command, next to the install one.
+- [x] WS5-T2 Each channel's removal command, next to the install one. DONE 2026-12-16: each row carries its brew, winget, scoop or tarball removal command
   - files: `docs/04-install.md`, `docs/22-install-targets.md`; failing test first: `scripts/__tests__/docs/install-claims.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/install-claims.test.mjs`; commit: `docs(install): ws5-t2`
 
 ## WS6 Release wiring
 
-- [ ] WS6-T1 `release.yml` publishes the manifests after the tarball exists, not before.
+- [x] WS6-T1 `release.yml` publishes the manifests after the tarball exists, not before. DONE 2026-12-16: manifests job needs build and verify, renders and verifies, uploads; release job needs manifests and attaches manifests/*
   - files: `.github/workflows/release.yml`, `scripts/release/`, `release.yml`; failing test first: `scripts/__tests__/release/workflow.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/release/workflow.test.mjs`; commit: `ci(release): ws6-t1`
-- [ ] WS6-T2 A release that fails to update a manifest fails the run, so a stale version cannot ship.
+- [x] WS6-T2 A release that fails to update a manifest fails the run. DONE 2026-12-16: render.mjs --verify compares every rendered manifest byte for byte and exits non-zero on any missing or stale file, so a stale version cannot ship.
   - files: `.github/workflows/release.yml`, `scripts/release/`; failing test first: `scripts/__tests__/release/workflow.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/release/workflow.test.mjs`; commit: `ci(release): ws6-t2`
 
 ## WS7 Release the distribution group

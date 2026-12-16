@@ -23,7 +23,6 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 | Group                                                                                | Path                               | Status          | Open work                                                                                           |
 | ------------------------------------------------------------------------------------ | ---------------------------------- | --------------- | --------------------------------------------------------------------------------------------------- |
 | this index                                                                           | `plan-of-plans.md`                 | `in-progress`   | workstream ordering + owner merge gate                                                              |
-| Uninstall completeness: no file rule-mcp wrote outlives it                           | `_uninstall-completeness.md`       | `planned`       | WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3, WS6-T1                                  |
 | Distribute through Homebrew and the Windows channels                                 | `_package-manager-distribution.md` | `planned`       | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      |
 | The sidecar: evidence for every channel, then a peer the command can trust           | `_intercom-sidecar.md`             | `in-progress`   | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      |
 | Intercom adapters: one contract per host, Claude first, pi moved onto it             | `_intercom-adapters.md`            | `in-progress`   | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  |
@@ -82,7 +81,6 @@ main
 ├── WS-A  host closeout ................. done -> ADR 191 (HARD<- ADR 189)
 ├── WS-B  launcher Phase 4 .............. done -> ADR 192
 ├── WS-D  rollout order (groups B-F; groups A and dependency sweep retired -> ADR 272, ADR 273)
-│   ├── 3. _uninstall-completeness.md ... `planned`; group B; release 2 (WS6-T1)
 │   ├── 4. _package-manager-distribution.md `planned`; group C; release 3 (WS7-T1)
 │   ├── 5. _intercom-sidecar.md ......... `in-progress`; group D; release 4 (WS7-T1)
 │   ├── 6. _intercom-adapters.md ........ `in-progress`; group E; release 5 (WS14-T1); CONFLICT<- sidecar
@@ -157,7 +155,6 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [x] [`_command-surface-collapse.md`](_command-surface-collapse.md) - WS1-T1..T7 open; retired -> [ADR 252](../adr/252-close-out-plan-command-surface-collapse.md).
 - [x] [`_prompt-corpus-engineering.md`](_prompt-corpus-engineering.md) - WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3; retired -> [ADR 252](../adr/252-close-out-plan-prompt-corpus-engineering.md).
 - [ ] [`_package-manager-distribution.md`](_package-manager-distribution.md) - WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1.
-- [ ] [`_uninstall-completeness.md`](_uninstall-completeness.md) - WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests.
 - [ ] [`_intercom-sidecar.md`](_intercom-sidecar.md) - WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs.
 - [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance.
 - [ ] [`_intercom-team.md`](_intercom-team.md) - WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates.
@@ -261,7 +258,6 @@ Human only:
 
 | Order | Plan                               | Depends on                                               | Release group         | Open steps                                                                                          | Release step     |
 | ----- | ---------------------------------- | -------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------- | ---------------- |
-| 3     | `_uninstall-completeness.md`       | none                                                     | B / release 2         | WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3, WS6-T1                                  | WS6-T1           |
 | 4     | `_package-manager-distribution.md` | none                                                     | C / release 3         | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      | WS7-T1           |
 | 5     | `_intercom-sidecar.md`             | none                                                     | D / release 4         | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      | WS7-T1           |
 | 6     | `_intercom-adapters.md`            | `_intercom-sidecar` (CONFLICT)                           | E / release 5         | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  | WS14-T1          |

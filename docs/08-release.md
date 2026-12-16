@@ -4,13 +4,16 @@ This chapter tells how to publish a version and the documentation site. RuleMCP 
 
 ## What a release gives you
 
-A release is a GitHub Release with three files.
+A release is a GitHub Release with the tarball and three package-manager manifests.
 
 | File                     | Content                                |
 | ------------------------ | -------------------------------------- |
 | `rule-mcp-<version>.tgz` | The source tree of the tag             |
 | `SHA256SUMS`             | The checksum of the tarball            |
 | `sbom.cdx.json`          | The list of dependencies, in CycloneDX |
+| `rule-mcp.rb`            | The Homebrew formula for this release  |
+| `pixu1980.rule-mcp.yaml` | The Winget manifest for this release   |
+| `rule-mcp.json`          | The Scoop manifest for this release    |
 
 ## Do this once
 
@@ -61,11 +64,12 @@ The same hook syncs the TokenSave index first, on every commit including a `chor
 
 The tag starts `.github/workflows/release.yml`:
 
-| Job       | Steps                                                                                   |
-| --------- | --------------------------------------------------------------------------------------- |
-| `build`   | Install with pnpm, check the version and the audit, pack, checksum, SBOM                |
-| `verify`  | Check the checksum, extract the tarball, install with pnpm, build the site, run the CLI |
-| `release` | Read the changelog entry and publish the GitHub Release                                 |
+| Job         | Steps                                                                                   |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `build`     | Install with pnpm, check the version and the audit, pack, checksum, SBOM                |
+| `verify`    | Check the checksum, extract the tarball, install with pnpm, build the site, run the CLI |
+| `manifests` | Render the Homebrew, Winget and Scoop manifests from the tarball, verify them, upload   |
+| `release`   | Read the changelog entry and publish the GitHub Release with tarball and manifests      |
 
 A tag with a hyphen, for example `v0.2.0-rc.1`, makes a prerelease.
 
@@ -93,4 +97,4 @@ To check the file, put `rule-mcp-0.1.0.tgz` and `SHA256SUMS` in one directory an
 
 ## What is not available
 
-There is no npm package, Homebrew formula, published Docker image, winget package, or scoop package. This project publishes nothing to npm, so `pnpm dlx rule-mcp` and `npx rule-mcp` are not install routes.
+There is no npm package, published Docker image, distribution-repository package or signed installer. Those channels need a registry, hosted repository or paid account. Homebrew core is out of scope; the tap formula is the route. This project publishes nothing to npm, so `pnpm dlx rule-mcp` and `npx rule-mcp` are not install routes.

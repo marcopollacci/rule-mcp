@@ -6,7 +6,7 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/pixu1980/rule-mcp/releases/download/v0.4.0/rule-mcp-0.4.0.tgz",
-      "hash": "dcf785c2cae89a05abe9affd0105decbfa04d911516c3f64422b7d511ecf23c9"
+      "hash": "3241a7b3ef60df296cb552651c3d7885ae1af0a963ff688c5d943d762601c230"
     }
   },
   "bin": [["bin/rule-mcp.js", "rule-mcp"]],

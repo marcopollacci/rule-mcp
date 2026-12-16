@@ -27,6 +27,10 @@
  * @see https://nodejs.org/api/module.html#moduleenablecompilecachecachedir
  */
 
+import { assertNodeFloor } from "../packages/shared/_node-floor.js";
+
+assertNodeFloor();
+
 await import("../scripts/alias-hook.mjs");
 
 try {
