@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
+
 ### Documentation
 
 - **plans**: record the group D release (`9c5838c`)
