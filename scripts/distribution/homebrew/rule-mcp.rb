@@ -2,7 +2,7 @@ class RuleMcp < Formula
   desc "MCP server for the rule-mcp-* skill ecosystem"
   homepage "https://github.com/pixu1980/rule-mcp"
   url "https://github.com/pixu1980/rule-mcp/releases/download/v0.5.1/rule-mcp-0.5.1.tgz"
-  sha256 "f004457982aeef7ef86c48d374704763478f696ebfa490f481476cf049ff4a8b"
+  sha256 "8b60a9a0bc794100bd900bb6115d819f43f64eebb65f30c45c740fd12d563c84"
   license "MIT"
   version "0.5.1"
 

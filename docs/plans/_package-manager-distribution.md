@@ -79,7 +79,7 @@ WS2 macOS formula --> WS3 Linux packages --> WS4 Windows packages
 
 ## WS7 Release the distribution group
 
-- [ ] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group C (package-manager distribution). Record the tag, release commit and CI run ids, and stop before the next group.
+- [x] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group C (package-manager distribution). Record the tag, release commit and CI run ids, and stop before the next group. DONE 2026-12-16: dry-run chose 0.5.0; the first v0.5.0 manifests job failed because the renderer treated an unchanged URL as a missing field, so fix 71d9c7a0 landed and v0.5.1 released at 7218ecf46844f3d5ef545e3fb652f6441d1645f7 (ci run 49723782057 success, Release run 49723782244 success with build, verify, manifests and release jobs green). The rendered v0.5.1 manifests were copied back to scripts/distribution and .github from the release assets. Local gates: census:check current, lint 0 errors, verify 10/10, test:coverage 92.18% branches (14859/16118), node scripts/ci/run-tests/index.mjs all 3851 tests / 3847 pass / 4 skipped. Group D not started.
   - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
