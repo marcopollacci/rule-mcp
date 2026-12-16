@@ -108,7 +108,7 @@ No Copilot compatibility box is checked by this documentation change.
 
 ## WS7 Release the sidecar group
 
-- [ ] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group D (intercom sidecar evidence). Record the tag, release commit and CI run ids, and stop before the next group.
+- [x] WS7-T1 Run `pnpm release --dry-run`, then `pnpm release` for group D (intercom sidecar evidence). Record the tag, release commit and CI run ids, and stop before the next group. DONE 2026-12-16: dry-run chose 0.6.0; v0.6.0 released at 0760d845a19503470e025210a4eb2a3afa0a73a5 (ci run 49806195328 success, Release run 49806195933 success). Local gates: pnpm census:check current, pnpm lint 0 errors, pnpm verify 10/10, node scripts/ci/run-tests/index.mjs all 3852 tests / 3848 pass / 4 skipped. Group E not started.
   - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
