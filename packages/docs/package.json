@@ -1,6 +1,6 @@
 {
   "name": "rule-mcp-docs",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Static site builder over rule-mcp docs/ markdown",

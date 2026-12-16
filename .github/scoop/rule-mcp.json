@@ -1,12 +1,12 @@
 {
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "MCP server for the rule-mcp-* skill ecosystem",
   "homepage": "https://github.com/pixu1980/rule-mcp",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/pixu1980/rule-mcp/releases/download/v0.3.2/rule-mcp-0.3.2.tgz",
-      "hash": "1a386295a3fe7b84eb54f87b98c1f7f6e952252b7a5d6e1d4c85b1bbb2e3b0a5"
+      "url": "https://github.com/pixu1980/rule-mcp/releases/download/v0.4.0/rule-mcp-0.4.0.tgz",
+      "hash": "dcf785c2cae89a05abe9affd0105decbfa04d911516c3f64422b7d511ecf23c9"
     }
   },
   "bin": [["bin/rule-mcp.js", "rule-mcp"]],
