@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { canonicalizeQuery } from "../../text/_canonical-query.js";
 import { NON_CACHEABLE, NORMALIZABLE } from "./_state.js";
 import { namespace, normalizedTierEnabled } from "./_config.js";
+import { projectFacts } from "./_project-facts.js";
 import { compressionLevel } from "../../text/_level.js";
 import { policyFingerprint } from "../../adr-policy/index.js";
 
@@ -40,7 +41,7 @@ export function cacheKey(toolName, args) {
     return null;
   }
 
-  const payload = `${namespace()}\0${compressionLevel()}\0${toolName}\0${stableStringify(args ?? {})}`;
+  const payload = `${namespace()}\0${compressionLevel()}\0${toolName}\0${stableStringify(args ?? {})}${projectFacts(toolName, args)}`;
 
   return createHash("sha256").update(payload).digest("hex");
 }

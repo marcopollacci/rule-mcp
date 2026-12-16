@@ -4,6 +4,7 @@ export const jsNodeProtocol = {
   id: "js-node-protocol",
   label: "node: protocol for Node builtins",
   description: "Node builtin imports must use the explicit node: prefix (import fs from 'node:fs'). The bare form can be shadowed by a same-named npm package.",
+  since: { node: 16 },
   check: (code, { helpers: { countedVerdict } }) => {
     const builtins = [
       "fs",

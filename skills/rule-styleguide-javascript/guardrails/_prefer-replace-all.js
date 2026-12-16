@@ -4,6 +4,7 @@ export const jsPreferReplaceAll = {
   id: "js-prefer-replace-all",
   label: "replaceAll over replace with /g regex",
   description: "str.replace(/x/g, y) with a global regex literal should be str.replaceAll('x', y).",
+  since: { node: 15 },
   check: (code, { helpers: { countedVerdict } }) => {
     const violations = code.match(/\.replace\s*\(\s*\/[^/]*\/g\s*[,)]/g) || [];
 

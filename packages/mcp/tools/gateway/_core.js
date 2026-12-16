@@ -96,6 +96,7 @@ export async function computeGatewayCore(arguments_, fileSet) {
   if (fileSet || code) {
     const skillName = primarySkill || "rule-ui-design-system";
     const { checkCodeGuarded } = await import("../../core/guardrails/index.js");
+    const { projectVersions } = await import("../../core/detector/_versions.js");
     const checkContext = {
       framework: framework || "vanilla",
       isComponent: false,
@@ -105,7 +106,11 @@ export async function computeGatewayCore(arguments_, fileSet) {
     const checks = await Promise.all(
       units.map(async (unit) => ({
         label: unit.label,
-        result: await checkCodeGuarded(skillName, unit.code, { ...checkContext, fileName: unit.label }),
+        result: await checkCodeGuarded(skillName, unit.code, {
+          ...checkContext,
+          fileName: unit.label,
+          versions: projectVersions({ projectDir: path, fileName: fileSet ? unit.label : undefined }),
+        }),
       })),
     );
 

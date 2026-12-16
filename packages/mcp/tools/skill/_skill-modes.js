@@ -1,6 +1,7 @@
 /** @module tools/skill/skill-modes - the per-skill tool's mode handlers */
 
 import { checkCodeGuarded } from "../../core/guardrails/index.js";
+import { projectVersions } from "../../core/detector/_versions.js";
 import { extractScaffoldSection, extractSingleScaffoldFile } from "../../core/scaffold/_parser.js";
 
 /** mode=scaffold (rule-styleguide only): the scaffold section, or one file of it. */
@@ -29,6 +30,7 @@ export async function checkMode(skillName, arguments_) {
     framework: arguments_.framework,
     mode: arguments_.mode,
     allowedDependencies: arguments_.allowedDependencies,
+    versions: projectVersions({ fileName: arguments_.fileName }),
   });
   const lines = [
     "# Guardrail check: " + skillName,

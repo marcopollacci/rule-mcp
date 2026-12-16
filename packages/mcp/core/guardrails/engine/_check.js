@@ -1,5 +1,6 @@
 /** @module core/guardrails/engine/check - run every applicable rule over one body of code */
 
+import { belowSince } from "./_since.js";
 import { jsSkipResult } from "rule-mcp-shared";
 import { getGuardrails } from "./_registry.js";
 import { GUARDRAIL_HELPERS } from "../_helpers.js";
@@ -90,7 +91,8 @@ export function checkCode(skillName, code, context = {}) {
       }
     }
 
-    const result = g.check(code, withHelpers);
+    const outdated = belowSince(g.since, context?.versions);
+    const result = outdated ? { pass: true, note: outdated } : g.check(code, withHelpers);
 
     return {
       id: g.id,

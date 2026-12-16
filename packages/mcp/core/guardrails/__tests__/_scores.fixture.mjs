@@ -74,6 +74,8 @@ function fired(entry) {
     // The scaffold rules load only for the styleguide skill in scaffold mode,
     // so an entry that targets one says so.
     mode: entry.mode,
+    // The majors the project runs on, for a rule that declares `since`.
+    versions: entry.versions,
   });
 
   return report.failed.some((failure) => failure.id === entry.rule);

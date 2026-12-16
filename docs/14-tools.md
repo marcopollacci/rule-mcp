@@ -72,7 +72,7 @@ Verify code with deterministic guardrail checks, like lint pass, for any rule-mc
 | `isComponent`         | boolean         | no       | -       | Whether this is a component file                                                                                                     |
 | `mode`                | string          | no       | -       | Check mode: 'scaffold' for project config files, 'project' for the graph guardrails, 'semantic' for the advisory decision-model rule |
 | `allowedDependencies` | array of string | no       | -       | Manifest-derived package names allowed in imports                                                                                    |
-| `projectDir`          | string          | no       | -       | Project root for mode=project (default: cwd)                                                                                         |
+| `projectDir`          | string          | no       | -       | Project root for mode=project, and where the runtime versions are read (default: cwd)                                                |
 | `diagnostics`         | boolean         | no       | -       | Run the optional type-checker check in mode=project                                                                                  |
 
 ### rule_tool_detect

@@ -11,6 +11,7 @@
 import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 
+import { projectVersions } from "../../core/detector/_versions.js";
 import { checkCode } from "../../core/guardrails/engine/index.js";
 import { CHECKABLE, skillForPath } from "./_decide.js";
 
@@ -78,7 +79,7 @@ export async function writeGuardrailReport(input = {}) {
       return NOTHING;
     }
 
-    result = checkCode(skillForPath(path), file, { fileName: path, filePath: path });
+    result = checkCode(skillForPath(path), file, { fileName: path, filePath: path, versions: projectVersions({ fileName: path }) });
   } catch {
     return NOTHING;
   }

@@ -69,4 +69,9 @@ export const ANGULAR_CORPUS = [
     ["a custom structural directive", '<p *hasRole="role()">x</p>'],
     ["a comment that names the directive", "/** Replaces *ngIf in the old card. */\nexport class Card {}", COMPONENT],
   ]),
+  ...entries("angular-no-legacy-control-flow", "bad", [["v17 is the first version with a replacement", '<p *ngIf="open()">x</p>']]).map((entry) => ({
+    ...entry,
+    versions: { angular: 17 },
+  })),
+  ...entries("angular-no-legacy-control-flow", "good", [["v16 has no built-in control flow", '<p *ngIf="open">x</p>']]).map((entry) => ({ ...entry, versions: { angular: 16 } })),
 ];

@@ -3,6 +3,7 @@
 import { z } from "zod/v4";
 import { registerTool, readSkill, getSkillNames } from "../router/index.js";
 import { checkCodeGuarded, checkProjectGuarded, checkSemantic } from "../../core/guardrails/index.js";
+import { projectVersions } from "../../core/detector/_versions.js";
 import { renderProject } from "./_project-report.js";
 import { renderSemantic } from "./_semantic-report.js";
 
@@ -16,7 +17,7 @@ export function registerCheckTool() {
     isComponent: z.boolean().optional().describe("Whether this is a component file"),
     mode: z.string().optional().describe("Check mode: 'scaffold' for project config files, 'project' for the graph guardrails, 'semantic' for the advisory decision-model rule"),
     allowedDependencies: z.array(z.string()).optional().describe("Manifest-derived package names allowed in imports"),
-    projectDir: z.string().optional().describe("Project root for mode=project (default: cwd)"),
+    projectDir: z.string().optional().describe("Project root for mode=project, and where the runtime versions are read (default: cwd)"),
     diagnostics: z.boolean().optional().describe("Run the optional type-checker check in mode=project"),
   });
   registerTool({
@@ -62,6 +63,7 @@ export function registerCheckTool() {
         mode,
         previousPassed: [],
         allowedDependencies,
+        versions: projectVersions({ projectDir, fileName }),
       });
       const lines = ["# Guardrail check: " + skill, ""];
       // Summary line

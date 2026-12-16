@@ -330,7 +330,7 @@ export { TodoItem } from "./_TodoItem.component";
 - [ ] **guardrail-data-part**: Child elements use data-part="role" instead of class names.
 - [ ] **angular-no-ngclass**: No `class`, `[class]`, `[class.x]`, `ngClass` or host class binding. State goes in `[attr.data-*]`.
 - [ ] **angular-no-style-binding**: No `[style]`, `[style.x]`, `ngStyle` or host style binding. Only a custom property binding (`[style.--x]`) passes.
-- [ ] **angular-no-legacy-control-flow**: `@if` / `@for` / `@switch`, never `*ngIf` / `*ngFor` / `ngSwitch` (v17+).
+- [ ] **angular-no-legacy-control-flow**: `@if` / `@for` / `@switch`, never `*ngIf` / `*ngFor` / `ngSwitch`. Skipped when `package.json` puts the project below v17.
 - [ ] **guardrail-no-framework-css**: No CSS-in-JS, no CSS Modules, no Tailwind. Pure external CSS only.
 - [ ] **guardrail-angular-specific**: Follows Angular rule-frontend-angular conventions. Use `styleUrl`, standalone components without NgModules, signals for state management.
 - [ ] **guardrail-jsdoc-required**: Every JS/TS file MUST have complete JSDoc on all exported symbols (see rule-styleguide -> comments.md).

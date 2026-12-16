@@ -57,6 +57,7 @@ The result includes `myco-no-todo` and the baseline rules.
 
 - A custom skill makes a tool only if the frontmatter has `exposeTool: true`. Without it, search, check, and the gateway still read the skill.
 - The `guardrails` list in the frontmatter must match the exports of `guardrails/index.js`. The server reports a difference by name.
+- A rule can have `since`, for example `since: { node: 15 }`. The check skips that rule when the project states a lower major version. The names are `angular`, `node`, and `typescript`.
 - A skill with a name from the catalog replaces that skill.
 - The server runs the code in `guardrails/`. Add only code that you trust.
 - If a rule folder throws an error, the server reports it and continues.
