@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: retire the group A and dependency sweep plans (`395d5e6`)
 - **plans**: record the group A release (`0243c16`)
 
 ## [0.3.2]
