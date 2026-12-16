@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.6.0.schema.json
 # Hash refreshed per release from the tarball the release workflow attaches.
 PackageIdentifier: pixu1980.rule-mcp
-PackageVersion: "0.4.0"
+PackageVersion: "0.5.0"
 PackageLocale: en-US
 Publisher: pixu1980
 PublisherUrl: https://github.com/pixu1980
@@ -15,8 +15,8 @@ Moniker: rule-mcp
 Installers:
   - Architecture: x64
     InstallerType: portable
-    InstallerUrl: https://github.com/pixu1980/rule-mcp/releases/download/v0.4.0/rule-mcp-0.4.0.tgz
-    InstallerSha256: 3241a7b3ef60df296cb552651c3d7885ae1af0a963ff688c5d943d762601c230
+    InstallerUrl: https://github.com/pixu1980/rule-mcp/releases/download/v0.5.0/rule-mcp-0.5.0.tgz
+    InstallerSha256: d10a142718c5cbf19bb3fece1b2209807908fac26f85d3b7aecae5a6cd2bbce0
     Commands:
       - rule-mcp
 ManifestType: singleton

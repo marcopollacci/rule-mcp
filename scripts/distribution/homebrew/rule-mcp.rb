@@ -1,10 +1,10 @@
 class RuleMcp < Formula
   desc "MCP server for the rule-mcp-* skill ecosystem"
   homepage "https://github.com/pixu1980/rule-mcp"
-  url "https://github.com/pixu1980/rule-mcp/releases/download/v0.4.0/rule-mcp-0.4.0.tgz"
-  sha256 "3241a7b3ef60df296cb552651c3d7885ae1af0a963ff688c5d943d762601c230"
+  url "https://github.com/pixu1980/rule-mcp/releases/download/v0.5.0/rule-mcp-0.5.0.tgz"
+  sha256 "d10a142718c5cbf19bb3fece1b2209807908fac26f85d3b7aecae5a6cd2bbce0"
   license "MIT"
-  version "0.4.0"
+  version "0.5.0"
 
   depends_on "node@24"
   depends_on "pnpm"
