@@ -186,11 +186,130 @@ export class TodoList {
   (`AsyncPipe`, `DatePipe`, ...). Never `CommonModule`.
 - **Derived state**: `computed()`; `linkedSignal()` (v19+) when derived state must
   also be writable. Never `mutate()` on a signal: use `set()` / `update()`.
-- **Async data**: `resource()` / `httpResource()` (v19+/v20+) for signal-based
-  loading; RxJS only for real stream composition.
+- **Async data**: `resource()` (v19+) / `httpResource()` (v19.2+) for signal-based
+  loading, experimental until v22 (stable); RxJS only for real stream composition.
+  See [Loading data](#loading-data).
 - **Images**: `NgOptimizedImage` (`ngSrc`) for static images; it does not apply to
   inline base64.
-- **Services**: `providedIn: "root"` for singletons (`@Service` on v22+).
+- **Services**: `@Service()` on v22+ for singletons, it is provided automatically;
+  `@Injectable({ providedIn: "root" })` before.
+- **Animations**: `animate.enter` / `animate.leave` (v20.2+), never the deprecated
+  `@angular/animations`. See [Enter and leave animations](#enter-and-leave-animations).
+
+## Loading data
+
+`httpResource()` refetches when a signal it reads changes and cancels the stale
+request. Use it for reads only; send writes through `HttpClient`. Up to v20 also
+register `provideHttpClient()`.
+
+```typescript
+import { Component, input } from "@angular/core";
+import { httpResource } from "@angular/common/http";
+
+interface User {
+  id: string;
+  name: string;
+}
+
+/** Profile that reloads whenever its `userId` input changes. */
+@Component({
+  selector: "user-profile",
+  template: `
+    @if (user.isLoading()) {
+      <p data-part="loading" role="status">Loading...</p>
+    } @else if (user.error()) {
+      <p data-part="error" role="alert">Could not load the user.</p>
+      <button type="button" data-part="retry" (click)="user.reload()">Retry</button>
+    } @else if (user.hasValue()) {
+      <h2 data-part="name">{{ user.value().name }}</h2>
+    }
+  `,
+})
+export class UserProfile {
+  readonly userId = input.required<string>();
+  protected readonly user = httpResource<User>(() => "/api/users/" + encodeURIComponent(this.userId()));
+}
+```
+
+Read `value()` only behind `hasValue()`: it throws while the resource is in error.
+
+## Enter and leave animations
+
+`animate.enter` / `animate.leave` usually take a CSS class name, which Core Rule 1
+forbids. Animate an entrance from the sheet with `@starting-style` on the
+`[data-part]` selector. For an exit use the event form, which takes a function:
+Angular keeps the element in the DOM until `animationComplete()` runs.
+
+```typescript
+import { Component, signal } from "@angular/core";
+import type { AnimationCallbackEvent } from "@angular/core";
+
+/** Panel that fades out before Angular removes it from the DOM. */
+@Component({
+  selector: "fade-panel",
+  template: `
+    <button type="button" data-part="toggle" [attr.aria-expanded]="open()" (click)="open.set(!open())">Details</button>
+    @if (open()) {
+      <section data-part="panel" (animate.leave)="fadeOut($event)">Content</section>
+    }
+  `,
+})
+export class FadePanel {
+  protected readonly open = signal(false);
+
+  protected fadeOut(event: AnimationCallbackEvent): void {
+    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200;
+
+    event.target.animate({ opacity: [1, 0] }, { duration }).finished.finally(() => event.animationComplete());
+  }
+}
+```
+
+## Testing
+
+- Set inputs with `fixture.componentRef.setInput()`, then `await fixture.whenStable()`.
+  Avoid `fixture.detectChanges()`: it hides a missing signal notification that a
+  zoneless app would show as a stale view.
+- `fakeAsync()` and `tick()` need `zone.js`: use the fake timers of the test runner.
+- Query by `[data-part]` and `[data-*]`, the same contract the stylesheet uses.
+- On v20 add `provideZonelessChangeDetection()` to the testing providers when the app is zoneless.
+- HTTP: `provideHttpClientTesting()` and `HttpTestingController`.
+
+```typescript
+// components/TodoItem/__tests__/_TodoItem.component.spec.ts
+import { TestBed } from "@angular/core/testing";
+
+import { TodoItem } from "../index";
+
+describe("TodoItem", () => {
+  it("marks a completed todo and reports its deletion", async () => {
+    const fixture = TestBed.createComponent(TodoItem);
+    const host: HTMLElement = fixture.nativeElement;
+    const deleted: string[] = [];
+
+    fixture.componentInstance.delete.subscribe((id) => deleted.push(id));
+    fixture.componentRef.setInput("todo", { id: "1", title: "Buy milk", completed: false });
+    await fixture.whenStable();
+    expect(host.querySelector('[data-state-completed="done"]')).toBeNull();
+
+    fixture.componentRef.setInput("todo", { id: "1", title: "Buy milk", completed: true });
+    await fixture.whenStable();
+    expect(host.querySelector('[data-state-completed="done"]')).not.toBeNull();
+
+    host.querySelector<HTMLButtonElement>('[data-part="delete"]')!.click();
+    expect(deleted).toEqual(["1"]);
+  });
+});
+```
+
+## Server rendering and hydration
+
+- `provideClientHydration()` in the application providers. On v22+ it includes
+  incremental hydration: `withIncrementalHydration()` is deprecated there and needed
+  on v19-v21. `withNoIncrementalHydration()` opts out.
+- Hydrate a heavy block on demand: `@defer (on viewport; hydrate on viewport)`.
+- Server and client must render the same DOM. Read `window`, `document` or
+  `localStorage` only inside `afterNextRender()` or an event handler.
 
 ## Barrel Pattern
 
@@ -417,6 +536,19 @@ export const routes: Routes = [
 ];
 ```
 
+On v22+, `injectAsync()` does the same for a heavy service that only one action needs.
+The service must be provided automatically (`@Service()` or `providedIn: "root"`).
+
+```typescript
+private readonly exporter = injectAsync(() => import("../../services/_export.service").then((m) => m.ExportService));
+
+async exportReport(): Promise<void> {
+  const exporter = await this.exporter();
+
+  exporter.run();
+}
+```
+
 Rule: _Every route is lazy. `loadComponent` / `loadChildren` by default._
 
 #### 8. One responsibility = one reason to change
@@ -540,6 +672,117 @@ Rule: _If you reach for `ngDoCheck`, you are fighting the framework. Use signals
 
 Check the exact Signal Forms API for the project version with
 `search_documentation` before writing it.
+
+### Signal Forms example (v22+)
+
+`FormRoot` sets `novalidate`, handles the submit event and runs `submission.action`
+only when no validator fails. It does not set any ARIA attribute: bind
+`aria-invalid` and `aria-describedby` yourself.
+
+```typescript
+import { Component, inject, Service, signal } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { firstValueFrom } from "rxjs";
+import { email, form, FormField, FormRoot, required } from "@angular/forms/signals";
+
+/** The fields a visitor fills in to sign up. */
+export interface SignUp {
+  email: string;
+  name: string;
+}
+
+/** Sends a sign-up to the backend. */
+@Service()
+export class SignUpService {
+  private readonly http = inject(HttpClient);
+
+  send(value: SignUp): Promise<void> {
+    return firstValueFrom(this.http.post<void>("/api/sign-up", value));
+  }
+}
+
+/** Sign-up form built on Signal Forms, with field-level and server errors. */
+@Component({
+  selector: "sign-up",
+  imports: [FormField, FormRoot],
+  template: `
+    <form data-part="form" [formRoot]="signUp">
+      <label data-part="field">
+        <span data-part="label">Email</span>
+        <input
+          data-part="input"
+          type="email"
+          autocomplete="email"
+          [formField]="signUp.email"
+          [attr.aria-invalid]="showErrors(signUp.email())"
+          [attr.aria-describedby]="showErrors(signUp.email()) ? 'email-error' : null"
+        />
+      </label>
+      @if (showErrors(signUp.email())) {
+        <p data-part="error" id="email-error">{{ signUp.email().errors()[0].message }}</p>
+      }
+
+      <label data-part="field">
+        <span data-part="label">Name</span>
+        <input
+          data-part="input"
+          autocomplete="name"
+          [formField]="signUp.name"
+          [attr.aria-invalid]="showErrors(signUp.name())"
+          [attr.aria-describedby]="showErrors(signUp.name()) ? 'name-error' : null"
+        />
+      </label>
+      @if (showErrors(signUp.name())) {
+        <p data-part="error" id="name-error">{{ signUp.name().errors()[0].message }}</p>
+      }
+
+      @if (failed()) {
+        <p data-part="error" role="alert">Sign-up failed. Try again.</p>
+      }
+      <button type="submit" data-part="submit" [disabled]="signUp().invalid() || signUp().submitting()">Sign up</button>
+    </form>
+  `,
+})
+export class SignUpForm {
+  private readonly service = inject(SignUpService);
+  private readonly model = signal<SignUp>({ email: "", name: "" });
+
+  protected readonly failed = signal(false);
+  protected readonly signUp = form(
+    this.model,
+    (path) => {
+      required(path.email, { message: "Enter your email" });
+      email(path.email, { message: "Enter a valid email" });
+      required(path.name, { message: "Enter your name" });
+    },
+    {
+      submission: {
+        action: async (field) => {
+          this.failed.set(false);
+
+          try {
+            await this.service.send(field().value());
+          } catch {
+            this.failed.set(true);
+          }
+
+          return undefined;
+        },
+      },
+    },
+  );
+
+  protected showErrors(field: { touched(): boolean; invalid(): boolean }): boolean {
+    return field.touched() && field.invalid();
+  }
+}
+```
+
+Return an error from `action` only when a field value caused it, with `fieldTree`
+pointing at that field (`{ fieldTree: field.email, kind: "server", message: "Already registered" }`).
+That error stays, and keeps the form invalid, until the value changes. A failed
+request is not a wrong value: keep it in its own signal, as above, or the visitor
+cannot retry.
 
 ### Typed Reactive Forms example
 
