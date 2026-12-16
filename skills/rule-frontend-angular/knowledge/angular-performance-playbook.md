@@ -48,7 +48,8 @@ Key levers:
 | Derived values        | `computed()`                                      |
 | Side effects          | `effect()`                                        |
 | Complex async streams | RxJS (`Subject`, `mergeMap`, etc.)                |
-| HTTP requests         | RxJS (`HttpClient`)                               |
+| HTTP reads            | `httpResource()` (stable from v22)                |
+| HTTP writes           | `HttpClient`                                      |
 | Forms                 | Signal Forms (v22+) / typed `ReactiveFormsModule` |
 
 ### Signal service pattern
@@ -184,11 +185,15 @@ export const routes: Routes = [
 
 ```typescript
 // Service: data + state
-@Injectable()
+@Injectable({ providedIn: "root" }) // `@Service()` on v22+
 export class UserDataService {
-  private user = signal<User | null>(null);
-  private loading = signal(false);
-  private error = signal<string | null>(null);
+  private readonly userState = signal<User | null>(null);
+  private readonly loadingState = signal(false);
+  private readonly errorState = signal<string | null>(null);
+
+  readonly user = this.userState.asReadonly();
+  readonly loading = this.loadingState.asReadonly();
+  readonly error = this.errorState.asReadonly();
 
   loadUser(id: string) { /* fetch + update signals */ }
 }
@@ -196,8 +201,8 @@ export class UserDataService {
 // Component: view only
 @Component({...})
 export class UserProfile {
-  private userService = inject(UserDataService);
-  readonly user = this.userService.user.asReadonly();
+  private readonly userService = inject(UserDataService);
+  readonly user = this.userService.user;
 }
 ```
 

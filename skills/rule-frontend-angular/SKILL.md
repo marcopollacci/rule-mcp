@@ -423,11 +423,15 @@ Split when data fetching, state transitions, formatting, and UI layout change fo
 ```typescript
 // ✅ Service handles data
 /** Owns the current user and its loading and error state. */
-@Injectable({ providedIn: "root" })
+@Injectable({ providedIn: "root" }) // `@Service()` on v22+
 export class UserService {
-  readonly user = signal<User | null>(null);
-  readonly isLoading = signal(false);
-  readonly error = signal<string | null>(null);
+  private readonly userState = signal<User | null>(null);
+  private readonly loadingState = signal(false);
+  private readonly errorState = signal<string | null>(null);
+
+  readonly user = this.userState.asReadonly();
+  readonly isLoading = this.loadingState.asReadonly();
+  readonly error = this.errorState.asReadonly();
 
   /**
    * Fetch one user and publish it through the signals above.
@@ -435,7 +439,7 @@ export class UserService {
    * @param id - the user id
    */
   loadUser(id: string) {
-    // fetch, then set user / isLoading / error
+    // fetch, then set userState / loadingState / errorState
   }
 }
 
@@ -443,10 +447,10 @@ export class UserService {
 /** Renders the user that UserService owns; holds no state of its own. */
 @Component({ ... })
 export class UserProfile {
-  private userService = inject(UserService);
-  readonly user = this.userService.user.asReadonly();
-  readonly isLoading = this.userService.isLoading.asReadonly();
-  readonly error = this.userService.error.asReadonly();
+  private readonly userService = inject(UserService);
+  readonly user = this.userService.user;
+  readonly isLoading = this.userService.isLoading;
+  readonly error = this.userService.error;
 }
 ```
 
@@ -504,7 +508,6 @@ Rule: _If you reach for `ngDoCheck`, you are fighting the framework. Use signals
 
 | Resource               | Path                                             |
 | ---------------------- | ------------------------------------------------ |
-| 10 detailed examples   | `examples/performance/01-*.md` ... `10-*.md`     |
 | PR review checklist    | `checklists/angular-performance-pr-checklist.md` |
 | Decision matrix        | `checklists/decision-matrix.md`                  |
 | System prompt          | `prompts/portable-system-prompt.md`              |
@@ -547,19 +550,33 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
   imports: [ReactiveFormsModule],
   template: `
     <form data-part="form" [formGroup]="form" (ngSubmit)="onSubmit()">
-      <label data-part="field">
-        <span data-part="label">Email</span>
-        <input data-part="input" formControlName="email" type="email" />
-        @if (form.controls.email.invalid && form.controls.email.touched) {
-          <span data-part="error">{{ getError("email") }}</span>
+      @for (field of fields; track field.name) {
+        <label data-part="field">
+          <span data-part="label">{{ field.label }}</span>
+          <input
+            data-part="input"
+            [type]="field.type"
+            [autocomplete]="field.name"
+            [formControlName]="field.name"
+            [attr.aria-invalid]="getError(field.name) !== ''"
+            [attr.aria-describedby]="getError(field.name) ? field.name + '-error' : null"
+          />
+        </label>
+        @if (getError(field.name); as error) {
+          <p data-part="error" [id]="field.name + '-error'">{{ error }}</p>
         }
-      </label>
-      <button data-part="submit" [disabled]="form.invalid || submitting()">Save</button>
+      }
+      <button type="submit" data-part="submit" [disabled]="form.invalid || submitting()">Save</button>
     </form>
   `,
 })
 export class MyFormComponent {
   private readonly fb = inject(FormBuilder);
+
+  protected readonly fields = [
+    { name: "email", label: "Email", type: "email" },
+    { name: "name", label: "Name", type: "text" },
+  ] as const;
 
   readonly submitting = signal(false);
   readonly form = this.fb.nonNullable.group({
@@ -570,6 +587,10 @@ export class MyFormComponent {
   getError(controlName: "email" | "name"): string {
     const control = this.form.controls[controlName];
 
+    if (!control.touched || control.valid) {
+      return "";
+    }
+
     if (control.hasError("required")) {
       return "This field is required";
     }
@@ -578,7 +599,7 @@ export class MyFormComponent {
       return "Invalid email";
     }
 
-    return "";
+    return "Use 2 to 255 characters";
   }
 
   onSubmit(): void {
@@ -595,7 +616,8 @@ export class MyFormComponent {
 
 - [ ] Signal Forms on v22+, typed Reactive Forms otherwise (never template-driven)
 - [ ] Validators applied at `FormGroup`/`FormControl` level
-- [ ] Field-level errors rendered after touch
+- [ ] Field-level errors rendered after touch, linked with `aria-describedby`, and the field marked `aria-invalid`
+- [ ] Every required control has a field in the template, or the form can never become valid
 - [ ] Submit button disabled when invalid or submitting
 
 ---
