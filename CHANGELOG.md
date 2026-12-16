@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **intercom**: finish the channel evidence sweep and sidecar contract (`dbf9848`)
+
 ### Documentation
 
 - **plans**: record group C release and pin manifests (`852b6e3`)
