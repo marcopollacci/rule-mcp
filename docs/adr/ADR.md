@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md)                         | Intercom adapter evidence stops at the owner action and stale Stop records expire                                    | 2026-12-16 | accepted   | intercom, adapters, evidence, decision                                              |
 | [278](278-the-intercom-channel-table-is-a-citation-table.md)                                                            | The intercom channel table is a citation table                                                                       | 2026-12-16 | accepted   | intercom, sidecar, channels, citations, docs                                        |
 | [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md)                           | Every distribution channel requires Node 24 and refuses older with one sentence                                      | 2026-12-16 | accepted   | distribution, node, runtime, packaging                                              |
 | [276](276-distribution-channels-are-the-homebrew-formula-the-linux-tarball-and-the-windows-manifests.md)                | Distribution channels are the Homebrew formula, the Linux tarball and the Windows manifests                          | 2026-12-16 | accepted   | distribution, homebrew, winget, scoop, packaging                                    |
@@ -294,6 +295,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md)                         | The agent records the findings and the refusals instead of inventing live evidence.                                                                                                                                             | The code, tests and docs state the real evidence.                                                                                                                                                                               |
 | [278](278-the-intercom-channel-table-is-a-citation-table.md)                                                            | The channel table is a citation table, not a compatibility claim.                                                                                                                                                               | `LOOKED_AT` has no `unreachable` or `not searched` rows.                                                                                                                                                                        |
 | [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md)                           | Every distribution channel names Node 24.0.0 as its runtime dependency and refuses to start below it with one sentence: `rule-mcp needs Node 24.0.0 or newer; this is <version>.` The CLI entry point runs the same check as... | The CLI exits 1 with the readable sentence before loading the server.                                                                                                                                                           |
 | [276](276-distribution-channels-are-the-homebrew-formula-the-linux-tarball-and-the-windows-manifests.md)                | In scope, all free and built from the source tarball:.                                                                                                                                                                          | Each OS gets one documented command and one removal command in `docs/04-install.md`. The release workflow renders the manifests after the tarball exists, so a stale version or hash fails the run.                             |
@@ -1260,6 +1262,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [084](084-surface-selection-amends-the-install-stack-freeze-with-an-additive-loader-filter.md) Surface selection amends the install stack freeze with an additive loader filter
 - [083](083-install-uninstall-rework-keeps-current-stack-steps-and-contents-only.md) Install/uninstall rework keeps current stack, steps and contents only
 
+### intercom
+
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
+- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
+- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
+- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
+- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
+- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
+
 ### styleguide
 
 - [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
@@ -1278,15 +1290,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### intercom
-
-- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
-- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
-- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
-- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
-- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
-- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
 
 ### tool
 

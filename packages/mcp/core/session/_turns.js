@@ -9,11 +9,11 @@
  * ends one. The record is a file because the hook process and the server
  * process share a machine, not a memory.
  *
- * WS4-T1 is still open: no live session was run in this pass, so which events
- * fire when a cross-session message or an idle notice starts a turn is not yet
- * measured. Until it is, the rule is the conservative one: a `working` record
- * with no event for {@link STALE_AFTER_MS} reads `unknown`, never `idle`,
- * because nothing proved the turn ended.
+ * WS4-T1 is an owner action: the agent must not open two live Claude sessions.
+ * Until that spike measures whether an inbound message fires `UserPromptSubmit`,
+ * both a `working` record and a `Stop` record are bounded by
+ * {@link STALE_AFTER_MS}. A stale record reads `unknown`, never `idle`, because
+ * a message can start a turn without a tracked prompt event (ADR 279).
  *
  * A session killed without `SessionEnd` keeps its last state, which is why the
  * record stores `updatedAt` and why a reader reports the age.
@@ -49,7 +49,7 @@ export function turnState(record, now = Date.now()) {
 
   const age = Math.max(0, now - Number(record.updatedAt ?? 0));
 
-  if (record.state === "working" && age > STALE_AFTER_MS) {
+  if ((record.state === "working" || record.state === "idle") && age > STALE_AFTER_MS) {
     return { state: "unknown", age };
   }
 

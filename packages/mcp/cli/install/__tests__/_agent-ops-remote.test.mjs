@@ -16,6 +16,11 @@ test("stdio is supported everywhere, so it raises nothing", () => {
   assert.equal(checkRemoteSupport("not-an-agent", "stdio", true), null, "not even for a name nobody ships");
 });
 
+test("opencode stays out of the remote matrix without an /mcp test", () => {
+  assert.equal(remoteModeAgents.has("opencode"), false);
+  assert.ok(checkRemoteSupport("opencode", "daemon")?.error);
+});
+
 test("an agent that speaks a remote mode raises nothing either", () => {
   const [verified] = [...remoteModeAgents];
 

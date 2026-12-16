@@ -73,6 +73,14 @@ test("a working record with no event for too long reads unknown, with its age", 
   assert.ok(stale.age > STALE_AFTER_MS, "and the age is reported, so a screen can print it");
 });
 
+test("a stale Stop record reads unknown, and a fresh one still proves idle", () => {
+  recordTurn("stop", stop, at(0));
+  const record = readTurn(project, "sess-1");
+
+  assert.equal(turnState(record, 1_000_000 + STALE_AFTER_MS).state, "idle", "a fresh Stop record proves idle");
+  assert.equal(turnState(record, 1_000_000 + STALE_AFTER_MS + 1).state, "unknown", "a stale Stop record proves nothing; a message can start a turn without a hook event");
+});
+
 test("session end closes the record and drops that session's persona", () => {
   setSessionPersona("security", project, "sess-2");
   recordTurn("session-start", { session_id: "sess-2", cwd: project }, at(0));
