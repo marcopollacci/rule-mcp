@@ -6,7 +6,7 @@ tags:
   - "frontend"
   - "angular"
 frameworks: [angular]
-guardrails: [angular-no-ngclass]
+guardrails: [angular-no-ngclass, angular-no-style-binding, angular-no-legacy-control-flow]
 ---
 
 # rule-frontend-angular - Angular with rule-mcp Principles
@@ -209,6 +209,9 @@ export { TodoItem } from "./_TodoItem.component";
 - [ ] **guardrail-external-css**: CSS loaded as external file via Angular `styleUrl`. No fetch/adoptedStyleSheets needed.
 - [ ] **guardrail-barrel-file**: Component folder has index.ts barrel. Files: _PascalCase.ext.
 - [ ] **guardrail-data-part**: Child elements use data-part="role" instead of class names.
+- [ ] **angular-no-ngclass**: No `class`, `[class]`, `[class.x]`, `ngClass` or host class binding. State goes in `[attr.data-*]`.
+- [ ] **angular-no-style-binding**: No `[style]`, `[style.x]`, `ngStyle` or host style binding. Only a custom property binding (`[style.--x]`) passes.
+- [ ] **angular-no-legacy-control-flow**: `@if` / `@for` / `@switch`, never `*ngIf` / `*ngFor` / `ngSwitch` (v17+).
 - [ ] **guardrail-no-framework-css**: No CSS-in-JS, no CSS Modules, no Tailwind. Pure external CSS only.
 - [ ] **guardrail-angular-specific**: Follows Angular rule-frontend-angular conventions. Use `styleUrl`, standalone components without NgModules, signals for state management.
 - [ ] **guardrail-jsdoc-required**: Every JS/TS file MUST have complete JSDoc on all exported symbols (see rule-styleguide -> comments.md).
