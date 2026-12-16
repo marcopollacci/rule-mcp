@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **uninstall**: sweep every host's marked files and report leftovers (`e2b0de9`)
+
 ### Documentation
 
 - **plans**: retire the group A and dependency sweep plans (`395d5e6`)
