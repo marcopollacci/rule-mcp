@@ -47,3 +47,4 @@ export function hostRecord(id) {
 }
 
 export { catalogHosts, serverPaths, levelSupport, hostLabel } from "./_core.js";
+export { hookFilePath, ownedEntries, piAgentDir } from "./_owned.js";

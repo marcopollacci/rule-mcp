@@ -161,15 +161,15 @@ rule-mcp uninstall
 
 **Options**
 
-| Flag               | Default | Choices | Description                                        |
-| ------------------ | ------- | ------- | -------------------------------------------------- |
-| `--agent <name>`   | all     | -       | target agent, or 'all' for every configured agent  |
-| `--dry-run`        | -       | -       | preview without removing                           |
-| `--json`           | -       | -       | print machine-readable JSON instead of Terminal UI |
-| `--no-wizard`      | -       | -       | skip the full-screen wizard even on a terminal     |
-| `--no-interactive` | -       | -       | run the plan with defaults and no wizard           |
-| `--purge`          | -       | -       | also remove the runtime home and caches            |
-| `--keep-config`    | -       | -       | keep user configuration when purging               |
+| Flag               | Default | Choices | Description                                                                             |
+| ------------------ | ------- | ------- | --------------------------------------------------------------------------------------- |
+| `--agent <name>`   | all     | -       | target agent, or 'all' for every configured agent                                       |
+| `--dry-run`        | -       | -       | preview without removing                                                                |
+| `--json`           | -       | -       | print machine-readable JSON instead of Terminal UI                                      |
+| `--no-wizard`      | -       | -       | skip the full-screen wizard even on a terminal                                          |
+| `--no-interactive` | -       | -       | run the plan with defaults and no wizard                                                |
+| `--purge`          | -       | -       | also remove the runtime home, legacy config and compile cache; never an agent directory |
+| `--keep-config`    | -       | -       | keep user configuration when purging                                                    |
 
 ## rule-mcp setup
 
@@ -213,7 +213,7 @@ rule-mcp setup
 | `--commands-families <list>` | -       | -                             | comma-separated: areas, personas, tasks                                                                    |
 | `--commands-areas <list>`    | -       | -                             | comma-separated area names, e.g. frontend,data                                                             |
 | `--commands-skills <list>`   | -       | -                             | comma-separated skill names                                                                                |
-| `--purge`                    | -       | -                             | also remove the runtime home and caches (uninstall)                                                        |
+| `--purge`                    | -       | -                             | also remove the runtime home, legacy config and compile cache; never an agent directory (uninstall)        |
 | `--keep-config`              | -       | -                             | keep user configuration when purging                                                                       |
 | `--force`                    | -       | -                             | override existing configuration                                                                            |
 | `--dry-run`                  | -       | -                             | preview without writing                                                                                    |

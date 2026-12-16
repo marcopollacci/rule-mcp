@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md)                                                     | Purge stays state-only and uninstall sweeps the hosts                                                                | 2026-12-16 | accepted   | install, uninstall, cli, decision                                                   |
 | [273](273-close-out-plan-dependency-sweep-closeout.md)                                                                  | Close out plan _dependency-sweep-closeout                                                                            | 2026-12-16 | accepted   | docs, closeout, plan, ci, release                                                   |
 | [272](272-close-out-plan-github-backlog.md)                                                                             | Close out plan _github-backlog                                                                                       | 2026-12-16 | accepted   | docs, closeout, plan, ci, tokensave                                                 |
 | [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md)                  | TokenSave behavior is discovered per capability and request-time graph work stays async                              | 2026-12-15 | accepted   | tokensave, integration, ci                                                          |
@@ -289,6 +290,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md)                                                     | Keep `--purge` limited to rule-mcp state: the runtime home `~/.rule-mcp/`, the legacy configuration directory `~/.config/rule-mcp/` and the compiled-code cache `~/.cache/rule-mcp/compile-cache`. It never removes an agent... | `rule-mcp uninstall --purge` cannot leave a generated extension behind: the same run sweeps hosts before purging state.                                                                                                         |
 | [273](273-close-out-plan-dependency-sweep-closeout.md)                                                                  | Fold the record into this ADR and delete the source plan file.                                                                                                                                                                  | docs/plans/_dependency-sweep-closeout.md is gone from the tree and the plan-of-plans index carries no active row or open-step text for it.                                                                                      |
 | [272](272-close-out-plan-github-backlog.md)                                                                             | Fold the record into this ADR and delete the source plan file.                                                                                                                                                                  | docs/plans/_github-backlog.md is gone from the tree and the plan-of-plans index carries no active row or open-step text for it.                                                                                                 |
 | [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md)                  | Use the public CLI tool response as the per-capability contract.                                                                                                                                                                | Read fallbacks remain available when individual capabilities are missing.                                                                                                                                                       |
@@ -877,6 +879,30 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
 - [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
 
+### cli
+
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+- [266](266-guided-team-setup-shares-one-interview-across-cli-and-tool.md) Guided team setup shares one interview across CLI and tool
+- [262](262-the-installer-writes-no-commit-attribution-and-every-agent-keeps-its-own-default.md) The installer writes no commit attribution, and every agent keeps its own default
+- [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md) Signal a dev server only against a record it can prove
+- [250](250-ship-the-help-guard-only-to-hosts-that-cannot-answer-help-themselves.md) Ship the help guard only to hosts that cannot answer help themselves
+- [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
+- [228](228-the-launcher-owns-a-copy-outside-the-checkout.md) The launcher owns a copy outside the checkout
+- [180](180-hook-install-starts-the-guard-daemon-and-writers-use-send.md) Hook install starts the guard daemon and writers use --send
+- [179](179-guard-daemon-on-a-unix-socket-with-a-thin-send-client.md) Guard daemon on a Unix socket with a thin --send client
+- [178](178-guard-skips-core-tool-bootstrap-optional-persistent-loop.md) Guard skips core-tool bootstrap; optional persistent --loop
+- [177](177-baseline-the-cli-file-size-debt-in-the-ratchet.md) Baseline the CLI file-size debt in the ratchet
+- [100](100-the-handoff-family-gets-a-generated-index-and-the-root-handoff-summary-retires.md) The handoff family gets a generated index, and the root HANDOFF summary retires
+- [097](097-opencode-gets-a-dedicated-installer-writing-its-own-config-shape.md) opencode gets a dedicated installer writing its own config shape
+- [094](094-reinstall-is-one-shell-script-behind-three-entry-points.md) Reinstall is one shell script behind three entry points
+- [093](093-accept-a-comma-separated-agent-list-in-agent-commands.md) Accept a comma-separated agent list in agent-commands
+- [082](082-the-setup-wizard-is-the-installer-and-it-asks-which-commands-to-write.md) The setup wizard is the installer, and it asks which commands to write
+- [072](072-one-installer-a-node-wizard-with-shell-bootstraps.md) One installer, a Node wizard with shell bootstraps
+- [066](066-the-cli-entry-point-loads-no-command-handler-it-has-not-been-asked-for.md) The CLI entry point loads no command handler it has not been asked for
+- [053](053-one-global-shim-and-hermetic-pnpm-home-in-script-tests.md) One global shim, and hermetic PNPM_HOME in script tests
+- [038](038-installer-self-heals-global-shim-surfaces-failures-gates-tui-rendering.md) Installer self-heals its global shim, surfaces failures, and gates TUI rendering
+- [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
+
 ### routing
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -900,29 +926,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### cli
-
-- [266](266-guided-team-setup-shares-one-interview-across-cli-and-tool.md) Guided team setup shares one interview across CLI and tool
-- [262](262-the-installer-writes-no-commit-attribution-and-every-agent-keeps-its-own-default.md) The installer writes no commit attribution, and every agent keeps its own default
-- [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md) Signal a dev server only against a record it can prove
-- [250](250-ship-the-help-guard-only-to-hosts-that-cannot-answer-help-themselves.md) Ship the help guard only to hosts that cannot answer help themselves
-- [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
-- [228](228-the-launcher-owns-a-copy-outside-the-checkout.md) The launcher owns a copy outside the checkout
-- [180](180-hook-install-starts-the-guard-daemon-and-writers-use-send.md) Hook install starts the guard daemon and writers use --send
-- [179](179-guard-daemon-on-a-unix-socket-with-a-thin-send-client.md) Guard daemon on a Unix socket with a thin --send client
-- [178](178-guard-skips-core-tool-bootstrap-optional-persistent-loop.md) Guard skips core-tool bootstrap; optional persistent --loop
-- [177](177-baseline-the-cli-file-size-debt-in-the-ratchet.md) Baseline the CLI file-size debt in the ratchet
-- [100](100-the-handoff-family-gets-a-generated-index-and-the-root-handoff-summary-retires.md) The handoff family gets a generated index, and the root HANDOFF summary retires
-- [097](097-opencode-gets-a-dedicated-installer-writing-its-own-config-shape.md) opencode gets a dedicated installer writing its own config shape
-- [094](094-reinstall-is-one-shell-script-behind-three-entry-points.md) Reinstall is one shell script behind three entry points
-- [093](093-accept-a-comma-separated-agent-list-in-agent-commands.md) Accept a comma-separated agent list in agent-commands
-- [082](082-the-setup-wizard-is-the-installer-and-it-asks-which-commands-to-write.md) The setup wizard is the installer, and it asks which commands to write
-- [072](072-one-installer-a-node-wizard-with-shell-bootstraps.md) One installer, a Node wizard with shell bootstraps
-- [066](066-the-cli-entry-point-loads-no-command-handler-it-has-not-been-asked-for.md) The CLI entry point loads no command handler it has not been asked for
-- [053](053-one-global-shim-and-hermetic-pnpm-home-in-script-tests.md) One global shim, and hermetic PNPM_HOME in script tests
-- [038](038-installer-self-heals-global-shim-surfaces-failures-gates-tui-rendering.md) Installer self-heals its global shim, surfaces failures, and gates TUI rendering
-- [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
 
 ### commands
 
@@ -1234,6 +1237,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [174](174-integration-depth-is-the-second-install-axis-capped-by-a-measured-ceiling.md) Integration depth is the second install axis, capped by a measured ceiling
 - [173](173-one-host-record-answers-for-every-catalog-host.md) One host record answers for every catalog host
 
+### install
+
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+- [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
+- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
+- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
+- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
+- [084](084-surface-selection-amends-the-install-stack-freeze-with-an-additive-loader-filter.md) Surface selection amends the install stack freeze with an additive loader filter
+- [083](083-install-uninstall-rework-keeps-current-stack-steps-and-contents-only.md) Install/uninstall rework keeps current stack, steps and contents only
+
 ### styleguide
 
 - [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
@@ -1252,15 +1265,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### install
-
-- [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
-- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
-- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
-- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
-- [084](084-surface-selection-amends-the-install-stack-freeze-with-an-additive-loader-filter.md) Surface selection amends the install stack freeze with an additive loader filter
-- [083](083-install-uninstall-rework-keeps-current-stack-steps-and-contents-only.md) Install/uninstall rework keeps current stack, steps and contents only
 
 ### tool
 
@@ -1581,6 +1585,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
+
+### uninstall
+
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+- [224](224-project-membership-is-a-command-and-an-update-re-applies-what-it-moved.md) Project membership is a command, and an update re-applies what it moved
+- [222](222-uninstall-reclaims-the-configuration-it-wrote-after-asking.md) Uninstall reclaims the configuration it wrote, after asking
 
 ### update
 

@@ -57,19 +57,21 @@ The launcher copy lets the command work when the clone moves. `pnpm deploy` make
 
 Select the command by what you want to remove. "Yes" means that the command removes the item.
 
-| Item                    | `uninstall`  | `setup --uninstall` | `setup --uninstall --purge` |
-| ----------------------- | ------------ | ------------------- | --------------------------- |
-| MCP entry               | Yes          | Yes                 | Yes.                        |
-| Rules block and hooks   | Yes          | Yes                 | Yes.                        |
-| `install.json`          | Yes          | Yes                 | Yes.                        |
-| `config/env.json`       | Yes          | No                  | Yes.                        |
-| `/rule-*` command files | `/rule` only | Yes                 | Yes.                        |
-| Launcher copy and shim  | No           | Yes                 | Yes.                        |
-| `~/.rule-mcp/` data     | No           | No                  | Yes.                        |
+| Item                    | `uninstall` | `setup --uninstall` | `setup --uninstall --purge` |
+| ----------------------- | ----------- | ------------------- | --------------------------- |
+| MCP entry               | Yes         | Yes                 | Yes.                        |
+| Rules block and hooks   | Yes         | Yes                 | Yes.                        |
+| `install.json`          | Yes         | Yes                 | Yes.                        |
+| `config/env.json`       | Yes         | No                  | Yes.                        |
+| `/rule-*` command files | Yes         | Yes                 | Yes.                        |
+| Launcher copy and shim  | No          | Yes                 | Yes.                        |
+| `~/.rule-mcp/` data     | No          | No                  | Yes.                        |
 
 `--keep-config` keeps the two switches files. `--no-interactive` runs with the defaults and asks nothing. The uninstall does not touch the files of your project.
 
-Uninstall removes its own entries and does not delete agent files. For example, `~/.claude.json` stays, and it can be empty after the uninstall.
+Uninstall removes its own entries and does not delete agent files. For example, `~/.claude.json` stays, and it can be empty after the uninstall. It sweeps every host record's declared generated files, even when the host config no longer names the server. A file without the generated marker is left in place and named in the output.
+
+`--purge` removes three directories: the runtime home `~/.rule-mcp/`, the legacy configuration directory `~/.config/rule-mcp/` (switches and stored model keys), and the compiled-code cache `~/.cache/rule-mcp/compile-cache`. It never removes an agent directory: hosts are swept by the uninstall itself, and `--purge` stays limited to rule-mcp state. `--keep-config` keeps the two switches files while still taking the runtime home's projects, state and data.
 
 You can also use `./scripts/uninstall.sh`. The script calls `rule-mcp setup --uninstall`.
 

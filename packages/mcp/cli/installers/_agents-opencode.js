@@ -11,6 +11,8 @@
  */
 
 import { existsSync } from "node:fs";
+
+import { hasGeneratedMarker } from "../../core/agents/_generated.js";
 import { join } from "node:path";
 import { HOME, readText, removeFile, writeText } from "./_paths.js";
 import { commandConfig } from "./_env-command.js";
@@ -92,11 +94,13 @@ const uninstallOpencode = ({ dryRun }) => {
   const helpFile = join(dir, "plugins", "rule-mcp-help.js");
   const results = [writeText({ file, content: removeOpencode(readText(file), instructionsFile), dryRun })];
 
-  if (!dryRun) {
-    removeFile(helpFile);
-  }
+  if (existsSync(helpFile) && hasGeneratedMarker(readText(helpFile))) {
+    if (!dryRun) {
+      removeFile(helpFile);
+    }
 
-  results.push(helpFile);
+    results.push(helpFile);
+  }
 
   if (existsSync(instructionsFile)) {
     const stripped = removeInstruction(readText(instructionsFile));

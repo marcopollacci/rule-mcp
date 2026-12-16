@@ -1,28 +1,20 @@
 /** @module cli/install/hook-files - where a host's hook document is merged */
 
-import { join } from "node:path";
+import { existsSync } from "node:fs";
 
-import { HOME, atomicWrite, readText, removeFile } from "../installers/_paths.js";
+import { atomicWrite, readText, removeFile } from "../installers/_paths.js";
 import { parseJson, toJson } from "../installers/_writers-json.js";
 import { hookLauncher } from "../installers/_env-command.js";
 import { HOOK_MARKER } from "../../core/agents/_hook-commands.js";
 import { withHooks, withoutHooks } from "../../core/agents/_hooks.js";
 import { codexHooks, copilotHooks, cursorHooks, geminiHooks, kiroHooks } from "./_hook-writers.js";
+import { hookFilePath } from "../installers/hosts/_owned.js";
 
 export { hookLauncher } from "../installers/_env-command.js";
 
 /** The file a native host reads its hooks from, or null when it loads code. */
 export function hookFile(agent) {
-  const files = {
-    claude: join(HOME, ".claude", "settings.json"),
-    codex: join(HOME, ".codex", "hooks.json"),
-    cursor: join(HOME, ".cursor", "hooks.json"),
-    gemini: join(HOME, ".gemini", "settings.json"),
-    kiro: join(HOME, ".kiro", "hooks", "rule-mcp.json"),
-    copilot: join(HOME, ".copilot", "hooks", "rule-mcp.json"),
-  };
-
-  return files[agent] ?? null;
+  return hookFilePath(agent);
 }
 
 const isNested = (entry) => (entry?.hooks ?? []).some((hook) => typeof hook?.command === "string" && hook.command.includes(HOOK_MARKER));
@@ -182,7 +174,14 @@ export function installHookFile({ agent, entrypoint, dryRun = false }) {
 export function removeHookFile({ agent, dryRun = false }) {
   const file = hookFile(agent);
 
-  if (!file) {
+  if (!file || !existsSync(file)) {
+    return null;
+  }
+
+  const raw = readText(file);
+  const marked = raw.includes(HOOK_MARKER) || /"marker"\s*:\s*"rule-mcp"/u.test(raw);
+
+  if (!marked) {
     return null;
   }
 

@@ -1,10 +1,9 @@
 /**
  * @module cli/install/hook-writers-pi - the pi extension, as source text
- *
- * Split out of `_hook-writers-embed.js` so each host's emitted source keeps its
- * own file under the size cap.
+ * Split out of `_hook-writers-embed.js` to keep each host source under the cap.
  */
 
+import { generatedMarker } from "../../core/agents/_generated.js";
 import { normalized } from "./_hook-command.js";
 
 /**
@@ -32,7 +31,10 @@ export function piExtension(launcher) {
 
   // String.raw keeps the generated `\n\n` a two-character escape in the emitted
   // file, which is what the extension writes into a prompt.
-  return String.raw`import { spawnSync } from "node:child_process";
+  return String.raw`/**
+ * ${generatedMarker("pi")}
+ */
+import { spawnSync } from "node:child_process";
 
 const GUARD = ${JSON.stringify([command, ...args, "guard"])};
 

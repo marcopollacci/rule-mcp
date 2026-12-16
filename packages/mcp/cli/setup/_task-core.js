@@ -107,7 +107,7 @@ export const agentInstallTask = (agent, mode, force, hooks = true, commands = tr
 export const agentRemovalTask = (agent, { commands = false } = {}) => ({
   id: `agent:${agent}`,
   title: `Clean ${agent}`,
-  detail: commands ? "remove the mcp.json entry and the command files" : "remove the mcp.json entry only",
+  detail: commands ? "remove the mcp.json entry, generated files and command files" : "remove the mcp.json entry and generated files",
   run: ({ dryRun }) => {
     const result = uninstallFromAgent({ agent, dryRun, commands });
     const outcome = result.uninstalled[agent] ?? {};

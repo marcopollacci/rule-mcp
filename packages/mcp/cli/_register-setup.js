@@ -123,7 +123,7 @@ export function registerUninstallCommand(program) {
     .option("--json", "print machine-readable JSON instead of Terminal UI")
     .option("--no-wizard", "skip the full-screen wizard even on a terminal")
     .option("--no-interactive", "run the plan with defaults and no wizard")
-    .option("--purge", "also remove the runtime home and caches")
+    .option("--purge", "also remove the runtime home, legacy config and compile cache; never an agent directory")
     .option("--keep-config", "keep user configuration when purging")
     .allowExcessArguments(false)
     .action(async (options) => {

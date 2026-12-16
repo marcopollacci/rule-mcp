@@ -31,5 +31,8 @@ export function uninstallFromAgent({ agent, dryRun = false }) {
     note: `Removed rule-mcp from ${agent === "all" ? "all detected agents" : agent}.`,
     agents: Object.keys(result.uninstalled),
     uninstalled: result.uninstalled,
+    swept: result.swept,
+    kept: result.kept,
+    verifiedAbsent: result.verifiedAbsent,
   };
 }

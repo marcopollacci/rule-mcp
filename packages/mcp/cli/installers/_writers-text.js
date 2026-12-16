@@ -4,6 +4,7 @@
  * @module cli/installers/writers-text
  */
 
+import { generatedMarker } from "../../core/agents/_generated.js";
 import { COMMAND_TEMPLATE_PATH, readText } from "./_paths.js";
 import { INSTRUCTION_BLOCKS, INSTRUCTION_MARKER, RULES_MARKER, closingMarker } from "./_instruction.data.js";
 
@@ -114,16 +115,27 @@ const removeInstruction = (current) => {
   return text.trimEnd();
 };
 
-const commandTemplate = () => readText(COMMAND_TEMPLATE_PATH);
+const commandTemplate = () => `${readText(COMMAND_TEMPLATE_PATH).trimEnd()}\n\n<!-- ${generatedMarker()} -->\n`;
 
 const commandBody = () =>
   commandTemplate()
     .replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "")
     .trim();
 
-const geminiCommand = () => ['description = "Route coding work through rule-mcp"', 'prompt = """', commandBody().replaceAll("$ARGUMENTS", "{{args}}"), '"""', ""].join("\n");
+const geminiCommand = () =>
+  ['description = "Route coding work through rule-mcp"', 'prompt = """', commandBody().replaceAll("$ARGUMENTS", "{{args}}"), '"""', `# ${generatedMarker()}`, ""].join("\n");
 
 const copilotAgent = () =>
-  ["---", "name: rule-mcp", "description: Route work through rule-mcp MCP skills and enforce validation before completion.", "---", "", commandBody(), ""].join("\n");
+  [
+    "---",
+    "name: rule-mcp",
+    "description: Route work through rule-mcp MCP skills and enforce validation before completion.",
+    "---",
+    "",
+    commandBody(),
+    "",
+    `<!-- ${generatedMarker()} -->`,
+    "",
+  ].join("\n");
 
 export { upsertTomlBlock, removeTomlBlock, appendInstruction, carriesBlock, removeInstruction, commandTemplate, commandBody, geminiCommand, copilotAgent };

@@ -1,10 +1,26 @@
 /** @module cli/install/agent-remove - take this server's install out of one agent */
 
+import { existsSync, readFileSync } from "node:fs";
+
 import { allAgents, uninstallers } from "../installers/index.js";
 import { deprecatedAgents } from "../installers/index.js";
-import { removeHookFile } from "./_hook-files.js";
+import { hostRecord } from "../installers/hosts/_core.js";
+import { sweepHostFiles } from "../installers/_sweep.js";
 import { forgetHost, readManifest } from "./_manifest.js";
 import { stopGuardDaemonProcess } from "../guard/_process.js";
+
+/** Whether the host config still names this server, so the entry edit applies. */
+function hasEntry(name) {
+  const record = hostRecord(name);
+
+  if (!record) {
+    return false;
+  }
+
+  const key = record.key;
+
+  return [record.server.file, ...record.legacy].some((file) => existsSync(file) && readFileSync(file, "utf8").includes(key));
+}
 
 /**
  * Remove this server's install from one agent.
@@ -25,6 +41,7 @@ export const uninstallAgent = ({ agent, dryRun = false }) => {
   }
 
   const result = {};
+  const swept = [];
 
   for (const name of selected) {
     if (!uninstallers[name]) {
@@ -33,16 +50,18 @@ export const uninstallAgent = ({ agent, dryRun = false }) => {
     }
 
     try {
-      result[name] = uninstallers[name]({ dryRun });
-      // The manifest is what an uninstall reads, so an uninstall has to empty it:
-      // a host left recorded after its files are gone is a doctor reporting a
-      // host nobody installed.
-      forgetHost({ agent: name, dryRun });
-      const file = removeHookFile({ agent: name, dryRun });
+      let files = [];
 
-      if (file) {
-        result[name] = Array.isArray(result[name]) ? [...result[name], { file, action: "hook" }] : { ...result[name], hook: file };
+      if (target !== "all" || hasEntry(name)) {
+        const raw = uninstallers[name]({ dryRun });
+        files = Array.isArray(raw) ? raw : raw ? [raw] : [];
       }
+
+      const entries = sweepHostFiles({ agents: [name], dryRun });
+      swept.push(...entries);
+      const removed = entries.filter((entry) => entry.status === "removed" || entry.status === "planned").map((entry) => entry.file);
+      result[name] = [...new Set([...files, ...removed])];
+      forgetHost({ agent: name, dryRun });
     } catch (error) {
       result[name] = { error: error.message };
     }
@@ -52,5 +71,8 @@ export const uninstallAgent = ({ agent, dryRun = false }) => {
     stopGuardDaemonProcess({ dryRun });
   }
 
-  return { ok: true, dryRun, uninstalled: result, warnings: surfacedWarnings };
+  const kept = swept.filter((entry) => entry.status === "kept").map((entry) => entry.file);
+  const verifiedAbsent = swept.filter((entry) => entry.status === "absent").map((entry) => entry.file);
+
+  return { ok: true, dryRun, uninstalled: result, warnings: surfacedWarnings, swept, kept, verifiedAbsent };
 };

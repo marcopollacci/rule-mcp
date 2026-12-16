@@ -4,6 +4,7 @@ import { compressText } from "../../text/_compression.js";
 import { compressionEnabled } from "../../text/_level.js";
 import { commandHelp, listAgentCommands } from "./_definitions.js";
 import { ARGUMENTS_PROSE, FORMAT_EXT, FORMATS, quoted } from "./_formats.js";
+import { generatedMarker } from "../_generated.js";
 
 /**
  * What Pi puts between the argument hint and the description of a command.
@@ -12,6 +13,9 @@ import { ARGUMENTS_PROSE, FORMAT_EXT, FORMATS, quoted } from "./_formats.js";
  * shows, and this source file stays ASCII (ai-no-emdash).
  */
 const HINT_SEPARATOR = "\u2014";
+
+/** Append the ownership marker in a comment the format reads. */
+const marked = (content, spec) => `${content.trimEnd()}\n${spec.frontmatter === "toml" ? `# ${generatedMarker()}` : `<!-- ${generatedMarker()} -->`}\n`;
 
 /**
  * The guard every rendered body opens with.
@@ -77,7 +81,7 @@ export function renderAgentCommand(command, format, options = {}) {
   const body = [guard, taskBody].filter(Boolean).join("\n\n").replaceAll("$ARGUMENTS", placeholder);
 
   if (spec.frontmatter === "toml") {
-    return [`description = ${quoted(description)}`, 'prompt = """', body, '"""', ""].join("\n");
+    return marked([`description = ${quoted(description)}`, 'prompt = """', body, '"""', ""].join("\n"), spec);
   }
 
   if (spec.frontmatter === "yaml") {
@@ -93,7 +97,7 @@ export function renderAgentCommand(command, format, options = {}) {
       frontmatter.push(`argument-hint: "${argumentHint}"`);
     }
 
-    return [...frontmatter, "---", body, ""].join("\n");
+    return marked([...frontmatter, "---", body, ""].join("\n"), spec);
   }
 
   if (spec.frontmatter === "skill") {
@@ -103,10 +107,10 @@ export function renderAgentCommand(command, format, options = {}) {
     // what made Copilot CLI report "Failed to load 62 skills": every installed
     // skill answered a name the loader does not accept, so it rejected the set
     // instead of the individual entries.
-    return ["---", `name: ${name}`, `description: ${quoted(description)}`, "---", "", `# ${name}`, "", body, ""].join("\n");
+    return marked(["---", `name: ${name}`, `description: ${quoted(description)}`, "---", "", `# ${name}`, "", body, ""].join("\n"), spec);
   }
   // Prose-only workflow file (Windsurf, Cline).
-  return [`# ${name}`, "", body, ""].join("\n");
+  return marked([`# ${name}`, "", body, ""].join("\n"), spec);
 }
 
 /**

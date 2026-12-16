@@ -12,27 +12,26 @@ import { getTokenStats } from "../../core/telemetry/_token-stats.js";
 import { validateAgentConfigs } from "./_detect-agents.js";
 import { detectIdeConfigs, detectModelConfig, detectStoredModelKeys, getEnvironmentInfo } from "./_detect-env.js";
 import { getSdkVersion } from "./_sdk-version.js";
+import { hostFileReport } from "./_owned-files.js";
 
 /** Assemble and print the full doctor report. */
 export async function runDoctor(telemetry = false) {
   const p = getRuntimePaths();
   const __dirname = fileURLToPath(new URL(".", import.meta.url));
   const package_ = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
-
   // Detect + validate agent configs
   const detected = detectInstalledAgents();
   const validated = validateAgentConfigs(detected);
+  const hostFiles = hostFileReport();
   const configured = validated.filter((a) => a.configured);
   const missing = validated.filter((a) => !a.configured);
 
   // IDE configs
   const ideConfigs = detectIdeConfigs();
-
   // Model provider configs
   const modelEnvironment = detectModelConfig();
   const modelFiles = detectStoredModelKeys();
   const modelsConfigured = modelEnvironment.filter((m) => m.configured).length + modelFiles.filter((m) => m.configured).length;
-
   // Environment
   const environment = getEnvironmentInfo();
 
@@ -92,6 +91,7 @@ export async function runDoctor(telemetry = false) {
 
     // Agent detection
     agents: validated,
+    hostFiles,
     agentsConfigured: configured.length,
     agentsTotal: detected.length,
     // What the install recorded per host. A v1 manifest answers null, and the

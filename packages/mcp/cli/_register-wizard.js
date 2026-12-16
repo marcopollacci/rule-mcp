@@ -115,7 +115,7 @@ export function registerSetupCommand(program) {
     .option("--commands-families <list>", "comma-separated: areas, personas, tasks")
     .option("--commands-areas <list>", "comma-separated area names, e.g. frontend,data")
     .option("--commands-skills <list>", "comma-separated skill names")
-    .option("--purge", "also remove the runtime home and caches (uninstall)")
+    .option("--purge", "also remove the runtime home, legacy config and compile cache; never an agent directory (uninstall)")
     .option("--keep-config", "keep user configuration when purging")
     .option("--force", "override existing configuration")
     .option("--dry-run", "preview without writing")

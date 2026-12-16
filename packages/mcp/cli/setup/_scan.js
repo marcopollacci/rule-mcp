@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { renderAgentCommandFiles } from "../../core/agents/commands/index.js";
 import { resolveCommandTargets } from "../../core/agents/command-targets/index.js";
 import { detectInstalledAgents } from "../install/index.js";
+import { hostsWithOwnedFiles } from "../installers/_sweep.js";
 import { copiedSkillDirs } from "./_scan-skills.js";
 import { legacyHookFiles } from "./_legacy-hooks.js";
 import { removableTargets } from "./_rules-apply.js";
@@ -59,7 +60,11 @@ export function installedCommandFiles() {
  * @returns {{ groups: Array<{ id: string, label: string, detail: string, count: number, items: string[] }>, agents: string[], purge: object[] }}
  */
 export function scanInstallation() {
-  const agents = configuredAgents();
+  const configured = configuredAgents();
+  const leftover = hostsWithOwnedFiles()
+    .filter((name) => configured.every((agent) => agent.name !== name))
+    .map((name) => ({ name, configured: false, configFile: detectInstalledAgents().find((agent) => agent.name === name)?.configFile ?? null }));
+  const agents = [...configured, ...leftover];
   const rules = removableTargets();
   const profiles = dirtyProfiles();
   const purge = purgeTargets();

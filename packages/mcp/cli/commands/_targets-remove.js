@@ -11,9 +11,10 @@
  * holds the files.
  */
 
-import { existsSync, readdirSync, rmSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 
+import { hasGeneratedMarker } from "../../core/agents/_generated.js";
 import { commandNames } from "../../core/agents/commands/index.js";
 import { resolveCommandTargets } from "../../core/agents/command-targets/index.js";
 import { resolvedTargets } from "./_targets-resolve.js";
@@ -54,14 +55,16 @@ export function allCommandDirs() {
 }
 
 /**
- * Remove the owned command files from the given directories.
+ * Remove owned command files that carry the generated marker, and report the
+ * unmarked files left for their author.
  *
  * @param {{ dirs?: string[], names?: string[], dryRun?: boolean }} [options]
- * @returns {string[]} the paths removed, or that would be, sorted
+ * @returns {{ removed: string[], kept: string[] }}
  */
-export function removeCommandFiles({ dirs = allCommandDirs(), names = commandNames(), dryRun = false } = {}) {
+export function removeCommandFilesReport({ dirs = allCommandDirs(), names = commandNames(), dryRun = false } = {}) {
   const owned = commandFileNames(names);
   const removed = [];
+  const kept = [];
 
   for (const dir of dirs) {
     if (!existsSync(dir)) {
@@ -75,6 +78,11 @@ export function removeCommandFiles({ dirs = allCommandDirs(), names = commandNam
         continue;
       }
 
+      if (!hasGeneratedMarker(readFileSync(path, "utf8"))) {
+        kept.push(path);
+        continue;
+      }
+
       if (!dryRun) {
         rmSync(path, { force: true });
       }
@@ -83,5 +91,10 @@ export function removeCommandFiles({ dirs = allCommandDirs(), names = commandNam
     }
   }
 
-  return removed.sort();
+  return { removed: removed.sort(), kept: kept.sort() };
+}
+
+/** Backwards shape: only the paths removed or planned. */
+export function removeCommandFiles(options = {}) {
+  return removeCommandFilesReport(options).removed;
 }

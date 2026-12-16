@@ -1,6 +1,7 @@
 /** @module cli/tui-formats - the install/uninstall/tools/skills result views */
 
 import { banner, color, kv, section, table } from "./_tui.js";
+import { uninstallFileSections } from "./_tui-uninstall.js";
 
 /** Format install command result for humans. */
 export function formatInstallResult(result) {
@@ -73,6 +74,8 @@ export function formatUninstallResult(result) {
       ),
     );
   }
+
+  lines.push(...uninstallFileSections(result));
 
   const reclaimed = result.reclaimed ?? [];
 

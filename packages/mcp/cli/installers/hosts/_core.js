@@ -14,6 +14,7 @@ import { ceilingOf, levelsOf } from "./_levels.js";
 import { GENERIC_HOSTS, hostFile, hostPaths } from "../_hosts.data.js";
 
 import { evidenceOf } from "./_evidence.data.js";
+import { ownedEntries } from "./_owned.js";
 
 /** The hosts whose config is not a table row: each has its own installer. */
 const DEDICATED = {
@@ -50,12 +51,13 @@ export function hostRecord(id) {
   const levels = levelsOf(id);
   const identity = { id, label: evidence.label, kind: evidence.kind, evidence: evidence.status, key: serverName, levels, ceiling: ceilingOf(levels) };
   const dedicated = DEDICATED[id]?.();
+  const files = ownedEntries(id).map((entry) => entry.file);
 
   if (dedicated) {
-    return { ...identity, legacy: [], ...dedicated };
+    return { ...identity, legacy: [], files, ...dedicated };
   }
 
-  return { ...identity, server: { file: hostFile(id) }, legacy: hostPaths(id).slice(1) };
+  return { ...identity, server: { file: hostFile(id) }, legacy: hostPaths(id).slice(1), files };
 }
 
 /** Every host the catalog knows, in catalog order. */

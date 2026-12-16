@@ -43,8 +43,8 @@ test("a surface named by areas is spelled out in the plan", () => {
 });
 
 test("the removal task says whether it takes the command files too", () => {
-  assert.equal(agentRemovalTask("claude").detail, "remove the mcp.json entry only", "command files belong to their own plan group");
-  assert.equal(agentRemovalTask("claude", { commands: true }).detail, "remove the mcp.json entry and the command files");
+  assert.equal(agentRemovalTask("claude").detail, "remove the mcp.json entry and generated files", "command files belong to their own plan group");
+  assert.equal(agentRemovalTask("claude", { commands: true }).detail, "remove the mcp.json entry, generated files and command files");
 });
 
 test("a dry-run agent install reports what it would have done", () => {
