@@ -11,7 +11,7 @@ import { test } from "node:test";
 
 import { catalogHosts } from "../../cli/installers/hosts/index.js";
 import { sidecarBody } from "../agents/commands/_bodies-sidecar.js";
-import { CHANNELS, LOOKED_AT, OUTBOX, intercomFor } from "../agents/_intercom.js";
+import { ACP_FINDING, CHANNELS, LOOKED_AT, OUTBOX, intercomFor } from "../agents/_intercom.js";
 
 test("every catalog host either has an intercom channel or a stated fallback", () => {
   const hosts = catalogHosts();
@@ -60,4 +60,16 @@ test("every channel row cites a page, and every host looked at says what it foun
   const unaccounted = hosts.filter((id) => !intercomFor(id) && !LOOKED_AT[id]);
 
   assert.deepEqual(unaccounted, [], "a catalog host is either a channel or a row in LOOKED_AT");
+});
+
+test("the evidence sweep has no silent or unreachable rows, and ACP is a finding", () => {
+  for (const [id, entry] of Object.entries(LOOKED_AT)) {
+    assert.doesNotMatch(entry.found, /not searched|unreachable/u, `${id} states what its page said`);
+    assert.match(entry.found, /\b(?:no|not)\b/u, `${id} names the finding: ${entry.found}`);
+  }
+
+  assert.equal(intercomFor("acp"), null, "ACP is not a host channel row");
+  assert.match(ACP_FINDING.spec, /^https:\/\//u);
+  assert.match(ACP_FINDING.finding, /client editor to an agent process/u);
+  assert.match(ACP_FINDING.finding, /No second host documents a chat-to-chat send/u);
 });

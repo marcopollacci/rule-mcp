@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [278](278-the-intercom-channel-table-is-a-citation-table.md)                                                            | The intercom channel table is a citation table                                                                       | 2026-12-16 | accepted   | intercom, sidecar, channels, citations, docs                                        |
 | [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md)                           | Every distribution channel requires Node 24 and refuses older with one sentence                                      | 2026-12-16 | accepted   | distribution, node, runtime, packaging                                              |
 | [276](276-distribution-channels-are-the-homebrew-formula-the-linux-tarball-and-the-windows-manifests.md)                | Distribution channels are the Homebrew formula, the Linux tarball and the Windows manifests                          | 2026-12-16 | accepted   | distribution, homebrew, winget, scoop, packaging                                    |
 | [275](275-close-out-plan-uninstall-completeness.md)                                                                     | Close out plan _uninstall-completeness                                                                               | 2026-12-16 | accepted   | docs, closeout, plan, uninstall, cli                                                |
@@ -293,6 +294,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [278](278-the-intercom-channel-table-is-a-citation-table.md)                                                            | The channel table is a citation table, not a compatibility claim.                                                                                                                                                               | `LOOKED_AT` has no `unreachable` or `not searched` rows.                                                                                                                                                                        |
 | [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md)                           | Every distribution channel names Node 24.0.0 as its runtime dependency and refuses to start below it with one sentence: `rule-mcp needs Node 24.0.0 or newer; this is <version>.` The CLI entry point runs the same check as... | The CLI exits 1 with the readable sentence before loading the server.                                                                                                                                                           |
 | [276](276-distribution-channels-are-the-homebrew-formula-the-linux-tarball-and-the-windows-manifests.md)                | In scope, all free and built from the source tarball:.                                                                                                                                                                          | Each OS gets one documented command and one removal command in `docs/04-install.md`. The release workflow renders the manifests after the tarball exists, so a stale version or hash fails the run.                             |
 | [275](275-close-out-plan-uninstall-completeness.md)                                                                     | Fold the record into this ADR and delete the source plan file.                                                                                                                                                                  | docs/plans/_uninstall-completeness.md is gone from the tree and plan-of-plans.md carries no active row or open-step text for it.                                                                                                |
@@ -578,6 +580,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### docs
 
+- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
 - [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
 - [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
 - [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
@@ -1276,6 +1279,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
+### intercom
+
+- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
+- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
+- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
+- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
+- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
+- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
+
 ### tool
 
 - [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
@@ -1326,14 +1338,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
 - [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
-
-### intercom
-
-- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
-- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
-- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
-- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
-- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
 
 ### mcp
 

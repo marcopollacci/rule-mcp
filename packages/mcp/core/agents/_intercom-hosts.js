@@ -68,11 +68,18 @@ export const LOOKED_AT = {
   roo: { source: "https://docs.roocode.com", found: "orchestration is subtasks inside one window, not messages between windows" },
   kiro: { source: "https://kiro.dev/docs", found: "specs, hooks and steering; no cross-session messaging documented" },
   droid: { source: "https://docs.factory.ai/", found: "no cross-session messaging on the page that loaded" },
-  zed: { source: "https://zed.dev/docs", found: "the Agent Panel and the Threads Sidebar live in one window; the protocol it speaks with external agents is ACP, client side" },
-  cursor: { source: "https://cursor.com/docs", found: "unreachable: HTTP 404 and a redirect away from the docs" },
+  zed: {
+    source: "https://zed.dev/docs/ai/external-agents",
+    found:
+      "External Agents integrate through the Agent Client Protocol in the Agent Panel and Threads Sidebar; Zed hosts the thread and documents no chat-to-chat messaging between sessions",
+  },
+  cursor: {
+    source: "https://cursor.com/docs",
+    found: "the URL redirects to https://docs.grok.com/build (Grok Build Agents Window and terminal ACP for editors); no cross-session messaging documented",
+  },
   antigravity: {
-    source: "https://antigravity.google/docs",
-    found: "unreachable: the page returned no text, and the product page sends Gemini CLI users to antigravity.google/docs/cli",
+    source: "https://antigravity.google/docs/getting-started/?tab=cli",
+    found: "the CLI page documents installing agy, Remote Agents and Remote Control; no cross-session messaging documented",
   },
   copilot: {
     source: "https://docs.github.com/en/copilot/reference/hooks-reference",
@@ -85,11 +92,43 @@ export const LOOKED_AT = {
     source: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/README.md",
     found: "MCP servers and non-interactive runs; no cross-session messaging documented, and the harness is now enterprise-only with Antigravity CLI as the successor",
   },
-  qwen: { source: "https://github.com/QwenLM/qwen-code", found: "not searched beyond the repository page" },
-  vibe: { source: "https://docs.mistral.ai", found: "not searched" },
-  grok: { source: "https://docs.x.ai", found: "not searched" },
-  kimi: { source: "https://platform.moonshot.ai/docs", found: "not searched" },
-  kilo: { source: "https://kilocode.ai/docs", found: "not searched" },
+  qwen: {
+    source: "https://qwenlm.github.io/qwen-code-docs/en/users/overview/",
+    found: "SubAgents and Agent Teams run inside one harness; the overview lists IDE, desktop, web and chat surfaces and documents no messaging between two sessions",
+  },
+  vibe: {
+    source: "https://docs.mistral.ai",
+    found: "the docs index leads with Vibe CLI and Vibe Code Web Slack sessions; it documents no messaging between two local chat sessions",
+  },
+  grok: {
+    source: "https://docs.grok.com/build",
+    found: "Grok Build documents the Agents Window, terminal grok, headless runs and Agent Client Protocol for editors; no cross-session messaging between two chats",
+  },
+  kimi: {
+    source: "https://platform.kimi.ai/docs/get-your-api-key",
+    found: "Kimi API Platform documents Chat Completions, Responses and Messages APIs; it documents no CLI session channel",
+  },
+  kilo: {
+    source: "https://kilo.ai/docs",
+    found: "Kilo docs cover VS Code, JetBrains and CLI chat, Sessions & Sharing and MCP; no messaging between two local sessions documented",
+  },
   neovim: { source: "https://neovim.io/doc/", found: "an editor with no agent runtime of its own" },
   emacs: { source: "https://www.gnu.org/software/emacs/manual/", found: "an editor with no agent runtime of its own" },
+};
+
+/**
+ * ACP is a client-to-agent protocol, not a chat-to-chat send channel.
+ *
+ * Devin exposes `wss://api.devin.ai/acp/live`, Zed's External Agents page hosts
+ * agents over ACP, and Grok Build names ACP for editors. Their pages show a
+ * client (editor) driving an agent process; no second host documents sending
+ * one chat's turn to another chat over ACP, so it stays a note, not a CHANNELS
+ * row, until a send is exercised.
+ */
+export const ACP_FINDING = {
+  protocol: "Agent Client Protocol",
+  spec: "https://agentclientprotocol.com/protocol/v1/overview",
+  hosts: ["devin", "zed", "grok"],
+  finding:
+    "ACP connects a client editor to an agent process (session/new, session/prompt, session/cancel); Devin exposes wss://api.devin.ai/acp/live, Zed hosts External Agents and Grok Build names ACP for editors. No second host documents a chat-to-chat send over ACP, so it stays a note, not a CHANNELS row.",
 };

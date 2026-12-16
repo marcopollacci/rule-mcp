@@ -18,15 +18,16 @@
  *   one; a session can also be asked for one notice when it next goes idle,
  *   which is the turn token this command wants (Claude Code v2.1.236 or later).
  * - opencode: its server API lists sessions and agents, so a sidecar drives the
- *   peer through that instead of a chat tool. No Devin row: its API is not
- *   documented in this repository yet, and a row that guesses is worse than a
- *   host in the fallback list.
+ *   peer through that instead of a chat tool.
+ * - devin: the REST sessions API and the ACP WebSocket endpoint are documented
+ *   by its owner; the row is a citation, not a live adapter (the adapters plan
+ *   owns that conformance work).
  *
  * The shared protocol to watch is ACP (Agent Client Protocol): Devin documents a
- * live endpoint for it (`wss://api.devin.ai/acp/live`), Zed speaks it to external
- * agents, and a second pass can add one ACP row that covers several hosts
- * instead of one mechanism per product. It is a note, not a row, because no
- * chat-level send has been verified over it here.
+ * live endpoint for it (`wss://api.devin.ai/acp/live`), Zed's External Agents
+ * page uses it, and Grok Build names it for editors. ACP connects a client
+ * editor to an agent process; no second host documents a chat-to-chat send over
+ * it, so it stays a note, not a row, until one is exercised (`ACP_FINDING`).
  *
  * A harness with no chat-level channel is not a dead end: the first sidecar run
  * in this repository coordinated through a file before any tool existed, and
@@ -59,4 +60,4 @@ export function intercomFor(hostId) {
  * @type {Record<string, { source: string, found: string }>}
  */
 
-export { LOOKED_AT, CHANNELS, OUTBOX } from "./_intercom-hosts.js";
+export { ACP_FINDING, LOOKED_AT, CHANNELS, OUTBOX } from "./_intercom-hosts.js";

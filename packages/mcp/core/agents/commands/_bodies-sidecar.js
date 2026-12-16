@@ -83,7 +83,7 @@ export function sidecarBody({ personas = [], hosts } = {}) {
     VERDICT_SHAPE,
     "6. Say which path carried it: `SendMessage` or `intercom_send` for a channel, the fallback file for the file,",
     "   and quote the line you appended. A later reader has to tell a channel message from a file message.",
-    "7. Then stop and wait. Do not run the peer's next step yourself, and do not start work of your own.",
+    "7. Then stop and wait. This command does not run the peer's next step; do not start work of your own.",
     "",
     ONE_AT_A_TIME,
     "",

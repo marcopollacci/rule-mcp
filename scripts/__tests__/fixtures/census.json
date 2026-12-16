@@ -23,7 +23,7 @@
     },
     {
       "file": "18-personas.md",
-      "sha256": "4327f3a3e5e1c257e572ad11df7019db6a58953e61b59dad55418a7e1eba4636"
+      "sha256": "9503a1699504911125daaa26183f5a463c005a7897189300e43e21734846a2da"
     },
     {
       "file": "19-guardrails.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "d4f938738a76beead24b1f9fa5668dbecd1b175366b300dbe7396cee1a1751fe"
+      "sha256": "d71f18e0cd7e024748c26e96077d99865ceb7d007e679bf5ac5f364639780d23"
     },
     {
       "file": "22-install-targets.md",

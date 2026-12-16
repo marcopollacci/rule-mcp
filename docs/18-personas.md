@@ -47,6 +47,11 @@ answer says which of the two it wrote.
 | `simplicity`        | Staff Engineer for Simplicity               | 30    | 5      | deprecated | `rule-process-ai`, `rule-styleguide-naming`, `rule-styleguide-file-tree`, `rule-styleguide-html`, `rule-styleguide-css`, `rule-styleguide-javascript`, `rule-styleguide-a11y`                                                                                                                                         |
 | `supply-chain`      | Supply Chain and Licensing Engineer         | 20    | 5      | deprecated | `rule-toolchain-pnpm`, `rule-process-npm-release`, `rule-devops-docker`                                                                                                                                                                                                                                               |
 
+## Sidecar sessions
+
+`/rule-sidecar <persona>` impersonates the persona for the session, reads the peer's last finished batch from `rule_tool_state`, and sends one verdict over the harness channel (`CHANNELS`). The sidecar writes nothing outside `docs/sidecar/` (the outbox fallback is named by the command).
+It does not run the peer's next step, and it does not write the fix or the plan.
+
 ## Lenses and aliases
 
 A lens is one thing that the role examines. An alias is a word that a request

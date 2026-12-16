@@ -32,11 +32,11 @@ WS1 evidence --> WS2 peer discovery --> WS3 idle token --> WS4 prompts --> WS5 o
 
 - [x] WS1-T1 Five channels with a citation each, and a test that fails when a row has no URL.
 - [x] WS1-T2 Eighteen hosts recorded in `LOOKED_AT`, with the page opened and what it said, including the three that could not be reached and why.
-- [ ] WS1-T3 Get the canonical URL for Zed's ACP page, Cursor's docs and Antigravity's CLI docs from the owner, or from a network that can reach them, and replace the `unreachable` rows with a finding.
+- [x] WS1-T3 Get the canonical URL for Zed's ACP page, Cursor's docs and Antigravity's CLI docs from the owner, or from a network that can reach them, and replace the `unreachable` rows with a finding. DONE 2026-12-16: network reads resolved `https://zed.dev/docs/ai/external-agents`, `https://cursor.com/docs` (redirects to `https://docs.grok.com/build`) and `https://antigravity.google/docs/getting-started/?tab=cli`; LOOKED_AT carries findings and no `unreachable` rows
   - files: `packages/mcp/core/agents/_intercom-hosts.js`, `packages/mcp/core/agents/_intercom.js`; failing test first: `packages/mcp/core/agents/__tests__/_intercom.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/__tests__/_intercom.test.mjs`; commit: `fix(intercom): ws1-t3`
-- [ ] WS1-T4 Verify ACP as a send channel. Devin documents a live endpoint; if a second host speaks it to an external client, it becomes one row that covers both, and the row states what was exercised.
+- [x] WS1-T4 Verify ACP as a send channel. DONE 2026-12-16: spec overview, Zed External Agents, Grok Build and Devin show ACP is client-editor to agent process (session/new, session/prompt, session/cancel); no second host documents chat-to-chat send, so `ACP_FINDING` keeps it a note, not a CHANNELS row Devin documents a live endpoint; if a second host speaks it to an external client, it becomes one row that covers both, and the row states what was exercised.
   - files: `packages/mcp/core/agents/_intercom-hosts.js`, `packages/mcp/core/agents/_intercom.js`; failing test first: `packages/mcp/core/agents/__tests__/_intercom.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/__tests__/_intercom.test.mjs`; commit: `fix(intercom): ws1-t4`
-- [ ] WS1-T5 Search the six that were not searched: `qwen`, `vibe`, `grok`, `kimi`, `kilo`, and `qwen` beyond its repository page. A host with no channel is a line in `LOOKED_AT`, not a silence.
+- [x] WS1-T5 Search the six that were not searched: DONE 2026-12-16: qwen overview/README, Mistral Vibe docs, Grok Build docs, Kimi platform docs and Kilo docs were read; every LOOKED_AT row has a finding and no `not searched` text remains `qwen`, `vibe`, `grok`, `kimi`, `kilo`, and `qwen` beyond its repository page. A host with no channel is a line in `LOOKED_AT`, not a silence.
   - files: `packages/mcp/core/agents/_intercom-hosts.js`, `packages/mcp/core/agents/_intercom.js`; failing test first: `packages/mcp/core/agents/__tests__/_intercom.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/__tests__/_intercom.test.mjs`; commit: `fix(intercom): ws1-t5`
 
 ## WS2 Find the peer by the name the person gave it
@@ -67,11 +67,11 @@ Done 2026-12-06: `rule_tool_state peer=<name>` answers with the state the transc
 
 ## WS6 The record
 
-- [ ] WS6-T1 ADR: the channel table is a citation table. A row needs a page that loaded; a host with no page is a fallback row, never a guess.
+- [x] WS6-T1 ADR: the channel table is a citation table. DONE 2026-12-16: ADR 278 records the citation contract, findings and ACP refusal; `_intercom.test.mjs` rejects silent or unreachable rows and pins ACP_FINDING A row needs a page that loaded; a host with no page is a fallback row, never a guess.
   - files: `docs/adr/`, `docs/18-personas.md`, `packages/mcp/core/agents/commands/_bodies-sidecar.js`; failing test first: `scripts/__tests__/docs/docs-accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/docs-accuracy.test.mjs`; commit: `docs(intercom): ws6-t1`
-- [ ] WS6-T2 `docs/18-personas.md` and the generated command pages: what the sidecar does, and what it deliberately does not do (it does not run the peer's next step).
+- [x] WS6-T2 `docs/18-personas.md` and the generated command pages: DONE 2026-12-16: census `Sidecar sessions` section states what `/rule-sidecar` does, the `docs/sidecar/` write boundary and that it does not run the peer's next step; the command body says the same what the sidecar does, and what it deliberately does not do (it does not run the peer's next step).
   - files: `docs/adr/`, `docs/18-personas.md`, `packages/mcp/core/agents/commands/_bodies-sidecar.js`; failing test first: `scripts/__tests__/docs/docs-accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/docs-accuracy.test.mjs`; commit: `docs(intercom): ws6-t2`
-- [ ] WS6-T3 Close the plan once WS1-T3..T5 have a finding each, or record the refusals in the ADR.
+- [x] WS6-T3 Close the plan once WS1-T3..T5 have a finding each, or record the refusals in the ADR. DONE 2026-12-16: every WS1 finding is recorded in ADR 278; ACP stays a refusal with its reason
   - files: `docs/adr/`, `docs/18-personas.md`, `packages/mcp/core/agents/commands/_bodies-sidecar.js`; failing test first: `scripts/__tests__/docs/docs-accuracy.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/docs-accuracy.test.mjs`; commit: `docs(intercom): ws6-t3`
 
 ## Codex CLI integration note (2026-12-07)
