@@ -8,6 +8,8 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [273](273-close-out-plan-dependency-sweep-closeout.md)                                                                  | Close out plan _dependency-sweep-closeout                                                                            | 2026-12-16 | accepted   | docs, closeout, plan, ci, release                                                   |
+| [272](272-close-out-plan-github-backlog.md)                                                                             | Close out plan _github-backlog                                                                                       | 2026-12-16 | accepted   | docs, closeout, plan, ci, tokensave                                                 |
 | [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md)                  | TokenSave behavior is discovered per capability and request-time graph work stays async                              | 2026-12-15 | accepted   | tokensave, integration, ci                                                          |
 | [270](270-server-json-names-no-npm-package-until-one-is-published.md)                                                   | server.json names no npm package until one is published                                                              | 2026-12-15 | accepted   | registry, packaging, server                                                         |
 | [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md)                                                  | Retire the bundler family plan into the toolchain record                                                             | 2026-12-15 | accepted   | plans, toolchain, bundler, skills                                                   |
@@ -287,6 +289,8 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [273](273-close-out-plan-dependency-sweep-closeout.md)                                                                  | Fold the record into this ADR and delete the source plan file.                                                                                                                                                                  | docs/plans/_dependency-sweep-closeout.md is gone from the tree and the plan-of-plans index carries no active row or open-step text for it.                                                                                      |
+| [272](272-close-out-plan-github-backlog.md)                                                                             | Fold the record into this ADR and delete the source plan file.                                                                                                                                                                  | docs/plans/_github-backlog.md is gone from the tree and the plan-of-plans index carries no active row or open-step text for it.                                                                                                 |
 | [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md)                  | Use the public CLI tool response as the per-capability contract.                                                                                                                                                                | Read fallbacks remain available when individual capabilities are missing.                                                                                                                                                       |
 | [270](270-server-json-names-no-npm-package-until-one-is-published.md)                                                   | The registry entry describes the GitHub repository, not an npm package.                                                                                                                                                         | `node scripts/build/version/index.mjs --check` exits zero on the file on disk, and the registry entry no longer claims an install that returns 404. The version check covers every existing place.                              |
 | [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md)                                                  | Retire the plan into this ADR and delete the source file.                                                                                                                                                                       | The skills graph has one fewer node and no dangling reference.                                                                                                                                                                  |
@@ -566,6 +570,8 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### docs
 
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
 - [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
 - [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
 - [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
@@ -659,6 +665,8 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### closeout
 
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
 - [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
 - [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
 - [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
@@ -791,6 +799,8 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### plan
 
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
 - [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
 - [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
 - [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
@@ -844,6 +854,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### release
 
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
 - [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
 - [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
 - [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
@@ -934,6 +945,26 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
 
+### ci
+
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
+- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
+- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
+- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
+- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
+- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
+- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
+- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
+
 ### breaking
 
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
@@ -952,24 +983,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-
-### ci
-
-- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
-- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
-- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
-- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
-- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
-- [068](068-coverage-wave-five-raises-the-branch-floor-to-91.md) Coverage wave five raises the branch floor to 91
-- [061](061-coverage-wave-four-holds-the-floor-at-90-and-fixes-the-daemon-status-platform-de.md) Coverage wave four holds the floor at 90 and fixes the daemon status platform defect
-- [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
-- [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
-- [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
-- [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
 ### git
 
@@ -1146,6 +1159,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 
+### tokensave
+
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
+- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
+- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
+- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
+- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
+- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
+- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
+- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
+- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
+
 ### handoff
 
 - [235](235-handoff-proposes-only-the-plan-cascade-and-every-plan-carries-workstreams-checkb.md) Handoff proposes only the plan cascade, and every plan carries workstreams, checkboxes and a graph
@@ -1178,17 +1203,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
 - [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 - [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
-
-### tokensave
-
-- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
-- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
-- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
-- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
-- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
-- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
-- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
-- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
 
 ### adr
 

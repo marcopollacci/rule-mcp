@@ -3,7 +3,7 @@
 Status: `in-progress`
 Owner: rule-mcp
 Created: 2026-12-06
-Reference: [`_github-backlog.md`](_github-backlog.md), ADR 256, `skills/rule-process-bmad/SKILL.md`
+Reference: [ADR 272](../adr/272-close-out-plan-github-backlog.md), ADR 256, `skills/rule-process-bmad/SKILL.md`
 
 ## Context
 
@@ -20,7 +20,7 @@ The command text is the easy half. A sidecar that names a channel but cannot fin
 
 Depends on: nothing. The command and the channel table are on `main`; this branch continues them.
 
-Feeds: `docs/18-personas.md` (what a persona does not do), ADR 257 (the channel table is a citation table, not a compatibility claim), `docs/plans/_github-backlog.md` WS5.
+Feeds: `docs/18-personas.md` (what a persona does not do), ADR 257 (the channel table is a citation table, not a compatibility claim), ADR 272 WS5.
 
 Shared files: `packages/mcp/core/agents/_intercom.js`, `packages/mcp/core/agents/_intercom-hosts.js`, `packages/mcp/core/agents/commands/_bodies-sidecar.js`, `packages/mcp/core/agents/transcripts/`.
 

@@ -20,36 +20,34 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 
 ## 1 - Snapshot (2026-11-05)
 
-| Group                                                                                | Path                               | Status          | Open work                                                                                             |
-| ------------------------------------------------------------------------------------ | ---------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------- |
-| this index                                                                           | `plan-of-plans.md`                 | `in-progress`   | workstream ordering + owner merge gate                                                                |
-| GitHub backlog: a green main, three external PRs and the TokenSave hardening issue   | `_github-backlog.md`               | `in-progress`   | WS1-T1..T4, WS2-T1..T4, WS4-T1..T6, WS5-T1, WS5-T3, WS6-T1, WS7-T1 (WS1-T1 BLOCKED on the #17 author) |
-| Dependency sweep closeout: the tail of the 2026-12-05 bump                           | `_dependency-sweep-closeout.md`    | `in-progress`   | WS4-T4 open (tag observation)                                                                         |
-| Uninstall completeness: no file rule-mcp wrote outlives it                           | `_uninstall-completeness.md`       | `planned`       | WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3, WS6-T1                                    |
-| Distribute through Homebrew and the Windows channels                                 | `_package-manager-distribution.md` | `planned`       | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                        |
-| The sidecar: evidence for every channel, then a peer the command can trust           | `_intercom-sidecar.md`             | `in-progress`   | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                        |
-| Intercom adapters: one contract per host, Claude first, pi moved onto it             | `_intercom-adapters.md`            | `in-progress`   | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                    |
-| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull | `_intercom-team.md`                | `in-progress`   | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1   |
-| catalog orchestrator                                                                 | `skills/_skills-plan.md`           | `in-progress`   | 3 release nodes done; remaining leaves per its stages                                                 |
-| host integration                                                                     | _(retired)_                        | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                                          |
-| launcher                                                                             | _(retired)_                        | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                                         |
-| port / installer scope                                                               | _(retired)_                        | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                                           |
-| export                                                                               | _(retired)_                        | done -> ADR 190 | Steps 0-8 complete 2026-10-31; review/audit -> ADR 193/203                                            |
-| scripts layout                                                                       | _(retired)_                        | done -> ADR 196 | WS0-WS7 closed 2026-11-01; product ADR pending land                                                   |
-| decision models                                                                      | _(retired)_                        | done -> ADR 200 | own graph                                                                                             |
-| ASD-STE100 writing + plan shape                                                      | _(retired)_                        | done -> ADR 195 | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100...                  |
-| plan-graph audit                                                                     | _(retired)_                        | done -> ADR 204 | history (ADR 162)                                                                                     |
-| Pi integration and catalog debt                                                      | _(retired)_                        | done -> ADR 242 | WS1 installed-skill verification; WS2 catalog debt                                                    |
-| OSS readiness and repo health                                                        | _(retired)_                        | done -> ADR 208 | WS1 records four decisions; serialize ADR writes with the surface audit                               |
-| tool and skill surface audit                                                         | _(retired)_                        | done -> ADR 209 | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                                    |
-| publication cutover                                                                  | _(retired)_                        | done -> ADR 243 | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover                   |
-| Deepseek audit runbook                                                               | _(retired)_                        | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                                              |
-| Secrets guardrails                                                                   | _(retired)_                        | done -> ADR 203 | closeout recorded                                                                                     |
-| Installer: remove the pnpm global link, fix the launcher deploy                      | _(retired)_                        | done -> ADR 207 | scaffold shape check                                                                                  |
-| Remove the minimal surface, clarify the depth step, gate the skill writes            | _(retired)_                        | done -> ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes                     |
-| Collapse the area and persona command families                                       | _(retired)_                        | done -> ADR 252 | WS1-T1..T7 open                                                                                       |
-| Engineering plan from the prompt corpus                                              | _(retired)_                        | done -> ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3                                |
-| Guided team setup from lead commands and CLI                                         | _(retired)_                        | done -> ADR 268 | no open steps                                                                                         |
+| Group                                                                                | Path                               | Status          | Open work                                                                                           |
+| ------------------------------------------------------------------------------------ | ---------------------------------- | --------------- | --------------------------------------------------------------------------------------------------- |
+| this index                                                                           | `plan-of-plans.md`                 | `in-progress`   | workstream ordering + owner merge gate                                                              |
+| Uninstall completeness: no file rule-mcp wrote outlives it                           | `_uninstall-completeness.md`       | `planned`       | WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3, WS6-T1                                  |
+| Distribute through Homebrew and the Windows channels                                 | `_package-manager-distribution.md` | `planned`       | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      |
+| The sidecar: evidence for every channel, then a peer the command can trust           | `_intercom-sidecar.md`             | `in-progress`   | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      |
+| Intercom adapters: one contract per host, Claude first, pi moved onto it             | `_intercom-adapters.md`            | `in-progress`   | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  |
+| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull | `_intercom-team.md`                | `in-progress`   | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 |
+| catalog orchestrator                                                                 | `skills/_skills-plan.md`           | `in-progress`   | 3 release nodes done; remaining leaves per its stages                                               |
+| host integration                                                                     | _(retired)_                        | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                                        |
+| launcher                                                                             | _(retired)_                        | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                                       |
+| port / installer scope                                                               | _(retired)_                        | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                                         |
+| export                                                                               | _(retired)_                        | done -> ADR 190 | Steps 0-8 complete 2026-10-31; review/audit -> ADR 193/203                                          |
+| scripts layout                                                                       | _(retired)_                        | done -> ADR 196 | WS0-WS7 closed 2026-11-01; product ADR pending land                                                 |
+| decision models                                                                      | _(retired)_                        | done -> ADR 200 | own graph                                                                                           |
+| ASD-STE100 writing + plan shape                                                      | _(retired)_                        | done -> ADR 195 | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100...                |
+| plan-graph audit                                                                     | _(retired)_                        | done -> ADR 204 | history (ADR 162)                                                                                   |
+| Pi integration and catalog debt                                                      | _(retired)_                        | done -> ADR 242 | WS1 installed-skill verification; WS2 catalog debt                                                  |
+| OSS readiness and repo health                                                        | _(retired)_                        | done -> ADR 208 | WS1 records four decisions; serialize ADR writes with the surface audit                             |
+| tool and skill surface audit                                                         | _(retired)_                        | done -> ADR 209 | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                                  |
+| publication cutover                                                                  | _(retired)_                        | done -> ADR 243 | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover                 |
+| Deepseek audit runbook                                                               | _(retired)_                        | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                                            |
+| Secrets guardrails                                                                   | _(retired)_                        | done -> ADR 203 | closeout recorded                                                                                   |
+| Installer: remove the pnpm global link, fix the launcher deploy                      | _(retired)_                        | done -> ADR 207 | scaffold shape check                                                                                |
+| Remove the minimal surface, clarify the depth step, gate the skill writes            | _(retired)_                        | done -> ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes                   |
+| Collapse the area and persona command families                                       | _(retired)_                        | done -> ADR 252 | WS1-T1..T7 open                                                                                     |
+| Engineering plan from the prompt corpus                                              | _(retired)_                        | done -> ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3                              |
+| Guided team setup from lead commands and CLI                                         | _(retired)_                        | done -> ADR 268 | no open steps                                                                                       |
 
 Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 172; it is not re-executed. The remote `feat/*` refs carry no content this tree lacks.
 
@@ -83,10 +81,7 @@ main
 ├── plan-of-plans.md .................... this index (unprefixed)
 ├── WS-A  host closeout ................. done -> ADR 191 (HARD<- ADR 189)
 ├── WS-B  launcher Phase 4 .............. done -> ADR 192
-├── WS-D  rollout order (groups A-F)
-│   ├── 1. _github-backlog.md ........... `in-progress`; group A; release 1 (WS7-T1)
-│   │   └── WS2-T4 flaky decision client fix is part of group A
-│   ├── 2. _dependency-sweep-closeout.md `in-progress`; verification only; WS4-T4 closes after group A release
+├── WS-D  rollout order (groups B-F; groups A and dependency sweep retired -> ADR 272, ADR 273)
 │   ├── 3. _uninstall-completeness.md ... `planned`; group B; release 2 (WS6-T1)
 │   ├── 4. _package-manager-distribution.md `planned`; group C; release 3 (WS7-T1)
 │   ├── 5. _intercom-sidecar.md ......... `in-progress`; group D; release 4 (WS7-T1)
@@ -162,9 +157,7 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [x] [`_command-surface-collapse.md`](_command-surface-collapse.md) - WS1-T1..T7 open; retired -> [ADR 252](../adr/252-close-out-plan-command-surface-collapse.md).
 - [x] [`_prompt-corpus-engineering.md`](_prompt-corpus-engineering.md) - WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3; retired -> [ADR 252](../adr/252-close-out-plan-prompt-corpus-engineering.md).
 - [ ] [`_package-manager-distribution.md`](_package-manager-distribution.md) - WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1.
-- [ ] [`_github-backlog.md`](_github-backlog.md) - WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1..T3 dependabot closed, WS4-T1..T6 TokenSave, WS5-T1..T2 closeout.
 - [ ] [`_uninstall-completeness.md`](_uninstall-completeness.md) - WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests.
-- [ ] [`_dependency-sweep-closeout.md`](_dependency-sweep-closeout.md) - WS1-T1..T2 residues, WS2-T1..T3 plan truth, WS3-T1..T2 scanner pin, WS4-T1..T3/T5 local proof, WS5-T1..T2 ADRs; WS4-T4 open (tag observation).
 - [ ] [`_intercom-sidecar.md`](_intercom-sidecar.md) - WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs.
 - [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance.
 - [ ] [`_intercom-team.md`](_intercom-team.md) - WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates.
@@ -266,18 +259,16 @@ Human only:
 
 ## 13 - Rollout order and release groups
 
-| Order | Plan                               | Depends on                                               | Release group         | Open steps                                                                                          | Release step                         |
-| ----- | ---------------------------------- | -------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| 1     | `_github-backlog.md`               | none                                                     | A / release 1         | WS1-T1..T4, WS2-T1..T4, WS4-T1..T6, WS5-T1, WS5-T3, WS6-T1                                          | WS7-T1                               |
-| 2     | `_dependency-sweep-closeout.md`    | group A release                                          | verification only     | WS4-T4                                                                                              | none (tag observation after group A) |
-| 3     | `_uninstall-completeness.md`       | none                                                     | B / release 2         | WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3, WS6-T1                                  | WS6-T1                               |
-| 4     | `_package-manager-distribution.md` | none                                                     | C / release 3         | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      | WS7-T1                               |
-| 5     | `_intercom-sidecar.md`             | none                                                     | D / release 4         | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      | WS7-T1                               |
-| 6     | `_intercom-adapters.md`            | `_intercom-sidecar` (CONFLICT)                           | E / release 5         | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  | WS14-T1                              |
-| 7     | `_intercom-team.md`                | `_intercom-adapters` (HARD), `_intercom-sidecar` (ORDER) | F / release 6         | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 | WS14-T1                              |
-| 8     | `skills/_skills-plan.md`           | last and separate                                        | catalog after group F | existing catalog stages                                                                             | none (own graph)                     |
+| Order | Plan                               | Depends on                                               | Release group         | Open steps                                                                                          | Release step     |
+| ----- | ---------------------------------- | -------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------- | ---------------- |
+| 3     | `_uninstall-completeness.md`       | none                                                     | B / release 2         | WS1-T1..T3, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3, WS6-T1                                  | WS6-T1           |
+| 4     | `_package-manager-distribution.md` | none                                                     | C / release 3         | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      | WS7-T1           |
+| 5     | `_intercom-sidecar.md`             | none                                                     | D / release 4         | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      | WS7-T1           |
+| 6     | `_intercom-adapters.md`            | `_intercom-sidecar` (CONFLICT)                           | E / release 5         | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  | WS14-T1          |
+| 7     | `_intercom-team.md`                | `_intercom-adapters` (HARD), `_intercom-sidecar` (ORDER) | F / release 6         | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 | WS14-T1          |
+| 8     | `skills/_skills-plan.md`           | last and separate                                        | catalog after group F | existing catalog stages                                                                             | none (own graph) |
 
-Each open step carries `files`, `failing test first`, `gate` and `commit` metadata in its plan. Each shippable group has one release step: run `pnpm release --dry-run`, then `pnpm release`, and report the tag, release commit and CI run ids. Group A folds in the `_client.test.mjs` 20 ms timeout race fix.
+Each open step carries `files`, `failing test first`, `gate` and `commit` metadata in its plan. Each shippable group has one release step: run `pnpm release --dry-run`, then `pnpm release`, and report the tag, release commit and CI run ids.
 
 ## Dependency graph
 
