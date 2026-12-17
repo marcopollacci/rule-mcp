@@ -15,8 +15,15 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **guardrails**: skip a rule below the version its fix needs (`930b821`)
+- **skills**: extend rule-frontend-angular with Angular v22 guidance (`42d16f5`)
+- **guardrails**: cover every Angular class, style and control flow spelling (`a4eed6f`)
+
 ### Fixed
 
+- **skills**: correct broken rule-frontend-angular examples (`32a0930`)
 - **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
 
 ### Documentation
