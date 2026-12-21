@@ -4,6 +4,7 @@ import { promptDirective, sessionDirective } from "../../core/index.js";
 import { projectDirOf, sessionIdOf } from "../../core/session/_identity.js";
 import { resumeContext } from "../../core/session/resume/index.js";
 import { pullContext } from "../../core/team/index.js";
+import { isCopilotHook } from "./_encode.js";
 
 /**
  * The context-injecting hooks. No decision.
@@ -30,7 +31,9 @@ export function inject(kind, payload = {}) {
     return additionalContext ? { hookSpecificOutput: { hookEventName, additionalContext } } : { hookSpecificOutput: { hookEventName } };
   }
   // Directive first: it states how to work, and the handoff is what to work on.
-  const additionalContext = [sessionDirective(cwd, sessionId), resumeContext(payload)].filter(Boolean).join("\n\n");
+  // Copilot has no prompt hook, so the ledger pull rides sessionStart too (WS13-T3).
+  const owed = isCopilotHook(payload) && cwd !== undefined ? pullContext({ repository: cwd, ...(sessionId && { sessionId }) }) : "";
+  const additionalContext = [sessionDirective(cwd, sessionId), resumeContext(payload), owed].filter(Boolean).join("\n\n");
 
   return additionalContext ? { hookSpecificOutput: { hookEventName, additionalContext } } : { hookSpecificOutput: { hookEventName } };
 }
