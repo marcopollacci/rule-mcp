@@ -27,6 +27,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **intercom**: tick WS9-T9 with the team roundtrip evidence (`b16cace`)
 - **intercom**: record the missing item ledger as finding F3 (`9988d48`)
 - **intercom**: record the Codex pair evidence and two peer screen defects (`1448ed3`)
 - **intercom**: add the Codex pair runbook for WS9-T9 (`2ae18bc`)
