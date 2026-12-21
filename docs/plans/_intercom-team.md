@@ -303,7 +303,7 @@ Reference: [Copilot CLI integration](../analysis/intercom.md#19-github-copilot-c
 
 - [x] WS13-T1 Reserve the UUID before spawn and refuse `--trust-folder` in the same call. Bind the member before its first write.
   - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t1`
-- [ ] WS13-T2 Write the three hooks through a Copilot builder: `sessionStart`, `agentStop` and `preToolUse`. Use the native payloads, not the Claude shapes.
+- [x] WS13-T2 Write the three hooks through a Copilot builder: `sessionStart`, `agentStop` and `preToolUse`. Use the native payloads, not the Claude shapes.
   - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t2`
 - [ ] WS13-T3 Test pull at `sessionStart` and continuation at `agentStop`, with `stop_hook_active` and the eight-block guard.
   - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t3`
