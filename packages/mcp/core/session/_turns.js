@@ -82,6 +82,12 @@ export function recordTurn(event, payload = {}, { now = Date.now() } = {}) {
     updatedAt: now,
   };
 
+  // WS12-T2: a host whose pull runs inside an extension names the event that
+  // proved the read (pi's `input`), instead of reading as a shell hook.
+  if (typeof payload.via === "string" && payload.via.trim() !== "") {
+    record.via = payload.via.trim();
+  }
+
   if (event === "session-start") {
     record.state = "idle";
     record.startedAt = now;
