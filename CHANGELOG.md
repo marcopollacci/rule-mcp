@@ -35,6 +35,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS10-T3 with the Codex pull tests (`c1a62c4`)
 - **team**: tick WS10-T2 with the Codex lifecycle encoder (`d440bfd`)
 - **team**: tick WS10-T1 with the startup bind and cross-project refusal (`2819485`)
 - **team**: tick WS6-T5 with the integration refusal (`e62beca`)
