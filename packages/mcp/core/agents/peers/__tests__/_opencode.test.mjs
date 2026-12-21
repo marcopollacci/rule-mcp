@@ -155,3 +155,24 @@ test("a service password becomes Basic auth on every call", async () => {
 
   assert.equal(calls[0].headers.authorization, `Basic ${Buffer.from(`opencode:${passwordValue}`).toString("base64")}`, "the service password authenticates the call");
 });
+
+test("a claim keeps the caller-chosen id and the runtime reports the session's own directory", async () => {
+  const runtime = await fakeRuntime();
+  const adapter = createOpencodeAdapter({ baseUrl: runtime.baseUrl });
+
+  try {
+    const claimed = await adapter.claim({ id: "ses_ws11t1", title: "opencode-worker", projectDir: "/projects/claim", role: "backend", peer: "lead" });
+
+    assert.equal(claimed.ok, true);
+    assert.equal(claimed.created, true);
+    assert.equal(claimed.sessionId, "ses_ws11t1", "the caller chooses the id before the worker starts");
+    assert.equal(claimed.claim.projectDir, "/projects/claim");
+
+    const found = await adapter.discover({ name: "opencode-worker", projectDir: "/projects/claim" });
+
+    assert.equal(found.status, "found");
+    assert.equal(found.session.projectDir, "/projects/claim", "location.directory is the session's own project");
+  } finally {
+    await runtime.close();
+  }
+});
