@@ -54,6 +54,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS13-T8 with the Copilot capability matrix (`fdde4c6`)
 - **team**: ws13-t8 (`f5d54e7`)
 - **team**: tick WS13-T7 with the Copilot worker exercise (`832ad11`)
 - **team**: tick WS13-T5 with the Copilot pull-only delivery (`4f91141`)
