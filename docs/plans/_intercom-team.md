@@ -250,7 +250,7 @@ Reference: [Codex CLI integration](../analysis/intercom.md#16-codex-cli-integrat
   - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t6`
 - [x] WS10-T7 Exercise Codex worker with another-host lead, then reverse roles. Include fresh reviewer, worktree binding, and verdict invalidated by changed paths.
   - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t7`
-- [ ] WS10-T8 Publish exercised version and capability matrix. Record unsupported policy behavior and remaining owner acceptance actions in handoff.
+- [x] WS10-T8 Publish exercised version and capability matrix. Record unsupported policy behavior and remaining owner acceptance actions in handoff.
   - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t8`
 
 ## WS11 OpenCode CLI portability gates
