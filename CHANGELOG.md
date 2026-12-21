@@ -52,6 +52,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS13-T4 with the Copilot perimeter deny (`847e5fb`)
 - **team**: tick WS13-T3 with the Copilot pull and continuation cap (`1210dc9`)
 - **team**: tick WS13-T2 with the Copilot lifecycle shapes (`9fd0a28`)
 - **team**: tick WS13-T1 with the Copilot spawn reservation (`b8fc900`)
