@@ -1,0 +1,17 @@
+Fix F3 verified: commit 176f6a33, tests 13/13 in _assign.test.mjs and _team-items.test.mjs.
+
+Team: codex-pair2 (lead pi 01a295c9-e189-71b2-876e-02fc60dc7854, member codex-worker codex:local:01a299d6-52bc-7143-abc7-767bc7ac4902).
+Team codex-pair closed; one team holds the session, so pullContext picks it.
+
+Step 7 - assign, pull, acknowledge:
+- rule_tool_team action=assign -> member.items: [{id: WS9-T9, kind: assignment, state: pending}]
+- codex queue --thread <uuid> + codex exec resume -> rollout carries "Intercom has pending items" once
+- item went pending -> delivered (deliveredAt 1797878141903) -> acknowledged by the member
+- codex tokens: 47654
+
+Step 8 - Codex to the lead, the reverse direction:
+- nudged the Codex worker to call rule_tool_team action=submit with evidence docs/intercom-tests/runs/2026-12-21-05/findings.md and commit 176f6a33
+- team record: assignment.state "submitted", evidence and commit recorded
+- codex tokens: 55463
+
+Step 9 - both turns ended: the Codex exec turns ended, Stop hooks fired, and the lead read the state back.
