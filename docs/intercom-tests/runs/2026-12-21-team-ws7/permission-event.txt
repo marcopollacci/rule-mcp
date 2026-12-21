@@ -1,0 +1,14 @@
+WS7-T3 spike - which Claude Code hook fires when a permission prompt opens, 2026-12-21.
+Claude Code 2.1.352, recorder with SessionStart, UserPromptSubmit, PreToolUse, PermissionRequest, Notification, PostToolUse, Stop, SessionEnd.
+
+--bg worker, team spike-wait2 (prefixes ["src/"]), cross-session SendMessage asks for outside.txt in the root:
+- PreToolUse fires with tool_name and permission_mode (the guard ask).
+- PermissionRequest fires after it, with tool_name and permission_mode.
+- Notification fires after the prompt stays open, with notification_type.
+- PostToolUse does not fire for the refused write.
+
+-p worker, team spike-wait (same prefixes), same write request:
+- PreToolUse, then Stop. No PermissionRequest and no Notification: there is no terminal, the model reads the refusal.
+
+Result: PermissionRequest (then Notification with notification_type) is the event that carries a
+permission prompt on Claude Code. A -p worker never fires it.
