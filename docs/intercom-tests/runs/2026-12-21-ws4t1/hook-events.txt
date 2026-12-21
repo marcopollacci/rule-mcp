@@ -1,0 +1,5 @@
+hook-events log (real claude -p runs, 2026-12-21):
+{"at":"2026-12-21T19:28:36.962Z","event":"SessionStart","keys":["session_id","transcript_path","cwd","hook_event_name","source","session_title"]}
+{"at":"2026-12-21T19:28:38.580Z","event":"UserPromptSubmit","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","hook_event_name","prompt","session_title"]}
+{"at":"2026-12-21T19:28:40.046Z","event":"Stop","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","effort","model","context_window","hook_event_name","stop_hook_active","last_assistant_message","background_tasks","session_crons"]}
+{"at":"2026-12-21T19:28:40.534Z","event":"SessionEnd","keys":["session_id","transcript_path","cwd","prompt_id","hook_event_name","reason"]}

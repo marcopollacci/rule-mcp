@@ -1,0 +1,10 @@
+# Peer: peer-a
+
+- host: `claude`
+- state: `unknown` (proof: `none`)
+- commit: `66e166b6`
+- last prompt: `Reply with the single word: ready`
+- last turn: `pronto`
+- deliver: Send `SendMessage` to "peer-a" with: <your verdict>
+- wake: Send `SendMessage` with `notify_when_idle` and no message (needs 2.1.236 in both sessions; same machine, main conversation, twelve hours)
+- transcript: `~/.claude/projects/-Users-emilianopisu-Projects-pixu1980-ai-rule-mcp/e1e36214-4480-40c1-aec9-a431d1764baa.jsonl`
