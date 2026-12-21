@@ -40,16 +40,32 @@ export async function runGuardLoop(io = {}) {
     }
 
     const action = message.action ?? message.kind ?? defaultAction;
-    const { action: _a, kind: _k, ...payload } = message;
+    const { action: _a, kind: _k, host, ...payload } = message;
 
     let body = "";
+    const previousHost = process.env.RULE_MCP_HOOK_HOST;
 
-    await runGuard(action, {
-      payload,
-      write: (text) => {
-        body += text;
-      },
-    });
+    if (host) {
+      process.env.RULE_MCP_HOOK_HOST = String(host);
+    }
+
+    try {
+      await runGuard(action, {
+        payload,
+        write: (text) => {
+          body += text;
+        },
+      });
+    } finally {
+      if (host) {
+        if (previousHost === undefined) {
+          delete process.env.RULE_MCP_HOOK_HOST;
+        } else {
+          process.env.RULE_MCP_HOOK_HOST = previousHost;
+        }
+      }
+    }
+
     write(`${body}\n`);
   }
 }

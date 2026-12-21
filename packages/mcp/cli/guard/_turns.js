@@ -12,6 +12,7 @@
 import { recordTurn } from "../../core/session/_turns.js";
 import { projectDirOf, sessionIdOf } from "../../core/session/_identity.js";
 import { pullContinuation } from "../../core/team/index.js";
+import { encodeLifecycleAnswer } from "./_encode.js";
 
 /**
  * Record one ledger event and write the hook answer.
@@ -26,5 +27,5 @@ export function handleTurn(kind, payload, write) {
   const continuation =
     kind === "stop" ? pullContinuation({ repository: projectDirOf(payload) ?? "", sessionId: sessionIdOf(payload), stopHookActive: payload?.stop_hook_active === true }) : null;
 
-  write(JSON.stringify(continuation ?? {}));
+  write(JSON.stringify(encodeLifecycleAnswer(kind, continuation ?? {}, payload)));
 }

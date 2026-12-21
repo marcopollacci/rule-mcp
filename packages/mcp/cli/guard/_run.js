@@ -1,7 +1,7 @@
 /** @module cli/guard/run - stdin payload handling and the guard entrypoint */
 
 import { ALLOW, decide } from "./_decide.js";
-import { encodeHookAnswer } from "./_encode.js";
+import { encodeHookAnswer, encodeLifecycleAnswer } from "./_encode.js";
 import { inject } from "./_inject.js";
 import { readPayload, toolInputOf } from "./_payload.js";
 import { commitAsk, perimeterAsk } from "./_perimeter.js";
@@ -68,7 +68,7 @@ export async function runGuard(kind = "bash", io = {}) {
       startupBind({ repository: projectDirOf(hookPayload), host: process.env.RULE_MCP_HOOK_HOST, sessionId: sessionIdOf(hookPayload) });
     }
 
-    write(JSON.stringify(inject(kind, hookPayload)));
+    write(JSON.stringify(encodeLifecycleAnswer(kind, inject(kind, hookPayload), hookPayload)));
 
     if (kind === "prompt-submit") {
       // A prompt is where one task ends and the next begins, so the structural

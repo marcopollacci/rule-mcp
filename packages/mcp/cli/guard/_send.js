@@ -17,14 +17,15 @@ import { guardSocketPath } from "./_socket.js";
  * @param {{
  *   action: string,
  *   payload?: object,
+ *   host?: string,
  *   path?: string,
  *   timeoutMs?: number,
  * }} request
  * @returns {Promise<string>}
  */
 export function sendGuardRequest(request) {
-  const { action, payload = {}, path = guardSocketPath(), timeoutMs = 5_000 } = request;
-  const line = `${JSON.stringify({ action, ...payload })}\n`;
+  const { action, payload = {}, host, path = guardSocketPath(), timeoutMs = 5_000 } = request;
+  const line = `${JSON.stringify({ action, ...(host && { host }), ...payload })}\n`;
 
   return new Promise((resolve, reject) => {
     const socket = net.connect(path);
@@ -118,7 +119,7 @@ export async function runGuardSend(action, io = {}) {
     }
   }
 
-  const answer = await sendGuardRequest({ action, payload });
+  const answer = await sendGuardRequest({ action, payload, ...(process.env.RULE_MCP_HOOK_HOST && { host: process.env.RULE_MCP_HOOK_HOST }) });
 
   write(answer);
 }
