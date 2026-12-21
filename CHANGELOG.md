@@ -50,6 +50,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS13-T2 with the Copilot lifecycle shapes (`9fd0a28`)
 - **team**: tick WS13-T1 with the Copilot spawn reservation (`b8fc900`)
 - **team**: tick WS12-T7 with the pi capability matrix (`ecc1962`)
 - **team**: ws12-t7 (`9d1cfd4`)
