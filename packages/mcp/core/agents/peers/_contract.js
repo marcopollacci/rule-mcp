@@ -54,7 +54,7 @@ export function ambiguous(candidates) {
  * @returns {object}
  */
 export function observed(state, proof, extra = {}) {
-  return { state, proof, lastTurn: extra.lastTurn ?? null, ...(extra.batchId && { batchId: extra.batchId }) };
+  return { state, proof, lastTurn: extra.lastTurn ?? null, ...(extra.batchId && { batchId: extra.batchId }), ...(extra.age !== undefined && { age: extra.age }) };
 }
 
 /** A delivery the calling model performs, stated as exact text. */

@@ -101,7 +101,9 @@ export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercom
       const lastTurn = session === null ? null : lastTurnOf(rows(session.file));
 
       if (live.status === "found") {
-        return live.record.stale ? observed("unknown", "none", { lastTurn }) : observed(live.record.busy === true ? "working" : "idle", "hook", { lastTurn });
+        return live.record.stale
+          ? observed("unknown", "none", { lastTurn, age: Math.max(0, now() - Number(live.record.updatedAt ?? 0)) })
+          : observed(live.record.busy === true ? "working" : "idle", "hook", { lastTurn });
       }
 
       if (session === null) {
@@ -114,6 +116,12 @@ export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercom
         const record = readTurn(session.projectDir, session.sessionId);
 
         return observed(turn.state, "hook", { lastTurn, ...(record?.promptId && { batchId: record.promptId }) });
+      }
+
+      // WS12-T4: pi publishes no end event of its own, so only the ledger's
+      // explicit session-end record may answer `ended`.
+      if (turn.state === "ended") {
+        return observed("ended", "hook", { lastTurn });
       }
 
       const state = stateFromRows(rows(session.file));
