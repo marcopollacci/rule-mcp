@@ -96,7 +96,7 @@ test("a worker argv is an array, with a caller-chosen id and no invented flag", 
   const rpc = piWorkerArgv({ mode: "rpc", sessionId: "intercom-qa", tools: "read,bash" });
 
   assert.equal(oneShot.ok, true);
-  assert.deepEqual(oneShot.args.slice(0, 4), ["--session-id", "intercom-backend", "-n", "intercom backend"]);
+  assert.deepEqual(oneShot.args.slice(0, 4), ["--session-id", "intercom-backend", "--name", "intercom backend"]);
   assert.ok(oneShot.args.includes("--print"), "a one-shot worker runs one prompt and exits");
   assert.equal(rpc.ok, true);
   assert.ok(rpc.args.includes("rpc"), "an rpc worker stays alive");
