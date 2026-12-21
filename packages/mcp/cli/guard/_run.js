@@ -45,7 +45,7 @@ session that starts without its handoff.
 Hook entry point. Always exits 0 and answers with JSON: a guard that crashes
 must not become a guard that blocks every command.
 
-@param {"bash"|"structure"|"write"|"migration"|"commit"|"session-start"|"prompt-submit"|"stop"|"session-end"} kind
+@param {"bash"|"structure"|"write"|"migration"|"commit"|"session-start"|"prompt-submit"|"permission-request"|"stop"|"session-end"} kind
 @param {{
   stdin?: NodeJS.ReadStream,
   write?: (text: string) => void,
@@ -70,7 +70,7 @@ export async function runGuard(kind = "bash", io = {}) {
     return;
   }
 
-  if (kind === "stop" || kind === "session-end") {
+  if (kind === "stop" || kind === "session-end" || kind === "permission-request") {
     handleTurn(kind, given ?? (await readPayload(stdin, readStdin)), write);
 
     return;

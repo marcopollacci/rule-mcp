@@ -76,6 +76,18 @@ export const MAIN_DOCUMENTS = {
           ],
         },
       ],
+      PermissionRequest: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" guard permission-request  # rule-mcp-guard',
+              timeout: 60,
+              statusMessage: "rule-mcp: permission prompt open",
+            },
+          ],
+        },
+      ],
       Stop: [
         {
           hooks: [
@@ -367,6 +379,18 @@ export const MAIN_DOCUMENTS = {
               command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" serve guard prompt-submit  # rule-mcp-guard',
               timeout: 60,
               statusMessage: "rule-mcp: prompt directive",
+            },
+          ],
+        },
+      ],
+      PermissionRequest: [
+        {
+          hooks: [
+            {
+              type: "command",
+              command: '/usr/local/bin/node "/opt/rule mcp/bin/rule-mcp.js" serve guard permission-request  # rule-mcp-guard',
+              timeout: 60,
+              statusMessage: "rule-mcp: permission prompt open",
             },
           ],
         },

@@ -30,7 +30,7 @@ import { readTurn, turnFile } from "./_turn-files.js";
 export { readTurn, turnFile } from "./_turn-files.js";
 
 /** The states a turn record can hold. */
-export const TURN_STATES = /** @type {const} */ (["working", "idle", "ended"]);
+export const TURN_STATES = /** @type {const} */ (["working", "idle", "ended", "waiting"]);
 
 /** How long a `working` record stays a proof, in milliseconds. */
 export const STALE_AFTER_MS = 30 * 60 * 1000;
@@ -40,7 +40,7 @@ export const STALE_AFTER_MS = 30 * 60 * 1000;
  *
  * @param {object|null} record
  * @param {number} [now]
- * @returns {{ state: "working"|"idle"|"ended"|"unknown", age: number }}
+ * @returns {{ state: "working"|"idle"|"ended"|"waiting"|"unknown", age: number }}
  */
 export function turnState(record, now = Date.now()) {
   if (!record || typeof record.state !== "string") {
@@ -59,7 +59,7 @@ export function turnState(record, now = Date.now()) {
 /**
  * Apply one host event to the ledger and return the record written.
  *
- * @param {"session-start"|"prompt-submit"|"stop"|"session-end"} event
+ * @param {"session-start"|"prompt-submit"|"permission-request"|"stop"|"session-end"} event
  * @param {object} [payload] the hook payload
  * @param {{ now?: number }} [options]
  * @returns {object|null} the record, or null when the payload names no session
@@ -90,6 +90,10 @@ export function recordTurn(event, payload = {}, { now = Date.now() } = {}) {
   if (event === "prompt-submit") {
     record.state = "working";
     record.promptId = typeof payload.prompt_id === "string" ? payload.prompt_id : (payload.promptId ?? null);
+  }
+
+  if (event === "permission-request") {
+    record.state = "waiting";
   }
 
   if (event === "stop") {

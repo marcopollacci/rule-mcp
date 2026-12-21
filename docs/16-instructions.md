@@ -65,21 +65,22 @@ This page does not list directories. They change with the machine and the agent.
 
 There is one persona command per role. There are 0. [The personas page](18-personas.md) lists them.
 
-## Hooks (7 entries across 6 events)
+## Hooks (8 entries across 7 events)
 
 `install --agent claude` writes these entries into the host settings file.
 `uninstall` removes them. Each entry has a marker comment, so a merge or an
 uninstall changes only these entries. Each entry answers `ask` and never `deny`.
 
-| Event              | Matcher                  | Command                        | What it says while it runs                                  | Timeout |
-| ------------------ | ------------------------ | ------------------------------ | ----------------------------------------------------------- | ------- |
-| `PreToolUse`       | `Bash`                   | `rule-mcp guard bash`          | rule-mcp guard: migration and commit checks                 | 60s     |
-| `PreToolUse`       | `Write\|Edit\|MultiEdit` | `rule-mcp guard structure`     | rule-mcp guard: structural change, once per task            | 60s     |
-| `PostToolUse`      | `Write\|Edit\|MultiEdit` | `rule-mcp guard write`         | rule-mcp guard: language and guardrails on the written file | 60s     |
-| `SessionStart`     | -                        | `rule-mcp guard session-start` | rule-mcp: session directive, handoff on resume              | 60s     |
-| `UserPromptSubmit` | -                        | `rule-mcp guard prompt-submit` | rule-mcp: prompt directive                                  | 60s     |
-| `Stop`             | -                        | `rule-mcp guard stop`          | rule-mcp: turn ended                                        | 60s     |
-| `SessionEnd`       | -                        | `rule-mcp guard session-end`   | rule-mcp: session ended                                     | 60s     |
+| Event               | Matcher                  | Command                             | What it says while it runs                                  | Timeout |
+| ------------------- | ------------------------ | ----------------------------------- | ----------------------------------------------------------- | ------- |
+| `PreToolUse`        | `Bash`                   | `rule-mcp guard bash`               | rule-mcp guard: migration and commit checks                 | 60s     |
+| `PreToolUse`        | `Write\|Edit\|MultiEdit` | `rule-mcp guard structure`          | rule-mcp guard: structural change, once per task            | 60s     |
+| `PostToolUse`       | `Write\|Edit\|MultiEdit` | `rule-mcp guard write`              | rule-mcp guard: language and guardrails on the written file | 60s     |
+| `SessionStart`      | -                        | `rule-mcp guard session-start`      | rule-mcp: session directive, handoff on resume              | 60s     |
+| `UserPromptSubmit`  | -                        | `rule-mcp guard prompt-submit`      | rule-mcp: prompt directive                                  | 60s     |
+| `PermissionRequest` | -                        | `rule-mcp guard permission-request` | rule-mcp: permission prompt open                            | 60s     |
+| `Stop`              | -                        | `rule-mcp guard stop`               | rule-mcp: turn ended                                        | 60s     |
+| `SessionEnd`        | -                        | `rule-mcp guard session-end`        | rule-mcp: session ended                                     | 60s     |
 
 ## Related pages
 

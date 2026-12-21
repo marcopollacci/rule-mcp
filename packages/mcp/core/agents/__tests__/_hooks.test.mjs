@@ -81,8 +81,8 @@ test("the command matchers catch migrations, commits and miss the rest", () => {
   assert.equal(isCommitCommand("git status"), false, "git status does not");
   assert.deepEqual(
     HOOK_EVENTS,
-    ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"],
-    "six events: the two gates, the two directives and the two ledger writes",
+    ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "PermissionRequest", "Stop", "SessionEnd"],
+    "seven events: the two gates, the two directives, the open prompt and the two ledger writes",
   );
 });
 
@@ -94,6 +94,8 @@ test("a settings file written before the ledger gains the two events once", () =
 
   assert.equal(once.hooks.Stop.length, 1, "an install written before WS4 gains the stop event");
   assert.equal(once.hooks.SessionEnd.length, 1, "and the session-end event");
+  assert.equal(once.hooks.PermissionRequest.length, 1, "and the permission-request event");
+  assert.match(once.hooks.PermissionRequest[0].hooks[0].command, /guard permission-request/u, "the entry calls the guard with the event name");
 
   const twice = withHooks(once, launcher);
 

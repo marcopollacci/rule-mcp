@@ -39,7 +39,7 @@ import { HOOK_MARKER, shellLine } from "./_hook-commands.js";
 export { HOOK_MARKER, isCommitCommand, isMigrationCommand, MIGRATION_PATTERNS } from "./_hook-commands.js";
 
 /** The hook events we install into, in the order they fire. */
-export const HOOK_EVENTS = ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"];
+export const HOOK_EVENTS = ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "PermissionRequest", "Stop", "SessionEnd"];
 /**
  * Our hook entries, keyed by event, ready to merge into a settings file.
  *
@@ -88,6 +88,9 @@ export function hookEntries(launcher, platform = process.platform) {
     UserPromptSubmit: [entry("prompt-submit", "rule-mcp: prompt directive")],
     // The turn ledger (WS4): these never decide, they record that a turn started
     // and ended, which is what makes `idle` provable.
+    // A permission prompt left open is a turn waiting, not a turn working
+    // (WS7-T3): the event records it, and the guard answers nothing.
+    PermissionRequest: [entry("permission-request", "rule-mcp: permission prompt open")],
     Stop: [entry("stop", "rule-mcp: turn ended")],
     SessionEnd: [entry("session-end", "rule-mcp: session ended")],
   };

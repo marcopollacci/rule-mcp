@@ -15,7 +15,7 @@
     },
     {
       "file": "16-instructions.md",
-      "sha256": "4adafeb22fc4922d643f40346a8653162dd8d9582b17687faebdeb232dc055a2"
+      "sha256": "8fb24a498468529b75c6964ac94d73a6a007f61c2a693d8d5d64960b81d8bc7e"
     },
     {
       "file": "17-cli.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "6ad964ac4059218179e2c0d24d13f03bab861176b72d5e5fa111b93dd123ef05"
+      "sha256": "ac258990d14144ddd7d0a572d0cba40ee30bf591d22f0925e3ea9e556f33117e"
     },
     {
       "file": "22-install-targets.md",
