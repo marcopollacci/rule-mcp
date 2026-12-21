@@ -45,6 +45,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS12-T2 with the pi extension pull (`02beba3`)
 - **team**: tick WS12-T1 with the pi reservation (`7a9643e`)
 - **team**: tick WS11-T7 with the OpenCode capability matrix (`d938aef`)
 - **team**: ws11-t7 (`c976878`)
