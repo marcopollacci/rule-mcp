@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **team**: ws13-t4 (`d8b43fb`)
 - **team**: ws13-t3 (`bacef52`)
 - **team**: ws13-t2 (`c9faa04`)
 - **team**: ws13-t1 (`8c0a684`)
