@@ -31,6 +31,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS7-T3 with the permission event spike (`8cda99c`)
 - **team**: tick WS3-T7 with the ask decision spike (`28019a1`)
 - **team**: record the ask decision spike for WS3-T7 (`d69ce31`)
 - **team**: tick WS5-T1 with the Claude spawn spike (`e3dba12`)
