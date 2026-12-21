@@ -1,7 +1,7 @@
 # 67 - the sidecar commands the peer, and two plans retire into ADRs
 
 Branch: `main`
-Commit range: `28735c9a..` (3 commits pending, made by the Engineer session)
+Commit range: `28735c9a..5e555d0b` (6 commits)
 Date: 2026-12-21
 
 ## HANDOFF: rule-mcp-workspace
@@ -485,9 +485,16 @@ b2c8e6b5 chore(changelog): refresh (5 days ago)
 - unknown edges: 0
 - cycles: 0
 
+### Next
+
+- Reinstall the agent commands so `.cursor/commands/rule-sidecar.md` carries step 8 and 9 (`node bin/rule-mcp.js setup`, owner action).
+- `_intercom-adapters.md` WS4-T1 and WS14-T1 open: four live pairs need the owner.
+- `_intercom-team.md` portability gates and WS14 release open.
+- The in-flight skill sweep (`packages/mcp/cli/**`, ADR 280) is still uncommitted.
+
 ### Resume Prompt
 
-This file is `docs/handoff/67-sidecar-orchestration-and-plan-closeout.md`. It covers `28735c9a..` on `main`.
+This file is `docs/handoff/67-sidecar-orchestration-and-plan-closeout.md`. It covers `28735c9a..5e555d0b` on `main`.
 
 ```prompt
 Resume work on rule-mcp-workspace from `docs/handoff/67-sidecar-orchestration-and-plan-closeout.md`.
