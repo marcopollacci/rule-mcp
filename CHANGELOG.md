@@ -28,6 +28,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **intercom**: tick WS13-T9 with the installed Copilot row (`e68b7cc`)
 - **intercom**: update the Copilot row to the installed 1.0.129 (`c7d0b62`)
 - **intercom**: tick WS11-T10 with the OpenCode pair evidence (`751e090`)
 - **intercom**: record the OpenCode prompt id finding F4 (`52a6c00`)
