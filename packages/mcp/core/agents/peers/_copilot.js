@@ -55,6 +55,20 @@ export function createCopilotAdapter() {
     wake() {
       return unsupportedCapability("Copilot documents no idle notice; a member that is idle stays pending until its next event");
     },
+    interrupt(session, { client, started } = {}) {
+      const sessionId = session?.sessionId;
+
+      if (!client || typeof sessionId !== "string" || sessionId === "") {
+        return unsupportedCapability("ACP `session/cancel` needs a client and the session it started");
+      }
+
+      if (typeof started !== "function" || started(sessionId) !== true) {
+        return unsupportedCapability(`session ${sessionId} was not started by this lead; only a worker the lead started may be cancelled`);
+      }
+
+      // WS13-T6: ACP session/cancel is the only stop call, on that one session.
+      return { executor: "server", run: () => client.cancel({ sessionId }) };
+    },
     capabilities() {
       return capabilityRows({
         discover: "server",
