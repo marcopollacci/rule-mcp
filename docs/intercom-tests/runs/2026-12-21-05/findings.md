@@ -35,3 +35,10 @@ its ledger record proves it. The record is there; the screen ignores it.
 - `ledger-codex.json` - the turn ledger record for the session.
 - `queue-nudge.txt` - the queue command, its output and its exit status.
 - `versions.txt` - `codex --version`, `rule-mcp --version`, `pi --version`.
+
+**F3 - `rule_tool_team action=assign` writes no ledger item, so `acknowledge` has nothing to acknowledge.**
+The record carries `members[0].assignment` and no `items`. The `UserPromptSubmit` hook then injects
+no owed item, and `rule_tool_team action=acknowledge ids=[WS9-T9]` answers `codex-worker holds no
+item WS9-T9`. Steps 7-9 of the runbook stop here. `_intercom-team.md` WS4 owns the item ledger.
+
+Files: `team-pull.txt`.
