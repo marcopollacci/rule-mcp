@@ -8,6 +8,7 @@ them by `handoff doctor`, so editing it by hand is work the next run throws away
 
 | #                                                                  | Title                                                                          | Date       | Branch                       |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ---------- | ---------------------------- |
+| [67](67-sidecar-orchestration-and-plan-closeout.md)                | the sidecar commands the peer, and two plans retire into ADRs                  | 2026-12-21 | main                         |
 | [66](66-the-intercom-feature-is-test-ready.md)                     | the intercom feature is test-ready                                             | 2026-12-10 | feat/intercom                |
 | [65](65-coverage-gate-red-ubuntu.md)                               | coverage gate red on ubuntu, WS0-T4 blocked                                    | 2026-11-30 | main                         |
 | [64](64-green-main-and-the-pr-backlog.md)                          | a green main and the pull-request backlog                                      | 2026-11-27 | main                         |
