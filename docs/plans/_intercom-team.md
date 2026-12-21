@@ -271,7 +271,7 @@ Reference: [OpenCode CLI integration](../analysis/intercom.md#17-opencode-cli-in
   - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t5`
 - [x] WS11-T6 Exercise an OpenCode worker with another-host lead, then reverse roles. Include a fresh reviewer and a verdict invalidated by changed paths.
   - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t6`
-- [ ] WS11-T7 Publish the exercised version and the capability matrix. Record unsupported policy behavior in the handoff.
+- [x] WS11-T7 Publish the exercised version and the capability matrix. Record unsupported policy behavior in the handoff.
   - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t7`
 
 ## WS12 Pi runtime gates
