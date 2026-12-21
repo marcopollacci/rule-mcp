@@ -40,6 +40,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS11-T2 with the OpenCode inbox tests (`ef54990`)
 - **team**: tick WS11-T1 with the OpenCode join binding (`99f27cd`)
 - **team**: tick WS10-T8 with the Codex capability matrix (`791a258`)
 - **team**: ws10-t8 (`0f23650`)
