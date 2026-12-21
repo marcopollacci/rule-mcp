@@ -17,8 +17,8 @@ const previous = process.env.RULE_MCP_HOME;
 
 process.env.RULE_MCP_HOME = home;
 
-const { createTeam, readTeam } = await import("../../../core/team/index.js");
-const { assignStep, holdsStep, leadRefusal } = await import("../_assign.js");
+const { bindMember, createTeam, readTeam, recordVerdict } = await import("../../../core/team/index.js");
+const { assignStep, holdsStep, leadRefusal, submitStep } = await import("../_assign.js");
 
 after(() => {
   if (previous === undefined) {
@@ -89,6 +89,35 @@ test("a caller who is not the lead is refused, and the refusal names the lead", 
   assert.match(stranger.reason, /only the lead session \(lead-1\)/u);
   assert.match(refusal, /may close/u);
   assert.equal(leadRefusal(readTeam(repository, "t1"), "submit", "sess-pi-9"), null, "a worker may submit its own step");
+});
+
+test("an assignment writes one assignment item the member owes", () => {
+  team("t2");
+
+  assignStep({ repository, teamId: "t2", caller: "lead-1", member: "backend-a", plan: "_intercom-team.md", step: "WS4-T2" });
+
+  const items = readTeam(repository, "t2").members[0].items;
+
+  assert.equal(items.length, 1, "the assignment is the item the member pulls");
+  assert.deepEqual(
+    { id: items[0].id, kind: items[0].kind, plan: items[0].plan, step: items[0].step, from: items[0].from, state: items[0].state },
+    { id: "WS4-T2", kind: "assignment", plan: "_intercom-team.md", step: "WS4-T2", from: "lead-1", state: "pending" },
+  );
+});
+
+test("assigning the same step again leaves one item for that step", () => {
+  team("t3");
+  bindMember({ repository, teamId: "t3", name: "backend-a", host: "pi", runtime: "local", sessionId: "sess-a" });
+
+  assignStep({ repository, teamId: "t3", caller: "lead-1", member: "backend-a", plan: "_intercom-team.md", step: "WS4-T2" });
+  submitStep({ repository, teamId: "t3", caller: "sess-a", member: "backend-a", evidence: "docs/reviews/x.md" });
+  recordVerdict({ repository, teamId: "t3", caller: "sess-b", member: "backend-a", outcome: "pass", gate: "node --test", batchId: "batch-1", next: "open the pull request" });
+
+  const again = assignStep({ repository, teamId: "t3", caller: "lead-1", member: "backend-a", plan: "_intercom-team.md", step: "WS4-T2" });
+  const items = readTeam(repository, "t3").members[0].items.filter((entry) => entry.id === "WS4-T2");
+
+  assert.equal(again.ok, true, "a ready step may be assigned again");
+  assert.equal(items.length, 1, "the step keeps one item, not one per assignment");
 });
 
 test("an unknown team and an unknown member are refused with their names", () => {
