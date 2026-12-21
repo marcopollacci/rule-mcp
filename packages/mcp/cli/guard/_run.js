@@ -9,7 +9,9 @@ import { handleTurn } from "./_turns.js";
 import { secretFailures } from "./_secrets.js";
 import { stagedFailures } from "./_staged.js";
 import { decideStructure } from "./_structure.js";
+import { projectDirOf, sessionIdOf } from "../../core/session/_identity.js";
 import { recordTurn } from "../../core/session/_turns.js";
+import { startupBind } from "../../core/team/index.js";
 import { startTask } from "./_task.js";
 
 /** Write one encoded answer; never throw out of the hook process. */
@@ -59,6 +61,13 @@ export async function runGuard(kind = "bash", io = {}) {
     const hookPayload = given ?? (await readPayload(stdin, readStdin));
 
     recordTurn(kind, hookPayload);
+
+    if (kind === "session-start") {
+      // WS10-T1: the startup identity binds the reserved member before the first
+      // protected action reads it. The Codex hook names its host in the env.
+      startupBind({ repository: projectDirOf(hookPayload), host: process.env.RULE_MCP_HOOK_HOST, sessionId: sessionIdOf(hookPayload) });
+    }
+
     write(JSON.stringify(inject(kind, hookPayload)));
 
     if (kind === "prompt-submit") {

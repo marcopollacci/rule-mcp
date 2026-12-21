@@ -23,3 +23,4 @@ export * from "./_setup-questions.js";
 export * from "./_setup-validation.js";
 export * from "./_lead-binding.js";
 export * from "./_native-session.js";
+export * from "./_startup-bind.js";

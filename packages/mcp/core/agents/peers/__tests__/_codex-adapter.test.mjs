@@ -138,3 +138,12 @@ function mount(sessions) {
 for (const testCase of conformance({ mount, addressing: "session-id" })) {
   test(testCase.name, testCase.run);
 }
+
+test("a discovered Codex session carries the project its rollout names, the fact a join check reads", () => {
+  rollout("/projects/cwd-owner", { id: "01a299d6-52bc-7143-abc7-767bc7ac4999" });
+
+  const found = createCodexAdapter({ home }).discover({ name: "01a299d6-52bc-7143-abc7-767bc7ac4999", projectDir: "/projects/cwd-owner" });
+
+  assert.equal(found.status, "found");
+  assert.equal(found.session.projectDir, "/projects/cwd-owner", "the rollout cwd is the session's own project");
+});

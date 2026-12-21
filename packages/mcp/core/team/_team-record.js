@@ -17,6 +17,8 @@
 
 import { rmSync } from "node:fs";
 
+import { sessionProjectDir } from "../agents/transcripts/_sessions.js";
+import { repositoryRoot } from "../session/_repository-root.js";
 import { bindingRefusal, memberState } from "./_team-state.js";
 import { readTeam, teamFile, writeTeam } from "./_team-store.js";
 
@@ -74,6 +76,14 @@ export function bindMember({ repository, teamId, name, host, runtime = "local", 
 
     if (refusal !== null) {
       throw new Error(refusal);
+    }
+
+    // A native session belongs to the project its own transcript names: a join
+    // from another project is a different team's session, not this one.
+    const own = sessionProjectDir({ agent: String(host).toLowerCase(), sessionId });
+
+    if (own !== undefined && repositoryRoot(own) !== repositoryRoot(repository)) {
+      throw new Error(`session ${sessionId} belongs to ${own}, not ${repository}; a member joins only inside its own project`);
     }
 
     return {
