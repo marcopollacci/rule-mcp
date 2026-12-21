@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Live impersonated peers use connection process evidence                                                              | 2026-12-21 | accepted   | sessions, peers, personas                                                           |
 | [282](282-close-out-plan-package-manager-distribution.md)                                                               | Close out plan _package-manager-distribution                                                                         | 2026-12-21 | accepted   | docs, closeout, plan                                                                |
 | [281](281-close-out-plan-intercom-sidecar.md)                                                                           | Close out plan _intercom-sidecar                                                                                     | 2026-12-21 | accepted   | docs, closeout, plan                                                                |
 | [280](280-the-skill-sweep-follows-the-agent-selection.md)                                                               | The skill sweep follows the agent selection                                                                          | 2026-12-21 | accepted   | installer, skills, commands, selection, decision                                    |
@@ -298,6 +299,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Register the native session ID and host after successful persona selection through an MCP connection.                                                                                                                           | Idle connections do not expire because of turn age.                                                                                                                                                                             |
 | [282](282-close-out-plan-package-manager-distribution.md)                                                               | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_package-manager-distribution.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                   |
 | [281](281-close-out-plan-intercom-sidecar.md)                                                                           | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_intercom-sidecar.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                               |
 | [280](280-the-skill-sweep-follows-the-agent-selection.md)                                                               | A skills write follows the agent selection, and so does a sweep.                                                                                                                                                                | An agent left out of the install carries no `rule-*` skills, whatever an older release wrote.                                                                                                                                   |
@@ -1152,6 +1154,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
 - [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 
+### personas
+
+- [283](283-live-impersonated-peers-use-connection-process-evidence.md) Live impersonated peers use connection process evidence
+- [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
+- [112](112-fold-the-per-operation-persona-commands-into-one-per-role-with-the-depth-read-fr.md) Fold the per-operation persona commands into one per role, with the depth read from the request
+- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
+- [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
+- [085](085-add-an-open-source-steward-persona-for-governance-contributors-and-donors.md) Add an Open Source Steward persona for governance, contributors and donors
+- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
+- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
+- [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
+- [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
+- [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
+
 ### toolchain
 
 - [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
@@ -1178,19 +1194,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
-### personas
-
-- [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
-- [112](112-fold-the-per-operation-persona-commands-into-one-per-role-with-the-depth-read-fr.md) Fold the per-operation persona commands into one per role, with the depth read from the request
-- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-- [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
-- [085](085-add-an-open-source-steward-persona-for-governance-contributors-and-donors.md) Add an Open Source Steward persona for governance, contributors and donors
-- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
-- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
-- [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
-- [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
-- [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 
 ### tokensave
 
