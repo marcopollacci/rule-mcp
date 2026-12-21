@@ -315,7 +315,7 @@ Reference: [Copilot CLI integration](../analysis/intercom.md#19-github-copilot-c
   - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`, `session/cancel`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t6`
 - [x] WS13-T7 Exercise a Copilot worker with another-host lead, then reverse the roles, including a fresh reviewer and a verdict invalidated by changed paths.
   - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t7`
-- [ ] WS13-T8 Publish the exercised version and the capability matrix, with the missing channel named.
+- [x] WS13-T8 Publish the exercised version and the capability matrix, with the missing channel named.
   - files: `packages/mcp/core/agents/peers/_copilot.js`, `_acp.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_copilot-adapter.test.mjs`; commit: `feat(copilot): ws13-t8`
 
 ## WS14 Release the team group
