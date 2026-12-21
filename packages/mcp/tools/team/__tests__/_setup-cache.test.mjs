@@ -43,7 +43,7 @@ test("the team screen observes a member joining after its first read", async () 
     repository: home,
     id: "live",
     lead: { host: "codex", runtime: "local", sessionId: null },
-    members: [{ name: "qa", role: "qa", host: "opencode", isolation: "shared" }],
+    members: [{ name: "qa", role: "qa", host: "opencode", isolation: "worktree" }],
   });
   const args = { projectDir: home, team: "live" };
   const before = await callTool("rule_tool_state", args);

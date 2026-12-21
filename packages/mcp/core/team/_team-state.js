@@ -69,16 +69,29 @@ export function memberState(member, now = Date.now()) {
  * WS10-T5: Codex shared-tree perimeter support stays unavailable until the
  * selected human-confirmation behavior is demonstrated. The guard's encoder
  * turns an ask into `decision:block`, which is a block, not a person confirming.
+ * WS11-T4: OpenCode shared-tree stays unavailable because no write gate is
+ * enforced for OpenCode.
  *
  * @param {object} member
  * @returns {string|null}
  */
 export function sharedTreeRefusal(member) {
-  if (String(member?.host ?? "").toLowerCase() !== "codex" || member?.isolation !== "shared") {
+  if (member?.isolation !== "shared") {
     return null;
   }
 
-  return `${member.name ?? "a codex member"} asks for shared isolation; Codex shared-tree perimeter stays unavailable until the human-confirmation behavior is demonstrated, and the blocking encoder is not that behavior`;
+  const host = String(member?.host ?? "").toLowerCase();
+  const name = member?.name ?? `a ${host || "host"} member`;
+
+  if (host === "codex") {
+    return `${name} asks for shared isolation; Codex shared-tree perimeter stays unavailable until the human-confirmation behavior is demonstrated, and the blocking encoder is not that behavior`;
+  }
+
+  if (host === "opencode") {
+    return `${name} asks for shared isolation; OpenCode shared-tree perimeter stays unavailable because no write gate is enforced for OpenCode`;
+  }
+
+  return null;
 }
 
 /**

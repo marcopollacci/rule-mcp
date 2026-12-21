@@ -213,3 +213,50 @@ test("a join whose OpenCode session lives in another project is refused and name
   );
   assert.equal(readTeam(repository, "t-cross-open").members[0].sessionId, null);
 });
+
+test("an opencode member in shared isolation is refused because no write gate is enforced", async () => {
+  const { setupProblems } = await import("../_setup-validation.js");
+  const repository = join(home, "repo-open-shared");
+  const member = { name: "opencode-shared", role: "backend", host: "opencode", runtime: "local", isolation: "shared" };
+
+  assert.throws(
+    () => createTeam({ repository, id: "t-open-shared", lead, members: [member] }),
+    (error) => /write gate is enforced/u.test(error.message) && /OpenCode/u.test(error.message),
+    "create refuses a shared opencode member and names the missing write gate",
+  );
+
+  const problems = setupProblems({ repository, teamId: "t-open-shared", lead, roles: { backend: ["src/"] }, members: [member] }).join(" ");
+
+  assert.match(problems, /write gate is enforced/u, "setup validation refuses the same row");
+});
+
+test("an opencode member with worktree isolation is accepted", async () => {
+  const { setupProblems } = await import("../_setup-validation.js");
+  const repository = join(home, "repo-open-tree");
+  const member = { name: "opencode-tree", role: "backend", host: "opencode", runtime: "local", isolation: "worktree", worktree: "w9" };
+
+  mkdirSync(join(repository, "w9"), { recursive: true });
+
+  assert.equal(
+    setupProblems({ repository, teamId: "t-open-tree", lead, roles: { backend: ["src/"] }, members: [member] }).length,
+    0,
+    "a worktree opencode member passes setup validation",
+  );
+
+  const created = createTeam({ repository, id: "t-open-tree", lead, members: [member] });
+
+  assert.equal(created.members[0].isolation, "worktree");
+});
+
+test("sessionProjectDir follows the session's current directory after a move or worktree switch", async () => {
+  const { sessionProjectDir } = await import("../../agents/transcripts/_sessions.js");
+  const id = "ses_ws11_move";
+  const file = join(home, ".local", "share", "opencode", "storage", "session", "proj_move", `${id}.json`);
+
+  mkdirSync(join(file, ".."), { recursive: true });
+  writeFileSync(file, JSON.stringify({ id, directory: "/projects/before-move" }));
+  assert.equal(sessionProjectDir({ agent: "opencode", sessionId: id, home }), "/projects/before-move");
+
+  writeFileSync(file, JSON.stringify({ id, directory: "/projects/after-move" }));
+  assert.equal(sessionProjectDir({ agent: "opencode", sessionId: id, home }), "/projects/after-move", "no stale cache: the current directory wins");
+});
