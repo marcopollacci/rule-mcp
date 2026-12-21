@@ -57,7 +57,11 @@ export function encodeHookAnswer(answer = {}, payload = {}) {
 
     const reason = String(specific.permissionDecisionReason ?? "").trim();
 
-    return { permissionDecision: decision, ...(reason !== "" && { permissionDecisionReason: reason }) };
+    // Copilot can deny a tool call for real, so an ask becomes a deny with the
+    // reason (WS13-T4): the perimeter is enforced, never left to a model.
+    const copilotDecision = decision === "ask" ? "deny" : decision;
+
+    return { permissionDecision: copilotDecision, ...(reason !== "" && { permissionDecisionReason: reason }) };
   }
 
   if (!isCodexHook(payload)) {
