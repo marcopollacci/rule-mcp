@@ -1,0 +1,4 @@
+command: codex queue --thread 01a299d6-52bc-7143-abc7-767bc7ac4902 --message "read your ledger item"
+output: Queued message 01a299d6-c024-7912-b3c2-e3d9aa2b259f for thread 01a299d6-52bc-7143-abc7-767bc7ac4902.
+exit: 0
+delivery proof: on resume, rollout line 33 (response_item, role user) carries the queued text

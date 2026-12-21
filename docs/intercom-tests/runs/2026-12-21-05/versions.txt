@@ -1,0 +1,3 @@
+codex-cli codex-cli 0.179.0
+rule-mcp 0.6.0
+pi 1.10.0
