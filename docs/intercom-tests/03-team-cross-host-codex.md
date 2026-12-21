@@ -151,6 +151,37 @@ Keep these, and they answer the rest:
 | transcripts          | `~/.pi/agent/sessions`, `~/.claude/projects`, `~/.codex/sessions` | the prompts, the tool calls and their results         |
 | the outbox           | `docs/sidecar/outbox.md`                                          | a fallback message, one line each                     |
 
+## Capability matrix
+
+Exercised version: GitHub Codex CLI 0.179.0. The rows below match the capability rows in
+`packages/mcp/core/agents/peers/_codex.js`.
+
+| Capability | Executor    | What it does today                                                         |
+| ---------- | ----------- | -------------------------------------------------------------------------- |
+| discover   | server      | Finds a session by its UUID inside one project. A title is not an address. |
+| deliver    | server      | Queues one nudge with `codex queue --thread <uuid> --message <text>`.      |
+| pull       | hook        | `UserPromptSubmit` injects owed items; `Stop` may continue a turn once.    |
+| observe    | server      | Reads the turn ledger first and the rollout second.                        |
+| wake       | unsupported | Codex documents no idle notice.                                            |
+| activate   | server      | A separate `codex queue --resume` call, always reported unconfirmed.       |
+| interrupt  | unsupported | App-server `turn/interrupt` is documented and not wired here.              |
+
+Unsupported policy behavior:
+
+- Wake has no idle notice. An idle worker stays pending until its next event.
+- Interrupt is not wired. Do not promise stopping a running Codex turn.
+- Shared-tree perimeter is unavailable until the human-confirmation behavior is
+  demonstrated. The blocking encoder is not that behavior, so a `shared` Codex member is
+  refused.
+- Activation reports `unconfirmed` even on exit zero. The command still succeeds after a
+  failed resume, so exit status is not proof of a resumed turn.
+
+Remaining owner acceptance actions:
+
+1. Start two named sessions and run the pair by hand.
+2. Trust the hooks once with `/hooks`.
+3. Choose the sandbox and approval policy for the worker.
+
 ## Known limits
 
 - A Codex title is not an address: discovery refuses it by design.
