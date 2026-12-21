@@ -1,0 +1,13 @@
+WS13-T7 exercise - Copilot worker with another-host lead, then reverse roles, 2026-12-21.
+Scratch: /tmp/team-ws13t7 (git repo). GitHub Copilot CLI 1.0.129, `copilot -p ... --model auto` session 05ab5175-535d-45cf-b284-a5e0f63f8f27 (0.29 AI credits); pi lead 01a295c9-e189-71b2-876e-02fc60dc7854; fresh reviewer 77777777-8888-4999-8aaa-bbbbbbbbbbbb.
+
+Copilot worker, pi lead (team copilot-review):
+- create with member copilot-worker, host copilot, isolation worktree, worktree w1; join bound the Copilot session.
+- assign WS13-T7 prefixes ["src/"]; submit changed ["src/a.txt"] with no commit -> revision paths:e67026a8c243ad5a; verdict pass by the reviewer -> ready.
+
+Verdict invalidated by changed paths:
+- after src/a.txt changed, staleVerdictRefusal answered "the submitted paths changed after the verdict (paths:e67026a8c243ad5a read, paths:8f8327570f9dafd6 now): review the current tree".
+
+Reverse roles (team copilot-lead):
+- lead is the Copilot session 05ab5175..., member pi-worker bound to 01a295c9-e189...
+- the Copilot lead assigns WS13-T7 to pi-worker; pi-worker acknowledges item WS13-T7.
