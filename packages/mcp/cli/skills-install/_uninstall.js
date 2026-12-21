@@ -5,6 +5,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 import { activeRoles, personaCommandName } from "../../core/review/roles/index.js";
+import { agentSkillsDirs } from "./_agent-roots.js";
 import { getAvailableSkills } from "./_catalog.js";
 
 /** The catalog skill names the installer copies. */
@@ -119,16 +120,17 @@ export function removeInstalledSkillsFrom(dirs, { dryRun = false } = {}) {
  * Remove the skills the installer copied, from every global directory an install
  * could have written into (or the project's own `.agents/skills`).
  *
- * Install does not call this. Declining the catalog copy leaves an earlier
- * copy in place; uninstall and `rule-mcp skills uninstall` are what remove it.
+ * With `agents` given, the sweep stops at the central catalog and those agents'
+ * own skills roots, so an agent outside the selection keeps its skills.
  *
- * @param {{ scope?: string, dryRun?: boolean }} [options]
+ * @param {{ scope?: string, agents?: string[], dryRun?: boolean }} [options]
  * @returns {Array<{ dir: string, removed: string[] }>}
  */
 export function skillsUninstallCommand(options = {}) {
   const scope = options.scope || "global";
   const dryRun = options.dryRun || false;
-  const dirs = scope === "project" ? [".agents/skills"] : globalSkillsDirs();
+  const central = scope === "project" ? [".agents/skills"] : [join(homedir(), ".agents", "skills")];
+  const dirs = scope === "project" ? central : Array.isArray(options.agents) ? [...central, ...agentSkillsDirs(options.agents)] : globalSkillsDirs();
   const results = removeInstalledSkillsFrom(dirs, { dryRun });
   const total = results.reduce((sum, entry) => sum + entry.removed.length, 0);
 

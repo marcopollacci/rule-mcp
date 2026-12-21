@@ -1,6 +1,6 @@
 # 017 - Native Claude Skills integration
 
-- **Status:** accepted
+- **Status:** superseded by 280
 - **Date:** 2026-07-19
 - **Tags:** architecture, security
 - **Author:** Emiliano Pisu <pisuemiliano.1980@gmail.com>

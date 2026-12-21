@@ -7,9 +7,19 @@ import { homedir } from "node:os";
 import { getSkillsDirs as getSkillsDirectories } from "../paths/index.js";
 import { formatSkillsList } from "../index.js";
 import { copySkill, getAvailableSkills, isInstalled } from "./_catalog.js";
-import { installNativeSkills } from "./_native.js";
+import { unselectedAgentSkillsDirs } from "./_agent-roots.js";
 import { generatePersonaSkills } from "./_personas.js";
+import { removeInstalledSkillsFrom } from "./_uninstall.js";
 import { isCancelSelection, promptSkillSelection } from "./_picker.js";
+
+/** Sweep rule-* leftovers from the agents an install did not select. */
+function sweepUnselectedAgents(agents) {
+  if (!Array.isArray(agents)) {
+    return [];
+  }
+
+  return removeInstalledSkillsFrom(unselectedAgentSkillsDirs(agents));
+}
 
 /**
  * Interactive skill install command.
@@ -59,7 +69,7 @@ export async function skillsInstallCommand(options = {}) {
       process.stdout.write(`Generated ${personaSkills.length} persona skill(s) in ${targetDir}\n`);
     }
 
-    installNativeSkills(skills);
+    sweepUnselectedAgents(options.agents);
 
     return;
   }
@@ -118,7 +128,7 @@ export async function skillsInstallCommand(options = {}) {
     process.stdout.write(`Generated ${personaSkills.length} persona skill(s) in ${targetDir}\n`);
   }
 
-  installNativeSkills(skills);
+  sweepUnselectedAgents(options.agents);
   process.stdout.write(`Run 'rule-mcp skills reload' to load them.\n`);
 }
 

@@ -56,12 +56,12 @@ export const commandsRemovalTask = () => ({
  * out of the project tree, and `--scope project` on the CLI is the way to
  * clean a project's own `.agents/skills`.
  */
-export const skillsRemovalTask = () => ({
+export const skillsRemovalTask = (agents = []) => ({
   id: "skills",
   title: "Bundled rule-mcp-* skills",
-  detail: "~/.agents/skills and ~/.claude/skills",
+  detail: "~/.agents/skills and the removed agents' skills roots",
   run: async ({ dryRun }) => {
-    const result = await runCliCommand(["skills", "uninstall", ...(dryRun ? ["--dry-run"] : [])]);
+    const result = await runCliCommand(["skills", "uninstall", ...(dryRun ? ["--dry-run"] : []), ...(agents.length > 0 ? ["--agent", agents.join(",")] : [])]);
 
     return {
       status: result.ok ? "ok" : "warn",
