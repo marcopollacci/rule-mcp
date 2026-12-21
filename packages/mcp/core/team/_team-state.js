@@ -91,6 +91,10 @@ export function sharedTreeRefusal(member) {
     return `${name} asks for shared isolation; OpenCode shared-tree perimeter stays unavailable because no write gate is enforced for OpenCode`;
   }
 
+  if (host === "pi") {
+    return `${name} asks for shared isolation; pi has no worktree flag and no write gate is enforced, so isolate the worker with git worktree add and its process directory`;
+  }
+
   return null;
 }
 

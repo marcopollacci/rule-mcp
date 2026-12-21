@@ -47,7 +47,7 @@ function submitted() {
     repository,
     id: "shape",
     lead: { host: "claude", runtime: "local", sessionId: "lead-1" },
-    members: [{ name: "backend-a", role: "backend", host: "pi", runtime: "local", isolation: "shared" }],
+    members: [{ name: "backend-a", role: "backend", host: "pi", runtime: "local", isolation: "worktree" }],
   });
   bindMember({ repository, teamId: "shape", name: "backend-a", host: "pi", runtime: "local", sessionId: "sess-1" });
   assignStep({ repository, teamId: "shape", caller: "lead-1", member: "backend-a", plan: "work.md", step: "WS1-T2", prefixes: ["src/api/"] });

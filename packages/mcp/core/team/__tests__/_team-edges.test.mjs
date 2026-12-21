@@ -88,8 +88,8 @@ test("team record lifecycle and member defaults", () => {
     id: "t1",
     lead,
     members: [
-      { name: "w", role: "backend", host: "pi", isolation: "shared" },
-      { name: "v", role: "backend", host: "pi", isolation: "shared", worktree: "/w" },
+      { name: "w", role: "backend", host: "pi", isolation: "worktree" },
+      { name: "v", role: "backend", host: "pi", isolation: "worktree", worktree: "/w" },
     ],
   });
   assert.equal(record.members[0].runtime, "local");

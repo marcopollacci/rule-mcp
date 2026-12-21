@@ -27,12 +27,13 @@ after(() => {
 const repository = join(home, "repo");
 mkdirSync(repository);
 mkdirSync(join(repository, "w-qa"));
+mkdirSync(join(repository, "w-arch"));
 const selection = {
   teamId: "project",
   lead: { host: "codex", runtime: "local", sessionId: "codex-real-id" },
   roles: { architect: ["src/"], qa: ["docs/reviews/"] },
   members: [
-    { name: "architect-pi", role: "architect", host: "pi", isolation: "shared" },
+    { name: "architect-pi", role: "architect", host: "pi", isolation: "worktree", worktree: "w-arch" },
     { name: "qa-opencode", role: "qa", host: "opencode", isolation: "worktree", worktree: "w-qa" },
   ],
 };
@@ -107,6 +108,7 @@ test("a confirmed roster change preserves unrelated project configuration", () =
   const root = join(home, "existing-roster");
   mkdirSync(join(root, ".context"), { recursive: true });
   mkdirSync(join(root, "w-qa"), { recursive: true });
+  mkdirSync(join(root, "w-arch"), { recursive: true });
   writeFileSync(join(root, ".context/team.json"), JSON.stringify({ version: 1, roles: {}, members: [], note: "owner setting" }));
   const answer = runTeamAction({ action: "setup", repository: root, ...selection, confirm: true });
   assert.equal(answer.isError, false, answer.text);

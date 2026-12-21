@@ -239,7 +239,7 @@ test("the pi extension pulls at the input event without a shell hook, and the re
       repository,
       id: "t-pi",
       lead: { host: "pi", runtime: "local", sessionId: "pi-lead-1" },
-      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "shared" }],
+      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "worktree" }],
     });
     team.bindMember({ repository, teamId: "t-pi", name: "pi-worker", host: "pi", runtime: "local", sessionId: "sess-pi-1" });
 
@@ -301,7 +301,7 @@ test("a non-member and an empty inbox pass through with the pi input event", asy
       repository,
       id: "t-empty",
       lead: { host: "pi", runtime: "local", sessionId: "pi-lead-1" },
-      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "shared" }],
+      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "worktree" }],
     });
     team.bindMember({ repository, teamId: "t-empty", name: "pi-worker", host: "pi", runtime: "local", sessionId: "sess-pi-empty" });
 
@@ -335,7 +335,7 @@ test("ack ok, queued hold and a reply at settle are three outcomes, and none of 
       repository,
       id: "t-ack",
       lead: { host: "pi", runtime: "local", sessionId: "pi-lead-1" },
-      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "shared" }],
+      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "worktree" }],
     });
     team.bindMember({ repository, teamId: "t-ack", name: "pi-worker", host: "pi", runtime: "local", sessionId: "sess-pi-ack" });
     assignStep({ repository, teamId: "t-ack", caller: "pi-lead-1", member: "pi-worker", plan: "_intercom-team.md", step: "WS12-T3" });
@@ -395,7 +395,7 @@ test("only an explicit acknowledge or a lead tick completes the item", async () 
       repository,
       id: "t-tick",
       lead: { host: "pi", runtime: "local", sessionId: "pi-lead-1" },
-      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "shared" }],
+      members: [{ name: "pi-worker", role: "backend", host: "pi", runtime: "local", isolation: "worktree" }],
     });
     team.bindMember({ repository, teamId: "t-tick", name: "pi-worker", host: "pi", runtime: "local", sessionId: "sess-pi-tick" });
     assignStep({ repository, teamId: "t-tick", caller: "pi-lead-1", member: "pi-worker", plan: "_intercom-team.md", step: "WS12-T3" });

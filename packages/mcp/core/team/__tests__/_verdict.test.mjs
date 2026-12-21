@@ -46,7 +46,7 @@ function submitted() {
     lead: { host: "claude", runtime: "local", sessionId: "lead-1" },
     members: [
       { name: "backend-a", role: "backend", host: "pi", runtime: "local", isolation: "worktree" },
-      { name: "reviewer-a", role: "reviewer", host: "pi", runtime: "local", isolation: "shared" },
+      { name: "reviewer-a", role: "reviewer", host: "pi", runtime: "local", isolation: "worktree" },
     ],
   });
   bindMember({ repository, teamId: "t1", name: "backend-a", host: "pi", runtime: "local", sessionId: "sess-1" });

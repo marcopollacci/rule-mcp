@@ -27,13 +27,14 @@ after(() => {
 function selection(name) {
   const repository = join(home, name);
   mkdirSync(repository);
+  mkdirSync(join(repository, "w-pi"), { recursive: true });
 
   return {
     action: "setup",
     repository,
     teamId: name,
     lead: { host: "codex", runtime: "local" },
-    members: [{ name: "architect-pi", role: "architect", host: "pi", isolation: "shared" }],
+    members: [{ name: "architect-pi", role: "architect", host: "pi", isolation: "worktree", worktree: "w-pi" }],
   };
 }
 
