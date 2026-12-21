@@ -205,7 +205,7 @@ test("the Codex startup identity fixture pins the payload keys startupBind reads
       repository,
       id: "t-startup",
       lead: { host: "pi", runtime: "local", sessionId: "pi-lead-1" },
-      members: [{ name: "codex-worker", role: "backend", host: "codex", runtime: "local", isolation: "shared" }],
+      members: [{ name: "codex-worker", role: "backend", host: "codex", runtime: "local", isolation: "worktree" }],
     });
 
     const bound = startupBind({ repository, host: "codex", sessionId: fixture.session_id });

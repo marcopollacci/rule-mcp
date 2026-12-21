@@ -92,3 +92,53 @@ test("the startup identity binds the reserved member before a protected action r
   assert.equal(teamOfSession(repository, UUID)?.member?.name, "codex-worker", "a protected action now reads the member");
   assert.equal(memberStates(readTeam(repository, "t-start"))[0].state, "active");
 });
+
+test("a codex member in shared isolation is refused until human confirmation exists", async () => {
+  const { setupProblems } = await import("../_setup-validation.js");
+  const repository = join(home, "repo-shared");
+  const member = { name: "codex-shared", role: "backend", host: "codex", runtime: "local", isolation: "shared" };
+
+  assert.throws(
+    () => createTeam({ repository, id: "t-shared", lead, members: [member] }),
+    (error) => /human-confirmation/u.test(error.message) && /blocking encoder is not that behavior/u.test(error.message),
+    "create refuses a shared codex member and names what is missing",
+  );
+
+  const problems = setupProblems({ repository, teamId: "t-shared", lead, roles: { backend: ["src/"] }, members: [member] }).join(" ");
+
+  assert.match(problems, /human-confirmation/u, "setup validation refuses the same row");
+  assert.match(problems, /blocking encoder is not that behavior/u);
+});
+
+test("a codex worktree member and a shared member of another host stay accepted", async () => {
+  const { setupProblems } = await import("../_setup-validation.js");
+  const repository = join(home, "repo-allowed");
+  const codex = { name: "codex-tree", role: "backend", host: "codex", runtime: "local", isolation: "worktree", worktree: "w1" };
+
+  mkdirSync(join(repository, "w1"), { recursive: true });
+
+  assert.equal(
+    setupProblems({ repository, teamId: "t-allowed", lead, roles: { backend: ["src/"] }, members: [codex] }).some((problem) => /human-confirmation/u.test(problem)),
+    false,
+    "a worktree codex member is accepted",
+  );
+  assert.equal(
+    setupProblems({
+      repository,
+      teamId: "t-allowed",
+      lead,
+      roles: { backend: ["src/"] },
+      members: [{ name: "codex-tree", role: "backend", host: "codex", runtime: "local", isolation: "worktree", worktree: "w1" }],
+    }).length,
+    0,
+  );
+
+  const created = createTeam({
+    repository,
+    id: "t-claude-shared",
+    lead,
+    members: [{ name: "claude-shared", role: "backend", host: "claude", runtime: "local", isolation: "shared" }],
+  });
+
+  assert.equal(created.members[0].isolation, "shared", "another host keeps its shared isolation");
+});

@@ -64,6 +64,24 @@ export function memberState(member, now = Date.now()) {
 }
 
 /**
+ * Why this member may not share the lead's tree, or null.
+ *
+ * WS10-T5: Codex shared-tree perimeter support stays unavailable until the
+ * selected human-confirmation behavior is demonstrated. The guard's encoder
+ * turns an ask into `decision:block`, which is a block, not a person confirming.
+ *
+ * @param {object} member
+ * @returns {string|null}
+ */
+export function sharedTreeRefusal(member) {
+  if (String(member?.host ?? "").toLowerCase() !== "codex" || member?.isolation !== "shared") {
+    return null;
+  }
+
+  return `${member.name ?? "a codex member"} asks for shared isolation; Codex shared-tree perimeter stays unavailable until the human-confirmation behavior is demonstrated, and the blocking encoder is not that behavior`;
+}
+
+/**
  * Whether a binding would overwrite a native identity of another namespace.
  *
  * @param {object} member

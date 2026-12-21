@@ -19,7 +19,7 @@ import { rmSync } from "node:fs";
 
 import { sessionProjectDir } from "../agents/transcripts/_sessions.js";
 import { repositoryRoot } from "../session/_repository-root.js";
-import { bindingRefusal, memberState } from "./_team-state.js";
+import { bindingRefusal, memberState, sharedTreeRefusal } from "./_team-state.js";
 import { readTeam, teamFile, writeTeam } from "./_team-store.js";
 
 /**
@@ -33,19 +33,27 @@ export function createTeam({ repository, id, lead, worktree, members = [] }) {
     throw new Error("a team needs a repository and an id");
   }
 
-  const reserved = members.map((member) => ({
-    name: String(member.name ?? "").trim(),
-    role: String(member.role ?? "").trim(),
-    host: String(member.host ?? "").trim(),
-    runtime: String(member.runtime ?? "local").trim(),
-    sessionId: null,
-    worktree: member.worktree ?? worktree ?? null,
-    isolation: member.isolation,
-    permission: member.permission ?? null,
-    state: "reserved",
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
-  }));
+  const reserved = members.map((member) => {
+    const refusal = sharedTreeRefusal(member);
+
+    if (refusal !== null) {
+      throw new Error(refusal);
+    }
+
+    return {
+      name: String(member.name ?? "").trim(),
+      role: String(member.role ?? "").trim(),
+      host: String(member.host ?? "").trim(),
+      runtime: String(member.runtime ?? "local").trim(),
+      sessionId: null,
+      worktree: member.worktree ?? worktree ?? null,
+      isolation: member.isolation,
+      permission: member.permission ?? null,
+      state: "reserved",
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    };
+  });
 
   return writeTeam(repository, { version: 1, id, repository, worktree: worktree ?? null, lead, members: reserved, createdAt: Date.now() });
 }
