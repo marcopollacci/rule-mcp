@@ -25,6 +25,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **sidecar**: state the orchestration role (`d2a059a`)
 - **plans**: record the group D release (`9c5838c`)
 
 ## [0.6.0]
