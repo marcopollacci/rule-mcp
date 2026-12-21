@@ -167,8 +167,8 @@ Keep these, and they answer the rest:
 
 ## Capability matrix
 
-OpenCode half only. The Copilot half stays as it is until WS13. Exercised version:
-opencode v2.6.5 on 127.0.0.1:49374. The rows below match the capability rows in
+Both halves are published here. The OpenCode half names exercised version opencode v2.6.5 on
+127.0.0.1:49374 and matches the capability rows in
 `packages/mcp/core/agents/peers/_opencode.js`.
 
 | Capability | Executor    | What it does today                                                   |
@@ -192,6 +192,34 @@ Unsupported policy behavior:
 - Activation is reported unconfirmed. Acceptance of the prompt is not proof of a resumed turn.
 - The server port comes from the runtime's service state file or `RULE_MCP_OPENCODE_URL`, and no
   default exists.
+
+### Copilot half
+
+Exercised version: GitHub Copilot CLI 1.0.129, session
+`05ab5175-535d-45cf-b284-a5e0f63f8f27`. The rows below match the capability rows in
+`packages/mcp/core/agents/peers/_copilot.js`.
+
+| Capability | Executor    | What it does today                                                    |
+| ---------- | ----------- | --------------------------------------------------------------------- |
+| discover   | none        | No live registry: a roster claim on the session UUID is required.     |
+| deliver    | unsupported | Pull-only. Copilot documents no messaging between sessions.           |
+| pull       | hook        | `sessionStart` injects context and `agentStop` may continue the turn. |
+| observe    | server      | Reads the turn ledger the installed hooks write.                      |
+| wake       | unsupported | No idle notice exists.                                                |
+| activate   | hook        | The `agentStop` continuation, capped at eight blocks.                 |
+| interrupt  | acp         | `session/cancel` over ACP, only for a worker the lead started.        |
+
+Missing channel, named: Copilot documents no messaging between sessions. Delivery is pull-only,
+and an idle member stays undelivered on the team screen with its age until its next event.
+
+Unsupported policy behavior:
+
+- Wake is unsupported. Nothing watches a Copilot session for idleness.
+- Delivery has no send. An idle member stays pending or undelivered.
+- `preToolUse` answers a deny with a reason, and the trust flags `--trust-folder`, `--allow-all`
+  and `--yolo` are refused in the spawn argv.
+- Interrupt is ACP `session/cancel` only, for a worker the lead reserved and bound, and never
+  another session.
 
 ## Known limits
 
