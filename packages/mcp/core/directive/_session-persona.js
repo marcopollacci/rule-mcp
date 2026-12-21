@@ -31,6 +31,7 @@ import { join } from "node:path";
 import { projectKey } from "rule-mcp-shared";
 
 import { getRuntimePaths } from "../../cli/paths/index.js";
+import { sessionFolder } from "../session/_identity.js";
 
 /** The value that means "no persona". */
 export const PERSONA_NONE = "none";
@@ -58,18 +59,24 @@ function cleanSessionId(sessionId) {
 function personaFile(cwd, sessionId) {
   const session = cleanSessionId(sessionId);
 
-  return session === "" ? null : join(getRuntimePaths().stateDir, "persona", `${projectKey(cwd)}-s-${session}.json`);
+  return session === "" ? null : join(getRuntimePaths().stateDir, "persona", `${projectKey(sessionFolder(cwd))}-s-${session}.json`);
 }
 
-/** The role one record holds, or "" when it holds none. */
-function roleAt(file) {
+/** The selected persona and operating mode, or null when the session has none. */
+export function readSessionPersonaRecord(cwd, sessionId) {
+  const file = personaFile(cwd, sessionId);
+
+  if (file === null) {
+    return null;
+  }
+
   try {
     const record = JSON.parse(readFileSync(file, "utf8"));
     const role = typeof record?.role === "string" ? record.role.trim() : "";
 
-    return role === PERSONA_NONE ? "" : role;
+    return role && role !== PERSONA_NONE ? { ...record, role, mode: record.mode === "sidecar" ? "sidecar" : "persona" } : null;
   } catch {
-    return "";
+    return null;
   }
 }
 
@@ -84,9 +91,7 @@ function roleAt(file) {
  * @returns {string}
  */
 export function readSessionPersona(cwd, sessionId) {
-  const file = personaFile(cwd, sessionId);
-
-  return file === null ? "" : roleAt(file);
+  return readSessionPersonaRecord(cwd, sessionId)?.role ?? "";
 }
 
 /**
@@ -97,9 +102,10 @@ export function readSessionPersona(cwd, sessionId) {
  * @param {string} role
  * @param {string} [cwd]
  * @param {string} [sessionId]
+ * @param {{ mode?: "persona"|"sidecar" }} [options]
  * @returns {{ persona: string, key: "session"|"none" }}
  */
-export function setSessionPersona(role, cwd, sessionId) {
+export function setSessionPersona(role, cwd, sessionId, { mode = "persona" } = {}) {
   const file = personaFile(cwd, sessionId);
   const value = (role ?? "").trim();
   const clearing = !value || value === PERSONA_NONE;
@@ -112,7 +118,7 @@ export function setSessionPersona(role, cwd, sessionId) {
     rmSync(file, { force: true });
   } else {
     mkdirSync(join(file, ".."), { recursive: true });
-    writeFileSync(file, JSON.stringify({ role: value, key: "session", at: Date.now() }), "utf8");
+    writeFileSync(file, JSON.stringify({ role: value, mode, key: "session", at: Date.now() }), "utf8");
   }
 
   return { persona: clearing ? "" : value, key: "session" };

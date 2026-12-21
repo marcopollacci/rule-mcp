@@ -27,10 +27,13 @@ const CONTRACTS = {
     { tool: "rule_tool_plan", args: ["role", "operation", "topic"] },
     { tool: "rule_tool_impersonation", args: ["role", "findings", "scope"] },
   ],
-  "rule-persona": [{ tool: "rule_tool_impersonation", args: ["role", "session", "sessionId"] }],
+  "rule-persona": [
+    { tool: "rule_tool_impersonation", args: ["role", "session", "sessionId", "projectDir", "mode"] },
+    { tool: "rule_tool_state", args: ["peers", "projectDir"] },
+  ],
   "rule-sidecar": [
-    { tool: "rule_tool_impersonation", args: ["role", "session"] },
-    { tool: "rule_tool_state", args: ["peer", "host"] },
+    { tool: "rule_tool_impersonation", args: ["role", "session", "sessionId", "projectDir", "mode"] },
+    { tool: "rule_tool_state", args: ["peer", "host", "peers", "projectDir"] },
   ],
   "rule-lead": [
     { tool: "rule_tool_impersonation", args: ["role", "session"] },
