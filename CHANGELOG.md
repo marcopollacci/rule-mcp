@@ -21,6 +21,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **peers**: name the Codex peer and prove an ended session idle (`41e2bec`)
 - **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
 
 ### Documentation
