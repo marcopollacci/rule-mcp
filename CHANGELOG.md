@@ -21,6 +21,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **peers**: prefix the OpenCode prompt id with msg_ (`56923f6`)
 - **team**: write the assignment item into the member ledger (`176f6a3`)
 - **peers**: name the Codex peer and prove an ended session idle (`41e2bec`)
 - **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
