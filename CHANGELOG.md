@@ -54,6 +54,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS13-T7 with the Copilot worker exercise (`832ad11`)
 - **team**: tick WS13-T5 with the Copilot pull-only delivery (`4f91141`)
 - **team**: tick WS13-T4 with the Copilot perimeter deny (`847e5fb`)
 - **team**: tick WS13-T3 with the Copilot pull and continuation cap (`1210dc9`)
