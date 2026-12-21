@@ -25,6 +25,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **intercom**: add the Codex pair runbook for WS9-T9 (`2ae18bc`)
 - **handoff**: fix the commit range and list the open items in handoff 67 (`b19aae4`)
 - **adr**: retire the sidecar and distribution plans into ADR 281 and ADR 282 (`fe36ce2`)
 - **handoff**: add session handoff 67-sidecar-orchestration-and-plan-closeout (`af49fb9`)
