@@ -106,7 +106,7 @@ export function spawnPlan({ member, teamId, worktree, permission, settings = [],
   return { ok: true, command: host.binary, args, bootstrap };
 }
 
-export { reviewRefusal } from "./_spawn-review.js";
+export { integrationRefusal, reviewRefusal } from "./_spawn-review.js";
 
 /**
  * The instruction a person follows when the worker starts in a desktop app.

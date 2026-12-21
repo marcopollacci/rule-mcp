@@ -118,3 +118,33 @@ test("a desktop worker gets an instruction, not a command", async () => {
   assert.match(desktop.instruction, /joins with a tool call/u);
   assert.match(desktop.instruction, /action=join/u, "the bootstrap travels in the instruction");
 });
+
+test("integration is refused until one worktree branch is ready and the gates are named", async () => {
+  const { integrationRefusal } = await import("../_spawn.js");
+  const worker = (overrides = {}) => ({
+    name: "backend-a",
+    isolation: "worktree",
+    worktree: "w1",
+    assignment: { step: "WS6-T5", plan: "_intercom-team.md", state: "ready" },
+    ...overrides,
+  });
+  const record = (members) => ({ members });
+  const gates = ["pnpm test", "pnpm census:check"];
+
+  assert.equal(integrationRefusal({ record: record([worker()]), member: worker(), gates }), null, "one ready worktree branch with gates may merge");
+  assert.match(integrationRefusal({ record: record([worker()]), member: worker({ isolation: "shared" }), gates }), /worktree/u, "a shared-directory worker has no branch to merge");
+  assert.match(integrationRefusal({ record: record([worker()]), member: worker({ worktree: null }), gates }), /worktree/u, "no worktree, no branch");
+  assert.match(integrationRefusal({ record: record([worker()]), member: worker({ assignment: undefined }), gates }), /ready/u, "no assignment is nothing to integrate");
+  assert.match(
+    integrationRefusal({ record: record([worker()]), member: worker({ assignment: { step: "WS6-T5", state: "submitted" } }), gates }),
+    /ready/u,
+    "a submitted step waits for its verdict",
+  );
+  assert.match(
+    integrationRefusal({ record: record([worker(), worker({ name: "docs-b", worktree: "w2" })]), member: worker(), gates }),
+    /docs-b/u,
+    "a second ready branch is refused and named, one branch at a time",
+  );
+  assert.match(integrationRefusal({ record: record([worker()]), member: worker(), gates: [] }), /gate/u, "no gate named, no merge");
+  assert.match(integrationRefusal({ record: record([worker()]), member: worker() }), /gate/u, "the gates must be named");
+});
