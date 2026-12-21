@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { after, test } from "node:test";
 
 import { createCodexAdapter } from "../_codex.js";
+import { recordTurn } from "../../../session/_turns.js";
 import { conformance } from "./_conformance.fixture.mjs";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-codex-"));
@@ -99,6 +100,17 @@ test("the capability rows keep delivery, activation and a wake apart", () => {
   assert.equal(rows.activate.executor, "server", "activation exists as its own call");
   assert.equal(rows.wake.executor, "unsupported", "nothing notices idleness on Codex");
   assert.equal(rows.interrupt.executor, "unsupported");
+});
+
+test("a ledger record that ended the session proves the peer idle", () => {
+  const id = "01a2505c-383a-73a0-83ec-57eceb449295";
+  rollout("/projects/ended", { id });
+  recordTurn("session-end", { session_id: id, cwd: "/projects/ended" });
+
+  const state = createCodexAdapter({ home }).observe({ projectDir: "/projects/ended", sessionId: id });
+
+  assert.equal(state.state, "idle", "a session-end record says the turn is over");
+  assert.equal(state.proof, "hook", "the record is the proof, not the transcript");
 });
 
 /** The suite's mount: rollouts in a temporary home, addressed by session id. */

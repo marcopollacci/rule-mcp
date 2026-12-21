@@ -73,6 +73,10 @@ export function createCodexAdapter({ home = homedir(), queue = runCodexQueue } =
         return observed(turn.state, "hook", { lastTurn });
       }
 
+      if (turn.state === "ended") {
+        return observed("idle", "hook", { lastTurn });
+      }
+
       if (session && session.open.size > 0) {
         return observed("working", "transcript", { lastTurn });
       }

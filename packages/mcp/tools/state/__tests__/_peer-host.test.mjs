@@ -107,6 +107,27 @@ test("the state tool reaches the same screen with the host it was given", async 
   assert.match(screen, /host: `claude`/u);
 });
 
+test("a Codex peer with no name prints its session id, never undefined", async () => {
+  const id = "01a299d6-52bc-7143-abc7-767bc7ac4902";
+  const project = "/projects/codex-screen";
+  const dir = join(home, ".codex", "sessions", "2026", "12", "21");
+
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, `rollout-2026-12-21T10-00-00-${id}.jsonl`),
+    [
+      JSON.stringify({ type: "session_meta", payload: { id, cwd: project, originator: "codex_exec", cli_version: "0.177.0" } }),
+      JSON.stringify({ type: "response_item", payload: { type: "message", role: "user", content: [{ type: "input_text", text: "check the batch" }] } }),
+    ].join("\n") + "\n",
+    "utf8",
+  );
+
+  const screen = await peerScreen(id, { home, host: "codex", projectDir: project });
+
+  assert.match(screen, new RegExp(`# Peer: ${id}`, "u"), "a session with no name is named by its id");
+  assert.doesNotMatch(screen, /undefined/u, "the header never renders an empty name");
+});
+
 test("a host the server delivers through says so, and reading the screen sends nothing", async () => {
   const project = "/projects/server-deliver";
   const dir = join(home, ".pi", "agent", "sessions", "--projects-server-deliver--");
