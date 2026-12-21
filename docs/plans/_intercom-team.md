@@ -280,7 +280,7 @@ The selected file-ledger paradigm remains the base path. This extension follows 
 
 Reference: [pi and pi-intercom](../analysis/intercom.md#18-picodingagent-and-pi-intercom-under-the-selected-ledger-design-2026-12-07).
 
-- [ ] WS12-T1 Reserve membership with a caller-chosen `--session-id` before the worker starts, and bind the name with `--name` or `PI_INTERCOM_NAME`. Refuse a second live process with that id.
+- [x] WS12-T1 Reserve membership with a caller-chosen `--session-id` before the worker starts, and bind the name with `--name` or `PI_INTERCOM_NAME`. Refuse a second live process with that id.
   - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t1`
 - [ ] WS12-T2 Pull an item without a host hook: pi has an extension in the session, not a shell hook before a prompt. A member reads its ledger at the start of its own turn, and the record says what proves the read.
   - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t2`
