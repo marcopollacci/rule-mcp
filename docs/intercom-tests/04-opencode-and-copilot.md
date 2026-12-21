@@ -165,6 +165,34 @@ Keep these, and they answer the rest:
 | transcripts          | `~/.pi/agent/sessions`, `~/.claude/projects`, `~/.codex/sessions` | the prompts, the tool calls and their results         |
 | the outbox           | `docs/sidecar/outbox.md`                                          | a fallback message, one line each                     |
 
+## Capability matrix
+
+OpenCode half only. The Copilot half stays as it is until WS13. Exercised version:
+opencode v2.6.5 on 127.0.0.1:49374. The rows below match the capability rows in
+`packages/mcp/core/agents/peers/_opencode.js`.
+
+| Capability | Executor    | What it does today                                                   |
+| ---------- | ----------- | -------------------------------------------------------------------- |
+| discover   | server      | Finds a session by its claim marker or title inside one project.     |
+| deliver    | server      | Posts `msg_<item id>` to the session prompt with `delivery: queue`.  |
+| pull       | unsupported | No prompt hook and no turn-end hook are documented.                  |
+| observe    | server      | Reads `time.busy` and `time.idle` from the runtime's own timestamps. |
+| wake       | unsupported | Nothing watches an OpenCode session for idleness.                    |
+| activate   | server      | A separate prompt call with `resume: true` or `delivery: steer`.     |
+| interrupt  | server      | `POST /api/session/{id}/interrupt` is its own call.                  |
+
+Unsupported policy behavior:
+
+- Pull is unsupported because OpenCode documents no prompt hook and no turn-end hook. The
+  worker reads its ledger by tool call.
+- Wake is unsupported because nothing watches for idleness. An idle worker stays pending
+  until its next event.
+- Shared-tree perimeter is refused because no write gate is enforced for OpenCode. A
+  `shared` OpenCode member is refused; use a worktree.
+- Activation is reported unconfirmed. Acceptance of the prompt is not proof of a resumed turn.
+- The server port comes from the runtime's service state file or `RULE_MCP_OPENCODE_URL`, and no
+  default exists.
+
 ## Known limits
 
 - OpenCode needs Streamable HTTP for an MCP install; the daemon does not serve it, so the channel is
