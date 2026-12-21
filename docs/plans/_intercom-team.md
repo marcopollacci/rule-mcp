@@ -174,7 +174,7 @@ Run the workstreams in number order, one session at a time. WS10, WS11, WS12 and
 
 ## WS5 Spawn
 
-- [ ] WS5-T1 Spike on a scratch repository: start one Claude worker with `--bg`, `--name`, `--session-id` and `--worktree`. Record what works together.
+- [x] WS5-T1 Spike on a scratch repository: start one Claude worker with `--bg`, `--name`, `--session-id` and `--worktree`. Record what works together.
   - files: `packages/mcp/core/team/_spawn.js`; failing test first: `packages/mcp/core/team/__tests__/_spawn.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/team/__tests__/_spawn.test.mjs`; commit: `feat(team): ws5-t1`
 - [x] WS5-T2 Test first: the Claude adapter builds the expected argument list from a roster row, with no shell string. Done 2026-12-08: `spawnPlan` returns `{ command, args }` from a roster row; six cases cover the list, the flags and the refusals.
 - [x] WS5-T3 Each adapter states its `spawn` capability: a command for the CLI, an instruction for the lead, or `unsupported`. Done 2026-12-08: `SPAWN` names a binary for pi, Claude, Codex, Copilot and OpenCode; an unknown host is refused by name.
