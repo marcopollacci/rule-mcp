@@ -49,6 +49,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS13-T1 with the Copilot spawn reservation (`b8fc900`)
 - **team**: tick WS12-T7 with the pi capability matrix (`ecc1962`)
 - **team**: ws12-t7 (`9d1cfd4`)
 - **team**: tick WS12-T6 with the pi worker exercise (`3e7cc10`)
