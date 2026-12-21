@@ -236,7 +236,7 @@ selected file-ledger paradigm remains base path. This extension follows first-ho
 
 Reference: [Codex CLI integration](../analysis/intercom.md#16-codex-cli-integration-with-the-selected-ledger-design-2026-12-07).
 
-- [ ] WS10-T1 Test pending membership before native identity is available. Bind startup identity before first protected action. Reject cross-project joins.
+- [x] WS10-T1 Test pending membership before native identity is available. Bind startup identity before first protected action. Reject cross-project joins.
   - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t1`
 - [ ] WS10-T2 Add Codex lifecycle handling through its own hook builder and output encoder. Use linked native contract, not copied Claude outputs.
   - files: `packages/mcp/core/agents/peers/_codex.js`, `_codex-session.js`, `_codex-queue.js`, `packages/mcp/cli/guard/`; failing test first: `packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_codex-adapter.test.mjs`; commit: `feat(codex): ws10-t2`
