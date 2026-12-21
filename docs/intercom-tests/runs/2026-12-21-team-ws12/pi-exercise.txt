@@ -1,0 +1,13 @@
+WS12-T6 exercise - pi worker with a lead on another host, then reverse roles, 2026-12-21.
+Scratch: /tmp/team-ws12t6 with git worktree /tmp/team-ws12t6-w1 (branch w1).
+pi worker: `pi -p --session-id 99999999-1111-4222-8333-444444444444 --name pi-worker` run inside the worktree (pi has no worktree flag, so `git worktree add` plus the process directory is the isolation); it answered ready. Fresh reviewer 77777777-8888-4999-8aaa-bbbbbbbbbbbb; Claude lead session aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee run in the scratch repo.
+
+pi worker with the pi lead (team pi-review, worktree binding /tmp/team-ws12t6-w1):
+- assign WS12-T6, prefixes ["src/"]; submit changed ["src/a.txt"]; verdict pass by the reviewer -> ready.
+- verdict invalidated by changed paths: revision paths:e67026a8c243ad5a; after src/a.txt changed, staleVerdictRefusal answered "the submitted paths changed after the verdict (paths:e67026a8c243ad5a read, paths:8f8327570f9dafd6 now): review the current tree".
+
+pi worker with a Claude lead (team claude-lead):
+- lead aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee, member pi-worker bound to the pi session in the worktree; the Claude lead assigned WS12-T6; pi-worker acknowledged item WS12-T6.
+
+Reverse roles (team pi-lead):
+- lead is the pi session 99999999-... (runner of the worktree), member claude-worker bound to aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee; the pi lead assigned WS12-T6 to claude-worker.
