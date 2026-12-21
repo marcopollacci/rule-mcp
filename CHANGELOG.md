@@ -47,6 +47,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS12-T4 with the pi registry record (`9a73776`)
 - **team**: tick WS12-T3 with the pi delivery outcomes (`81c55ee`)
 - **team**: tick WS12-T2 with the pi extension pull (`02beba3`)
 - **team**: tick WS12-T1 with the pi reservation (`7a9643e`)
