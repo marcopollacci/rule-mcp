@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "copilot-pair",
+  "repository": "/Users/emilianopisu/Projects/pixu1980/ai/rule-mcp",
+  "worktree": null,
+  "lead": {
+    "host": "pi",
+    "runtime": "pi",
+    "sessionId": "01a295c9-e189-71b2-876e-02fc60dc7854"
+  },
+  "members": [
+    {
+      "name": "copilot-worker",
+      "role": "worker",
+      "host": "copilot",
+      "runtime": "local",
+      "sessionId": "6a926458-b1c7-4c6e-9fb0-d37d38839796",
+      "worktree": null,
+      "isolation": "shared",
+      "permission": null,
+      "state": "active",
+      "createdAt": 1797879061770,
+      "updatedAt": 1797879165385,
+      "boundAt": 1797879062119,
+      "assignment": {
+        "plan": "_intercom-adapters.md",
+        "step": "WS13-T10",
+        "prefixes": ["docs/intercom-tests/runs/"],
+        "by": "01a295c9-e189-71b2-876e-02fc60dc7854",
+        "at": 1797879062518,
+        "state": "submitted",
+        "evidence": "docs/intercom-tests/runs/2026-12-21-11/opencode-live.txt",
+        "commit": "c7d0b62e",
+        "changed": [],
+        "submittedAt": 1797879165385
+      },
+      "items": [
+        {
+          "id": "WS13-T10",
+          "kind": "assignment",
+          "text": "assigned WS13-T10 in _intercom-adapters.md",
+          "from": "01a295c9-e189-71b2-876e-02fc60dc7854",
+          "plan": "_intercom-adapters.md",
+          "step": "WS13-T10",
+          "state": "acknowledged",
+          "at": 1797879062518,
+          "acknowledgedAt": 1797879142587
+        }
+      ]
+    }
+  ],
+  "createdAt": 1797879061770,
+  "updatedAt": 1797879165385
+}

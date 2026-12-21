@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "opencode-pair",
+  "repository": "/Users/emilianopisu/Projects/pixu1980/ai/rule-mcp",
+  "worktree": null,
+  "lead": {
+    "host": "pi",
+    "runtime": "pi",
+    "sessionId": "01a295c9-e189-71b2-876e-02fc60dc7854"
+  },
+  "members": [
+    {
+      "name": "opencode-worker",
+      "role": "worker",
+      "host": "opencode",
+      "runtime": "local",
+      "sessionId": "ses_ws11t10pair",
+      "worktree": null,
+      "isolation": "shared",
+      "permission": null,
+      "state": "active",
+      "createdAt": 1797878848311,
+      "updatedAt": 1797878908662,
+      "boundAt": 1797878848684,
+      "assignment": {
+        "plan": "_intercom-adapters.md",
+        "step": "WS11-T10",
+        "prefixes": ["docs/intercom-tests/runs/"],
+        "by": "01a295c9-e189-71b2-876e-02fc60dc7854",
+        "at": 1797878849101,
+        "state": "completed",
+        "evidence": "docs/intercom-tests/runs/2026-12-21-11/opencode-live.txt",
+        "commit": "56923f64",
+        "changed": ["docs/intercom-tests/runs/2026-12-21-11/opencode-live.txt"],
+        "submittedAt": 1797878860096,
+        "verdict": {
+          "outcome": "pass",
+          "gate": "node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs -> tests 9, pass 9, fail 0",
+          "batchId": "56923f64",
+          "next": "wait for the lead to tick WS11-T10",
+          "revision": "paths:19e305d59d73bf92",
+          "by": "01a295c9-e189-71b2-876e-02fc60dc7854",
+          "at": 1797878908191
+        }
+      },
+      "items": [
+        {
+          "id": "WS11-T10",
+          "kind": "assignment",
+          "text": "assigned WS11-T10 in _intercom-adapters.md",
+          "from": "01a295c9-e189-71b2-876e-02fc60dc7854",
+          "plan": "_intercom-adapters.md",
+          "step": "WS11-T10",
+          "state": "completed",
+          "at": 1797878849101,
+          "acknowledgedAt": 1797878857769,
+          "completedAt": 1797878908662
+        }
+      ]
+    }
+  ],
+  "createdAt": 1797878848311,
+  "updatedAt": 1797878908662
+}

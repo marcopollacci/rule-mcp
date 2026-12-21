@@ -1,0 +1,18 @@
+GitHub Copilot CLI 1.0.129, non-interactive `copilot -p` runs, model auto.
+
+Worker direction (Copilot worker, pi lead):
+- team copilot-pair: lead pi 01a295c9-e189-71b2-876e-02fc60dc7854, member copilot-worker bound to copilot session 6a926458-b1c7-4c6e-9fb0-d37d38839796
+- assign WS13-T10 -> item pending
+- copilot --resume=<uuid> --model auto --allow-tool 'rule-mcp(rule_tool_team)' -p ... : tool calls approved, acknowledge answered "WS13-T10 acknowledged"
+- submit with evidence docs/intercom-tests/runs/2026-12-21-11/opencode-live.txt and commit c7d0b62e: recorded, assignment submitted
+
+Reverse direction (Copilot lead, pi worker):
+- team copilot-lead2: lead copilot 6a926458-b1c7-4c6e-9fb0-d37d38839796, member pi-worker bound to 01a295c9-e189-71b2-876e-02fc60dc7854
+- copilot calls assign with caller = its own session id -> pi-worker holds WS13-T10, item WS13-T10 pending
+- pi worker acknowledges: "WS13-T10 acknowledged"
+
+Facts learned on this machine:
+- `copilot -p` without --model fails: "Model gpt-5.5 is not available". Use `--model auto`.
+- `copilot -p` denies MCP tool calls unless a rule allows them: `--allow-tool 'rule-mcp(rule_tool_team)'`.
+- MCP clients run the deployed launcher copy ~/.rule-mcp/launcher/0.6.0, not the checkout. Assign from the deployed copy wrote no ledger item; the assign had to run against the checkout server via --additional-mcp-config rule-mcp-dev.
+- Closed team records were copied to docs/intercom-tests/runs/2026-12-21-11/teams/ before close, since close deletes the record.
