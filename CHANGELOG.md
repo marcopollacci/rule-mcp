@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **team**: ws6-t5 (`fa7081f`)
 - **team**: ws7-t3 (`3c77967`)
 - **peers**: register live impersonated peers from connection evidence (`4abfb49`)
 - **sidecar**: drive the plan one workstream at a time and stop at the human gate (`a7ff9ec`)
