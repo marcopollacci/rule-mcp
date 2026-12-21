@@ -84,7 +84,7 @@ export const LOOKED_AT = {
   copilot: {
     source: "https://docs.github.com/en/copilot/reference/hooks-reference",
     found:
-      "GitHub Copilot CLI 1.0.103 documents hooks with a `preToolUse` deny and an `agentStop` continuation, reads `~/.copilot/hooks/` and a repository's `.claude/settings.json`, and documents no messaging between sessions; delivery is pull-only, and the cloud agent is driven by issues and pull requests",
+      "GitHub Copilot CLI 1.0.129 documents hooks with a `preToolUse` deny and an `agentStop` continuation, reads `~/.copilot/hooks/` and a repository's `.claude/settings.json`, and documents no messaging between sessions; delivery is pull-only, and the cloud agent is driven by issues and pull requests",
   },
   vscode: { source: "https://code.visualstudio.com/docs/copilot/overview", found: "chat sessions and agents inside one window; no messaging between them documented" },
   jetbrains: { source: "https://www.jetbrains.com/help/ai-assistant/", found: "chat and Junie inside the IDE; no messaging between windows documented" },

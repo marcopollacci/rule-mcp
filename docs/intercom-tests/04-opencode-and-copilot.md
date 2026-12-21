@@ -35,7 +35,7 @@ not a bug.
 | ------------------------- | ----------------------------------------------------------------------------------------------------- |
 | OpenCode installed        | `opencode --version`, `opencode api --help`                                                           |
 | OpenCode server reachable | the API port the running server prints; `opencode --standalone` for a private one                     |
-| Copilot installed         | `copilot --version` (1.0.103 at the time of writing)                                                  |
+| Copilot installed         | `copilot --version` (1.0.129 at the time of writing)                                                  |
 | Copilot hooks installed   | `rule-mcp install --agent copilot`; `.github/hooks/` or `~/.copilot/hooks/` carries the rule-mcp file |
 | Lead already working      | files 02 and 03 passed                                                                                |
 
