@@ -28,6 +28,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **intercom**: tick WS11-T10 with the OpenCode pair evidence (`751e090`)
 - **intercom**: record the OpenCode prompt id finding F4 (`52a6c00`)
 - **intercom**: tick WS9-T9 with the team roundtrip evidence (`b16cace`)
 - **intercom**: record the missing item ledger as finding F3 (`9988d48`)
