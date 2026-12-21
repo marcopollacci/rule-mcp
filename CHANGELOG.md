@@ -30,6 +30,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **intercom**: record the Claude hook event run for WS4-T1 (`b2de8a5`)
 - **adr**: regenerate the ADR index for 280 and 283 (`f2d7637`)
 - **intercom**: tick WS13-T10 with the Copilot pair evidence (`e718897`)
 - **intercom**: tick WS13-T9 with the installed Copilot row (`e68b7cc`)
