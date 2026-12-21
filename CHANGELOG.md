@@ -30,6 +30,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: record the ask decision spike for WS3-T7 (`d69ce31`)
 - **team**: tick WS5-T1 with the Claude spawn spike (`e3dba12`)
 - **intercom**: tick WS4-T1 with the cross-session hook evidence (`c8797b7`)
 - **intercom**: record the Claude hook event run for WS4-T1 (`b2de8a5`)
