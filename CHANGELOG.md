@@ -38,6 +38,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: tick WS10-T7 with the Codex worker exercise (`534c4a2`)
 - **team**: tick WS10-T6 with the Codex nudge tests (`c46c7ac`)
 - **team**: tick WS10-T5 with the Codex shared-tree refusal (`dd786e5`)
 - **team**: tick WS10-T4 with the Codex spawn argv (`ba7f0a2`)
