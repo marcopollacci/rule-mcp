@@ -292,7 +292,7 @@ Reference: [pi and pi-intercom](../analysis/intercom.md#18-picodingagent-and-pi-
   - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t5`
 - [x] WS12-T6 Exercise a pi worker with a lead on another host, then reverse the roles. Include a fresh reviewer and a verdict invalidated by changed paths.
   - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t6`
-- [ ] WS12-T7 Publish the exercised pi and pi-intercom versions and the capability matrix, with the unsupported behaviors named.
+- [x] WS12-T7 Publish the exercised pi and pi-intercom versions and the capability matrix, with the unsupported behaviors named.
   - files: `packages/mcp/core/agents/peers/_pi*.js`, `packages/mcp/cli/installers/_agents-pi.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_pi-adapter.test.mjs`; commit: `feat(pi): ws12-t7`
 
 ## WS13 GitHub Copilot CLI portability gates
