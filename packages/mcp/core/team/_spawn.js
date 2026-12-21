@@ -15,6 +15,7 @@
  */
 
 import { nativeSessionHint } from "./_native-session.js";
+import { codexArgv } from "./_spawn-codex.js";
 
 /** What each host can start, and how. */
 export const SPAWN = {
@@ -79,6 +80,12 @@ export function spawnPlan({ member, teamId, worktree, permission, settings = [],
 
   if (surface === "desktop") {
     return { ok: true, instruction: desktopInstruction({ member, bootstrap, ...(worktree && { worktree }) }), bootstrap };
+  }
+
+  if (member.host === "codex") {
+    const argv = codexArgv({ member, bootstrap, permission, settings });
+
+    return argv.ok ? { ok: true, command: host.binary, args: argv.args, bootstrap } : { ok: false, reasons: argv.reasons };
   }
 
   // A Claude `-p` worker answers one turn and exits, and nobody answers its
