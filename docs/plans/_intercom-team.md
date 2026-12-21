@@ -259,7 +259,7 @@ The selected file-ledger paradigm remains the base path. This extension follows 
 
 Reference: [OpenCode CLI integration](../analysis/intercom.md#17-opencode-cli-integration-with-the-selected-ledger-design-2026-12-07).
 
-- [ ] WS11-T1 Reserve membership with a caller-chosen session id before the worker starts. Bind project and worktree explicitly. Reject cross-project joins.
+- [x] WS11-T1 Reserve membership with a caller-chosen session id before the worker starts. Bind project and worktree explicitly. Reject cross-project joins.
   - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t1`
 - [ ] WS11-T2 Deliver through the inbox: `resume: false` and `delivery: "queue"`. Test pull, acknowledgment, crash replay and loop suppression.
   - files: `packages/mcp/core/agents/peers/_opencode.js`, `_opencode-api.js`, `packages/mcp/server/_tool-handlers.js`; failing test first: `packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/agents/peers/__tests__/_opencode.test.mjs`; commit: `feat(opencode): ws11-t2`
