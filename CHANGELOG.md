@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **sidecar**: drive the plan one workstream at a time and stop at the human gate (`a7ff9ec`)
+
 ### Fixed
 
 - **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
