@@ -43,6 +43,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **team**: ws11-t7 (`c976878`)
 - **team**: tick WS11-T6 with the OpenCode worker exercise (`7afc94f`)
 - **team**: tick WS11-T4 with the OpenCode shared-tree refusal (`07c73f2`)
 - **team**: tick WS11-T3 with the OpenCode spawn argv (`806e27c`)
