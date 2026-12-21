@@ -342,3 +342,16 @@ test("no Copilot spawn plan ever emits --allow-all, --yolo or --trust-folder", a
     );
   }
 });
+
+test("the Copilot adapter reports deliver unsupported and names the pull-only reason", () => {
+  const adapter = createCopilotAdapter();
+  const deliver = adapter.capabilities().deliver;
+
+  assert.equal(deliver.executor, "unsupported");
+  assert.match(deliver.reason, /pull-only/u, "the reason names pull-only delivery");
+
+  const delivery = adapter.deliver({ sessionId: "11111111-2222-4333-8444-555555555555" }, { text: "read itm_1" });
+
+  assert.equal(delivery.executor, "unsupported");
+  assert.match(delivery.reason, /pull-only/u);
+});

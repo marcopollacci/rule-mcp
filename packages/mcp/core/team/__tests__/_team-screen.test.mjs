@@ -108,3 +108,33 @@ test("each row says what the member spent, or why nothing can be read", () => {
   assert.match(piRow, /project tally, shared by 2 members/u, "two pi members share one reader, and the row says so");
   assert.match(copilotRow, /usage: no reader for copilot/u, "a host with no reader states the reason");
 });
+
+test("a Copilot member idle with an old pending item renders undelivered with its age, and a fresh one does not", () => {
+  const now = 10_000_000;
+
+  createTeam({
+    repository,
+    id: "t-copilot-screen",
+    lead: { host: "pi", runtime: "local", sessionId: "pi-lead-1" },
+    members: [{ name: "copilot-worker", role: "backend", host: "copilot", runtime: "local", isolation: "worktree" }],
+  });
+  bindMember({ repository, teamId: "t-copilot-screen", name: "copilot-worker", host: "copilot", runtime: "local", sessionId: "11111111-2222-4333-8444-555555555555" });
+
+  const record = readTeam(repository, "t-copilot-screen");
+  writeTeam(repository, {
+    ...record,
+    members: record.members.map((member) => ({
+      ...member,
+      items: [
+        { ...item({ id: "itm_old", kind: "assignment", text: "read itm_old" }, now), at: now - 11 * 60_000 },
+        { ...item({ id: "itm_new", kind: "assignment", text: "read itm_new" }, now), at: now },
+      ],
+    })),
+  });
+
+  const screen = teamScreen({ repository, teamId: "t-copilot-screen", home, now });
+
+  assert.match(screen, /itm_old \(assignment\): `pending`, undelivered for 11 min/u, "an old pending item is undelivered with its age");
+  assert.match(screen, /itm_new \(assignment\): `pending`$/mu, "a fresh pending item is not yet undelivered");
+  assert.doesNotMatch(screen, /itm_new.*undelivered/u);
+});
