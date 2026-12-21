@@ -71,10 +71,29 @@ test("a queued prompt is idempotent by id, and a reuse is a 409 the caller reads
     assert.equal(first.status, 200);
     assert.equal(second.status, 409, "the same id twice is refused instead of delivered twice");
     assert.deepEqual(
-      runtime.state.prompts.get("itm_0001"),
-      { id: "itm_0001", text: "read item itm_0001", delivery: "queue", resume: false },
+      runtime.state.prompts.get("msg_itm_0001"),
+      { id: "msg_itm_0001", text: "read item itm_0001", delivery: "queue", resume: false },
       "queue is the default, and activation is not implied",
     );
+  } finally {
+    await runtime.close();
+  }
+});
+
+test("the runtime refuses an id without the msg_ prefix, and deliver sends msg_<item.id>", async () => {
+  const runtime = await fakeRuntime();
+  const api = createOpencodeApi({ baseUrl: runtime.baseUrl });
+  const adapter = createOpencodeAdapter({ baseUrl: runtime.baseUrl });
+
+  try {
+    const refused = await api.prompt({ sessionId: "ses_parent", id: "itm_0002", text: "read item itm_0002", delivery: "queue", resume: false });
+
+    assert.equal(refused.status, 400, "the runtime rejects an id that is not msg_ prefixed");
+
+    const sent = await adapter.deliver({ sessionId: "ses_parent" }, { id: "itm_0002", text: "read item itm_0002" }).run();
+
+    assert.equal(sent.status, 200, "the adapter sends the id in the shape the runtime accepts");
+    assert.equal(runtime.state.prompts.has("msg_itm_0002"), true, "the prefix is msg_ plus the item id");
   } finally {
     await runtime.close();
   }

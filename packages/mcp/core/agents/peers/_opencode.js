@@ -100,7 +100,9 @@ export function createOpencodeAdapter({ baseUrl, password, api = baseUrl === und
       return observed(session.busy ? "working" : "idle", "hook", { lastTurn: null });
     },
     deliver(session, item) {
-      const run = api.prompt({ sessionId: session?.sessionId, id: item?.id, text: item?.text, delivery: "queue", resume: false });
+      // The runtime validates the id shape: a bare item id is a 400, so the
+      // prompt id is `msg_` plus the item id and stays idempotent per item.
+      const run = api.prompt({ sessionId: session?.sessionId, id: `msg_${item?.id}`, text: item?.text, delivery: "queue", resume: false });
 
       return { executor: "server", run: () => run };
     },
