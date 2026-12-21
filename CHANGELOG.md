@@ -25,6 +25,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: retire the sidecar and distribution plans into ADR 281 and ADR 282 (`fe36ce2`)
 - **handoff**: add session handoff 67-sidecar-orchestration-and-plan-closeout (`af49fb9`)
 - **sidecar**: state the orchestration role (`d2a059a`)
 - **plans**: record the group D release (`9c5838c`)
