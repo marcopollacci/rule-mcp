@@ -16,6 +16,7 @@
 
 import { nativeSessionHint } from "./_native-session.js";
 import { codexArgv } from "./_spawn-codex.js";
+import { opencodeArgv } from "./_spawn-opencode.js";
 
 /** What each host can start, and how. */
 export const SPAWN = {
@@ -84,6 +85,12 @@ export function spawnPlan({ member, teamId, worktree, permission, settings = [],
 
   if (member.host === "codex") {
     const argv = codexArgv({ member, bootstrap, permission, settings });
+
+    return argv.ok ? { ok: true, command: host.binary, args: argv.args, bootstrap } : { ok: false, reasons: argv.reasons };
+  }
+
+  if (member.host === "opencode") {
+    const argv = opencodeArgv({ member, bootstrap, permission, settings });
 
     return argv.ok ? { ok: true, command: host.binary, args: argv.args, bootstrap } : { ok: false, reasons: argv.reasons };
   }
