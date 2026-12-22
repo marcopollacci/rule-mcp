@@ -64,9 +64,9 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
   - [x] **WS3-T1.2**: Report the id count in `rule_tool_stats`.
 - [x] **WS3-T2 - F-P11 (low)**: Telemetry files are mode `0644`.
   - [x] **WS3-T2.1**: Write telemetry files at `0600`.
-- [ ] **WS3-T3 - F-P14 (low)**: Four stores have no age limit.
-  - [ ] **WS3-T3.1**: Add an age limit for rollups.
-  - [ ] **WS3-T3.2**: Document what each store holds.
+- [x] **WS3-T3 - F-P14 (low)**: Four stores have no age limit.
+  - [x] **WS3-T3.1**: Add an age limit for rollups.
+  - [x] **WS3-T3.2**: Document what each store holds.
 - [ ] **WS3-T4 - F-P15 (low)**: The observability skill says "never the prompt text".
   - [ ] **WS3-T4.1**: Correct the skill sentence to match the recorder.
 - [ ] **WS3-T5 - F-P4 (low)**: The export cap is not enforced.
