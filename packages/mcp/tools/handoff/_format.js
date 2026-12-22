@@ -8,8 +8,13 @@ export function estimateTokens(text) {
   return Math.ceil((text.length + text.split(/\s+/).length * 0.3) / 4);
 }
 
+/** Whether the text ends inside a code span. */
+const opensCodeSpan = (text) => text.split("`").length % 2 === 0;
+
 /**
  * Compress a value: truncate long strings, deduplicate, etc.
+ *
+ * A cut inside a code span closes it: left open, `<slug>` is a tag, not text.
  */
 export function compressValue(v, maxLength = 80) {
   if (!v || v === "-") {
@@ -22,7 +27,15 @@ export function compressValue(v, maxLength = 80) {
     return string_;
   }
 
-  return string_.slice(0, maxLength - 3) + "...";
+  const cut = string_.slice(0, maxLength - 3);
+
+  if (!opensCodeSpan(cut)) {
+    return cut + "...";
+  }
+
+  const shorter = cut.slice(0, -1);
+
+  return shorter + (opensCodeSpan(shorter) ? "`..." : "...");
 }
 
 /**

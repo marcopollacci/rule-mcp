@@ -16,6 +16,11 @@ test("compressValue shortens, passes through and normalizes the dash", () => {
   assert.equal(compressValue("x".repeat(100), 10), "x".repeat(7) + "...", "long values truncate");
 });
 
+test("compressValue closes a code span it cuts, so a placeholder never becomes a tag", () => {
+  assert.equal(compressValue("Write `docs/<slug>/plan.md` first", 20), "Write `docs/<slu`...");
+  assert.equal(compressValue("Write `<slug>` and then the plan", 20), "Write `<slug>` an...", "a closed span is left alone");
+});
+
 test("estimateTokens weighs whitespace-separated tokens", () => {
   assert.ok(estimateTokens("a b c") > 0, "a short string estimates above zero");
   assert.equal(estimateTokens(""), 1, "an empty string still estimates one split token");
