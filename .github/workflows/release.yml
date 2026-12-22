@@ -118,6 +118,8 @@ jobs:
     needs: [build, verify, manifests]
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -144,6 +146,13 @@ jobs:
         with:
           name: distribution-manifests
           path: manifests
+      # WS2-T7: GitHub artifact attestation, first party; the repo carries no GPG key.
+      - name: Attest the release artifacts
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/rule-mcp-*.tgz
+            dist/SHA256SUMS
       - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5 # zizmor: ignore[superfluous-actions] -- pinned SHA with scoped contents:write; keep the audited release path stable
         with:
           body: ${{ steps.changelog.outputs.body }}

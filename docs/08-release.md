@@ -60,6 +60,12 @@ The same hook syncs the TokenSave index first, on every commit including a `chor
 
 `pnpm hooks:install` installs the hook. If you set a global `core.hooksPath`, git ignores `.git/hooks`. Then that global directory needs a `post-commit` file that calls the hook of the repository.
 
+## Release cadence
+
+One release ships per completed plan group, or on demand when the owner asks. The version
+follows the commit rules above, and no fixed calendar date is promised. Each release job
+attests the tarball and `SHA256SUMS` with GitHub build provenance.
+
 ## What CI does
 
 The tag starts `.github/workflows/release.yml`:

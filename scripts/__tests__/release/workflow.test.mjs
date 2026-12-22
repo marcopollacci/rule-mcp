@@ -100,3 +100,14 @@ test("the release asset is the committed tree", () => {
   assert.ok(script.includes("archive --format=tar.gz"), "a pack of one package cannot run: it has no bin, skills or lockfile");
   assert.ok(script.includes('--prefix="${NAME}-${VERSION}/"'), "the tarball extracts into one directory");
 });
+
+test("the release job attests the tarball and SHA256SUMS with build provenance", () => {
+  const releaseJob = release.slice(release.search(/^ {2}release:$/mu));
+  const head = releaseJob.slice(0, releaseJob.indexOf("steps:"));
+
+  assert.match(head, /id-token:\s*write/u, "attestation needs id-token: write");
+  assert.match(head, /attestations:\s*write/u, "attestation needs attestations: write");
+  assert.ok(releaseJob.includes("actions/attest-build-provenance"), "first-party provenance, no GPG key in the repo");
+  assert.match(releaseJob, /subject-path:[\s\S]*rule-mcp-\*\.tgz[\s\S]*SHA256SUMS/u, "attests the tarball and the checksum manifest");
+  assert.ok(releaseJob.indexOf("attest-build-provenance") < releaseJob.indexOf("softprops/action-gh-release"), "attests before publishing the release");
+});
