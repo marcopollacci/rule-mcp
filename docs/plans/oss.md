@@ -55,8 +55,8 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
   - [x] **WS2-T3.1 - 7.1**: Reply with the triage path on the next outside contribution and record the response time. DONE 2026-12-21: triage path replied on PRs 31, 30, 28; response times 5, 6, 7 days.
 - [x] **WS2-T4 - Step 8 - E17 (medium)**: The README states surface counts and entry links but carries no usage example.
   - [x] **WS2-T4.1 - 8.1**: Add a short request and response example to README.md.
-- [ ] **WS2-T5 - Step 9 - E3 (medium)**: Two minimum Node versions are in force: 24 in the README and getting started, 20 in CONTRIBUTING.
-  - [ ] **WS2-T5.1 - 9.1**: State one minimum Node version in README.md, docs/01-getting-started.md and CONTRIBUTING.md.
+- [x] **WS2-T5 - Step 9 - E3 (medium)**: Two minimum Node versions are in force: 24 in the README and getting started, 20 in CONTRIBUTING.
+  - [x] **WS2-T5.1 - 9.1**: State one minimum Node version in README.md, docs/01-getting-started.md and CONTRIBUTING.md.
 - [ ] **WS2-T6 - Step 10 - E5 (medium)**: CONTRIBUTING promises a needs-triage label and stale automation that the repository does not carry.
   - [ ] **WS2-T6.1 - 10.1**: Add the needs-triage label, or drop it from CONTRIBUTING.md and bug.yml.
   - [ ] **WS2-T6.2 - 10.2**: Add a stale workflow, or remove the stale promise from CONTRIBUTING.md.
