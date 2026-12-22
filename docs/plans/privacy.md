@@ -36,8 +36,8 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
   - [ ] **WS1-T2.1**: Filter `pi` and `claude` sessions by the recorded cwd.
   - [ ] **WS1-T2.2**: Add a test: `/app-one` and `/app/one` stay separate.
 - [ ] **WS1-T3 - F-P2 (high)**: The 7-day raw retention never runs.
-  - [ ] **WS1-T3.1**: Call `maintain()` from the recorder write path.
-  - [ ] **WS1-T3.2**: Add a test: an 8-day-old event is dropped.
+  - [x] **WS1-T3.1**: Call `maintain()` from the recorder write path.
+  - [x] **WS1-T3.2**: Add a test: an 8-day-old event is dropped.
 
 ### WS2 - medium
 
