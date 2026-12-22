@@ -62,6 +62,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: tick WS3-T3 with the rollup age limit (`90fa74e`)
 - **privacy**: tick WS3-T2 with the telemetry file mode (`c8cec3b`)
 - **privacy**: tick WS3-T1 with the installation id (`dfee696`)
 - **privacy**: tick WS2-T5 with the robust event record (`aaeb81a`)
