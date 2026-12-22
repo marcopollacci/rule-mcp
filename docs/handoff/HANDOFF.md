@@ -8,6 +8,7 @@ them by `handoff doctor`, so editing it by hand is work the next run throws away
 
 | #                                                                  | Title                                                                          | Date       | Branch                       |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ---------- | ---------------------------- |
+| [69](69-privacy-closed-out-release-at-the-gate.md)                 | the privacy plan is closed out, v0.7.0 waits at the gate                       | 2026-12-21 | main                         |
 | [68](68-intercom-team-closed-two-releases-deferred.md)             | the intercom team plan is closed, two releases deferred                        | 2026-12-21 | main                         |
 | [67](67-sidecar-orchestration-and-plan-closeout.md)                | the sidecar commands the peer, and two plans retire into ADRs                  | 2026-12-21 | main                         |
 | [66](66-the-intercom-feature-is-test-ready.md)                     | the intercom feature is test-ready                                             | 2026-12-10 | feat/intercom                |
