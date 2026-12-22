@@ -59,9 +59,9 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
 
 ### WS3 - low
 
-- [ ] **WS3-T1 - F-P10 (low)**: The installation id is not stable.
-  - [ ] **WS3-T1.1**: Document that a reinstall creates a new id.
-  - [ ] **WS3-T1.2**: Report the id count in `rule_tool_stats`.
+- [x] **WS3-T1 - F-P10 (low)**: The installation id is not stable.
+  - [x] **WS3-T1.1**: Document that a reinstall creates a new id.
+  - [x] **WS3-T1.2**: Report the id count in `rule_tool_stats`.
 - [ ] **WS3-T2 - F-P11 (low)**: Telemetry files are mode `0644`.
   - [ ] **WS3-T2.1**: Write telemetry files at `0600`.
 - [ ] **WS3-T3 - F-P14 (low)**: Four stores have no age limit.
