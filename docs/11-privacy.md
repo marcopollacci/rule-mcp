@@ -40,7 +40,9 @@ The raw log also has a size limit of 8 MiB.
 
 The stores and their limits:
 
-- The raw event log (`telemetry.jsonl`) is purged after 7 days, and has an 8 MiB cap.
+- The raw event log (`telemetry.jsonl`) is purged after 7 days, and has an 8 MiB cap. A recorded
+  `path` is a 16-hex hash of the path plus `pathExt`, its lowercase extension; the file name is
+  never stored.
 - The daily counts (`telemetry-rollup.json`) are dropped when nothing writes them for 7 days.
   A new day writes the file again, so an active project keeps its rollup.
 - The declared agent usage (`usage.json`) and the transcript-merge ledger (`transcript-merge.json`)

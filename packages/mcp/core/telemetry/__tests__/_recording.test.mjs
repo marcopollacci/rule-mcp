@@ -125,4 +125,16 @@ check(
   after.some((event) => event.tool === "rule_tool" && event.ts > oldTs),
 );
 
+// ── TS3: a recorded path is a hash plus its extension, never the file name ──
+recordToolCall({ tool: "rule_tool_read", path: "/tmp/x/secret-file-name.ts", now: T0 + 8000 });
+flush();
+const pathEvent = readEvents().at(-1);
+check("TS3 the path is a 16-hex hash plus its extension", /^[0-9a-f]{16}$/u.test(pathEvent.path) && pathEvent.pathExt === ".ts");
+check("TS3.1 the file name never reaches the log", !readFileSync(eventsFile(), "utf8").includes("secret-file-name"));
+
+recordToolCall({ tool: "rule_tool_read", path: "/tmp/x/Makefile", now: T0 + 8100 });
+flush();
+const noExt = readEvents().at(-1);
+check("TS3.2 a path with no extension records the hash and an empty extension", /^[0-9a-f]{16}$/u.test(noExt.path) && noExt.pathExt === "");
+
 finish();
