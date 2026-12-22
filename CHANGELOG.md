@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: attest the release artifacts and state the cadence (`0f8870f`)
 - **oss**: tick WS2-T6 with the triage label (`19ddc33`)
 - **oss**: drop the stale promise from CONTRIBUTING (`ab5c7e2`)
 - **oss**: tick WS2-T5 with the Node floor (`caa65c1`)
