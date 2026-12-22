@@ -15,11 +15,41 @@ export function appendEvents(events) {
   }
 
   try {
-    appendFileSync(eventsFile(), events.map((event) => JSON.stringify(event)).join("\n") + "\n");
+    // One append per event is one O_APPEND write of one line (WS2-T5): two
+    // processes appending at once can reorder events, never split a line.
+    const file = eventsFile();
+
+    for (const event of events) {
+      appendFileSync(file, `${JSON.stringify(event)}\n`);
+    }
 
     return true;
   } catch {
     return false;
+  }
+}
+
+/**
+ * One parsed line. A malformed prefix is skipped up to the next `{` that
+ * parses, so a partial write that the next append completed loses only its
+ * bad prefix and keeps the record behind it (WS2-T5).
+ *
+ * @param {string} line
+ * @returns {object|undefined}
+ */
+function parseLine(line) {
+  try {
+    return JSON.parse(line);
+  } catch {
+    // fall through to the prefix skip
+  }
+
+  for (let at = line.indexOf("{", 1); at !== -1; at = line.indexOf("{", at + 1)) {
+    try {
+      return JSON.parse(line.slice(at));
+    } catch {
+      // try the next record start
+    }
   }
 }
 
@@ -35,17 +65,7 @@ export function readEvents() {
       return [];
     }
 
-    return readFileSync(eventsFile(), "utf8")
-      .split("\n")
-      .filter(Boolean)
-      .map((line) => {
-        try {
-          return JSON.parse(line);
-        } catch {
-          return;
-        }
-      })
-      .filter(Boolean);
+    return readFileSync(eventsFile(), "utf8").split("\n").filter(Boolean).map(parseLine).filter(Boolean);
   } catch {
     return [];
   }
