@@ -44,9 +44,9 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
 - [x] **WS2-T1 - F-P13 (medium)**: Cleanup covers four agents; four more survive erasure.
   - [x] **WS2-T1.1**: State the coverage limit in the erasure section.
   - [x] **WS2-T1.2**: List each skipped agent with its reason.
-- [ ] **WS2-T2 - F-P3 (medium)**: Retention is scoped to the current project.
-  - [ ] **WS2-T2.1**: Add a sweep over `projects/`.
-  - [ ] **WS2-T2.2**: Delete a project directory whose log and rollup are expired.
+- [x] **WS2-T2 - F-P3 (medium)**: Retention is scoped to the current project.
+  - [x] **WS2-T2.1**: Add a sweep over `projects/`.
+  - [x] **WS2-T2.2**: Delete a project directory whose log and rollup are expired.
 - [ ] **WS2-T3 - F-P5 (medium)**: Prompt text is recorded verbatim by default.
   - [ ] **WS2-T3.1**: Decide the default: text or length.
   - [ ] **WS2-T3.2**: Document the decision in `docs/11-privacy.md`.
