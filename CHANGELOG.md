@@ -55,6 +55,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: tick WS1-T1 with the prompt text flag (`494a56d`)
 - **intercom**: close WS0-T2 and record both releases as deferred (`c714733`)
 - **team**: tick WS13-T8 with the Copilot capability matrix (`fdde4c6`)
 - **team**: ws13-t8 (`f5d54e7`)
