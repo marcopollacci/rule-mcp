@@ -278,7 +278,7 @@ This extension documents the gate host: it can deny a write, and it cannot carry
 
 ## WS14 Release the adapter group
 
-- [ ] WS14-T1 Run `pnpm release --dry-run`, then `pnpm release` for group E (intercom adapters). Record the tag, release commit and CI run ids, and stop before the next group.
+- [ ] WS14-T1 Run `pnpm release --dry-run`, then `pnpm release` for group E (intercom adapters). Record the tag, release commit and CI run ids, and stop before the next group. DEFERRED by owner 2026-12-21: every other step of this plan is done; the release waits for the owner's go-ahead and no 0.7.0 tag is cut here.
   - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance

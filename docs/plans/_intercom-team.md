@@ -119,7 +119,7 @@ Run the workstreams in number order, one session at a time. WS10, WS11, WS12 and
 ## WS0 Register the plan
 
 - [x] WS0-T1 Write this file with the shape the scanner accepts, and register it in `plan-of-plans.md`. Done 2026-12-07.
-- [ ] WS0-T2 Wait for `intercom-adapters` to close. Then declare the task structural with `rule_tool_structural`.
+- [x] WS0-T2 Wait for `intercom-adapters` to close. Then declare the task structural with `rule_tool_structural`.
   - files: `docs/plans/_intercom-team.md`, `docs/adr/`; failing test first: `scripts/__tests__/plans/skills-plan.test.mjs`; gate: `node --import ./scripts/alias-hook.mjs --test scripts/__tests__/plans/skills-plan.test.mjs`; commit: `docs(team): ws0-t2`
 
 ## WS1 The team record and the team file
@@ -320,7 +320,7 @@ Reference: [Copilot CLI integration](../analysis/intercom.md#19-github-copilot-c
 
 ## WS14 Release the team group
 
-- [ ] WS14-T1 Run `pnpm release --dry-run`, then `pnpm release` for group F (intercom team). Record the tag, release commit and CI run ids, and stop before the next group.
+- [ ] WS14-T1 Run `pnpm release --dry-run`, then `pnpm release` for group F (intercom team). Record the tag, release commit and CI run ids, and stop before the next group. DEFERRED by owner 2026-12-21: every other step of this plan is done; the release waits for the owner's go-ahead and no 0.7.0 tag is cut here.
   - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance
