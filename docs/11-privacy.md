@@ -60,6 +60,18 @@ The KPI block does not change, so you can compare a redacted flight with a full 
 
 [Install and uninstall](./04-install.md) tells what each uninstall command removes. In the wizard, the purge is a separate screen. It shows the file count before it deletes.
 
+The transcript cleanup covers four agents only: pi, Claude Code, Codex and OpenCode. These are the
+agents this server has a transcript reader for. Transcripts of four more agents survive erasure,
+because the registry in `packages/mcp/core/agents/transcripts/_registry.js` carries no reader for
+them:
+
+- GitHub Copilot CLI: `~/.copilot` keeps process logs, not per-call token usage.
+- Cursor: Cursor keeps its conversation history in an application database, with no documented usage schema.
+- Windsurf: Windsurf writes no per-call token usage to a readable file.
+- Mistral Vibe: Vibe's session format is not verified against a published spec.
+
+Delete those transcripts in the agent's own data directory when you need them gone.
+
 ## GDPR notes
 
 A prompt can name people. A file path can hold a user name. This project treats both as personal data, although the server does not send them.
