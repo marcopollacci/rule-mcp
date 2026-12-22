@@ -48,11 +48,11 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
 - [x] **WS2-T1 - Step 5 - E10 (medium)**: SECURITY-INSIGHTS.yml names rule instead of rule-mcp, cites a deleted plan, and is 73 days stale.
   - [x] **WS2-T1.1 - 5.1**: Rename the project and repository entries to rule-mcp.
   - [x] **WS2-T1.2 - 5.2**: Point the assessment comment at a file that exists and refresh last-updated.
-- [ ] **WS2-T2 - Step 6 - E11 (medium)**: The repository sets no topics, keeps discussions off, and the README carries no badge or example.
-  - [ ] **WS2-T2.1 - 6.1**: Add repository topics for mcp, ai-agents and styleguide.
-  - [ ] **WS2-T2.2 - 6.2**: Decide whether Discussions opens, and record the decision.
-- [ ] **WS2-T3 - Step 7 - E12 (medium)**: The only outside pull request closed in 34 seconds, unmerged, with no review.
-  - [ ] **WS2-T3.1 - 7.1**: Reply with the triage path on the next outside contribution and record the response time.
+- [x] **WS2-T2 - Step 6 - E11 (medium)**: The repository sets no topics, keeps discussions off, and the README carries no badge or example.
+  - [x] **WS2-T2.1 - 6.1**: Add repository topics for mcp, ai-agents and styleguide.
+  - [x] **WS2-T2.2 - 6.2**: Decide whether Discussions opens, and record the decision.
+- [x] **WS2-T3 - Step 7 - E12 (medium)**: The only outside pull request closed in 34 seconds, unmerged, with no review.
+  - [x] **WS2-T3.1 - 7.1**: Reply with the triage path on the next outside contribution and record the response time. DONE 2026-12-21: triage path replied on PRs 31, 30, 28; response times 5, 6, 7 days.
 - [ ] **WS2-T4 - Step 8 - E17 (medium)**: The README states surface counts and entry links but carries no usage example.
   - [ ] **WS2-T4.1 - 8.1**: Add a short request and response example to README.md.
 - [ ] **WS2-T5 - Step 9 - E3 (medium)**: Two minimum Node versions are in force: 24 in the README and getting started, 20 in CONTRIBUTING.
