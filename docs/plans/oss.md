@@ -3,7 +3,7 @@
 - **Role**: oss v1
 - **Date**: 2026-11-23
 
-Status: `in-progress`.
+Status: `done`.
 
 Writing: STE100~80. Short sentences, active voice, one idea per sentence, same word for the same thing. Keep about 20% natural tone. Keep findings and summaries short and actionable.
 
@@ -79,7 +79,7 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
   - [x] **WS4-T1.1 - 15.1**: Note the reproducing environment in the issue template so the next report is comparable.
 - [x] **WS4-T2 - Step 16 - E14 (info)**: The community profile reports 100 percent but does not see the two issue forms on disk.
   - [x] **WS4-T2.1 - 16.1**: Re-read the profile after a form edit and record the value. DONE 2026-12-21: profile re-read after the form edit, health_percentage 100 with issue_template present.
-- [ ] **WS4-T3 - Step 17 - E18 (info)**: 1515 commits in 130 days produced 250 ADRs and 4 open plan checkboxes.
-  - [ ] **WS4-T3.1 - 17.1**: Close or move the 4 open plan checkboxes.
-- [ ] **WS4-T4 - Step 18 - E9 (info)**: Supply-chain checks score 9 to 10, and five dependabot pull requests stay open.
+- [x] **WS4-T3 - Step 17 - E18 (info)**: 1515 commits in 130 days produced 250 ADRs and 4 open plan checkboxes.
+  - [x] **WS4-T3.1 - 17.1**: Close or move the 4 open plan checkboxes. DONE 2026-12-21: the four audit boxes are closed; the only open top-level boxes are the two WS14-T1 releases the owner deferred (groups E and F) and the separate skills catalog plan (13).
+- [x] **WS4-T4 - Step 18 - E9 (info)**: Supply-chain checks score 9 to 10, and five dependabot pull requests stay open.
   - [x] **WS4-T4.1 - 18.1**: Merge or close the five open dependabot pull requests. DONE 2026-12-05: `#14`, `#22`, `#23`, `#24` and `#25` are closed. The sweep of `edb63444` pinned every action they proposed (`download-artifact 8.0.2`, `scorecard-action 2.6.0`, `upload-pages-artifact 5.0.0`, `upload-artifact 7.0.2`, `setup-node 7.2.0`) plus four the five-PR limit held back (`checkout 7.0.1`, `configure-pages 6.0.0`, `zizmor-action 0.9.2`, `action-gh-release 3.0.5`), and Dependabot closed each pull request itself once the pin landed. `gh api repos/.../dependabot/alerts?state=open` returns 0. The policy and the proof method are ADR 254 and ADR 255; the tag observation closed in [`ADR 273`](../adr/273-close-out-plan-dependency-sweep-closeout.md).
