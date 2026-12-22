@@ -36,7 +36,7 @@ export function personaSection(data) {
     "## Sidecar sessions",
     "",
     "`/rule-sidecar <persona>` impersonates the persona for the session, reads the peer's last finished batch from `rule_tool_state`, and sends one verdict over the harness channel (`CHANNELS`). The sidecar writes nothing outside `docs/sidecar/` (the outbox fallback is named by the command).",
-    "It commands the peer: it drives the plan one workstream at a time, sends the open step from `rule_tool_next` as the `next:` instruction, and stops at the human gate before the next workstream. It does not run the step itself, and it does not write the fix or the plan.",
+    "It commands the peer: it drives the plan one workstream at a time. It sends the open step from `rule_tool_next` as the `next:` instruction. It stops at the human gate before the next workstream. It does not run the step itself, and it does not write the fix or the plan.",
     "",
     "## Lenses and aliases",
     "",
