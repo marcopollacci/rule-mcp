@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **privacy**: ws3-t5 (`6f9506b`)
 - **privacy**: ws3-t3 (`8e539c5`)
 - **privacy**: ws3-t2 (`649cb08`)
 - **privacy**: ws3-t1 (`cf5a42c`)
