@@ -62,3 +62,6 @@ received and expenses covered over the calendar year, never exposing individual
 donor identities without consent). Sponsorship buys no roadmap priority.
 Donations do not change the decision process above: an ADR still needs
 its reasons, and money is never one of them.
+
+Annual summary 2026 (first summary, published 2026-12-21): total received 0,
+expenses covered 0, no donors to name.
