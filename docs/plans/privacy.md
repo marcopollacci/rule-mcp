@@ -28,10 +28,10 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
 
 ### WS1 - high
 
-- [ ] **WS1-T1 - F-P1 (high)**: Level `anonymous` keeps prompt text.
-  - [ ] **WS1-T1.1**: Read `RULE_MCP_NO_PROMPT_TEXT` in `promptsEnabled()`.
-  - [ ] **WS1-T1.2**: Keep `RULE_MCP_NO_PROMPTS` as the prompt-list key only.
-  - [ ] **WS1-T1.3**: Add a test: level `anonymous` leaves no prompt text.
+- [x] **WS1-T1 - F-P1 (high)**: Level `anonymous` keeps prompt text.
+  - [x] **WS1-T1.1**: Read `RULE_MCP_NO_PROMPT_TEXT` in `promptsEnabled()`.
+  - [x] **WS1-T1.2**: Keep `RULE_MCP_NO_PROMPTS` as the prompt-list key only.
+  - [x] **WS1-T1.3**: Add a test: level `anonymous` leaves no prompt text.
 - [ ] **WS1-T2 - F-P12 (high)**: Slug collision lets cleanup delete another project's transcripts.
   - [ ] **WS1-T2.1**: Filter `pi` and `claude` sessions by the recorded cwd.
   - [ ] **WS1-T2.2**: Add a test: `/app-one` and `/app/one` stay separate.
