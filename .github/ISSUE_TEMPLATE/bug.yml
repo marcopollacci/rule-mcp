@@ -27,6 +27,6 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: OS, Node version (`node --version`), pnpm version (`pnpm --version`).
+      description: OS, `node --version`, pnpm version (`pnpm --version`), host agent and its version.
     validations:
-      required: false
+      required: true
