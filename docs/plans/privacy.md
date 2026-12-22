@@ -47,9 +47,9 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
 - [x] **WS2-T2 - F-P3 (medium)**: Retention is scoped to the current project.
   - [x] **WS2-T2.1**: Add a sweep over `projects/`.
   - [x] **WS2-T2.2**: Delete a project directory whose log and rollup are expired.
-- [ ] **WS2-T3 - F-P5 (medium)**: Prompt text is recorded verbatim by default.
-  - [ ] **WS2-T3.1**: Decide the default: text or length.
-  - [ ] **WS2-T3.2**: Document the decision in `docs/11-privacy.md`.
+- [x] **WS2-T3 - F-P5 (medium)**: Prompt text is recorded verbatim by default.
+  - [x] **WS2-T3.1**: Decide the default: text or length.
+  - [x] **WS2-T3.2**: Document the decision in `docs/11-privacy.md`.
 - [ ] **WS2-T4 - F-P7 (medium)**: Self-update `git fetch` is absent from the privacy chapter.
   - [ ] **WS2-T4.1**: Name the channel in `docs/11-privacy.md`.
   - [ ] **WS2-T4.2**: State the `60 s` throttle and the off switch.
