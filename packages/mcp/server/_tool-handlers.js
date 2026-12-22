@@ -3,6 +3,8 @@ import { ListToolsRequestSchema, CallToolRequestSchema, ErrorCode, McpError } fr
 import { rememberClient } from "./_client-info.js";
 import { listTools, callTool } from "../tools/router/index.js";
 import { decorateWithTokensave } from "../core/agents/_token-pipeline.js";
+import { createPeerConnection } from "../core/session/_live-peers.js";
+import { hostFromClient } from "../core/agents/peers/_client-host.js";
 
 /** OpenCode documents this per-call key; a pooled server's environment is not a session identity. */
 function nativeArguments(name, arguments_, metadata) {
@@ -21,6 +23,14 @@ function nativeArguments(name, arguments_, metadata) {
 
 /** Register list and call handlers, enriching only the tools that consume native session identity. */
 export function registerToolHandlers(server) {
+  const peers = createPeerConnection();
+  const onclose = server.onclose;
+
+  server.onclose = () => {
+    peers.close();
+    onclose?.();
+  };
+
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: listTools() }));
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: arguments_, _meta } = request.params;
@@ -33,6 +43,16 @@ export function registerToolHandlers(server) {
 
     const args = nativeArguments(name, arguments_ ?? {}, _meta);
     const result = await callTool(name, args);
+
+    if (name === "rule_tool_impersonation" && args.session === true && !result.isError && args.role !== "none") {
+      const registered = peers.register({
+        projectDir: args.projectDir ?? process.cwd(),
+        sessionId: args.sessionId,
+        host: hostFromClient(server.getClientVersion?.()?.name),
+      });
+
+      result._meta = { ...result._meta, rulePeer: { registered, proof: registered ? "mcp-connection" : "none" } };
+    }
 
     return decorateWithTokensave(name, result, args);
   });

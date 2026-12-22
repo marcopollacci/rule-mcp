@@ -8,6 +8,9 @@
  * adr and skills registrars already used - see `pnpm report:startup`.
  */
 
+/** The comma-separated agent option, or undefined when it was not passed. */
+const agentList = (value) => (typeof value === "string" ? value.split(",").filter(Boolean) : undefined);
+
 /** Register the `adr` command. */
 export function registerAdrCommand(program) {
   program
@@ -61,6 +64,7 @@ export function registerSkillsCommand(program) {
     .argument("[action]", "install | uninstall | list | reload")
     .option("--scope <s>", "global (default, ~/.agents/skills/) or project (.agents/skills/)", "global")
     .option("--all", "pre-select all skills")
+    .option("--agent <list>", "comma-separated agents the install is for; every other agent's skills root is swept")
     .option("--dry-run", "report what would be removed without removing it")
     .option("--json", "list as machine-readable JSON")
     .allowExcessArguments(false)
@@ -74,12 +78,12 @@ export function registerSkillsCommand(program) {
       switch (action) {
         case "install": {
           const { skillsInstallCommand } = await import("./skills-install/index.js");
-          await skillsInstallCommand({ scope: options.scope, selectAll: options.all });
+          await skillsInstallCommand({ scope: options.scope, selectAll: options.all, agents: agentList(options.agent) });
           break;
         }
         case "uninstall": {
           const { skillsUninstallCommand } = await import("./skills-install/index.js");
-          skillsUninstallCommand({ scope: options.scope, dryRun: options.dryRun });
+          skillsUninstallCommand({ scope: options.scope, dryRun: options.dryRun, agents: agentList(options.agent) });
           break;
         }
         case "list": {

@@ -1,7 +1,7 @@
 /** @module cli/guard/run - stdin payload handling and the guard entrypoint */
 
 import { ALLOW, decide } from "./_decide.js";
-import { encodeHookAnswer } from "./_encode.js";
+import { encodeHookAnswer, encodeLifecycleAnswer } from "./_encode.js";
 import { inject } from "./_inject.js";
 import { readPayload, toolInputOf } from "./_payload.js";
 import { commitAsk, perimeterAsk } from "./_perimeter.js";
@@ -9,7 +9,9 @@ import { handleTurn } from "./_turns.js";
 import { secretFailures } from "./_secrets.js";
 import { stagedFailures } from "./_staged.js";
 import { decideStructure } from "./_structure.js";
+import { projectDirOf, sessionIdOf } from "../../core/session/_identity.js";
 import { recordTurn } from "../../core/session/_turns.js";
+import { startupBind } from "../../core/team/index.js";
 import { startTask } from "./_task.js";
 
 /** Write one encoded answer; never throw out of the hook process. */
@@ -45,7 +47,7 @@ session that starts without its handoff.
 Hook entry point. Always exits 0 and answers with JSON: a guard that crashes
 must not become a guard that blocks every command.
 
-@param {"bash"|"structure"|"write"|"migration"|"commit"|"session-start"|"prompt-submit"|"stop"|"session-end"} kind
+@param {"bash"|"structure"|"write"|"migration"|"commit"|"session-start"|"prompt-submit"|"permission-request"|"stop"|"session-end"} kind
 @param {{
   stdin?: NodeJS.ReadStream,
   write?: (text: string) => void,
@@ -59,7 +61,14 @@ export async function runGuard(kind = "bash", io = {}) {
     const hookPayload = given ?? (await readPayload(stdin, readStdin));
 
     recordTurn(kind, hookPayload);
-    write(JSON.stringify(inject(kind, hookPayload)));
+
+    if (kind === "session-start") {
+      // WS10-T1: the startup identity binds the reserved member before the first
+      // protected action reads it. The Codex hook names its host in the env.
+      startupBind({ repository: projectDirOf(hookPayload), host: process.env.RULE_MCP_HOOK_HOST, sessionId: sessionIdOf(hookPayload) });
+    }
+
+    write(JSON.stringify(encodeLifecycleAnswer(kind, inject(kind, hookPayload), hookPayload)));
 
     if (kind === "prompt-submit") {
       // A prompt is where one task ends and the next begins, so the structural
@@ -70,7 +79,7 @@ export async function runGuard(kind = "bash", io = {}) {
     return;
   }
 
-  if (kind === "stop" || kind === "session-end") {
+  if (kind === "stop" || kind === "session-end" || kind === "permission-request") {
     handleTurn(kind, given ?? (await readPayload(stdin, readStdin)), write);
 
     return;

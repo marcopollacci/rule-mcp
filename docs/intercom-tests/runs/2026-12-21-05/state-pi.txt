@@ -1,0 +1,10 @@
+# Peer: Sidecar
+
+- host: `pi`
+- state: `working` (proof: `hook`)
+- commit: `96eb8e65`
+- last prompt: `webidoo first. caveman on. no subagents. English, US spelling. minimal change, lean comments. ask in waves. every token `
+- last turn: ``
+- deliver: server sends it through `pi`; reading this screen delivers nothing
+- wake: Run `intercom_peers` and wait until peer reports idle before sending; pi has no idle notice
+- transcript: `~/.pi/agent/sessions/--Users-emilianopisu-Projects-pixu1980-ai-rule-mcp--/2026-12-20T23-29-25-385Z_01a295c9-e189-71b2-876e-02fc60dc7854.jsonl`

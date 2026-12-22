@@ -34,6 +34,7 @@ const ImpersonationSchema = z.object({
   findings: z.array(FindingSchema).optional().describe("What this run found. Anything omitted counts as closed - unless a scope is set."),
   scope: z.string().optional().describe("The binding scope of a scoped run: findings outside it stay untouched instead of resolving."),
   session: z.boolean().optional().describe("Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it."),
+  mode: z.enum(["persona", "sidecar"]).optional().default("persona").describe("The session operating mode; /rule-sidecar selects sidecar."),
   projectDir: z.string().optional(),
   sessionId: z.string().optional().describe("The host's session id. Required with session=true: the persona record is always per session."),
 });
@@ -72,7 +73,7 @@ export function registerImpersonationTool() {
           return { isError: true, content: [{ type: "text", text: "session=true requires sessionId; the persona record is always per session." }] };
         }
 
-        const { persona, key } = setSessionPersona(clearing ? PERSONA_NONE : role.id, arguments_.projectDir ?? process.cwd(), arguments_.sessionId);
+        const { persona, key } = setSessionPersona(clearing ? PERSONA_NONE : role.id, arguments_.projectDir ?? process.cwd(), arguments_.sessionId, { mode: arguments_.mode });
         const answer = persona
           ? `This session runs as ${persona} (record key: ${key}). Every prompt carries it until \`/rule-persona none\`.`
           : `Session persona cleared (record key: ${key}). Every prompt runs without one.`;

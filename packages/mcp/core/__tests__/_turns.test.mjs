@@ -90,6 +90,15 @@ test("session end closes the record and drops that session's persona", () => {
   assert.equal(readSessionPersona(project, "sess-2"), "", "the persona of a finished session does not outlive it");
 });
 
+test("a permission request records a waiting turn that reads waiting", () => {
+  recordTurn("prompt-submit", { session_id: "sess-wait", cwd: project }, at(0));
+  const waiting = recordTurn("permission-request", { session_id: "sess-wait", cwd: project }, at(10));
+
+  assert.equal(waiting.state, "waiting", "an open permission prompt is a state of its own");
+  assert.equal(waiting.source, "permission-request");
+  assert.equal(turnState(readTurn(project, "sess-wait"), 1_000_000 + 10).state, "waiting");
+});
+
 test("a payload with no session id writes nothing", () => {
   assert.equal(recordTurn("stop", { cwd: project }), null, "a host that names no session gets no record");
   assert.equal(recordTurn("stop", { session_id: "sess-3" }), null, "and neither does a payload with no project");

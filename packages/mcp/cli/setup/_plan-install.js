@@ -75,7 +75,7 @@ export function buildInstallPlan({
   // ask for the copy leaves ~/.agents/skills alone. Uninstall still removes
   // a copy when that group is selected.
   if (extras.skills === true) {
-    plan.push(skillsTask());
+    plan.push(skillsTask(agents));
   }
 
   if (mode === "daemon" && extras.service) {

@@ -26,14 +26,16 @@ after(() => {
 function setup(name) {
   const repository = join(home, name);
   mkdirSync(repository);
+  mkdirSync(join(repository, "w1"), { recursive: true });
+  mkdirSync(join(repository, "w2"), { recursive: true });
   const args = {
     action: "setup",
     repository,
     teamId: name,
     lead: { host: "codex", runtime: "local" },
     members: [
-      { name: "worker", role: "architect", host: "pi", isolation: "shared" },
-      { name: "worker2", role: "backend", host: "pi", isolation: "shared" },
+      { name: "worker", role: "architect", host: "pi", isolation: "worktree", worktree: "w1" },
+      { name: "worker2", role: "backend", host: "pi", isolation: "worktree", worktree: "w2" },
     ],
   };
   assert.equal(runTeamAction({ ...args, confirm: true }).isError, false);

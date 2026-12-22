@@ -1,0 +1,10 @@
+{"at":"2026-12-21T19:44:59.262Z","event":"SessionStart","keys":["session_id","transcript_path","cwd","hook_event_name","source","session_title"]}
+{"at":"2026-12-21T19:44:59.642Z","event":"UserPromptSubmit","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","hook_event_name","prompt","session_title"]}
+{"at":"2026-12-21T19:45:02.257Z","event":"Stop","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","effort","model","context_window","hook_event_name","stop_hook_active","last_assistant_message","background_tasks","session_crons"]}
+{"at":"2026-12-21T19:45:24.274Z","event":"SessionStart","keys":["session_id","transcript_path","cwd","hook_event_name","source","session_title"]}
+{"at":"2026-12-21T19:45:24.699Z","event":"UserPromptSubmit","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","hook_event_name","prompt","session_title"]}
+{"at":"2026-12-21T19:45:29.306Z","event":"UserPromptSubmit","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","hook_event_name","prompt","session_title"]}
+{"at":"2026-12-21T19:45:31.209Z","event":"Stop","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","effort","model","context_window","hook_event_name","stop_hook_active","last_assistant_message","background_tasks","session_crons"]}
+{"at":"2026-12-21T19:45:33.221Z","event":"Stop","keys":["session_id","transcript_path","cwd","prompt_id","permission_mode","effort","model","context_window","hook_event_name","stop_hook_active","last_assistant_message","background_tasks","session_crons"]}
+{"at":"2026-12-21T19:46:54.298Z","event":"SessionEnd","keys":["session_id","transcript_path","cwd","prompt_id","hook_event_name","reason"]}
+{"at":"2026-12-21T19:46:54.389Z","event":"SessionEnd","keys":["session_id","transcript_path","cwd","prompt_id","hook_event_name","reason"]}

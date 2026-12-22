@@ -191,14 +191,15 @@ Write durable development plan to docs/plans/_`<slug>`.md and register it in pla
 
 Create or refresh audit/review/plan documents for review persona run (impersonation bookkeeping).
 
-| Parameter    | Type            | Required | Default | Description                                                                                                      |
-| ------------ | --------------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| `role`       | string          | yes      | -       | Role id                                                                                                          |
-| `findings`   | array of object | no       | -       | What this run found. Anything omitted counts as closed - unless a scope is set.                                  |
-| `scope`      | string          | no       | -       | The binding scope of a scoped run: findings outside it stay untouched instead of resolving.                      |
-| `session`    | boolean         | no       | -       | Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it. |
-| `projectDir` | string          | no       | -       |                                                                                                                  |
-| `sessionId`  | string          | no       | -       | The host's session id. Required with session=true: the persona record is always per session.                     |
+| Parameter    | Type                   | Required | Default     | Description                                                                                                      |
+| ------------ | ---------------------- | -------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `role`       | string                 | yes      | -           | Role id                                                                                                          |
+| `findings`   | array of object        | no       | -           | What this run found. Anything omitted counts as closed - unless a scope is set.                                  |
+| `scope`      | string                 | no       | -           | The binding scope of a scoped run: findings outside it stay untouched instead of resolving.                      |
+| `session`    | boolean                | no       | -           | Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it. |
+| `mode`       | `persona` \| `sidecar` | no       | `"persona"` | The session operating mode; /rule-sidecar selects sidecar.                                                       |
+| `projectDir` | string                 | no       | -           |                                                                                                                  |
+| `sessionId`  | string                 | no       | -           | The host's session id. Required with session=true: the persona record is always per session.                     |
 
 ### rule_tool_stats
 
@@ -325,14 +326,15 @@ Report dev servers listening on 3000-6000, with process that owns each port and 
 
 ### rule_tool_state
 
-One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only. With `peer`, it reports that session instead, and with `team`, one row per member: the state its record proves, its step and its items.
+One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only. With peers=true, list live impersonated sessions in this exact folder; no team required. With peer, report one session. With team, report its members.
 
-| Parameter    | Type   | Required | Default | Description                                                                                              |
-| ------------ | ------ | -------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| `projectDir` | string | no       | `"."`   | Project root directory                                                                                   |
-| `peer`       | string | no       | -       | A peer session name to report on: its state, its last prompt and its last turn                           |
-| `host`       | string | no       | -       | The harness the peer runs in: pi, claude, codex, copilot, opencode. Defaults to the caller's own client. |
-| `team`       | string | no       | -       | A team id to report on: one row per member, with the state its record and its adapter prove.             |
+| Parameter    | Type    | Required | Default | Description                                                                                                                                    |
+| ------------ | ------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `projectDir` | string  | no       | `"."`   | Project root directory                                                                                                                         |
+| `peer`       | string  | no       | -       | A peer session name to report on: its state, its last prompt and its last turn                                                                 |
+| `peers`      | boolean | no       | -       | List live impersonated sessions in this exact folder, across hosts; no team required.                                                          |
+| `host`       | string  | no       | -       | The peer's harness: pi, claude, codex, copilot, opencode. Single-peer queries default to the caller's client; peer lists default to all hosts. |
+| `team`       | string  | no       | -       | A team id to report on: one row per member, with the state its record and its adapter prove.                                                   |
 
 ### rule_tool_interview
 

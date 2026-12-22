@@ -36,3 +36,29 @@ test("Codex ask becomes decision:block with the reason", () => {
 test("Codex deny keeps permissionDecision:deny with a reason", () => {
   assert.deepEqual(encodeHookAnswer(deny("nope"), { turn_id: "t1" }), deny("nope"));
 });
+
+test("Codex lifecycle answers keep only the documented fields", async () => {
+  const { encodeLifecycleAnswer } = await import("../_encode.js");
+  const prompt = { hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: "read the ledger", suppressOutput: true } };
+
+  assert.deepEqual(encodeLifecycleAnswer("prompt-submit", prompt, { turn_id: "t1" }), {
+    hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: "read the ledger" },
+  });
+  assert.deepEqual(encodeLifecycleAnswer("stop", { decision: "block", reason: "WS1 is owed" }, { turn_id: "t1" }), {
+    decision: "block",
+    reason: "WS1 is owed",
+  });
+  assert.deepEqual(encodeLifecycleAnswer("stop", {}, { turn_id: "t1" }), {});
+  assert.deepEqual(
+    encodeLifecycleAnswer("session-end", { hookSpecificOutput: { hookEventName: "SessionEnd", additionalContext: "x" } }, { turn_id: "t1" }),
+    {},
+    "the reference documents no session-end output",
+  );
+});
+
+test("non-Codex lifecycle answers pass through unchanged", async () => {
+  const { encodeLifecycleAnswer } = await import("../_encode.js");
+  const prompt = { hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: "read the ledger", suppressOutput: true } };
+
+  assert.equal(encodeLifecycleAnswer("prompt-submit", prompt, {}), prompt);
+});

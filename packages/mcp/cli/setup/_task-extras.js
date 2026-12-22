@@ -71,16 +71,16 @@ export const commandsTask = (force, agents = [], selection = null) => ({
 });
 
 /** Copy the bundled skill catalog to the central skills directory. */
-export const skillsTask = () => ({
+export const skillsTask = (agents = []) => ({
   id: "skills",
   title: "Bundled rule-mcp-* skills",
-  detail: "the ~60 bundled skills into ~/.agents/skills",
+  detail: "the ~60 bundled skills into ~/.agents/skills, sweeping the unselected agents",
   run: async ({ dryRun }) => {
     if (dryRun) {
       return { status: "ok", summary: "would install to ~/.agents/skills" };
     }
 
-    const result = await runCliCommand(["skills", "install", "--all"]);
+    const result = await runCliCommand(["skills", "install", "--all", ...(agents.length > 0 ? ["--agent", agents.join(",")] : [])]);
 
     return {
       status: result.ok ? "ok" : "warn",

@@ -7,7 +7,7 @@
     },
     {
       "file": "14-tools.md",
-      "sha256": "9d5a34858d31d4e71c66aab74b6a3e871ee65c9cb0e2e20d750fe16295595572"
+      "sha256": "930eff2de3fc5e7b64cd2073d2e98524ff74818a8ae1387d3954543b05ef2d4f"
     },
     {
       "file": "15-prompts.md",
@@ -15,15 +15,15 @@
     },
     {
       "file": "16-instructions.md",
-      "sha256": "4adafeb22fc4922d643f40346a8653162dd8d9582b17687faebdeb232dc055a2"
+      "sha256": "8fb24a498468529b75c6964ac94d73a6a007f61c2a693d8d5d64960b81d8bc7e"
     },
     {
       "file": "17-cli.md",
-      "sha256": "66c4138d234ef2bfefce0e2bc77dc7f52388bf7b2f535cb1aa8a8860f06d24c8"
+      "sha256": "1ff2ef8811676cd9c78a50d8ed2dd8ef821b6f848a9144c07d5c10c47222f89d"
     },
     {
       "file": "18-personas.md",
-      "sha256": "9503a1699504911125daaa26183f5a463c005a7897189300e43e21734846a2da"
+      "sha256": "503e0f0eebeb6fc41a111cbd61402d5c0212fa119b18505ece54002f24ede3ba"
     },
     {
       "file": "19-guardrails.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "f30ff03c05903fda7c050e55606c958de67219b63ce3415b9f97f8ba7eae12be"
+      "sha256": "b2a1a0ccd2773fc6fc14cbca6d462f7b039e4c09e08eff06ce374a7909215448"
     },
     {
       "file": "22-install-targets.md",
@@ -43,7 +43,7 @@
     },
     {
       "file": "23-env-readers.md",
-      "sha256": "6c9524a67f7078e7337f82e2728d4c1e6048a5c6c4ec388fe43fe9a5d48abd7d"
+      "sha256": "6a82a4a8163dd64b130305398cede57ef600f12c8348047aff7f33632f00db85"
     }
   ]
 }

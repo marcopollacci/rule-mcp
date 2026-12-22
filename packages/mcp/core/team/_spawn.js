@@ -15,6 +15,9 @@
  */
 
 import { nativeSessionHint } from "./_native-session.js";
+import { codexArgv } from "./_spawn-codex.js";
+import { copilotArgv } from "./_spawn-copilot.js";
+import { opencodeArgv } from "./_spawn-opencode.js";
 
 /** What each host can start, and how. */
 export const SPAWN = {
@@ -48,7 +51,7 @@ export function bootstrapFor({ teamId, name, role, host, runtime = "local", setu
  * @param {{ member: object, teamId: string, worktree?: string, permission?: string, settings?: string[], surface?: "cli"|"desktop" }} options
  * @returns {{ ok: true, command: string, args: string[], bootstrap: string }|{ ok: true, instruction: string, bootstrap: string }|{ ok: false, reasons: string[] }}
  */
-export function spawnPlan({ member, teamId, worktree, permission, settings = [], surface = "cli" }) {
+export function spawnPlan({ member, teamId, worktree, permission, settings = [], extraFlags = [], surface = "cli" }) {
   const host = SPAWN[member?.host];
   const reasons = [];
 
@@ -81,6 +84,24 @@ export function spawnPlan({ member, teamId, worktree, permission, settings = [],
     return { ok: true, instruction: desktopInstruction({ member, bootstrap, ...(worktree && { worktree }) }), bootstrap };
   }
 
+  if (member.host === "codex") {
+    const argv = codexArgv({ member, bootstrap, permission, settings });
+
+    return argv.ok ? { ok: true, command: host.binary, args: argv.args, bootstrap } : { ok: false, reasons: argv.reasons };
+  }
+
+  if (member.host === "opencode") {
+    const argv = opencodeArgv({ member, bootstrap, permission, settings });
+
+    return argv.ok ? { ok: true, command: host.binary, args: argv.args, bootstrap } : { ok: false, reasons: argv.reasons };
+  }
+
+  if (member.host === "copilot") {
+    const argv = copilotArgv({ member, bootstrap, permission, settings, extraFlags });
+
+    return argv.ok ? { ok: true, command: host.binary, args: argv.args, bootstrap } : { ok: false, reasons: argv.reasons };
+  }
+
   // A Claude `-p` worker answers one turn and exits, and nobody answers its
   // permission asks. `--bg` keeps a session the lead can message; Claude Code
   // rejects it with `-p`, so the bootstrap is the positional prompt, pushed last.
@@ -106,7 +127,7 @@ export function spawnPlan({ member, teamId, worktree, permission, settings = [],
   return { ok: true, command: host.binary, args, bootstrap };
 }
 
-export { reviewRefusal } from "./_spawn-review.js";
+export { integrationRefusal, reviewRefusal } from "./_spawn-review.js";
 
 /**
  * The instruction a person follows when the worker starts in a desktop app.

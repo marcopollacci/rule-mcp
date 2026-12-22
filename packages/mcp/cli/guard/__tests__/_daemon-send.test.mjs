@@ -96,3 +96,17 @@ test("bin early-dispatch guard --send reaches the daemon", async () => {
     daemon.kill("SIGTERM");
   }
 });
+
+test("the --send request carries the hook host so the daemon keeps Codex encoding", async () => {
+  const daemon = await startGuardDaemon();
+
+  try {
+    const codex = await sendGuardRequest({ action: "bash", host: "codex", payload: { tool_input: { command: "prisma migrate dev" }, cwd: home } });
+    const claude = await sendGuardRequest({ action: "bash", payload: { tool_input: { command: "prisma migrate dev" }, cwd: home } });
+
+    assert.equal(JSON.parse(codex).decision, "block", "a Codex ask reaches the daemon as decision:block");
+    assert.equal(JSON.parse(claude).hookSpecificOutput?.permissionDecision, "ask", "the Claude shape is unchanged");
+  } finally {
+    await daemon.close();
+  }
+});

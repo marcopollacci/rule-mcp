@@ -77,6 +77,6 @@ export function perimeterVerdict({ found, file, root }) {
 
   return {
     decision: "ask",
-    reason: `${path} is outside the prefixes of ${assignment.step} (${prefixes.join(", ") || "none declared"}); ask the lead ${record.lead.sessionId} before writing`,
+    reason: `${member.name} writes ${path}, outside the prefixes of ${assignment.step} (${prefixes.join(", ") || "none declared"}); ask the lead ${record.lead.sessionId} before writing`,
   };
 }

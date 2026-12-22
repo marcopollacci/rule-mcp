@@ -9,6 +9,10 @@
  * Both go through the team record, and an injected item moves to `delivered`, so a
  * second prompt does not repeat it.
  *
+ * WS13-T3: Copilot has no prompt hook, so sessionStart pulls too, and a stop
+ * boundary blocks at most {@link MAX_CONTINUATION_BLOCKS} times before
+ * passing through. An acknowledgment resets the counter.
+ *
  * A session in no team gets nothing here. That keeps the adapters plan's rule
  * intact for everyone else: no hook added there blocks a turn.
  */
@@ -16,6 +20,9 @@
 import { acknowledge, injectionFor, markDelivered, owedBy } from "./_team-items.js";
 import { writeTeam } from "./_team-record.js";
 import { teamOfSession } from "./_perimeter.js";
+
+/** How many turns a stop boundary may continue before it passes through (WS13-T3). */
+export const MAX_CONTINUATION_BLOCKS = 8;
 
 /**
  * The context one prompt should carry, and the record after it.
@@ -56,7 +63,21 @@ export function pullContinuation({ repository, sessionId, stopHookActive = false
   const found = teamOfSession(repository, sessionId);
   const owed = found?.member ? owedBy(found.member, now) : [];
 
-  return owed.length === 0 ? null : { decision: "block", reason: `${owed[0].id} is still owed (${owed[0].kind}): read the ledger item and acknowledge it before the turn ends.` };
+  if (owed.length === 0) {
+    return null;
+  }
+
+  const blocks = Number(found.member.continuations ?? 0);
+
+  if (blocks >= MAX_CONTINUATION_BLOCKS) {
+    return null;
+  }
+
+  const members = found.record.members.map((entry) => (entry.name === found.member.name ? { ...entry, continuations: blocks + 1 } : entry));
+
+  writeTeam(repository, { ...found.record, members }, { now });
+
+  return { decision: "block", reason: `${owed[0].id} is still owed (${owed[0].kind}): read the ledger item and acknowledge it before the turn ends.` };
 }
 
 /**
@@ -98,7 +119,7 @@ export function acknowledgeItems({ repository, teamId, caller, ids = [], now = D
     member = result.member;
   }
 
-  const members = found.record.members.map((entry) => (entry.name === member.name ? member : entry));
+  const members = found.record.members.map((entry) => (entry.name === member.name ? { ...member, continuations: 0 } : entry));
 
   return { ok: true, record: writeTeam(repository, { ...found.record, members }, { now }), acknowledged: wanted };
 }

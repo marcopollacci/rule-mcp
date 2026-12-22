@@ -8,6 +8,10 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Live impersonated peers use connection process evidence                                                              | 2026-12-21 | accepted   | sessions, peers, personas                                                           |
+| [282](282-close-out-plan-package-manager-distribution.md)                                                               | Close out plan _package-manager-distribution                                                                         | 2026-12-21 | accepted   | docs, closeout, plan                                                                |
+| [281](281-close-out-plan-intercom-sidecar.md)                                                                           | Close out plan _intercom-sidecar                                                                                     | 2026-12-21 | accepted   | docs, closeout, plan                                                                |
+| [280](280-the-skill-sweep-follows-the-agent-selection.md)                                                               | The skill sweep follows the agent selection                                                                          | 2026-12-21 | accepted   | installer, skills, commands, selection, decision                                    |
 | [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md)                         | Intercom adapter evidence stops at the owner action and stale Stop records expire                                    | 2026-12-16 | accepted   | intercom, adapters, evidence, decision                                              |
 | [278](278-the-intercom-channel-table-is-a-citation-table.md)                                                            | The intercom channel table is a citation table                                                                       | 2026-12-16 | accepted   | intercom, sidecar, channels, citations, docs                                        |
 | [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md)                           | Every distribution channel requires Node 24 and refuses older with one sentence                                      | 2026-12-16 | accepted   | distribution, node, runtime, packaging                                              |
@@ -295,6 +299,10 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Register the native session ID and host after successful persona selection through an MCP connection.                                                                                                                           | Idle connections do not expire because of turn age.                                                                                                                                                                             |
+| [282](282-close-out-plan-package-manager-distribution.md)                                                               | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_package-manager-distribution.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                   |
+| [281](281-close-out-plan-intercom-sidecar.md)                                                                           | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_intercom-sidecar.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                               |
+| [280](280-the-skill-sweep-follows-the-agent-selection.md)                                                               | A skills write follows the agent selection, and so does a sweep.                                                                                                                                                                | An agent left out of the install carries no `rule-*` skills, whatever an older release wrote.                                                                                                                                   |
 | [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md)                         | The agent records the findings and the refusals instead of inventing live evidence.                                                                                                                                             | The code, tests and docs state the real evidence.                                                                                                                                                                               |
 | [278](278-the-intercom-channel-table-is-a-citation-table.md)                                                            | The channel table is a citation table, not a compatibility claim.                                                                                                                                                               | `LOOKED_AT` has no `unreachable` or `not searched` rows.                                                                                                                                                                        |
 | [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md)                           | Every distribution channel names Node 24.0.0 as its runtime dependency and refuses to start below it with one sentence: `rule-mcp needs Node 24.0.0 or newer; this is <version>.` The CLI entry point runs the same check as... | The CLI exits 1 with the readable sentence before loading the server.                                                                                                                                                           |
@@ -582,6 +590,8 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### docs
 
+- [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
+- [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
 - [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
 - [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
 - [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
@@ -634,6 +644,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### installer
 
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
 - [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
 - [266](266-guided-team-setup-shares-one-interview-across-cli-and-tool.md) Guided team setup shares one interview across CLI and tool
 - [265](265-let-the-opencode-plugin-own-the-rule-command-names.md) Let the opencode plugin own the rule-* command names
@@ -679,6 +690,8 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### closeout
 
+- [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
+- [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
 - [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
 - [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
 - [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
@@ -717,6 +730,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
 - [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
 - [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
 - [259](259-codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md) Codex reads flat custom prompts again, and no command set lands in a skill directory
@@ -781,6 +795,38 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
+### plan
+
+- [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
+- [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
+- [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
+- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
+- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
+- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
+- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
+- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
+- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
+- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
+- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
+- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
+- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
+- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
+- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
+- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
+- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
+- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
+- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
+- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
+- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
+- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
+- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
+- [190](190-close-out-plan-export.md) Close out plan _export
+- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
+- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
+- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
+
 ### guardrails
 
 - [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
@@ -811,36 +857,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
-
-### plan
-
-- [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
-- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
-- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
-- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
-- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
-- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
-- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
-- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
-- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
-- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
-- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
-- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
-- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
-- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
-- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
-- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
-- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
-- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
-- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
-- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
-- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
-- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
-- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
-- [190](190-close-out-plan-export.md) Close out plan _export
-- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
-- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
-- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
 ### governance
 
@@ -944,6 +960,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### commands
 
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
 - [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
 - [266](266-guided-team-setup-shares-one-interview-across-cli-and-tool.md) Guided team setup shares one interview across CLI and tool
 - [265](265-let-the-opencode-plugin-own-the-rule-command-names.md) Let the opencode plugin own the rule-* command names
@@ -1137,6 +1154,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
 - [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 
+### personas
+
+- [283](283-live-impersonated-peers-use-connection-process-evidence.md) Live impersonated peers use connection process evidence
+- [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
+- [112](112-fold-the-per-operation-persona-commands-into-one-per-role-with-the-depth-read-fr.md) Fold the per-operation persona commands into one per role, with the depth read from the request
+- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
+- [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
+- [085](085-add-an-open-source-steward-persona-for-governance-contributors-and-donors.md) Add an Open Source Steward persona for governance, contributors and donors
+- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
+- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
+- [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
+- [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
+- [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
+
 ### toolchain
 
 - [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
@@ -1163,19 +1194,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
-### personas
-
-- [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
-- [112](112-fold-the-per-operation-persona-commands-into-one-per-role-with-the-depth-read-fr.md) Fold the per-operation persona commands into one per role, with the depth read from the request
-- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-- [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
-- [085](085-add-an-open-source-steward-persona-for-governance-contributors-and-donors.md) Add an Open Source Steward persona for governance, contributors and donors
-- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
-- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
-- [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
-- [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
-- [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 
 ### tokensave
 
@@ -1520,6 +1538,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
 - [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
 - [009](009-database-skills.md) Database Skills
+
+### decision
+
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
 ### determinism
 

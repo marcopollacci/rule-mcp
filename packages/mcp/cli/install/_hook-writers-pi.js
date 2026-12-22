@@ -121,7 +121,7 @@ export default function ruleMcpHooks(pi) {
   });
 
   pi.on("input", async (event, ctx) => {
-    const answer = run("prompt-submit", { ...event, ...identity(ctx) });
+    const answer = run("prompt-submit", { ...event, ...identity(ctx), via: "input" });
     const context = answer?.hookSpecificOutput?.additionalContext || "";
 
     if (!context) {

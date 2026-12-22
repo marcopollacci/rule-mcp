@@ -13,7 +13,16 @@
  *
  * A flag pi does not document is refused instead of guessed: `--worktree`,
  * `--permission-mode` and `--agent` belong to other hosts.
+ *
+ * WS12-T1: the caller-chosen `--session-id` is reserved before the process
+ * starts, the name binds from `--name` or `PI_INTERCOM_NAME`, and a live
+ * process already holding that id refuses a second one.
  */
+
+import { homedir } from "node:os";
+import { join } from "node:path";
+
+import { readPresence } from "./_pi-presence.js";
 
 /** The two worker modes this repository can start. */
 export const WORKER_MODES = /** @type {const} */ (["one-shot", "rpc"]);
@@ -59,7 +68,41 @@ export function piWorkerArgv({ mode = "one-shot", sessionId, name, prompt, tools
     return { ok: false, reasons };
   }
 
-  const args = ["--session-id", sessionId, ...(name ? ["-n", name] : []), ...(tools ? ["--tools", tools] : []), ...extraFlags];
+  const args = ["--session-id", sessionId, ...(name ? ["--name", name] : []), ...(tools ? ["--tools", tools] : []), ...extraFlags];
 
   return { ok: true, command: "pi", args: mode === "rpc" ? [...args, "--mode", "rpc"] : [...args, "--print", prompt] };
+}
+
+/**
+ * Why a session id is already held by a live pi process, or null.
+ *
+ * @param {{ root?: string, sessionId?: string, now?: number, isAlive?: (pid: number) => boolean }} [options]
+ * @returns {string|null}
+ */
+export function piReservationRefusal({ root = join(homedir(), ".pi", "agent", "intercom"), sessionId, now = Date.now(), isAlive } = {}) {
+  const live = readPresence({ root, now, ...(isAlive && { isAlive }) }).find((record) => !record.stale && (record.id === sessionId || record.sessionId === sessionId));
+
+  return live ? `a live pi process (pid ${live.pid}) already holds session id ${sessionId}` : null;
+}
+
+/**
+ * The spawn of one pi worker: the argv, the environment, and the live-id check.
+ *
+ * @param {{ root?: string, now?: number, isAlive?: (pid: number) => boolean, mode?: "one-shot"|"rpc", sessionId: string, name?: string, prompt?: string, tools?: string, extraFlags?: string[] }} options
+ * @returns {{ ok: true, command: string, args: string[], env: Record<string, string> }|{ ok: false, reasons: string[] }}
+ */
+export function piWorkerSpawn({ root, now, isAlive, ...options } = {}) {
+  const argv = piWorkerArgv(options);
+
+  if (!argv.ok) {
+    return argv;
+  }
+
+  const refusal = piReservationRefusal({ ...(root && { root }), sessionId: options.sessionId, ...(now !== undefined && { now }), ...(isAlive && { isAlive }) });
+
+  if (refusal !== null) {
+    return { ok: false, reasons: [refusal] };
+  }
+
+  return { ...argv, env: { ...(options.name && { PI_INTERCOM_NAME: options.name }) } };
 }

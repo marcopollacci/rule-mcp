@@ -62,7 +62,17 @@ export function sendOutcome({ status = null, stdout = "", stderr = "", error = n
       return refuse("the command answered without the JSON an accepted send carries", status);
     }
 
-    return { accepted: true, refused: answer.refused === true, envelopeId: answer.envelopeId ?? null, queued: answer.queued === true, reason: null, exit: status };
+    return {
+      accepted: true,
+      refused: answer.refused === true,
+      envelopeId: answer.envelopeId ?? null,
+      queued: answer.queued === true,
+      // WS12-T3: a reply at settle is a third outcome, kept apart from the ack.
+      ...(typeof answer.reply === "string" && { reply: answer.reply }),
+      ...(typeof answer.replyTo === "string" && { replyTo: answer.replyTo }),
+      reason: null,
+      exit: status,
+    };
   }
 
   // A refusal carries its own reason when it can: the upstream names it, and

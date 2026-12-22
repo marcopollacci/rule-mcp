@@ -9,10 +9,10 @@ const { hookFile, mergeHookDocument, stripHookDocument } = await import("../_hoo
 
 const launcher = { command: "/bin/rule-mcp" };
 
-test("Claude gets the six events its settings file reads", () => {
+test("Claude gets the seven events its settings file reads", () => {
   const document = mergeHookDocument("claude", {}, launcher);
 
-  assert.deepEqual(Object.keys(document.hooks).sort(), ["PostToolUse", "PreToolUse", "SessionEnd", "SessionStart", "Stop", "UserPromptSubmit"]);
+  assert.deepEqual(Object.keys(document.hooks).sort(), ["PermissionRequest", "PostToolUse", "PreToolUse", "SessionEnd", "SessionStart", "Stop", "UserPromptSubmit"]);
 });
 
 test("Copilot gets three events, and every handler is exec plus args", () => {

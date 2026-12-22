@@ -32,3 +32,39 @@ export function reviewRefusal({ record, member, step }) {
 function entryIsBound(record, member) {
   return record?.members?.some((entry) => entry.name === member?.name && typeof entry.sessionId === "string");
 }
+
+/**
+ * Why this member's worktree branch may not be integrated now, or null.
+ *
+ * ADR 258, the integration rule: the lead merges one worker branch at a time and
+ * runs the project gates after each merge. The record is the only ordering fact
+ * available, so readiness is the gate and a second ready branch is refused by
+ * name.
+ *
+ * @param {{ record: object, member: object, gates?: string[] }} options
+ * @returns {string|null}
+ */
+export function integrationRefusal({ record, member, gates } = {}) {
+  const target = member;
+  const name = target?.name ?? "this member";
+
+  if (target?.isolation !== "worktree" || !target?.worktree) {
+    return `${name} is not a worktree worker; there is no branch to merge, only a shared directory`;
+  }
+
+  if (target.assignment?.state !== "ready") {
+    return `${name} holds no ready step; a branch is integrated only after its verdict passed`;
+  }
+
+  const other = (record?.members ?? []).find((entry) => entry.name !== target.name && entry.assignment?.state === "ready");
+
+  if (other) {
+    return `${other.name} also holds a ready branch; merge one branch at a time and run the gates first`;
+  }
+
+  if (!Array.isArray(gates) || gates.length === 0) {
+    return "no gate named; the merge runs the project gates after each merge";
+  }
+
+  return null;
+}

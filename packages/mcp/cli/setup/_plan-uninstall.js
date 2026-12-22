@@ -36,7 +36,7 @@ export function buildUninstallPlan({ agents = [], groups = [], purgeIds = [] } =
 
   for (const group of GROUP_ORDER) {
     if (selected.has(group)) {
-      plan.push(GROUP_TASKS[group]());
+      plan.push(GROUP_TASKS[group](agents));
     }
   }
 

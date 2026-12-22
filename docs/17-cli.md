@@ -27,7 +27,7 @@ the package version from anywhere. An error exits 1 and prints to stderr;
 | [`doctor`](#rule-mcp-doctor)                 | 4       | Run system health check                                                                   |
 | [`adr`](#rule-mcp-adr)                       | 9       | Create a new Architecture Decision Record (ADR)                                           |
 | [`handoff`](#rule-mcp-handoff)               | 9       | Generate a compressed LLM context handoff summary                                         |
-| [`skills`](#rule-mcp-skills)                 | 4       | Manage the rule-mcp AI skill system                                                       |
+| [`skills`](#rule-mcp-skills)                 | 5       | Manage the rule-mcp AI skill system                                                       |
 | [`fix`](#rule-mcp-fix)                       | 3       | Apply the deterministic guardrail fixes of every skill                                    |
 | [`completions`](#rule-mcp-completions)       | 1       | Generate shell auto-completion script                                                     |
 | [`state`](#rule-mcp-state)                   | 1       | One screen of project state: version, decisions, plans, tree, last CI, last handoff       |
@@ -377,12 +377,13 @@ rule-mcp skills action
 
 **Options**
 
-| Flag          | Default | Choices | Description                                                      |
-| ------------- | ------- | ------- | ---------------------------------------------------------------- |
-| `--scope <s>` | global  | -       | global (default, ~/.agents/skills/) or project (.agents/skills/) |
-| `--all`       | -       | -       | pre-select all skills                                            |
-| `--dry-run`   | -       | -       | report what would be removed without removing it                 |
-| `--json`      | -       | -       | list as machine-readable JSON                                    |
+| Flag             | Default | Choices | Description                                                                         |
+| ---------------- | ------- | ------- | ----------------------------------------------------------------------------------- |
+| `--scope <s>`    | global  | -       | global (default, ~/.agents/skills/) or project (.agents/skills/)                    |
+| `--all`          | -       | -       | pre-select all skills                                                               |
+| `--agent <list>` | -       | -       | comma-separated agents the install is for; every other agent's skills root is swept |
+| `--dry-run`      | -       | -       | report what would be removed without removing it                                    |
+| `--json`         | -       | -       | list as machine-readable JSON                                                       |
 
 ## rule-mcp fix
 

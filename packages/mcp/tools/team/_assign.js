@@ -12,7 +12,7 @@
  * names the lead, so a worker knows who to ask instead of trying again.
  */
 
-import { readTeam, writeTeam } from "../../core/team/index.js";
+import { item, readTeam, writeTeam } from "../../core/team/index.js";
 
 export { reassignStep } from "./_reassign.js";
 export { hardEdgeRefusal, proposeRole } from "./_plan-gates.js";
@@ -97,7 +97,19 @@ export function assignStep({ repository, teamId, caller, member, plan, step, pre
   const assigned = {
     ...record,
     members: record.members.map((entry) =>
-      entry.name === member ? { ...entry, assignment: { plan, step, prefixes, by: caller, at: Date.now(), state: "open" }, updatedAt: Date.now() } : entry,
+      entry.name === member
+        ? {
+            ...entry,
+            assignment: { plan, step, prefixes, by: caller, at: Date.now(), state: "open" },
+            // The item is what the UserPromptSubmit hook injects: an assignment
+            // that lives only in `assignment` is one the member never reads.
+            items: [
+              ...(entry.items ?? []).filter((existing) => existing.id !== step),
+              item({ id: step, kind: "assignment", text: `assigned ${step} in ${plan}`, from: caller, plan, step }),
+            ],
+            updatedAt: Date.now(),
+          }
+        : entry,
     ),
   };
 

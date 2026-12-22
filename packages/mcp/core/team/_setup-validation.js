@@ -3,6 +3,7 @@ import { statSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import { activeRoles } from "../review/roles/index.js";
 import { teamProblems } from "./_team-file.js";
+import { sharedTreeRefusal } from "./_team-state.js";
 import { SPAWN } from "./_spawn.js";
 
 const nonempty = (value) => typeof value === "string" && value.trim() !== "";
@@ -48,6 +49,12 @@ export function setupProblems({ repository, teamId, lead, roles, members }) {
 
     if (!Array.isArray(roles?.[member.role]) || roles[member.role].length === 0) {
       problems.push(`${member.name} needs writable path prefixes for ${member.role}`);
+    }
+
+    const shared = sharedTreeRefusal(member);
+
+    if (shared !== null) {
+      problems.push(shared);
     }
 
     if (member.isolation === "worktree") {

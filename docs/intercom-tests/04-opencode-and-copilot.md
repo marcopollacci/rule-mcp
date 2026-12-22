@@ -35,7 +35,7 @@ not a bug.
 | ------------------------- | ----------------------------------------------------------------------------------------------------- |
 | OpenCode installed        | `opencode --version`, `opencode api --help`                                                           |
 | OpenCode server reachable | the API port the running server prints; `opencode --standalone` for a private one                     |
-| Copilot installed         | `copilot --version` (1.0.103 at the time of writing)                                                  |
+| Copilot installed         | `copilot --version` (1.0.129 at the time of writing)                                                  |
 | Copilot hooks installed   | `rule-mcp install --agent copilot`; `.github/hooks/` or `~/.copilot/hooks/` carries the rule-mcp file |
 | Lead already working      | files 02 and 03 passed                                                                                |
 
@@ -164,6 +164,62 @@ Keep these, and they answer the rest:
 | pi-intercom registry | `~/.pi/agent/intercom/peers`, `controllers`                       | who was live, and the controller that sent            |
 | transcripts          | `~/.pi/agent/sessions`, `~/.claude/projects`, `~/.codex/sessions` | the prompts, the tool calls and their results         |
 | the outbox           | `docs/sidecar/outbox.md`                                          | a fallback message, one line each                     |
+
+## Capability matrix
+
+Both halves are published here. The OpenCode half names exercised version opencode v2.6.5 on
+127.0.0.1:49374 and matches the capability rows in
+`packages/mcp/core/agents/peers/_opencode.js`.
+
+| Capability | Executor    | What it does today                                                   |
+| ---------- | ----------- | -------------------------------------------------------------------- |
+| discover   | server      | Finds a session by its claim marker or title inside one project.     |
+| deliver    | server      | Posts `msg_<item id>` to the session prompt with `delivery: queue`.  |
+| pull       | unsupported | No prompt hook and no turn-end hook are documented.                  |
+| observe    | server      | Reads `time.busy` and `time.idle` from the runtime's own timestamps. |
+| wake       | unsupported | Nothing watches an OpenCode session for idleness.                    |
+| activate   | server      | A separate prompt call with `resume: true` or `delivery: steer`.     |
+| interrupt  | server      | `POST /api/session/{id}/interrupt` is its own call.                  |
+
+Unsupported policy behavior:
+
+- Pull is unsupported because OpenCode documents no prompt hook and no turn-end hook. The
+  worker reads its ledger by tool call.
+- Wake is unsupported because nothing watches for idleness. An idle worker stays pending
+  until its next event.
+- Shared-tree perimeter is refused because no write gate is enforced for OpenCode. A
+  `shared` OpenCode member is refused; use a worktree.
+- Activation is reported unconfirmed. Acceptance of the prompt is not proof of a resumed turn.
+- The server port comes from the runtime's service state file or `RULE_MCP_OPENCODE_URL`, and no
+  default exists.
+
+### Copilot half
+
+Exercised version: GitHub Copilot CLI 1.0.129, session
+`05ab5175-535d-45cf-b284-a5e0f63f8f27`. The rows below match the capability rows in
+`packages/mcp/core/agents/peers/_copilot.js`.
+
+| Capability | Executor    | What it does today                                                    |
+| ---------- | ----------- | --------------------------------------------------------------------- |
+| discover   | none        | No live registry: a roster claim on the session UUID is required.     |
+| deliver    | unsupported | Pull-only. Copilot documents no messaging between sessions.           |
+| pull       | hook        | `sessionStart` injects context and `agentStop` may continue the turn. |
+| observe    | server      | Reads the turn ledger the installed hooks write.                      |
+| wake       | unsupported | No idle notice exists.                                                |
+| activate   | hook        | The `agentStop` continuation, capped at eight blocks.                 |
+| interrupt  | acp         | `session/cancel` over ACP, only for a worker the lead started.        |
+
+Missing channel, named: Copilot documents no messaging between sessions. Delivery is pull-only,
+and an idle member stays undelivered on the team screen with its age until its next event.
+
+Unsupported policy behavior:
+
+- Wake is unsupported. Nothing watches a Copilot session for idleness.
+- Delivery has no send. An idle member stays pending or undelivered.
+- `preToolUse` answers a deny with a reason, and the trust flags `--trust-folder`, `--allow-all`
+  and `--yolo` are refused in the spawn argv.
+- Interrupt is ACP `session/cancel` only, for a worker the lead reserved and bound, and never
+  another session.
 
 ## Known limits
 

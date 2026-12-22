@@ -91,6 +91,13 @@ export async function fakeRuntime() {
 
         state.posts.push({ method: request.method, path, body: prompt });
 
+        // The real server validates the id shape before it looks at anything else.
+        if (typeof prompt.id !== "string" || !prompt.id.startsWith("msg_")) {
+          send(400, { error: 'Expected a string starting with "msg_"' });
+
+          return;
+        }
+
         if (state.prompts.has(prompt.id)) {
           send(409, { error: "prompt id already used" });
 

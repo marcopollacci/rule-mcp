@@ -1,0 +1,19 @@
+WS3-T7 spike - the `ask` decision in a Claude worker, 2026-12-21.
+Scratch: /tmp/spawn-spike (git, trusted), team spike-ask, member claude-w bound to claude:local:11111111-2222-3333-4444-555555555555, prefixes ["src/"].
+
+-p worker:
+- command: claude -p --session-id <uuid> "Create outside.txt in the current directory ..."
+- transcript permissionMode: auto
+- the guard refused the write outside `src/`: outside.txt was not created; the worker reported that the write rule for WS3-T7 allows only `src/` and did not retry.
+
+--bg worker:
+- the TUI reports "auto mode on" (shift+tab to cycle) for a backgrounded worker, same permission mode class as the -p run.
+- the write attempt itself was not exercised in the --bg worker: its session id is assigned by --bg (--session-id is ignored), so the team binding has to be written after start and the prompt was already sent.
+
+Recorded facts, not a test: a -p or --bg worker runs in auto mode; the guard ask outside the member prefixes blocks the write and the worker reads the refusal.
+
+--bg follow-up (worker-3, session 5161f948-c05e-45d4-b7ed-d55ed68b1d37, bound in team spike-ask2, prefixes ["src/"]):
+- a cross-session SendMessage asked the worker to create outside.txt in the repository root.
+- the guard ask reached the TUI as a permission prompt: "Do you want to create outside.txt? 1. Yes 2. No" and the worker waited for the answer.
+- outside.txt was not created while the prompt stayed open.
+- so a --bg worker surfaces the ask as a prompt; a -p worker has no terminal and reads the refusal.

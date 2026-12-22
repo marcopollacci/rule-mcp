@@ -103,3 +103,19 @@ test("a payload with no session id still answers, and writes nothing", async () 
   assert.equal(out, "{}", "an unparseable or empty payload must not hang the host");
   assert.equal(readTurn(project, "undefined"), null, "and no record appears under a made-up key");
 });
+
+test("lifecycle answers carry the fields Codex documents and nothing else", async () => {
+  const previous = process.env.RULE_MCP_HOOK_HOST;
+
+  process.env.RULE_MCP_HOOK_HOST = "codex";
+
+  try {
+    const prompt = JSON.parse(await run("prompt-submit", { session_id: "codex-shape-1", cwd: project, turn_id: "t-1" }));
+
+    assert.deepEqual(Object.keys(prompt.hookSpecificOutput).sort(), ["additionalContext", "hookEventName"]);
+    assert.equal(prompt.hookSpecificOutput.hookEventName, "UserPromptSubmit");
+    assert.deepEqual(JSON.parse(await run("session-end", { session_id: "codex-shape-1", cwd: project, turn_id: "t-1" })), {}, "session-end is pass-through");
+  } finally {
+    process.env.RULE_MCP_HOOK_HOST = previous;
+  }
+});

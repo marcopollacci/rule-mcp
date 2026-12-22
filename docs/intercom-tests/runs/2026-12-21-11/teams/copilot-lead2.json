@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "copilot-lead2",
+  "repository": "/Users/emilianopisu/Projects/pixu1980/ai/rule-mcp",
+  "worktree": null,
+  "lead": {
+    "host": "copilot",
+    "runtime": "local",
+    "sessionId": "6a926458-b1c7-4c6e-9fb0-d37d38839796"
+  },
+  "members": [
+    {
+      "name": "pi-worker",
+      "role": "worker",
+      "host": "pi",
+      "runtime": "local",
+      "sessionId": "01a295c9-e189-71b2-876e-02fc60dc7854",
+      "worktree": null,
+      "isolation": "shared",
+      "permission": null,
+      "state": "active",
+      "createdAt": 1797879227721,
+      "updatedAt": 1797879399713,
+      "boundAt": 1797879228070,
+      "assignment": {
+        "plan": "_intercom-adapters.md",
+        "step": "WS13-T10",
+        "prefixes": ["docs/intercom-tests/runs/"],
+        "by": "6a926458-b1c7-4c6e-9fb0-d37d38839796",
+        "at": 1797879251327,
+        "state": "completed",
+        "evidence": "docs/intercom-tests/runs/2026-12-21-11/copilot-pair.txt",
+        "commit": "c7d0b62e",
+        "changed": [],
+        "submittedAt": 1797879296162,
+        "verdict": {
+          "outcome": "pass",
+          "gate": "node --import ./scripts/alias-hook.mjs --test packages/mcp/core/__tests__/_intercom.test.mjs -> tests 4, pass 4, fail 0",
+          "batchId": "c7d0b62e",
+          "next": "wait for the lead to tick WS13-T10",
+          "revision": "paths:e3b0c44298fc1c14",
+          "by": "6a926458-b1c7-4c6e-9fb0-d37d38839796",
+          "at": 1797879320198
+        }
+      },
+      "items": [
+        {
+          "id": "WS13-T10",
+          "kind": "assignment",
+          "text": "assigned WS13-T10 in _intercom-adapters.md",
+          "from": "6a926458-b1c7-4c6e-9fb0-d37d38839796",
+          "plan": "_intercom-adapters.md",
+          "step": "WS13-T10",
+          "state": "completed",
+          "at": 1797879251327,
+          "acknowledgedAt": 1797879278230,
+          "completedAt": 1797879399713
+        }
+      ]
+    }
+  ],
+  "createdAt": 1797879227721,
+  "updatedAt": 1797879399713
+}

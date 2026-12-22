@@ -219,6 +219,32 @@ Keep these, and they answer the rest:
 | transcripts          | `~/.pi/agent/sessions`, `~/.claude/projects`, `~/.codex/sessions` | the prompts, the tool calls and their results         |
 | the outbox           | `docs/sidecar/outbox.md`                                          | a fallback message, one line each                     |
 
+## Capability matrix
+
+Exercised versions: pi 1.10.0 and @pixu1980/pi-intercom 0.1.0. The rows below match the
+capability rows in `packages/mcp/core/agents/peers/_pi.js`.
+
+| Capability | Executor | What it does today                                                         |
+| ---------- | -------- | -------------------------------------------------------------------------- |
+| discover   | server   | Finds a member by the registry record name or session id in one project.   |
+| deliver    | server   | Sends through the pi-intercom command with the item id as the envelope id. |
+| pull       | hook     | Only through the extension `input` event; pi has no prompt hook.           |
+| observe    | server   | Reads the registry record `busy` flag, then the turn ledger.               |
+| wake       | model    | pi has no idle notice. The model polls `intercom_peers` itself.            |
+| activate   | hook     | A delivered message starts a turn in an idle `--mode rpc` child.           |
+
+Unsupported behaviors and their consequences:
+
+- pi has no worktree flag. Shared-tree is refused, and isolation uses `git worktree add`
+  with the worker started in that process directory.
+- Wake has no idle notice. An idle member waits for its next event.
+- Pull runs only through the extension `input` event, never a shell hook.
+- A registry record that is missing reads `unknown` with no age. A stale record reads
+  `unknown` with its age. Neither reads `ended`, because pi publishes no end event; only an
+  explicit `session-end` record sets `ended`.
+- An ack `ok`, a `queued` hold and a reply at settle are three outcomes, and none is
+  completion.
+
 ## Known limits
 
 - A shell command can write anywhere it is allowed to: the perimeter reads a path, it does not sandbox

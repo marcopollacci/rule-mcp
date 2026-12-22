@@ -9,6 +9,18 @@
  * are accepted: Claude and Codex send `session_id`, Copilot sends `sessionId`.
  */
 
+import { realpathSync } from "node:fs";
+import { resolve } from "node:path";
+
+/** The exact session folder, resolving aliases without merging linked worktrees. */
+export function sessionFolder(cwd = process.cwd()) {
+  try {
+    return realpathSync(cwd);
+  } catch {
+    return resolve(cwd);
+  }
+}
+
 /**
  * The session id a payload carries, or undefined when it names none.
  *

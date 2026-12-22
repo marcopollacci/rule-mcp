@@ -47,3 +47,6 @@ overrides:
   # pin carried the second one. The parent packages still ask for ^7.0.6, so the
   # pin stays inside 7.x at the latest patch and the audit gate reads the tree.
   cross-spawn: 7.1.2
+permissions:
+  "@modelcontextprotocol/inspector":
+    skills: true

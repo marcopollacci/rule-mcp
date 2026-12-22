@@ -9,7 +9,11 @@ import { projectState } from "./_state.js";
 const StateSchema = z.object({
   projectDir: z.string().optional().default(".").describe("Project root directory"),
   peer: z.string().optional().describe("A peer session name to report on: its state, its last prompt and its last turn"),
-  host: z.string().optional().describe("The harness the peer runs in: pi, claude, codex, copilot, opencode. Defaults to the caller's own client."),
+  peers: z.boolean().optional().describe("List live impersonated sessions in this exact folder, across hosts; no team required."),
+  host: z
+    .string()
+    .optional()
+    .describe("The peer's harness: pi, claude, codex, copilot, opencode. Single-peer queries default to the caller's client; peer lists default to all hosts."),
   team: z.string().optional().describe("A team id to report on: one row per member, with the state its record and its adapter prove."),
 });
 
@@ -19,7 +23,7 @@ export function registerStateTool() {
     name: "rule_tool_state",
     entry: "action",
     description:
-      "One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only. With `peer`, it reports that session instead, and with `team`, one row per member: the state its record proves, its step and its items.",
+      "One screen of project state: version, ADR count, open plan steps with the next one, dirty tree, last CI conclusion, last handoff. Reads only. With peers=true, list live impersonated sessions in this exact folder; no team required. With peer, report one session. With team, report its members.",
     zodSchema: StateSchema,
     handler: async (arguments_) => ({
       content: [
@@ -27,8 +31,9 @@ export function registerStateTool() {
           type: "text",
           text: await projectState(arguments_.projectDir || ".", {
             peer: arguments_.peer,
+            peers: arguments_.peers,
             team: arguments_.team,
-            host: arguments_.host ?? hostFromClient(clientInfo()),
+            host: arguments_.host ?? (arguments_.peers ? undefined : hostFromClient(clientInfo())),
           }),
         },
       ],

@@ -1,0 +1,16 @@
+WS5-T1 spike - one Claude Code 2.1.352 worker on a scratch repository, 2026-12-21.
+Scratch: /tmp/spawn-spike, git repo with one commit.
+
+Command: claude --bg --name worker-1 --session-id <uuid> --worktree w1 "Reply with the single word: ready"
+
+Results:
+- warning: "--bg manages the session id; ignoring --session-id (use --resume <id> to continue an existing session)".
+  A background worker gets its own id; a caller-chosen --session-id is ignored in the same call.
+- backgrounded as 1b09f0d8, name worker-1.
+- worktree: /private/tmp/spawn-spike/.claude/worktrees/w1, branch worktree-w1, locked; `git worktree list` shows it.
+- `claude logs <id>` prints the TUI stream; `claude agents` needs an interactive terminal, `--json` for scripts.
+- `claude stop <id>` stops the session and keeps the worktree; `claude rm <id>` removes worktree and session.
+- a fresh scratch directory is refused with "Workspace not trusted"; the trust prompt must be accepted once, or the project entry carries hasTrustDialogAccepted.
+- hooks fired inside the worker: SessionStart and UserPromptSubmit ran (seen in the log stream).
+
+Not part of this file: the `ask` decision test of WS3-T7. A plain -p run in the scratch repo wrote inside-out.txt with no ask, because no team perimeter held that path.

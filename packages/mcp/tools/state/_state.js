@@ -19,6 +19,7 @@ import { teamScreen } from "../../core/team/index.js";
 import { nextStep } from "../next/index.js";
 import { planFiles } from "../next/_step-locate.js";
 import { openCount } from "../next/_step-scan.js";
+import { livePeersScreen } from "./_live-peers.js";
 
 /** Run a command, or "" when it cannot run here. */
 const quiet = (file, arguments_) => {
@@ -100,10 +101,14 @@ export const lastCi = (run) => {
  * The project state as one screen.
  *
  * @param {string} projectDir
- * @param {{ run?: (file: string, arguments_: string[]) => string, peer?: string, team?: string, home?: string, host?: string }} [options]
+ * @param {{ run?: (file: string, arguments_: string[]) => string, peer?: string, peers?: boolean, team?: string, home?: string, host?: string }} [options]
  * @returns {string} Markdown
  */
-export async function projectState(projectDir, { run = quiet, peer, team, home, host } = {}) {
+export async function projectState(projectDir, { run = quiet, peer, peers, team, home, host } = {}) {
+  if (peers) {
+    return livePeersScreen(projectDir, { host });
+  }
+
   const version = manifestVersion(projectDir);
   const plans = planState(projectDir);
   const dirty = dirtyTree(run);

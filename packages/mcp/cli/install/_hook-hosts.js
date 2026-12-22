@@ -14,7 +14,7 @@ export const HOOK_HOSTS = {
     mechanism: "native",
     writable: true,
     file: "~/.claude/settings.json",
-    events: ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "Stop", "SessionEnd"],
+    events: ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit", "PermissionRequest", "Stop", "SessionEnd"],
     reason: "Documented lifecycle hooks",
   },
   cursor: {

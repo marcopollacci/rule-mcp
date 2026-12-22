@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "codex-pair2",
+  "repository": "/Users/emilianopisu/Projects/pixu1980/ai/rule-mcp",
+  "worktree": null,
+  "lead": {
+    "host": "pi",
+    "runtime": "pi",
+    "sessionId": "01a295c9-e189-71b2-876e-02fc60dc7854"
+  },
+  "members": [
+    {
+      "name": "codex-worker",
+      "role": "worker",
+      "host": "codex",
+      "runtime": "local",
+      "sessionId": "01a299d6-52bc-7143-abc7-767bc7ac4902",
+      "worktree": null,
+      "isolation": "shared",
+      "permission": null,
+      "state": "active",
+      "createdAt": 1797878124821,
+      "updatedAt": 1797878212010,
+      "boundAt": 1797878125206,
+      "assignment": {
+        "plan": "_intercom-adapters.md",
+        "step": "WS9-T9",
+        "prefixes": ["docs/intercom-tests/runs/"],
+        "by": "01a295c9-e189-71b2-876e-02fc60dc7854",
+        "at": 1797878125612,
+        "state": "completed",
+        "evidence": "docs/intercom-tests/runs/2026-12-21-05/findings.md",
+        "commit": "176f6a33",
+        "changed": [],
+        "submittedAt": 1797878187892,
+        "verdict": {
+          "outcome": "pass",
+          "gate": "node --import ./scripts/alias-hook.mjs --test packages/mcp/tools/team/__tests__/_assign.test.mjs packages/mcp/core/team/__tests__/_team-items.test.mjs -> tests 13, pass 13, fail 0",
+          "batchId": "41e2bece",
+          "next": "wait for the lead to tick WS9-T9",
+          "revision": "paths:e3b0c44298fc1c14",
+          "by": "01a295c9-e189-71b2-876e-02fc60dc7854",
+          "at": 1797878208702
+        }
+      },
+      "items": [
+        {
+          "id": "WS9-T9",
+          "kind": "assignment",
+          "text": "assigned WS9-T9 in _intercom-adapters.md",
+          "from": "01a295c9-e189-71b2-876e-02fc60dc7854",
+          "plan": "_intercom-adapters.md",
+          "step": "WS9-T9",
+          "state": "completed",
+          "at": 1797878125612,
+          "deliveredAt": 1797878141903,
+          "acknowledgedAt": 1797878159906,
+          "completedAt": 1797878212010
+        }
+      ]
+    }
+  ],
+  "createdAt": 1797878124821,
+  "updatedAt": 1797878212010
+}

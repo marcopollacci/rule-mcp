@@ -1,0 +1,13 @@
+WS11-T6 exercise - OpenCode worker with another-host lead, then reverse roles, 2026-12-21.
+Scratch: /tmp/team-ws11t6 (git repo). OpenCode v2.6.5, server 127.0.0.1:49374, session ses_ws11t6 created through POST /api/session with metadata.intercom.chat and location.directory this repo; pi lead 01a295c9-e189-71b2-876e-02fc60dc7854; fresh reviewer 77777777-8888-4999-8aaa-bbbbbbbbbbbb (never held the step).
+
+OpenCode worker, pi lead (team opencode-review):
+- create with member opencode-worker, host opencode, isolation worktree, worktree w1; join bound ses_ws11t6.
+- assign WS11-T6 prefixes ["src/"]; submit changed ["src/a.txt"], no commit -> revision paths:e67026a8c243ad5a; verdict pass by the reviewer -> ready.
+
+Verdict invalidated by changed paths:
+- after src/a.txt changed, staleVerdictRefusal answered "the submitted paths changed after the verdict (paths:e67026a8c243ad5a read, paths:8f8327570f9dafd6 now): review the current tree".
+
+Reverse roles (team opencode-lead):
+- lead is OpenCode session ses_ws11t6, member pi-worker bound to 01a295c9-e189...
+- the OpenCode lead assigns WS11-T6 to pi-worker; pi-worker acknowledges item WS11-T6.

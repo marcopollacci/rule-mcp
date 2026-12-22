@@ -1,0 +1,7 @@
+OpenCode live session: ses_ws11t10pair, title sidecar-ws11t10-pair, metadata.intercom.chat, directory this repo.
+Created through POST /api/session with the claim marker: 200.
+Prompt 1: id msg_ws11t10pair1, delivery queue, resume false -> 200. Session sat queued, not running.
+Prompt 2: id msg_ws11t10pair2, delivery queue, resume true -> 200. Session went running (time.busy 1797878795483).
+After 15s: outcome succeeded, tokens output 6, time.idle 1797878800278, /api/session/active returned {}.
+rule_tool_state peer=sidecar-ws11t10-pair host=opencode -> state idle, proof hook, last prompt none, last turn none, transcript none.
+Note: the adapter does not read OpenCode message text, so last prompt and last turn read none.

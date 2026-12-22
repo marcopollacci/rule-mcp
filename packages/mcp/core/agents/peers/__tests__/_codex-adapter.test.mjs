@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { after, test } from "node:test";
 
 import { createCodexAdapter } from "../_codex.js";
+import { recordTurn } from "../../../session/_turns.js";
 import { conformance } from "./_conformance.fixture.mjs";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-codex-"));
@@ -101,6 +102,17 @@ test("the capability rows keep delivery, activation and a wake apart", () => {
   assert.equal(rows.interrupt.executor, "unsupported");
 });
 
+test("a ledger record that ended the session proves the peer idle", () => {
+  const id = "01a2505c-383a-73a0-83ec-57eceb449295";
+  rollout("/projects/ended", { id });
+  recordTurn("session-end", { session_id: id, cwd: "/projects/ended" });
+
+  const state = createCodexAdapter({ home }).observe({ projectDir: "/projects/ended", sessionId: id });
+
+  assert.equal(state.state, "idle", "a session-end record says the turn is over");
+  assert.equal(state.proof, "hook", "the record is the proof, not the transcript");
+});
+
 /** The suite's mount: rollouts in a temporary home, addressed by session id. */
 function mount(sessions) {
   const mounted = mkdtempSync(join(tmpdir(), "rule-mcp-codex-suite-"));
@@ -126,3 +138,12 @@ function mount(sessions) {
 for (const testCase of conformance({ mount, addressing: "session-id" })) {
   test(testCase.name, testCase.run);
 }
+
+test("a discovered Codex session carries the project its rollout names, the fact a join check reads", () => {
+  rollout("/projects/cwd-owner", { id: "01a299d6-52bc-7143-abc7-767bc7ac4999" });
+
+  const found = createCodexAdapter({ home }).discover({ name: "01a299d6-52bc-7143-abc7-767bc7ac4999", projectDir: "/projects/cwd-owner" });
+
+  assert.equal(found.status, "found");
+  assert.equal(found.session.projectDir, "/projects/cwd-owner", "the rollout cwd is the session's own project");
+});

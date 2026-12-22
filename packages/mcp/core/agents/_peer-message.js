@@ -94,9 +94,11 @@ export async function peerScreen(name, options = {}) {
   const record = projectDir === undefined ? null : readTurn(projectDir, session.sessionId);
   const prompt = session.prompts?.at(-1) ?? session.lastTurn?.prompt ?? "none";
   const turn = session.lastText ?? session.lastTurn?.answer ?? "none";
+  // A Codex session carries no name; the session id is the one label it has.
+  const label = session.name || session.sessionId;
 
   return [
-    `# Peer: ${session.name}`,
+    `# Peer: ${label}`,
     "",
     `- host: \`${adapter.host}\``,
     `- state: \`${state.state}\` (proof: \`${state.proof}\`)`,

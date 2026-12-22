@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { isInstallerOwned } from "../skills-install/index.js";
 import { getSkillsDirs as getSkillsDirectories } from "../paths/index.js";
 
-/** Where Claude Code reads user skills from (mirrors skills-install/_native.js). */
+/** Where Claude Code reads user skills from; an install only sweeps rule-* leftovers there. */
 const nativeSkillsDir = (home = homedir()) => join(home, ".claude", "skills");
 
 /** Directory an older native step wrote catalog dirs straight into; still swept. */

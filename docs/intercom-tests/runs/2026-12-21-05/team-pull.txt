@@ -1,0 +1,6 @@
+team: codex-pair (lead pi 01a295c9-e189-71b2-876e-02fc60dc7854, member codex-worker 01a299d6-52bc-7143-abc7-767bc7ac4902)
+assign: codex-worker holds WS9-T9 from _intercom-adapters.md, prefixes docs/intercom-tests/runs/
+record: members[0].assignment set, members[0].items absent
+acknowledge call: rule_tool_team action=acknowledge caller=01a299d6-52bc-7143-abc7-767bc7ac4902 ids=[WS9-T9]
+acknowledge answer: codex-worker holds no item WS9-T9
+codex resume: hook UserPromptSubmit and Stop fired, no ledger injection line in the rollout

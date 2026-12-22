@@ -11,8 +11,8 @@
  *   rule-mcp skills install --scope global --all
  */
 
+export * from "./_agent-roots.js";
 export * from "./_catalog.js";
-export * from "./_native.js";
 export * from "./_personas.js";
 export * from "./_uninstall.js";
 export * from "./_picker.js";
