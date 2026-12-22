@@ -69,8 +69,8 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
   - [x] **WS3-T3.2**: Document what each store holds.
 - [x] **WS3-T4 - F-P15 (low)**: The observability skill says "never the prompt text".
   - [x] **WS3-T4.1**: Correct the skill sentence to match the recorder.
-- [ ] **WS3-T5 - F-P4 (low)**: The export cap is not enforced.
-  - [ ] **WS3-T5.1**: Call `pruneExports()` after each successful export.
+- [x] **WS3-T5 - F-P4 (low)**: The export cap is not enforced.
+  - [x] **WS3-T5.1**: Call `pruneExports()` after each successful export.
 - [ ] **WS3-T6 - F-P6 (low)**: `event.path` stores the path as received.
   - [ ] **WS3-T6.1**: Store a path hash plus extension, or document the raw path.
 - [ ] **WS3-T7 - F-P8 (low)**: `pnpx prettier` can reach the npm registry.
