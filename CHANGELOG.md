@@ -60,6 +60,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: tick WS3-T1 with the installation id (`dfee696`)
 - **privacy**: tick WS2-T5 with the robust event record (`aaeb81a`)
 - **privacy**: tick WS2-T4 with the self-update channel (`6f93646`)
 - **privacy**: ws2-t4 (`b6c7391`)
