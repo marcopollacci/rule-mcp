@@ -102,6 +102,4 @@ channel, and new reports start with the `needs-triage` label. The repository top
 
 Every issue gets a label from this set: `bug`, `enhancement`,
 `good first issue`, `needs-triage`, `help wanted`. New issues start at
-`needs-triage` until a maintainer routes them. An issue with no activity
-for 60 days gets a stale ping; 14 more silent days close it, and
-a comment reopens it at any time.
+`needs-triage` until a maintainer routes them.
