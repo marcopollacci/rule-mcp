@@ -21,21 +21,33 @@ fetch and prints a manual update hint.
 
 Telemetry is on by default and stays local. All paths are under `~/.rule-mcp/`. `RULE_MCP_HOME` moves the root. `<slug>` is the directory of the current project.
 
-| Data                                    | Location                                | Retention                      | Off switch                  |
-| --------------------------------------- | --------------------------------------- | ------------------------------ | --------------------------- |
-| Tool name, time, latency, sizes, errors | `projects/<slug>/telemetry.jsonl`       | 7 days, then daily counts      | `RULE_MCP_NO_TELEMETRY=1`   |
-| Prompt text                             | The same file, field `prompt`           | 7 days                         | `RULE_MCP_NO_PROMPT_TEXT=1` |
-| File paths that tools receive           | The same file, field `path`             | 7 days                         | `RULE_MCP_NO_TELEMETRY=1`   |
-| Daily counts                            | `projects/<slug>/telemetry-rollup.json` | Until you delete them          | `RULE_MCP_NO_TELEMETRY=1`   |
-| Project ID                              | `projects/<slug>/project-id`            | Until you delete it            | `RULE_MCP_NO_TELEMETRY=1`   |
-| Installation ID                         | Every event, field `installation`       | Until the state dir is deleted | `RULE_MCP_NO_TELEMETRY=1`   |
-| Usage that an agent declares            | `projects/<slug>/usage.json`            | Until you delete it            | Do not write it             |
-| Exported recordings                     | `projects/<slug>/exports/*.flight`      | Newest 10, or 90 days          | Do not export               |
-| Export decisions                        | `projects/<slug>/decision-cache.json`   | Until you delete them          | `RULE_MCP_NO_CACHE=1`       |
-| Bearer token for SSE and HTTP           | `state/sse-token`, mode `0600`          | Until you delete it            | None                        |
-| Failed-auth lines                       | The stderr of the server process        | Your process manager decides   | None                        |
+| Data                                    | Location                                | Retention                           | Off switch                  |
+| --------------------------------------- | --------------------------------------- | ----------------------------------- | --------------------------- |
+| Tool name, time, latency, sizes, errors | `projects/<slug>/telemetry.jsonl`       | 7 days, then daily counts           | `RULE_MCP_NO_TELEMETRY=1`   |
+| Prompt text                             | The same file, field `prompt`           | 7 days                              | `RULE_MCP_NO_PROMPT_TEXT=1` |
+| File paths that tools receive           | The same file, field `path`             | 7 days                              | `RULE_MCP_NO_TELEMETRY=1`   |
+| Daily counts                            | `projects/<slug>/telemetry-rollup.json` | Dropped when not updated for 7 days | `RULE_MCP_NO_TELEMETRY=1`   |
+| Project ID                              | `projects/<slug>/project-id`            | Until you delete it                 | `RULE_MCP_NO_TELEMETRY=1`   |
+| Installation ID                         | Every event, field `installation`       | Until the state dir is deleted      | `RULE_MCP_NO_TELEMETRY=1`   |
+| Usage that an agent declares            | `projects/<slug>/usage.json`            | No age limit; delete it             | Do not write it             |
+| Transcript-merge ledger                 | `projects/<slug>/transcript-merge.json` | No age limit; delete it             | Do not export               |
+| Exported recordings                     | `projects/<slug>/exports/*.flight`      | Newest 10, or 90 days               | Do not export               |
+| Export decisions                        | `projects/<slug>/decision-cache.json`   | Until you delete them               | `RULE_MCP_NO_CACHE=1`       |
+| Bearer token for SSE and HTTP           | `state/sse-token`, mode `0600`          | Until you delete it                 | None                        |
+| Failed-auth lines                       | The stderr of the server process        | Your process manager decides        | None                        |
 
 The raw log also has a size limit of 8 MiB.
+
+The stores and their limits:
+
+- The raw event log (`telemetry.jsonl`) is purged after 7 days, and has an 8 MiB cap.
+- The daily counts (`telemetry-rollup.json`) are dropped when nothing writes them for 7 days.
+  A new day writes the file again, so an active project keeps its rollup.
+- The declared agent usage (`usage.json`) and the transcript-merge ledger (`transcript-merge.json`)
+  have no age limit. They stay until you delete them or remove the project directory.
+- Exported recordings (`exports/*.flight`) keep the newest 10 files and everything inside 90 days.
+
+All of these files are written with mode `0600` (owner only) where the platform has POSIX modes.
 
 The installation ID is a random value in `~/.rule-mcp/state/installation-id`. It is not derived
 from the machine or the user. It groups this installation's own numbers. A reinstall creates a new

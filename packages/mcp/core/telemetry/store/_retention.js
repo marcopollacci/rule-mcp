@@ -11,6 +11,7 @@ import { MAX_EVENTS_BYTES, RAW_RETENTION_DAYS } from "./_constants.js";
 const DAY_MS = 86_400_000;
 import { readEvents, stateSize, writeEvents } from "./_events.js";
 import { eventsFile, projectIdFile, rollupFile, usageFile } from "./_paths.js";
+
 import { rollup } from "./_rollup.js";
 
 /**
@@ -85,8 +86,33 @@ export function sweepProjects({ now = Date.now() } = {}) {
 }
 
 /**
+ * Drop the rollup file when nothing has written it for the retention window
+ * (WS3-T3). A rollup nobody refreshes is a store with no age limit otherwise.
+ *
+ * @param {{ now?: number }} [options]
+ * @returns {boolean} whether the file was removed
+ */
+export function purgeRollup({ now = Date.now() } = {}) {
+  const file = rollupFile();
+  const cutoff = now - RAW_RETENTION_DAYS * DAY_MS;
+
+  try {
+    if (existsSync(file) && statSync(file).mtimeMs < cutoff) {
+      rmSync(file, { force: true });
+
+      return true;
+    }
+  } catch {
+    /* an unreadable rollup is left for the next run */
+  }
+
+  return false;
+}
+
+/**
  * Roll up, then purge. The order is the invariant: purging first would discard
- * events that had never been counted. Then sweep the other projects.
+ * events that had never been counted. Then expire the rollup file and sweep
+ * the other projects.
  *
  * @param {{ now?: number }} [options]
  */
@@ -94,6 +120,8 @@ export function maintain(options = {}) {
   rollup(options);
 
   const result = purge(options);
+
+  purgeRollup(options);
 
   return { ...result, swept: sweepProjects(options).removed.length };
 }

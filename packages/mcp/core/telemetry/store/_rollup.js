@@ -93,7 +93,9 @@ export function rollup(options = {}) {
     );
   }
 
-  if (ensureDirectory()) {
+  // Only a new day changes the file; rewriting an unchanged rollup would keep
+  // its mtime fresh and defeat the WS3-T3 age limit.
+  if (byDay.size > 0 && ensureDirectory()) {
     try {
       writeFileSync(
         rollupFile(),
