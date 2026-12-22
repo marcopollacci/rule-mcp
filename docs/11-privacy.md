@@ -12,20 +12,26 @@ The server sends data nowhere. If you export a file, you control where it goes.
 
 Telemetry is on by default and stays local. All paths are under `~/.rule-mcp/`. `RULE_MCP_HOME` moves the root. `<slug>` is the directory of the current project.
 
-| Data                                    | Location                                | Retention                    | Off switch                |
-| --------------------------------------- | --------------------------------------- | ---------------------------- | ------------------------- |
-| Tool name, time, latency, sizes, errors | `projects/<slug>/telemetry.jsonl`       | 7 days, then daily counts    | `RULE_MCP_NO_TELEMETRY=1` |
-| Prompt text                             | The same file, field `prompt`           | 7 days                       | `RULE_MCP_NO_PROMPTS=1`   |
-| File paths that tools receive           | The same file, field `path`             | 7 days                       | `RULE_MCP_NO_TELEMETRY=1` |
-| Daily counts                            | `projects/<slug>/telemetry-rollup.json` | Until you delete them        | `RULE_MCP_NO_TELEMETRY=1` |
-| Project ID                              | `projects/<slug>/project-id`            | Until you delete it          | `RULE_MCP_NO_TELEMETRY=1` |
-| Usage that an agent declares            | `projects/<slug>/usage.json`            | Until you delete it          | Do not write it           |
-| Exported recordings                     | `projects/<slug>/exports/*.flight`      | Newest 10, or 90 days        | Do not export             |
-| Export decisions                        | `projects/<slug>/decision-cache.json`   | Until you delete them        | `RULE_MCP_NO_CACHE=1`     |
-| Bearer token for SSE and HTTP           | `state/sse-token`, mode `0600`          | Until you delete it          | None                      |
-| Failed-auth lines                       | The stderr of the server process        | Your process manager decides | None                      |
+| Data                                    | Location                                | Retention                    | Off switch                  |
+| --------------------------------------- | --------------------------------------- | ---------------------------- | --------------------------- |
+| Tool name, time, latency, sizes, errors | `projects/<slug>/telemetry.jsonl`       | 7 days, then daily counts    | `RULE_MCP_NO_TELEMETRY=1`   |
+| Prompt text                             | The same file, field `prompt`           | 7 days                       | `RULE_MCP_NO_PROMPT_TEXT=1` |
+| File paths that tools receive           | The same file, field `path`             | 7 days                       | `RULE_MCP_NO_TELEMETRY=1`   |
+| Daily counts                            | `projects/<slug>/telemetry-rollup.json` | Until you delete them        | `RULE_MCP_NO_TELEMETRY=1`   |
+| Project ID                              | `projects/<slug>/project-id`            | Until you delete it          | `RULE_MCP_NO_TELEMETRY=1`   |
+| Usage that an agent declares            | `projects/<slug>/usage.json`            | Until you delete it          | Do not write it             |
+| Exported recordings                     | `projects/<slug>/exports/*.flight`      | Newest 10, or 90 days        | Do not export               |
+| Export decisions                        | `projects/<slug>/decision-cache.json`   | Until you delete them        | `RULE_MCP_NO_CACHE=1`       |
+| Bearer token for SSE and HTTP           | `state/sse-token`, mode `0600`          | Until you delete it          | None                        |
+| Failed-auth lines                       | The stderr of the server process        | Your process manager decides | None                        |
 
 The raw log also has a size limit of 8 MiB.
+
+Prompt text is recorded verbatim by default (telemetry level `full`). Two switches turn it off without
+stopping the metrics: `RULE_MCP_NO_PROMPT_TEXT=1`, or the anonymous level, which writes
+`RULE_MCP_TELEMETRY_ANONYMOUS=1` and `RULE_MCP_NO_PROMPT_TEXT=1`. With prompt text off, the
+record keeps the prompt length. `RULE_MCP_NO_PROMPTS=1` is the prompt-list key only and no longer
+controls the prompt text.
 
 The server writes no recording into a repository. So a clone has no recording to ignore and no recording to commit by accident.
 
@@ -87,8 +93,8 @@ This server is a developer tool. It routes prompts to documentation, runs determ
 ## Turn it off
 
 ```sh
-RULE_MCP_NO_TELEMETRY=1   # record nothing
-RULE_MCP_NO_PROMPTS=1     # record metrics, not prompt text
+RULE_MCP_NO_TELEMETRY=1     # record nothing
+RULE_MCP_NO_PROMPT_TEXT=1   # record metrics and the prompt length, not the prompt text
 ```
 
 The server reads both at call time. Set them in the MCP configuration, and they apply to the next session.
