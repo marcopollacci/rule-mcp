@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: tick WS4-T3 and WS4-T4 (`83133e6`)
 - **oss**: tick WS4-T1 and WS4-T2 with the profile check (`ef0782a`)
 - **oss**: ask for the environment in the bug template (`5637e6c`)
 - **oss**: tick WS3-T3 with the clone directory (`bd828f8`)
