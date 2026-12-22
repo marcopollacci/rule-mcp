@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: close out the privacy plan into an ADR (`f5ec5a0`)
 - **privacy**: tick WS3-T7 with the local prettier (`a744a97`)
 - **privacy**: tick WS3-T6 with the path hash (`a19507b`)
 - **privacy**: tick WS3-T5 with the export prune (`d234fb2`)
