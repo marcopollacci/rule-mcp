@@ -53,9 +53,9 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
 - [x] **WS2-T4 - F-P7 (medium)**: Self-update `git fetch` is absent from the privacy chapter.
   - [x] **WS2-T4.1**: Name the channel in `docs/11-privacy.md`.
   - [x] **WS2-T4.2**: State the `60 s` throttle and the off switch.
-- [ ] **WS2-T5 - F-P9 (medium)**: The local record loses malformed lines.
-  - [ ] **WS2-T5.1**: Serialize writes across processes.
-  - [ ] **WS2-T5.2**: Skip a bad prefix instead of the whole line.
+- [x] **WS2-T5 - F-P9 (medium)**: The local record loses malformed lines.
+  - [x] **WS2-T5.1**: Serialize writes across processes.
+  - [x] **WS2-T5.2**: Skip a bad prefix instead of the whole line.
 
 ### WS3 - low
 
