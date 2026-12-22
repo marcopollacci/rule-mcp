@@ -45,9 +45,9 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
 
 ### WS2 - medium
 
-- [ ] **WS2-T1 - Step 5 - E10 (medium)**: SECURITY-INSIGHTS.yml names rule instead of rule-mcp, cites a deleted plan, and is 73 days stale.
-  - [ ] **WS2-T1.1 - 5.1**: Rename the project and repository entries to rule-mcp.
-  - [ ] **WS2-T1.2 - 5.2**: Point the assessment comment at a file that exists and refresh last-updated.
+- [x] **WS2-T1 - Step 5 - E10 (medium)**: SECURITY-INSIGHTS.yml names rule instead of rule-mcp, cites a deleted plan, and is 73 days stale.
+  - [x] **WS2-T1.1 - 5.1**: Rename the project and repository entries to rule-mcp.
+  - [x] **WS2-T1.2 - 5.2**: Point the assessment comment at a file that exists and refresh last-updated.
 - [ ] **WS2-T2 - Step 6 - E11 (medium)**: The repository sets no topics, keeps discussions off, and the README carries no badge or example.
   - [ ] **WS2-T2.1 - 6.1**: Add repository topics for mcp, ai-agents and styleguide.
   - [ ] **WS2-T2.2 - 6.2**: Decide whether Discussions opens, and record the decision.
