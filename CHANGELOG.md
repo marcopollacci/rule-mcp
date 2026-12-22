@@ -49,6 +49,9 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **handoff**: close a code span that truncation cuts (`293854e`)
+- **detector**: take the lowest major across every range alternative (`fb19fbf`)
+- **guardrails**: read a style or class attribute only inside a tag (`0df7c8a`)
 - **skills**: scope the skill sweep to the agent selection (`24c3f87`)
 - **peers**: prefix the OpenCode prompt id with msg_ (`56923f6`)
 - **team**: write the assignment item into the member ledger (`176f6a3`)
@@ -58,6 +61,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **personas**: split the sidecar sentence past 25 words (`f01e10e`)
 - **intercom**: close WS0-T2 and record both releases as deferred (`c714733`)
 - **team**: tick WS13-T8 with the Copilot capability matrix (`fdde4c6`)
 - **team**: ws13-t8 (`f5d54e7`)
