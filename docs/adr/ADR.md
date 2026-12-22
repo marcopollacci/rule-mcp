@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [284](284-close-out-plan-privacy.md)                                                                                    | Close out plan privacy                                                                                               | 2026-12-22 | accepted   | docs, closeout, plan                                                                |
 | [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Live impersonated peers use connection process evidence                                                              | 2026-12-21 | accepted   | sessions, peers, personas                                                           |
 | [282](282-close-out-plan-package-manager-distribution.md)                                                               | Close out plan _package-manager-distribution                                                                         | 2026-12-21 | accepted   | docs, closeout, plan                                                                |
 | [281](281-close-out-plan-intercom-sidecar.md)                                                                           | Close out plan _intercom-sidecar                                                                                     | 2026-12-21 | accepted   | docs, closeout, plan                                                                |
@@ -299,6 +300,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [284](284-close-out-plan-privacy.md)                                                                                    | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/privacy.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                                         |
 | [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Register the native session ID and host after successful persona selection through an MCP connection.                                                                                                                           | Idle connections do not expire because of turn age.                                                                                                                                                                             |
 | [282](282-close-out-plan-package-manager-distribution.md)                                                               | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_package-manager-distribution.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                   |
 | [281](281-close-out-plan-intercom-sidecar.md)                                                                           | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_intercom-sidecar.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                               |
@@ -590,6 +592,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### docs
 
+- [284](284-close-out-plan-privacy.md) Close out plan privacy
 - [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
 - [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
 - [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
@@ -690,6 +693,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### closeout
 
+- [284](284-close-out-plan-privacy.md) Close out plan privacy
 - [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
 - [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
 - [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
@@ -763,6 +767,39 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [005](005-backend-framework-skills.md) Backend Framework Skills
 - [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
 
+### plan
+
+- [284](284-close-out-plan-privacy.md) Close out plan privacy
+- [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
+- [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
+- [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
+- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
+- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
+- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
+- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
+- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
+- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
+- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
+- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
+- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
+- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
+- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
+- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
+- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
+- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
+- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
+- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
+- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
+- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
+- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
+- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
+- [190](190-close-out-plan-export.md) Close out plan _export
+- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
+- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
+- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
+
 ### architecture
 
 - [231](231-pnpm-workspace-with-packages-mcp-shared-docs-and-publish-from-packages-mcp.md) pnpm workspace with packages mcp shared docs and publish from packages/mcp
@@ -794,38 +831,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
-
-### plan
-
-- [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
-- [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
-- [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
-- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
-- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
-- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
-- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
-- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
-- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
-- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
-- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
-- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
-- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
-- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
-- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
-- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
-- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
-- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
-- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
-- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
-- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
-- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
-- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
-- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
-- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
-- [190](190-close-out-plan-export.md) Close out plan _export
-- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
-- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
-- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
 ### guardrails
 
