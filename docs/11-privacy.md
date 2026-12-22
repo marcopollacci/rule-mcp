@@ -21,20 +21,26 @@ fetch and prints a manual update hint.
 
 Telemetry is on by default and stays local. All paths are under `~/.rule-mcp/`. `RULE_MCP_HOME` moves the root. `<slug>` is the directory of the current project.
 
-| Data                                    | Location                                | Retention                    | Off switch                  |
-| --------------------------------------- | --------------------------------------- | ---------------------------- | --------------------------- |
-| Tool name, time, latency, sizes, errors | `projects/<slug>/telemetry.jsonl`       | 7 days, then daily counts    | `RULE_MCP_NO_TELEMETRY=1`   |
-| Prompt text                             | The same file, field `prompt`           | 7 days                       | `RULE_MCP_NO_PROMPT_TEXT=1` |
-| File paths that tools receive           | The same file, field `path`             | 7 days                       | `RULE_MCP_NO_TELEMETRY=1`   |
-| Daily counts                            | `projects/<slug>/telemetry-rollup.json` | Until you delete them        | `RULE_MCP_NO_TELEMETRY=1`   |
-| Project ID                              | `projects/<slug>/project-id`            | Until you delete it          | `RULE_MCP_NO_TELEMETRY=1`   |
-| Usage that an agent declares            | `projects/<slug>/usage.json`            | Until you delete it          | Do not write it             |
-| Exported recordings                     | `projects/<slug>/exports/*.flight`      | Newest 10, or 90 days        | Do not export               |
-| Export decisions                        | `projects/<slug>/decision-cache.json`   | Until you delete them        | `RULE_MCP_NO_CACHE=1`       |
-| Bearer token for SSE and HTTP           | `state/sse-token`, mode `0600`          | Until you delete it          | None                        |
-| Failed-auth lines                       | The stderr of the server process        | Your process manager decides | None                        |
+| Data                                    | Location                                | Retention                      | Off switch                  |
+| --------------------------------------- | --------------------------------------- | ------------------------------ | --------------------------- |
+| Tool name, time, latency, sizes, errors | `projects/<slug>/telemetry.jsonl`       | 7 days, then daily counts      | `RULE_MCP_NO_TELEMETRY=1`   |
+| Prompt text                             | The same file, field `prompt`           | 7 days                         | `RULE_MCP_NO_PROMPT_TEXT=1` |
+| File paths that tools receive           | The same file, field `path`             | 7 days                         | `RULE_MCP_NO_TELEMETRY=1`   |
+| Daily counts                            | `projects/<slug>/telemetry-rollup.json` | Until you delete them          | `RULE_MCP_NO_TELEMETRY=1`   |
+| Project ID                              | `projects/<slug>/project-id`            | Until you delete it            | `RULE_MCP_NO_TELEMETRY=1`   |
+| Installation ID                         | Every event, field `installation`       | Until the state dir is deleted | `RULE_MCP_NO_TELEMETRY=1`   |
+| Usage that an agent declares            | `projects/<slug>/usage.json`            | Until you delete it            | Do not write it             |
+| Exported recordings                     | `projects/<slug>/exports/*.flight`      | Newest 10, or 90 days          | Do not export               |
+| Export decisions                        | `projects/<slug>/decision-cache.json`   | Until you delete them          | `RULE_MCP_NO_CACHE=1`       |
+| Bearer token for SSE and HTTP           | `state/sse-token`, mode `0600`          | Until you delete it            | None                        |
+| Failed-auth lines                       | The stderr of the server process        | Your process manager decides   | None                        |
 
 The raw log also has a size limit of 8 MiB.
+
+The installation ID is a random value in `~/.rule-mcp/state/installation-id`. It is not derived
+from the machine or the user. It groups this installation's own numbers. A reinstall creates a new
+installation ID, so one log can carry more than one; `rule_tool_stats` reports the count of IDs in
+the log.
 
 Prompt text is recorded verbatim by default (telemetry level `full`). Two switches turn it off without
 stopping the metrics: `RULE_MCP_NO_PROMPT_TEXT=1`, or the anonymous level, which writes
