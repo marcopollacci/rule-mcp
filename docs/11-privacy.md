@@ -11,11 +11,15 @@ The server sends data nowhere. If you export a file, you control where it goes.
 ## Self-update
 
 A git-clone install checks for a newer version with a quiet `git fetch` against the allowed update
-remote. This is the one network channel besides a transport you enable yourself. Only the upstream
+remote. This is the one network channel besides a transport you enable yourself and the formatter fallback below. Only the upstream
 the install trusts is fetched; `RULE_MCP_UPDATE_REMOTE` names it. The check is throttled to one
 fetch per 60 seconds by default; `RULE_MCP_AUTO_UPDATE_INTERVAL_SECONDS` changes the interval, and
 `0` checks on every run. `RULE_MCP_NO_AUTOUPDATE=1` turns the check off. A non-git install makes no
 fetch and prints a manual update hint.
+
+A second network channel is the formatter. Post-processing runs Prettier through `pnpx prettier`, which
+can reach the npm registry when the project has no local copy. The code first looks for the project's
+own `node_modules/.bin/prettier` and uses it when it exists; `pnpx` stays the fallback.
 
 ## What the server records
 
