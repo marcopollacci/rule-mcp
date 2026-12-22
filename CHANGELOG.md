@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: publish the first funding summary (`39de33c`)
 - **oss**: tick WS2-T7 with the attestation and cadence (`95176ae`)
 - **oss**: attest the release artifacts and state the cadence (`0f8870f`)
 - **oss**: tick WS2-T6 with the triage label (`19ddc33`)
