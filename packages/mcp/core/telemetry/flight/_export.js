@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getProjectPaths } from "@mcp/cli/paths/index.js";
-import { drain, readEvents } from "../store/index.js";
+import { drain, readEvents, restrictFile, TELEMETRY_FILE_MODE } from "../store/index.js";
 import { resetProjectId } from "../recorder/_identity.js";
 import { toFlight } from "./_envelope.js";
 import { redactFlight } from "./_redact.js";
@@ -40,7 +40,8 @@ export function exportFlight(options = {}) {
   // directory listing and two of them never collide.
   const stamp = new Date(exportedAt).toISOString().replaceAll(/[.:]/g, "-");
   const file = join(exportsDir, `${stamp}${options.redact ? ".redacted" : ""}.flight`);
-  writeFileSync(file, JSON.stringify(flight, undefined, 2));
+  writeFileSync(file, JSON.stringify(flight, undefined, 2), { mode: TELEMETRY_FILE_MODE });
+  restrictFile(file);
 
   // Only now, with the file on disk. Draining first would trade a recording for
   // a failed write.

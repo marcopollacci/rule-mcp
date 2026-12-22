@@ -14,6 +14,7 @@ import { homedir } from "node:os";
 
 import { getProjectPaths } from "@mcp/cli/paths/index.js";
 import { detectAgentUsage } from "../../agents/transcripts/index.js";
+import { restrictFile, TELEMETRY_FILE_MODE } from "./_paths.js";
 
 /**
  * Stable digest of one window's measured usage.
@@ -65,7 +66,8 @@ function writeLedger(projectDir, ledger) {
   const { dir } = getProjectPaths(projectDir);
 
   mkdirSync(dir, { recursive: true });
-  writeFileSync(mergeFile(projectDir), JSON.stringify(ledger, undefined, 2));
+  writeFileSync(mergeFile(projectDir), JSON.stringify(ledger, undefined, 2), { mode: TELEMETRY_FILE_MODE });
+  restrictFile(mergeFile(projectDir));
 }
 
 /**

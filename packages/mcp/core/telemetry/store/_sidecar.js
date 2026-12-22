@@ -1,7 +1,7 @@
 /** @module core/telemetry/store/sidecar */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { ensureDirectory, usageFile } from "./_paths.js";
+import { ensureDirectory, restrictFile, usageFile, TELEMETRY_FILE_MODE } from "./_paths.js";
 
 /**
  * Store the usage an agent reported about itself.
@@ -20,7 +20,8 @@ export function writeSidecarUsage(usage) {
   }
 
   try {
-    writeFileSync(usageFile(), JSON.stringify({ ...usage, source: "sidecar" }, undefined, 2));
+    writeFileSync(usageFile(), JSON.stringify({ ...usage, source: "sidecar" }, undefined, 2), { mode: TELEMETRY_FILE_MODE });
+    restrictFile(usageFile());
 
     return true;
   } catch {

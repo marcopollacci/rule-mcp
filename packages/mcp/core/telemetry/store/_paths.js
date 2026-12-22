@@ -1,6 +1,6 @@
 /** @module core/telemetry/store/paths */
 
-import { mkdirSync } from "node:fs";
+import { chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { getProjectPaths } from "@mcp/cli/paths/index.js";
 
@@ -22,6 +22,18 @@ export function projectIdFile() {
 /** @returns {string} path of the usage an agent declared for itself */
 export function usageFile() {
   return join(getProjectPaths().dir, "usage.json");
+}
+
+/** The mode every telemetry file is written with (WS3-T2): owner only. */
+export const TELEMETRY_FILE_MODE = 0o600;
+
+/** Best-effort chmod of an existing file to the private mode; a no-op where unsupported. */
+export function restrictFile(file) {
+  try {
+    chmodSync(file, TELEMETRY_FILE_MODE);
+  } catch {
+    /* a platform without POSIX modes keeps its default */
+  }
 }
 
 /** Ensure the project directory exists. Returns false when it cannot be created. */

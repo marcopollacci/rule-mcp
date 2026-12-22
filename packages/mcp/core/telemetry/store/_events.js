@@ -1,7 +1,7 @@
 /** @module core/telemetry/store/events */
 
 import { appendFileSync, existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { ensureDirectory, eventsFile } from "./_paths.js";
+import { ensureDirectory, eventsFile, restrictFile, TELEMETRY_FILE_MODE } from "./_paths.js";
 
 /**
  * Append events as JSONL. Never throws.
@@ -20,8 +20,10 @@ export function appendEvents(events) {
     const file = eventsFile();
 
     for (const event of events) {
-      appendFileSync(file, `${JSON.stringify(event)}\n`);
+      appendFileSync(file, `${JSON.stringify(event)}\n`, { mode: TELEMETRY_FILE_MODE });
     }
+
+    restrictFile(file);
 
     return true;
   } catch {
@@ -87,7 +89,8 @@ export function writeEvents(events) {
   }
 
   try {
-    writeFileSync(eventsFile(), events.map((event) => JSON.stringify(event)).join("\n") + (events.length > 0 ? "\n" : ""));
+    writeFileSync(eventsFile(), events.map((event) => JSON.stringify(event)).join("\n") + (events.length > 0 ? "\n" : ""), { mode: TELEMETRY_FILE_MODE });
+    restrictFile(eventsFile());
 
     return true;
   } catch {
