@@ -73,6 +73,6 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
   - [x] **WS3-T5.1**: Call `pruneExports()` after each successful export.
 - [x] **WS3-T6 - F-P6 (low)**: `event.path` stores the path as received.
   - [x] **WS3-T6.1**: Store a path hash plus extension, or document the raw path.
-- [ ] **WS3-T7 - F-P8 (low)**: `pnpx prettier` can reach the npm registry.
-  - [ ] **WS3-T7.1**: Name the channel in `docs/11-privacy.md`.
-  - [ ] **WS3-T7.2**: Prefer a locally resolved prettier.
+- [x] **WS3-T7 - F-P8 (low)**: `pnpx prettier` can reach the npm registry.
+  - [x] **WS3-T7.1**: Name the channel in `docs/11-privacy.md`.
+  - [x] **WS3-T7.2**: Prefer a locally resolved prettier.
