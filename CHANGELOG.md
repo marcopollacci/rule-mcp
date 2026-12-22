@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: drop the stale promise from CONTRIBUTING (`ab5c7e2`)
 - **oss**: tick WS2-T5 with the Node floor (`caa65c1`)
 - **oss**: state one Node floor in CONTRIBUTING (`bd8a8cc`)
 - **oss**: tick WS2-T4 with the README example (`e73261d`)
