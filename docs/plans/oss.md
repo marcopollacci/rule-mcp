@@ -60,9 +60,9 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
 - [x] **WS2-T6 - Step 10 - E5 (medium)**: CONTRIBUTING promises a needs-triage label and stale automation that the repository does not carry.
   - [x] **WS2-T6.1 - 10.1**: Add the needs-triage label, or drop it from CONTRIBUTING.md and bug.yml.
   - [x] **WS2-T6.2 - 10.2**: Add a stale workflow, or remove the stale promise from CONTRIBUTING.md.
-- [ ] **WS2-T7 - Step 11 - E8 (medium)**: No release is signed or carries provenance, and 4 of 5 releases shipped inside 53 minutes.
-  - [ ] **WS2-T7.1 - 11.1**: Sign tags, or publish an attestation with the tarball and SHA256SUMS.
-  - [ ] **WS2-T7.2 - 11.2**: Publish the release cadence the project intends to keep.
+- [x] **WS2-T7 - Step 11 - E8 (medium)**: No release is signed or carries provenance, and 4 of 5 releases shipped inside 53 minutes.
+  - [x] **WS2-T7.1 - 11.1**: Sign tags, or publish an attestation with the tarball and SHA256SUMS.
+  - [x] **WS2-T7.2 - 11.2**: Publish the release cadence the project intends to keep.
 
 ### WS3 - low
 
