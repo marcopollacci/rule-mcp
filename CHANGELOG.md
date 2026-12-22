@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: fix the clone directory in CONTRIBUTING (`9e250f9`)
 - **oss**: tick WS3-T1 and WS3-T2 (`7f9dc43`)
 - **oss**: publish the first funding summary (`39de33c`)
 - **oss**: tick WS2-T7 with the attestation and cadence (`95176ae`)
