@@ -17,7 +17,7 @@ bans it, so the version is not pinned there.
 
 ```bash
 git clone https://github.com/pixu1980/rule-mcp.git
-cd rule
+cd rule-mcp
 pnpm install
 ```
 
