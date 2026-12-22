@@ -63,6 +63,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: tick WS3-T5 with the export prune (`d234fb2`)
 - **privacy**: tick WS3-T4 with the recorder sentence (`e68376b`)
 - **privacy**: ws3-t4 (`9f32b6c`)
 - **privacy**: tick WS3-T3 with the rollup age limit (`90fa74e`)
