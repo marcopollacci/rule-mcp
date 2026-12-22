@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: tick WS2-T1 with the security insights name (`de09aeb`)
 - **oss**: fix the security insights name and date (`bfaddc6`)
 - **oss**: tick WS1-T3 and WS1-T4.2 with the live protection (`d5183f7`)
 - **oss**: name the live branch protection and the review rule (`4d5a90a`)
