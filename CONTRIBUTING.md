@@ -96,6 +96,10 @@ ping on the issue is welcome.
 
 ## Triage
 
+GitHub Discussions stays closed (owner decision, 2026-12-21). The issue tracker is the
+channel, and new reports start with the `needs-triage` label. The repository topics are
+`ai-agents`, `mcp` and `styleguide`.
+
 Every issue gets a label from this set: `bug`, `enhancement`,
 `good first issue`, `needs-triage`, `help wanted`. New issues start at
 `needs-triage` until a maintainer routes them. An issue with no activity
