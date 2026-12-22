@@ -5,8 +5,8 @@ import { dirname, join, resolve } from "node:path";
 /** The packages whose version a rule can depend on. */
 const PACKAGES = { angular: "@angular/core", typescript: "typescript" };
 
-/** The first number of a plain range; a protocol such as `catalog:` has none. */
-const LEADING_MAJOR = /^[\s^~>=v]*(\d+)/;
+/** The first number of one alternative; a protocol such as `catalog:` has none. */
+const LEADING_MAJOR = /^\s*(?:workspace:|npm:@?[^@\s]+@)?[\s^~>=v]*(\d+)/;
 
 /** @param {string} path @returns {string} the file, or "" when it cannot be read */
 function textOf(path) {
@@ -26,11 +26,19 @@ function manifestIn(directory) {
   }
 }
 
-/** @param {unknown} range @returns {number|undefined} */
+/**
+ * The lowest major of a range. One alternative that names none, such as `<16`,
+ * leaves the whole range unknown.
+ *
+ * @param {unknown} range
+ * @returns {number|undefined}
+ */
 function majorOf(range) {
-  const major = LEADING_MAJOR.exec(String(range ?? ""))?.[1];
+  const majors = String(range ?? "")
+    .split("||")
+    .map((alternative) => Number(LEADING_MAJOR.exec(alternative)?.[1]));
 
-  return major === undefined ? undefined : Number(major);
+  return majors.some(Number.isNaN) ? undefined : Math.min(...majors);
 }
 
 /** The major one directory gives a package: what it declares, else what it installed. */

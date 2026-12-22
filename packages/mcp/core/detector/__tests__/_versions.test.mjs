@@ -25,11 +25,21 @@ function manifest(path, content) {
 }
 
 test("the lowest major a range allows is the one a template must support", () => {
-  const cases = { "^17.3.0": 17, "~16.2.1": 16, "22.3.3": 22, ">=15.0.0 <18": 15, "^16.0.0 || ^17.0.0": 16, "v18.0.0": 18, "20.x": 20 };
+  const cases = { "^17.3.0": 17, "~16.2.1": 16, "22.3.3": 22, ">=15.0.0 <18": 15, "^16.0.0 || ^17.0.0": 16, "^17.0.0 || ^16.0.0": 16, "v18.0.0": 18, "20.x": 20 };
 
   for (const [range, major] of Object.entries(cases)) {
     assert.equal(angularMajor({ projectDir: manifest("range", { dependencies: { "@angular/core": range } }) }), major, range);
   }
+});
+
+test("a workspace or npm prefix does not hide the range", () => {
+  for (const range of ["workspace:^16.0.0", "npm:@angular/core@16.2.0"]) {
+    assert.equal(angularMajor({ projectDir: manifest("prefix", { dependencies: { "@angular/core": range } }) }), 16, range);
+  }
+});
+
+test("an alternative with no lowest major leaves the version unknown", () => {
+  assert.equal(angularMajor({ projectDir: manifest("open", { dependencies: { "@angular/core": "<16 || ^18.0.0" } }) }), undefined);
 });
 
 test("a library declares Angular as a peer or a dev dependency", () => {
