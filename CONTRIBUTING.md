@@ -5,7 +5,7 @@ need no ceremony, structural change needs an ADR first.
 
 ## Prerequisites
 
-- Node.js >= 20 (`node --version`)
+- Node.js 24 or newer (`node --version`)
 - pnpm 11+ (`pnpm --version`; the exact version CI uses is `PNPM_VERSION`
   in `.github/workflows/ci.yml`)
 - git
