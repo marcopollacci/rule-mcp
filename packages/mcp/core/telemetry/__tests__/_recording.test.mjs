@@ -84,12 +84,26 @@ flush();
 check("T9 nothing is recorded while disabled", readEvents().length === before);
 delete process.env.RULE_MCP_NO_TELEMETRY;
 
-// ── T12: the prompt kill switch, on an emptied log so it counts nothing else ──
-process.env.RULE_MCP_NO_PROMPTS = "1";
+// ── T12: the prompt-text kill switch, on an emptied log so it counts nothing else ──
+process.env.RULE_MCP_NO_PROMPT_TEXT = "1";
 recordToolCall({ tool: "rule_tool", args: { prompt: "a confidential merger" }, now: T0 + 7000 });
 flush();
-delete process.env.RULE_MCP_NO_PROMPTS;
+delete process.env.RULE_MCP_NO_PROMPT_TEXT;
 check("T12 the kill switch keeps the prompt text off disk", !readFileSync(eventsFile(), "utf8").includes("confidential"));
 check("T12.1 and keeps the length", readEvents().at(-1).promptLength === "a confidential merger".length);
+
+// ── TS1: prompt text off by level, and `RULE_MCP_NO_PROMPTS` is the prompt-list key only ──
+process.env.RULE_MCP_NO_PROMPTS = "1";
+recordToolCall({ tool: "rule_tool", args: { prompt: "slash command key prompt" }, now: T0 + 7100 });
+flush();
+delete process.env.RULE_MCP_NO_PROMPTS;
+check("TS1 the prompt-list key no longer suppresses prompt text", readEvents().at(-1).prompt === "slash command key prompt");
+
+process.env.RULE_MCP_TELEMETRY_ANONYMOUS = "1";
+recordToolCall({ tool: "rule_tool", args: { prompt: "anonymous level secret" }, now: T0 + 7200 });
+flush();
+delete process.env.RULE_MCP_TELEMETRY_ANONYMOUS;
+check("TS1.1 level anonymous records no prompt text", readEvents().at(-1).prompt === undefined);
+check("TS1.2 and keeps the prompt length", readEvents().at(-1).promptLength === "anonymous level secret".length);
 
 finish();

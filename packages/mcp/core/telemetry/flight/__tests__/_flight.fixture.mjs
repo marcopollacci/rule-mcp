@@ -47,7 +47,7 @@ export function makeSandbox() {
   mkdirSync(join(project, ".git"), { recursive: true });
   mkdirSync(join(project, "src", "deep"), { recursive: true });
   delete process.env.RULE_MCP_NO_TELEMETRY;
-  delete process.env.RULE_MCP_NO_PROMPTS;
+  delete process.env.RULE_MCP_NO_PROMPT_TEXT;
   delete process.env.RULE_MCP_STATE_DIR;
   process.chdir(project);
 
@@ -103,10 +103,10 @@ export function recordSampleSession({ setClientInfo, startSession, recordToolCal
     resultBytes: 20_000,
     now: T0 + 200_400,
   });
-  process.env.RULE_MCP_NO_PROMPTS = "1";
+  process.env.RULE_MCP_NO_PROMPT_TEXT = "1";
   recordToolCall({ tool: "rule_tool", args: { prompt: "a secret product plan" }, now: T0 + 300_000 });
   flush();
-  delete process.env.RULE_MCP_NO_PROMPTS;
+  delete process.env.RULE_MCP_NO_PROMPT_TEXT;
 }
 
 /**

@@ -12,12 +12,14 @@ export function telemetryEnabled() {
 
 /**
  * Whether the prompt text itself is recorded, or only its length.
- * On by default. Off with RULE_MCP_NO_PROMPTS=1.
+ * On by default. Off with RULE_MCP_NO_PROMPT_TEXT=1 or the anonymous level
+ * (RULE_MCP_TELEMETRY_ANONYMOUS=1). RULE_MCP_NO_PROMPTS is the prompt-list
+ * key only and no longer touches prompt text.
  *
  * @returns {boolean}
  */
 export function promptsEnabled() {
-  return process.env.RULE_MCP_NO_PROMPTS !== "1";
+  return process.env.RULE_MCP_NO_PROMPT_TEXT !== "1" && process.env.RULE_MCP_TELEMETRY_ANONYMOUS !== "1";
 }
 
 /**
