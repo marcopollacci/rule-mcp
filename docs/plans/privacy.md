@@ -32,9 +32,9 @@ Shared files: `docs/11-privacy.md` is touched by WS2-T4, WS2-T3 and WS3-T7.
   - [x] **WS1-T1.1**: Read `RULE_MCP_NO_PROMPT_TEXT` in `promptsEnabled()`.
   - [x] **WS1-T1.2**: Keep `RULE_MCP_NO_PROMPTS` as the prompt-list key only.
   - [x] **WS1-T1.3**: Add a test: level `anonymous` leaves no prompt text.
-- [ ] **WS1-T2 - F-P12 (high)**: Slug collision lets cleanup delete another project's transcripts.
-  - [ ] **WS1-T2.1**: Filter `pi` and `claude` sessions by the recorded cwd.
-  - [ ] **WS1-T2.2**: Add a test: `/app-one` and `/app/one` stay separate.
+- [x] **WS1-T2 - F-P12 (high)**: Slug collision lets cleanup delete another project's transcripts.
+  - [x] **WS1-T2.1**: Filter `pi` and `claude` sessions by the recorded cwd.
+  - [x] **WS1-T2.2**: Add a test: `/app-one` and `/app/one` stay separate.
 - [ ] **WS1-T3 - F-P2 (high)**: The 7-day raw retention never runs.
   - [x] **WS1-T3.1**: Call `maintain()` from the recorder write path.
   - [x] **WS1-T3.2**: Add a test: an 8-day-old event is dropped.
