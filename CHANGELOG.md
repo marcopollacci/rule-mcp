@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: state one Node floor in CONTRIBUTING (`bd8a8cc`)
 - **oss**: tick WS2-T4 with the README example (`e73261d`)
 - **oss**: add the README usage example (`07fde35`)
 - **oss**: tick WS2-T2 and WS2-T3 with the triage replies (`7c2bce9`)
