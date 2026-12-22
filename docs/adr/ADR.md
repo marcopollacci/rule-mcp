@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [285](285-close-out-plan-oss.md)                                                                                        | Close out plan oss                                                                                                   | 2026-12-22 | accepted   | docs, closeout, plan                                                                |
 | [284](284-close-out-plan-privacy.md)                                                                                    | Close out plan privacy                                                                                               | 2026-12-22 | accepted   | docs, closeout, plan                                                                |
 | [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Live impersonated peers use connection process evidence                                                              | 2026-12-21 | accepted   | sessions, peers, personas                                                           |
 | [282](282-close-out-plan-package-manager-distribution.md)                                                               | Close out plan _package-manager-distribution                                                                         | 2026-12-21 | accepted   | docs, closeout, plan                                                                |
@@ -300,6 +301,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [285](285-close-out-plan-oss.md)                                                                                        | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/oss.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                                             |
 | [284](284-close-out-plan-privacy.md)                                                                                    | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/privacy.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                                         |
 | [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Register the native session ID and host after successful persona selection through an MCP connection.                                                                                                                           | Idle connections do not expire because of turn age.                                                                                                                                                                             |
 | [282](282-close-out-plan-package-manager-distribution.md)                                                               | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/_package-manager-distribution.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                   |
@@ -592,6 +594,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### docs
 
+- [285](285-close-out-plan-oss.md) Close out plan oss
 - [284](284-close-out-plan-privacy.md) Close out plan privacy
 - [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
 - [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
@@ -693,6 +696,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### closeout
 
+- [285](285-close-out-plan-oss.md) Close out plan oss
 - [284](284-close-out-plan-privacy.md) Close out plan privacy
 - [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
 - [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
@@ -769,6 +773,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### plan
 
+- [285](285-close-out-plan-oss.md) Close out plan oss
 - [284](284-close-out-plan-privacy.md) Close out plan privacy
 - [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
 - [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
