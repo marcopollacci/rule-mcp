@@ -75,10 +75,10 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
 
 ### WS4 - info
 
-- [ ] **WS4-T1 - Step 15 - E13 (info)**: The test failure an outside contributor reported does not reproduce at HEAD.
-  - [ ] **WS4-T1.1 - 15.1**: Note the reproducing environment in the issue template so the next report is comparable.
-- [ ] **WS4-T2 - Step 16 - E14 (info)**: The community profile reports 100 percent but does not see the two issue forms on disk.
-  - [ ] **WS4-T2.1 - 16.1**: Re-read the profile after a form edit and record the value.
+- [x] **WS4-T1 - Step 15 - E13 (info)**: The test failure an outside contributor reported does not reproduce at HEAD.
+  - [x] **WS4-T1.1 - 15.1**: Note the reproducing environment in the issue template so the next report is comparable.
+- [x] **WS4-T2 - Step 16 - E14 (info)**: The community profile reports 100 percent but does not see the two issue forms on disk.
+  - [x] **WS4-T2.1 - 16.1**: Re-read the profile after a form edit and record the value. DONE 2026-12-21: profile re-read after the form edit, health_percentage 100 with issue_template present.
 - [ ] **WS4-T3 - Step 17 - E18 (info)**: 1515 commits in 130 days produced 250 ADRs and 4 open plan checkboxes.
   - [ ] **WS4-T3.1 - 17.1**: Close or move the 4 open plan checkboxes.
 - [ ] **WS4-T4 - Step 18 - E9 (info)**: Supply-chain checks score 9 to 10, and five dependabot pull requests stay open.
