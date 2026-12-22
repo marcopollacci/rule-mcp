@@ -35,7 +35,7 @@ test("two pooled OpenCode requests join with their own runtime session ids", asy
     repository: home,
     id: "native",
     lead: { host: "opencode", runtime: "local", sessionId: null },
-    members: [{ name: "qa", role: "qa", host: "opencode", runtime: "local", isolation: "shared" }],
+    members: [{ name: "qa", role: "qa", host: "opencode", runtime: "local", isolation: "worktree", worktree: home }],
   });
   const call = (sessionId, member) =>
     handlers[1]({

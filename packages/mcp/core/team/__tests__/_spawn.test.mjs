@@ -191,7 +191,7 @@ test("the Codex startup identity fixture pins the payload keys startupBind reads
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
   const { createTeam, readTeam, startupBind } = await import("../index.js");
-  const fixture = JSON.parse(readFileSync(new URL("./fixtures/codex-startup-payload.json", import.meta.url), "utf8"));
+  const fixture = JSON.parse(readFileSync(new URL("fixtures/codex-startup-payload.json", import.meta.url), "utf8"));
   const sandbox = mkdtempSync(join(tmpdir(), "rule-mcp-codex-startup-"));
   const repository = join(sandbox, "repo");
   const previousHome = process.env.HOME;

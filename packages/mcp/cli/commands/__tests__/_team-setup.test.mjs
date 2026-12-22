@@ -58,7 +58,7 @@ test("the CLI saves only after its review and prints member bootstraps", async (
   const root = join(home, "create");
   mkdirSync(root);
   const texts = ["worker", "src/"];
-  const selects = ["codex", "architect", "pi", "shared"];
+  const selects = ["codex", "architect", "claude", "shared"];
   const confirmations = [true, false, true];
   const lines = [];
   const prompts = {
@@ -73,7 +73,7 @@ test("the CLI saves only after its review and prints member bootstraps", async (
   };
 
   assert.equal(await teamSetupCommand({ projectDir: root, teamId: "project", interactive: true, prompts, out: (line) => lines.push(line) }), 0);
-  assert.equal(readTeam(root, "project").members[0].host, "pi");
+  assert.equal(readTeam(root, "project").members[0].host, "claude");
   assert.deepEqual(JSON.parse(readFileSync(join(root, ".context/team.json"), "utf8")).roles.architect, ["src/"]);
   assert.ok(lines.join("\n").includes("action=join"));
   assert.ok(lines.some((line) => line.startsWith("Repository:")));
@@ -85,7 +85,7 @@ test("declining the final review leaves both roster and ledger absent", async ()
   const { readTeam } = await import("../../../core/team/index.js");
   const root = join(home, "declined");
   const texts = ["worker"];
-  const selects = ["codex", "architect", "pi", "shared"];
+  const selects = ["codex", "architect", "claude", "shared"];
 
   mkdirSync(root);
   const prompts = { text: async () => texts.shift(), select: async () => selects.shift(), confirm: async () => false, isCancel: () => false };
@@ -109,7 +109,7 @@ test("the default interview asks for neither native ids nor writable path knowle
   const { teamSetupCommand } = await import("../_team-setup.js");
   const { teamRecords } = await import("../../../core/team/index.js");
   const root = join(home, "defaults");
-  const selects = ["codex", "architect", "pi", "shared"];
+  const selects = ["codex", "architect", "claude", "shared"];
   const confirmations = [false, false, true];
   mkdirSync(root);
   const prompts = {
@@ -128,5 +128,5 @@ test("the default interview asks for neither native ids nor writable path knowle
 
   assert.match(record.id, /^team-/u);
   assert.equal(record.lead.sessionId, null);
-  assert.equal(record.members[0].name, "architect-pi");
+  assert.equal(record.members[0].name, "architect-claude");
 });

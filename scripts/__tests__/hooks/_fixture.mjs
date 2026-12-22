@@ -39,6 +39,8 @@ export function repository(t, { graph = true, binary = true, hook = "post-commit
   git("init", "-q", "-b", "main");
   git("config", "user.name", "Test");
   git("config", "user.email", "test@example.org");
+  // A machine can sign every commit, and the narrowed PATH has no gpg.
+  git("config", "commit.gpgsign", "false");
   // A machine can set a global hooks path, and git then ignores .git/hooks.
   git("config", "core.hooksPath", join(dir, ".git", "hooks"));
 
