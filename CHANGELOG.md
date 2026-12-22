@@ -57,6 +57,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: tick WS1-T2 with the cwd filter (`4c39c08`)
 - **privacy**: tick WS1-T1 and WS1-T3 with the retention and prompt flags (`da19276`)
 - **privacy**: tick WS1-T1 with the prompt text flag (`494a56d`)
 - **intercom**: close WS0-T2 and record both releases as deferred (`c714733`)
