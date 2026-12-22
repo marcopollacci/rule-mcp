@@ -187,9 +187,10 @@ model and feature, and alert on the trend rather than the total.
   questions worth waking someone: quality drop, cost spike, latency regression,
   error anomaly.
 
-This server keeps its own telemetry on exactly these lines and locally: length
-and routed skill, never the prompt text, with the tier that answered each call
-recorded so a hit rate is explainable rather than merely reported.
+This server keeps its own telemetry on exactly these lines and locally: length and
+routed skill, with prompt text recorded by default and the length kept when
+`RULE_MCP_NO_PROMPT_TEXT=1` or the anonymous level turns it off, with the tier that
+answered each call recorded so a hit rate is explainable rather than merely reported.
 
 ## Production-readiness checklist
 
