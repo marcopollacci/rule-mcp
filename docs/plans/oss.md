@@ -37,11 +37,11 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
   - [x] **WS1-T2.1 - 2.1**: Pick the one install route the project supports today. Chosen: git clone plus the release tarball. No npm package exists, `rule-mcp update` works only in a clone, and `pnpm release` ships a tarball.
   - [x] **WS1-T2.2 - 2.2**: Align README.md, CONTRIBUTING.md, docs/08-release.md and server.json packages with that route. `server.json` no longer advertises an npm package, and CONTRIBUTING.md no longer calls `packages/mcp` published. README and the release chapter already said there is none.
 - [x] **WS1-T3 - Step 3 - E6 (high)**: Branch protection is off and GOVERNANCE points at owner action 16.5 that no plan file holds.
-  - [ ] **WS1-T3.1 - 3.1**: Enable branch protection on main with the ci checks and one review.
-  - [ ] **WS1-T3.2 - 3.2**: Replace the 16.5 reference in GOVERNANCE.md with the live setting or a current owner action.
+  - [x] **WS1-T3.1 - 3.1**: Enable branch protection on main with the ci checks and one review.
+  - [x] **WS1-T3.2 - 3.2**: Replace the 16.5 reference in GOVERNANCE.md with the live setting or a current owner action.
 - [ ] **WS1-T4 - Step 4 - E7 (high)**: Scorecard finds 0 approved changesets of 30 sampled, with one human reviewer and CODEOWNERS set to one login.
   - [ ] **WS1-T4.1 - 4.1**: Review pull requests through the host review flow so approvals are recorded.
-  - [ ] **WS1-T4.2 - 4.2**: Add a second reviewer or document the solo-maintainer review rule in GOVERNANCE.md.
+  - [x] **WS1-T4.2 - 4.2**: Add a second reviewer or document the solo-maintainer review rule in GOVERNANCE.md.
 
 ### WS2 - medium
 
