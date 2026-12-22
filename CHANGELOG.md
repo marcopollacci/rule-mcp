@@ -58,6 +58,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: ws2-t3 (`81da41d`)
 - **privacy**: tick WS2-T2 with the project sweep (`d3675e2`)
 - **privacy**: tick WS2-T1 with the erasure coverage (`400cd02`)
 - **privacy**: ws2-t1 (`fc65964`)
