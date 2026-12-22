@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: tick WS2-T2 and WS2-T3 with the triage replies (`7c2bce9`)
 - **oss**: record the topics and the discussions decision (`adc3f82`)
 - **oss**: tick WS2-T1 with the security insights name (`de09aeb`)
 - **oss**: fix the security insights name and date (`bfaddc6`)
