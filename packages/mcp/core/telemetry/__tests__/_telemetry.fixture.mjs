@@ -45,7 +45,9 @@ export const recorder = await import("../recorder/index.js");
 export const store = await import("../store/index.js");
 
 export const DAY = 86_400_000;
-export const T0 = 1_760_000_000_000;
+// WS1-T3: raw retention now runs on the recorder write path, so the fixture
+// clock sits inside the 7-day window instead of a fixed date years back.
+export const T0 = Date.now() - 86_400_000;
 
 /** The standard session: two connections, three calls, flushed to disk. */
 export function seedEvents() {

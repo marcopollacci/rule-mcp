@@ -106,4 +106,23 @@ delete process.env.RULE_MCP_TELEMETRY_ANONYMOUS;
 check("TS1.1 level anonymous records no prompt text", readEvents().at(-1).prompt === undefined);
 check("TS1.2 and keeps the prompt length", readEvents().at(-1).promptLength === "anonymous level secret".length);
 
+// ── TS2: raw retention runs on the recorder write path ──
+const { appendEvents, readEvents: readAll } = await import("../store/index.js");
+const oldTs = Date.now() - 8 * 86_400_000;
+
+appendEvents([{ ts: oldTs, tool: "rule_tool", durationMs: 1, ok: true, cacheHit: false }]);
+check(
+  "TS2.0 the 8-day-old event is on disk before the write",
+  readAll().some((event) => event.ts === oldTs),
+);
+
+recordToolCall({ tool: "rule_tool", durationMs: 1, ok: true, cacheHit: false });
+flush();
+const after = readAll();
+check("TS2 an 8-day-old event is dropped after a recorder write", !after.some((event) => event.ts === oldTs));
+check(
+  "TS2.1 and the fresh event stays",
+  after.some((event) => event.tool === "rule_tool" && event.ts > oldTs),
+);
+
 finish();
