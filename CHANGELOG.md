@@ -65,6 +65,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **oss**: name the live branch protection and the review rule (`4d5a90a`)
 - **oss**: record the WS1-T3 tick from a concurrent session (`c585371`)
 - **privacy**: close out the privacy plan into an ADR (`f5ec5a0`)
 - **privacy**: tick WS3-T7 with the local prettier (`a744a97`)
