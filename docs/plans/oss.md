@@ -66,10 +66,10 @@ Reference: [the audit](../audits/oss.md) and [the review](../reviews/oss.md). Ev
 
 ### WS3 - low
 
-- [ ] **WS3-T1 - Step 12 - E15 (low)**: GOVERNANCE promises an annual funding summary that the section does not carry.
-  - [ ] **WS3-T1.1 - 12.1**: Publish the first annual summary, including a zero total.
-- [ ] **WS3-T2 - Step 13 - E16 (low)**: 1.4 GB of ignored build and worktree state sits inside the checkout.
-  - [ ] **WS3-T2.1 - 13.1**: Remove the stale worktrees and the coverage output from the checkout.
+- [x] **WS3-T1 - Step 12 - E15 (low)**: GOVERNANCE promises an annual funding summary that the section does not carry.
+  - [x] **WS3-T1.1 - 12.1**: Publish the first annual summary, including a zero total.
+- [x] **WS3-T2 - Step 13 - E16 (low)**: 1.4 GB of ignored build and worktree state sits inside the checkout.
+  - [x] **WS3-T2.1 - 13.1**: Remove the stale worktrees and the coverage output from the checkout. DONE 2026-12-21: stale worktrees removed and coverage output deleted.
 - [ ] **WS3-T3 - Step 14 - E4 (low)**: The first copy-paste step of CONTRIBUTING names a directory that the clone does not create.
   - [ ] **WS3-T3.1 - 14.1**: Change cd rule to cd rule-mcp in CONTRIBUTING.md.
 
