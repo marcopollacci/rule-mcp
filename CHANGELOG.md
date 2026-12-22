@@ -58,6 +58,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **privacy**: tick WS2-T3 with the prompt text default (`7e4b480`)
 - **privacy**: ws2-t3 (`81da41d`)
 - **privacy**: tick WS2-T2 with the project sweep (`d3675e2`)
 - **privacy**: tick WS2-T1 with the erasure coverage (`400cd02`)
