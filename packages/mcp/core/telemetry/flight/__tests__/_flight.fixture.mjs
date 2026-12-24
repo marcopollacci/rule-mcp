@@ -8,7 +8,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 /** The fixed clock the fixtures are stamped with. */
-export const T0 = 1_760_000_000_000;
+// WS1-T3: raw retention now runs on the recorder write path, so the fixture
+// clock sits inside the 7-day window instead of a fixed date years back.
+export const T0 = Date.now() - 86_400_000;
 
 /** A per-file pass/fail harness that prints one line per check. */
 export function makeCheck(title) {
@@ -47,7 +49,7 @@ export function makeSandbox() {
   mkdirSync(join(project, ".git"), { recursive: true });
   mkdirSync(join(project, "src", "deep"), { recursive: true });
   delete process.env.RULE_MCP_NO_TELEMETRY;
-  delete process.env.RULE_MCP_NO_PROMPTS;
+  delete process.env.RULE_MCP_NO_PROMPT_TEXT;
   delete process.env.RULE_MCP_STATE_DIR;
   process.chdir(project);
 
@@ -103,10 +105,10 @@ export function recordSampleSession({ setClientInfo, startSession, recordToolCal
     resultBytes: 20_000,
     now: T0 + 200_400,
   });
-  process.env.RULE_MCP_NO_PROMPTS = "1";
+  process.env.RULE_MCP_NO_PROMPT_TEXT = "1";
   recordToolCall({ tool: "rule_tool", args: { prompt: "a secret product plan" }, now: T0 + 300_000 });
   flush();
-  delete process.env.RULE_MCP_NO_PROMPTS;
+  delete process.env.RULE_MCP_NO_PROMPT_TEXT;
 }
 
 /**

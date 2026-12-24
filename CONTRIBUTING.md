@@ -5,7 +5,7 @@ need no ceremony, structural change needs an ADR first.
 
 ## Prerequisites
 
-- Node.js >= 20 (`node --version`)
+- Node.js 24 or newer (`node --version`)
 - pnpm 11+ (`pnpm --version`; the exact version CI uses is `PNPM_VERSION`
   in `.github/workflows/ci.yml`)
 - git
@@ -17,7 +17,7 @@ bans it, so the version is not pinned there.
 
 ```bash
 git clone https://github.com/pixu1980/rule-mcp.git
-cd rule
+cd rule-mcp
 pnpm install
 ```
 
@@ -96,8 +96,10 @@ ping on the issue is welcome.
 
 ## Triage
 
+GitHub Discussions stays closed (owner decision, 2026-12-21). The issue tracker is the
+channel, and new reports start with the `needs-triage` label. The repository topics are
+`ai-agents`, `mcp` and `styleguide`.
+
 Every issue gets a label from this set: `bug`, `enhancement`,
 `good first issue`, `needs-triage`, `help wanted`. New issues start at
-`needs-triage` until a maintainer routes them. An issue with no activity
-for 60 days gets a stale ping; 14 more silent days close it, and
-a comment reopens it at any time.
+`needs-triage` until a maintainer routes them.

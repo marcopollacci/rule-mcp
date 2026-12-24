@@ -6,8 +6,22 @@
 //  ═══════════════════════════════════════════════════════════════════════════════
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { fixBlockSpacing } from "../text/block-spacing/index.js";
+
+/**
+ * The Prettier command for one project: the locally installed binary when it
+ * exists, otherwise `pnpx prettier`, which can reach the npm registry (WS3-T7).
+ *
+ * @param {{ dir?: string, files?: string[], exists?: (path: string) => boolean }} [options]
+ * @returns {{ command: string, args: string[] }}
+ */
+export function prettierInvocation({ dir = process.cwd(), files = [], exists = existsSync } = {}) {
+  const local = join(dir, "node_modules", ".bin", "prettier");
+
+  return exists(local) ? { command: local, args: ["--write", ...files] } : { command: "pnpx", args: ["prettier", "--write", ...files] };
+}
 
 /**
  * Post-process an array of written files.
@@ -30,7 +44,11 @@ export function postProcessFiles(results) {
   // execFileSync (argv, no shell) so file paths can never be interpreted as shell
   // syntax - an attacker-crafted filename cannot inject commands.
   try {
-    execFileSync("pnpx", ["prettier", "--write", ...jsFiles], {
+    // Prefer the project's own prettier; pnpx stays the fallback and is the
+    // only form that can reach the npm registry (WS3-T7).
+    const { command, args } = prettierInvocation({ dir: process.cwd(), files: jsFiles });
+
+    execFileSync(command, args, {
       stdio: "pipe",
       timeout: 15_000,
     });

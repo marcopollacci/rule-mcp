@@ -41,13 +41,16 @@ appeals involving the BDFL go directly to GitHub Trust & Safety at
 [https://github.com/contact/report-abuse](https://github.com/contact/report-abuse)
 so reporter identity stays private.
 
-## Branch protection (target state)
+## Branch protection
 
-`main` requires the `ci` checks plus the CodeQL and audit checks, and one
-approving review for contributors outside the maintainer list. Enabling it in
-the repository host settings is owner action 16.5, tracked in
-`docs/plans/plan-of-plans.md` (Stage 0) and recorded in this section so the
-target setting stays auditable in-tree.
+`main` has branch protection on, set 2026-12-21. A pull request needs one approving
+review and these ten `ci` checks green: Commit lint, Lint + Format, Secret scan,
+Security audit, Workflow audit, build, test (ubuntu-latest), test (macos-latest),
+test (windows-latest) and Coverage gate (branch ratchet).
+
+Review rule: one maintainer approves a change. When only one maintainer exists, that
+maintainer approves the change or documents the solo-maintainer exception in the pull
+request, so the review stays visible in-tree.
 
 ## Funding
 
@@ -59,3 +62,6 @@ received and expenses covered over the calendar year, never exposing individual
 donor identities without consent). Sponsorship buys no roadmap priority.
 Donations do not change the decision process above: an ADR still needs
 its reasons, and money is never one of them.
+
+Annual summary 2026 (first summary, published 2026-12-21): total received 0,
+expenses covered 0, no donors to name.

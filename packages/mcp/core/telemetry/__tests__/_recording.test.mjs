@@ -84,12 +84,57 @@ flush();
 check("T9 nothing is recorded while disabled", readEvents().length === before);
 delete process.env.RULE_MCP_NO_TELEMETRY;
 
-// ── T12: the prompt kill switch, on an emptied log so it counts nothing else ──
-process.env.RULE_MCP_NO_PROMPTS = "1";
+// ── T12: the prompt-text kill switch, on an emptied log so it counts nothing else ──
+process.env.RULE_MCP_NO_PROMPT_TEXT = "1";
 recordToolCall({ tool: "rule_tool", args: { prompt: "a confidential merger" }, now: T0 + 7000 });
 flush();
-delete process.env.RULE_MCP_NO_PROMPTS;
+delete process.env.RULE_MCP_NO_PROMPT_TEXT;
 check("T12 the kill switch keeps the prompt text off disk", !readFileSync(eventsFile(), "utf8").includes("confidential"));
 check("T12.1 and keeps the length", readEvents().at(-1).promptLength === "a confidential merger".length);
+
+// ── TS1: prompt text off by level, and `RULE_MCP_NO_PROMPTS` is the prompt-list key only ──
+process.env.RULE_MCP_NO_PROMPTS = "1";
+recordToolCall({ tool: "rule_tool", args: { prompt: "slash command key prompt" }, now: T0 + 7100 });
+flush();
+delete process.env.RULE_MCP_NO_PROMPTS;
+check("TS1 the prompt-list key no longer suppresses prompt text", readEvents().at(-1).prompt === "slash command key prompt");
+
+process.env.RULE_MCP_TELEMETRY_ANONYMOUS = "1";
+recordToolCall({ tool: "rule_tool", args: { prompt: "anonymous level secret" }, now: T0 + 7200 });
+flush();
+delete process.env.RULE_MCP_TELEMETRY_ANONYMOUS;
+check("TS1.1 level anonymous records no prompt text", readEvents().at(-1).prompt === undefined);
+check("TS1.2 and keeps the prompt length", readEvents().at(-1).promptLength === "anonymous level secret".length);
+
+// ── TS2: raw retention runs on the recorder write path ──
+const { appendEvents, readEvents: readAll } = await import("../store/index.js");
+const oldTs = Date.now() - 8 * 86_400_000;
+
+appendEvents([{ ts: oldTs, tool: "rule_tool", durationMs: 1, ok: true, cacheHit: false }]);
+check(
+  "TS2.0 the 8-day-old event is on disk before the write",
+  readAll().some((event) => event.ts === oldTs),
+);
+
+recordToolCall({ tool: "rule_tool", durationMs: 1, ok: true, cacheHit: false });
+flush();
+const after = readAll();
+check("TS2 an 8-day-old event is dropped after a recorder write", !after.some((event) => event.ts === oldTs));
+check(
+  "TS2.1 and the fresh event stays",
+  after.some((event) => event.tool === "rule_tool" && event.ts > oldTs),
+);
+
+// ── TS3: a recorded path is a hash plus its extension, never the file name ──
+recordToolCall({ tool: "rule_tool_read", path: "/tmp/x/secret-file-name.ts", now: T0 + 8000 });
+flush();
+const pathEvent = readEvents().at(-1);
+check("TS3 the path is a 16-hex hash plus its extension", /^[0-9a-f]{16}$/u.test(pathEvent.path) && pathEvent.pathExt === ".ts");
+check("TS3.1 the file name never reaches the log", !readFileSync(eventsFile(), "utf8").includes("secret-file-name"));
+
+recordToolCall({ tool: "rule_tool_read", path: "/tmp/x/Makefile", now: T0 + 8100 });
+flush();
+const noExt = readEvents().at(-1);
+check("TS3.2 a path with no extension records the hash and an empty extension", /^[0-9a-f]{16}$/u.test(noExt.path) && noExt.pathExt === "");
 
 finish();

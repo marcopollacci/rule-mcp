@@ -1,7 +1,7 @@
 header:
   schema-version: 2.2.0
-  last-updated: "2026-09-11"
-  last-reviewed: "2026-09-11"
+  last-updated: "2026-12-21"
+  last-reviewed: "2026-12-21"
   url: https://github.com/pixu1980/rule-mcp/raw/refs/heads/main/SECURITY-INSIGHTS.yml
   comment: |
     Single-repository file: project and repository sections in one file.
@@ -9,13 +9,13 @@ header:
     form; those files stay the human-readable source of truth.
 
 project:
-  name: rule
+  name: rule-mcp
   administrators:
     - name: pixu1980
       email: pisuemiliano.1980@gmail.com
       primary: true
   repositories:
-    - name: rule
+    - name: rule-mcp
       url: https://github.com/pixu1980/rule-mcp
   vulnerability-reporting:
     reports-accepted: true
@@ -37,6 +37,6 @@ repository:
     assessments:
       self:
         comment: |
-          Tracked in docs/plans/oss.md. The OSS-22 Scorecard run is the first
+          Tracked in docs/adr/ADR.md. The OSS-22 Scorecard run is the first
           external assessment; anything it reports that the plan missed folds
           into the next oss review.

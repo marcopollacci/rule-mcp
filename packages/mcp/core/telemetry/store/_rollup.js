@@ -2,7 +2,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { readEvents } from "./_events.js";
-import { ensureDirectory, rollupFile } from "./_paths.js";
+import { ensureDirectory, restrictFile, rollupFile, TELEMETRY_FILE_MODE } from "./_paths.js";
 
 /** @returns {object[]} the daily aggregates */
 export function readRollups() {
@@ -93,7 +93,9 @@ export function rollup(options = {}) {
     );
   }
 
-  if (ensureDirectory()) {
+  // Only a new day changes the file; rewriting an unchanged rollup would keep
+  // its mtime fresh and defeat the WS3-T3 age limit.
+  if (byDay.size > 0 && ensureDirectory()) {
     try {
       writeFileSync(
         rollupFile(),
@@ -102,7 +104,9 @@ export function rollup(options = {}) {
           undefined,
           2,
         ),
+        { mode: TELEMETRY_FILE_MODE },
       );
+      restrictFile(rollupFile());
     } catch {
       /* a rollup that cannot be written is not worth failing a session over */
     }

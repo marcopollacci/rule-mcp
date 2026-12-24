@@ -91,6 +91,14 @@ export function registerStatsTool() {
         ].join("\n");
       }
 
+      // WS3-T1: a reinstall creates a new installation id, so the log can hold
+      // more than one; the count makes that visible instead of a silent split.
+      const installations = new Set(events.map((event) => event.installation).filter((id) => typeof id === "string" && id !== ""));
+
+      if (installations.size > 0) {
+        text += ["", "## Installation ids", "", `${installations.size} installation id(s) in this log; a reinstall starts a new one.`, ""].join("\n");
+      }
+
       const status = await graphStatus(process.cwd());
 
       text = await appendStatsExtras(text, scope, status);

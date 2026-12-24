@@ -5,6 +5,10 @@ EX-07: distill-only export keeps MCP events by default; drain is opt-in.
 */
 
 import { strict as assert } from "node:assert";
+
+// WS1-T3: raw retention runs on the recorder write path, so fixtures sit inside
+// the 7-day window instead of an epoch of 1_000.
+const NOW = Date.now() - 60_000;
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -42,15 +46,15 @@ test("exportDistill defaults to keep and leaves the event log", () => {
       process.chdir(projectDir);
 
       try {
-        telemetry.startSession({ transport: "stdio", now: 1_000 });
-        telemetry.recordToolCall({ tool: "rule_tool", durationMs: 3, ok: true, resultBytes: 10, now: 1_100 });
+        telemetry.startSession({ transport: "stdio", now: NOW });
+        telemetry.recordToolCall({ tool: "rule_tool", durationMs: 3, ok: true, resultBytes: 10, now: NOW + 100 });
         telemetry.flush();
-        telemetry.endSession({ now: 1_200 });
+        telemetry.endSession({ now: NOW + 200 });
 
         const before = readEvents().length;
         assert.ok(before >= 1, "there is something to export");
 
-        const result = exportDistill({ projectDir, home: agents, exportedAt: 2_000 });
+        const result = exportDistill({ projectDir, home: agents, exportedAt: NOW + 1_000 });
 
         assert.equal(result.kept, true);
         assert.equal(result.drained, 0);
@@ -76,12 +80,12 @@ test("exportDistill drain:true empties the log after the file exists", () => {
       process.chdir(projectDir);
 
       try {
-        telemetry.startSession({ transport: "stdio", now: 3_000 });
-        telemetry.recordToolCall({ tool: "rule_tool", durationMs: 3, ok: true, resultBytes: 10, now: 3_100 });
+        telemetry.startSession({ transport: "stdio", now: NOW + 2_000 });
+        telemetry.recordToolCall({ tool: "rule_tool", durationMs: 3, ok: true, resultBytes: 10, now: NOW + 2_100 });
         telemetry.flush();
-        telemetry.endSession({ now: 3_200 });
+        telemetry.endSession({ now: NOW + 2_200 });
 
-        const result = exportDistill({ projectDir, home: agents, exportedAt: 4_000, drain: true });
+        const result = exportDistill({ projectDir, home: agents, exportedAt: NOW + 3_000, drain: true });
 
         assert.equal(result.kept, false);
         assert.ok(result.drained >= 1);
@@ -108,15 +112,15 @@ test("exportDistill promotes only promotable toolCalls into the tool-cache", () 
       process.chdir(projectDir);
 
       try {
-        telemetry.startSession({ transport: "stdio", now: 5_000 });
-        telemetry.recordToolCall({ tool: "rule_tool", durationMs: 3, ok: true, resultBytes: 10, now: 5_100 });
+        telemetry.startSession({ transport: "stdio", now: NOW + 4_000 });
+        telemetry.recordToolCall({ tool: "rule_tool", durationMs: 3, ok: true, resultBytes: 10, now: NOW + 4_100 });
         telemetry.flush();
-        telemetry.endSession({ now: 5_200 });
+        telemetry.endSession({ now: NOW + 4_200 });
 
         const result = exportDistill({
           projectDir,
           home: agents,
-          exportedAt: 6_000,
+          exportedAt: NOW + 5_000,
           toolCalls: [
             { tool: "rule_tool", args: { prompt: "from distill" }, result: { content: [{ type: "text", text: "primed" }] } },
             { tool: "rule_tool_git", args: { action: "status" }, result: { content: [{ type: "text", text: "nope" }] } },

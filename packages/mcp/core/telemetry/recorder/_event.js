@@ -1,7 +1,9 @@
 /** @module core/telemetry/recorder/event */
 
+import { extname } from "node:path";
+
 import { promptsEnabled } from "./_flags.js";
-import { installationId, projectId } from "./_identity.js";
+import { hashValue, installationId, projectId } from "./_identity.js";
 
 /**
  * Build the event row for one tool call, applying the recording rules.
@@ -124,7 +126,10 @@ export function toolCallEvent(call, context = {}) {
   }
 
   if (call.path) {
-    event.path = call.path;
+    // WS3-T6: a short hash plus the extension says what kind of file it was
+    // without recording the path or the file name.
+    event.path = hashValue(call.path);
+    event.pathExt = extname(call.path).toLowerCase();
   }
 
   return event;

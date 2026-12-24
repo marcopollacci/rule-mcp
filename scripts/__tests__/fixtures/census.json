@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "b2a1a0ccd2773fc6fc14cbca6d462f7b039e4c09e08eff06ce374a7909215448"
+      "sha256": "5ca214a371813b2f953a2a2ed8de8e2db4a83e59002c00a5cefdbc2ebdc14506"
     },
     {
       "file": "22-install-targets.md",
@@ -43,7 +43,7 @@
     },
     {
       "file": "23-env-readers.md",
-      "sha256": "6a82a4a8163dd64b130305398cede57ef600f12c8348047aff7f33632f00db85"
+      "sha256": "95cc8dc7d88ba6781ecc761d04b780f23e0dc2b571a8abb1b83363ecdac015b5"
     }
   ]
 }

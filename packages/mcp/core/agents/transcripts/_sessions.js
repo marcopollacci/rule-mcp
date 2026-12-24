@@ -6,7 +6,7 @@ Session map for export: list, sort oldest->newest, mark current. No deletes.
 @see docs/plans/_export.md Step 0 (EX-02)
 */
 
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { homedir } from "node:os";
 
 import { claudeSlugsFor, filesUnder, mtime, readJson, readJsonl, slugsFor } from "./_fs.js";
@@ -87,18 +87,48 @@ export function listSessions({ agent, projectDir, home = homedir() }) {
   return markCurrent(rows);
 }
 
+/** The cwd a session file records, or undefined when none names one. */
+function recordedCwd(file) {
+  for (const row of readJsonl(file)) {
+    if (typeof row?.cwd === "string" && row.cwd.trim() !== "") {
+      return row.cwd;
+    }
+  }
+}
+
+/**
+ * Whether a listed session belongs to this project (WS1-T2).
+ *
+ * A slug collides (`/tmp/x/app-one` and `/tmp/x/app/one`), so the recorded cwd
+ * decides when there is one. A file with no cwd stays only when its directory
+ * is one of this project's exact slug directories.
+ *
+ * @param {string} file
+ * @param {string} projectDir
+ * @param {string[]} dirs
+ * @returns {boolean}
+ */
+function inProject(file, projectDir, dirs) {
+  const cwd = recordedCwd(file);
+
+  return cwd === undefined ? dirs.includes(dirname(file)) : resolve(cwd) === resolve(projectDir);
+}
+
 /** @param {{ agent: string, projectDir: string, home: string }} options @returns {SessionRow[]} */
 function listForAgent({ agent, projectDir, home }) {
   if (agent === "pi") {
-    return jsonlSessions(join(home, ".pi", "agent", "sessions", slugsFor(projectDir).pi));
+    const dir = join(home, ".pi", "agent", "sessions", slugsFor(projectDir).pi);
+
+    return jsonlSessions(dir).filter((row) => inProject(row.path, projectDir, [dir]));
   }
 
   if (agent === "claude") {
     const seen = new Set();
+    const dirs = claudeSlugsFor(projectDir).map((slug) => join(home, ".claude", "projects", slug));
 
-    return claudeSlugsFor(projectDir)
-      .flatMap((slug) => jsonlSessions(join(home, ".claude", "projects", slug)))
-      .filter((row) => !seen.has(row.path) && seen.add(row.path))
+    return dirs
+      .flatMap((dir) => jsonlSessions(dir))
+      .filter((row) => !seen.has(row.path) && seen.add(row.path) && inProject(row.path, projectDir, dirs))
       .sort((a, b) => a.mtime - b.mtime);
   }
 

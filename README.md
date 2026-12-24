@@ -19,6 +19,25 @@ rule-mcp is an MCP server. It sends a free-text request to the correct skill. It
 2. **Serve.** The skill gives its evidence as MCP tools, resources, and prompts.
 3. **Validate.** Deterministic guardrails check the generated code before you keep it.
 
+## Usage example
+
+Call the router tool with one free-text request:
+
+```json
+{ "tool": "rule_tool", "arguments": { "prompt": "Add a dark mode toggle to a React header" } }
+```
+
+The answer names the skill and the sections to read next (excerpt):
+
+```json
+{
+  "route": "rule-frontend-react",
+  "confidence": 1,
+  "sections": ["Guardrails", "Required libraries", "React ↔ store-and-signals mapping", "Complete Example: TodoApp", "React Performance"],
+  "next_tools": ["rule_tool_check", "rule_tool_search", "rule_tool_compress", "rule_tool_styleguide"]
+}
+```
+
 ## Start here
 
 ### [Getting started](docs/01-getting-started.md)
